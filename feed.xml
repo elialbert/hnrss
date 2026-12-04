@@ -4,18 +4,435 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Fri, 04 Dec 2026 16:50:16 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 23:45:06 +0000</lastBuildDate>
+    <item>
+      <title>Wax: A User-Friendly Syntax for WebAssembly</title>
+      <link>https://tarides.com/blog/2026-11-26-wax/</link>
+      <guid isPermaLink="false">hn3-50761885</guid>
+      <pubDate>Fri, 04 Dec 2026 15:12:21 +0000</pubDate>
+      <description>162 points, 41 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://tarides.com/blog/2026-11-26-wax/"><strong>→ Article</strong></a> <small>(tarides.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50761885">→ HN comments</a> &nbsp;·&nbsp; 162 points &nbsp;·&nbsp; 41 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>pcwalton</em>:</p>
+<blockquote>Reminds me a bit of GCC&#x27;s GIMPLE. For example: <a href="https:&#x2F;&#x2F;gcc.gnu.org&#x2F;onlinedocs&#x2F;gcc-4.2.3&#x2F;gccint&#x2F;GIMPLE-Example.html" rel="nofollow">https:&#x2F;&#x2F;gcc.gnu.org&#x2F;onlinedocs&#x2F;gcc-4.2.3&#x2F;gccint&#x2F;GIMPLE-Examp...</a><p>Unlike LLVM IR, which has a wildly different syntax from any other language, GCC&#x27;s SSA IR was designed to look like a subset of C. There are some obvious benefits of doing it that way. Wasm can be even closer to a high level language because it has high level control flow...</blockquote>
+<blockquote>
+<p>↳ reply — <em>rzzzt</em>:</p>
+<blockquote>asm.js was exactly this: <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Asm.js" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Asm.js</a></blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>gavinray</em>:</p>
+<blockquote>This is essentially just Rust with the compile target set to WASM, though?<p>WASM Text (WAT) is not really meant to be human-authored, it&#x27;s an IR representation, like LLVM IR.<p>The one genuine use I could see out of this is the ability to go backwards, from WAT -&gt; High-level language<p><pre><code>  &gt; &quot;Compilers usually run one way. The most interesting engineering in Wax is in the reverse arrow.&quot;</code></pre></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>masklinn</em>:</p>
+<blockquote>&gt; This is essentially just Rust with the compile target set to WASM, though?<p>It&#x27;s not rust at all, it&#x27;s a rust-like representation of wasm bytecode.<p>&gt; WASM Text (WAT) is not really meant to be human-authored, it&#x27;s an IR representation, like LLVM IR.<p>Which is exactly why TFA wrote an alternate representation, they&#x27;re writing the runtime for a wasm target so they specifically want to craft their bytecode, and WAT is not a great thing to write.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>Onavo</em>:</p>
+<blockquote>Tbh I don&#x27;t understand why people don&#x27;t like the intermediate representation. It&#x27;s ridiculously high level compared to say x64 or ARM or even RISC V assembly. It&#x27;s a simple lisp that most high schoolers who have taken basic programming can read it without issue.<p>I can&#x27;t think of a single other production level VM with such an easy to read decompiled form.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>cestith</em>:</p>
+<blockquote>People who hate Lisp or hate S-expressions generally won&#x27;t like WAT. That&#x27;s what I see in Wax - a Rust lover wants something more Rust-like than Lisp-like.<p>Lisps are really handy, though, because it&#x27;s basically textual representation of an AST. Code is data, data is code, and a tree walker with minimal lexing and parsing can interpret the thing through (eval ), compile it, or make transformations to the tree. There&#x27;s not much hidden semantics in special syntax.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>dapperdrake</em>:</p>
+<blockquote>For tinkering with assembly programming style development wat and wat2wasm are excellent.  Shame that wasm doesn’t really have sin(), cos(), and tan().  Makes tinkering with gui code that much harder.  And having to manually link something like a math library is annoying for one-off experiments.<p>Calling the external JavaScript Math functions adds an incredible amount of latency as far as I recall.  Has that been fixed for Math functions in the mean time?</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>julesrms</em>:</p>
+<blockquote>Very nice.<p>Having done a bit of staring-at-WASM while building a compiler, I never stopped being annoyed by the question of who came up with that terrible parentheses syntax. I could never see how it made any sense for any use-case.<p>Obviously the very top-level parser for the parenthesis stuff is simpler than a parser for a more complex syntax like Wax&#x27;s. But that is a <i>tiny</i> part of the parser&#x27;s job, and the savings are marginal. Just because you start by parsing the text into a simple node tree, you still have to <i>check</i> that tree against the implicit syntax that you&#x27;re expecting it to conform to, and a lot of that checking could have been avoided by pushing it into the actual syntax of a nicer language. They already have a binary format, so the whole point of this text format is to be human-readable, which it absolutely isn&#x27;t. So the compromise it makes to make the parser very slightly simpler just seems mad to me. Anyway, end of rant..</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>hnlmorg</em>:</p>
+<blockquote>WAT is just Sexpr isn’t it?<p>There’s a lot of people, myself included, who quite like s-expressions. And it’s not all that surprising that  WAT is LISPy given JavaScript was originally intended to be a LISP too.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>masklinn</em>:</p>
+<blockquote>It&#x27;s just sexpr but it&#x27;s a rough sexpr since it&#x27;s an exact translation of the bytecode:<p><pre><code>    (func $add (export &quot;add&quot;) (param $x i32) (param $y i32) (result i32)
+      (i32.add (local.get $x) (local.get $y)))
+</code></pre>
+In clojure using native annotations, that would be along the lines of<p><pre><code>    (defn add ^int [^int x ^int y]
+      (+ x y))</code></pre></blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>yawaramin</em>:</p>
+<blockquote>WAT was never intended to be a high-level language like Clojure, it&#x27;s a text representation of WebAssembly.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>masklinn</em>:</p>
+<blockquote>As the essay notes, wat was mostly designed as a pretty printer, not necessarily a pretty one but one which would be clear <i>to the compiler writer</i>, such that they could cross-check and debug their codegen.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Richest 0.01% of Americans now hold more than in 1929</title>
+      <link>https://bsky.app/profile/steverattner.bsky.social/post/3n3txzafd7s2j</link>
+      <guid isPermaLink="false">hn3-50761388</guid>
+      <pubDate>Fri, 04 Dec 2026 14:37:23 +0000</pubDate>
+      <description>546 points, 402 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://bsky.app/profile/steverattner.bsky.social/post/3n3txzafd7s2j"><strong>→ Article</strong></a> <small>(bsky.app)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50761388">→ HN comments</a> &nbsp;·&nbsp; 546 points &nbsp;·&nbsp; 402 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>benrutter</em>:</p>
+<blockquote>Interesting period from the start of the &quot;New Deal&quot; until the 80s were inequality shrinks - worth noting that this was also a period of sustained GDP growth[0].<p>I think often inequality gets posed as if its a necessary side effect of a thriving and growing economy. Worth pointing out that it&#x27;s just completely untrue based on the actual economic evidence that exists in the world. The US being a good example.<p>[0] <a href="https:&#x2F;&#x2F;www.statista.com&#x2F;statistics&#x2F;996758&#x2F;rea-gdp-growth-united-states-1930-2019&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.statista.com&#x2F;statistics&#x2F;996758&#x2F;rea-gdp-growth-un...</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>conception</em>:</p>
+<blockquote><a href="https:&#x2F;&#x2F;scholarlycommons.law.wlu.edu&#x2F;powellmemo&#x2F;" rel="nofollow">https:&#x2F;&#x2F;scholarlycommons.law.wlu.edu&#x2F;powellmemo&#x2F;</a><p>The Powell Memo happened and it sparked a concentrated effort by wealth to shape the American government- the heritage foundation and then Reagan etc.<p>It was very effective.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>dnautics</em>:</p>
+<blockquote>no, a lot of the deflections started happening before reagan and the heritage foundation.  The gini coefficient did deflect immediately on 1980 (so no regan policies had really kicked in yet), and GINI is likely a lagging factor.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>aeternum</em>:</p>
+<blockquote>Inequality still increased, Americans became far richer than the rest of the world during that period.<p>This is just Simpson&#x27;s paradox, you&#x27;re looking at a subset.  The US was selling to the world at that point.<p><a href="https:&#x2F;&#x2F;www.stlouisfed.org&#x2F;-&#x2F;media&#x2F;project&#x2F;frbstl&#x2F;stlouisfed&#x2F;blog&#x2F;2019&#x2F;may&#x2F;es&#x2F;es_ustradedeficits_051719_fig1.jpg" rel="nofollow">https:&#x2F;&#x2F;www.stlouisfed.org&#x2F;-&#x2F;media&#x2F;project&#x2F;frbstl&#x2F;stlouisfed...</a></blockquote>
+<p>↳ reply 3 — <em>blobbers</em>:</p>
+<blockquote>Begs the question, does GDP or GDP per capita even matter? Or should nations be optimizing for something else closer to quartile movement or median shift.<p>If you&#x27;re in a room with 100 people and 1 person gets 100 times richer, the average doubles... but only one person is really better off.<p>Meanwhile, if everyone in the room&#x27;s wealth went up 5%, the mean would only be slightly higher but everyone would be better off.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>seizethecheese</em>:</p>
+<blockquote>Title should be &quot;The richest 0.01% of Americans, now about 26,000 people, now hold their largest share of wealth <i>since 1910</i>.&quot;<p>This skips over the entire 1800s which has a period known as &quot;the gilded age&quot; for how wealthy a small number of people got. Also, my impression of the wealth distribution at US&#x27;s founding is that a very few number of landowners owned massive tracts of land.<p>I&#x27;m not saying any time before 1910 was worse than today, but it&#x27;s at least plausible, so the claim shouldn&#x27;t be so wide.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>hnarn</em>:</p>
+<blockquote>&gt; This skips over the entire 1800s which has a period known as &quot;the gilded age&quot; for how wealthy a small number of people got.<p>That&#x27;s the opposite of why it&#x27;s called the Gilded Age. It&#x27;s very purposefully called that and not the &quot;Golden Age&quot; because something that is gilded only has a surface layer of gold, the term is meant to imply that it was an age of apparent wealth hiding corruption and inequality.<p>&quot;The Gilded Age: A Tale of Today&quot; was Mark Twain&#x27;s first novel and is a satire on get-rich-quick-schemes.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>seizethecheese</em>:</p>
+<blockquote>I don&#x27;t think you&#x27;re actually disagreeing? The part you quoted says &quot;how wealthy a <i>small number of people</i> got&quot;. Then your point is that &quot;gilded&quot; is about inequality. I&#x27;m a bit confused. In the &quot;gilded&quot; not &quot;golden&quot; metaphor, the gold plating is a small number getting rich and the not-gold inside is the rest of people being poor.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>dang</em>:</p>
+<blockquote>We&#x27;ve used the chart title instead.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>opo</em>:</p>
+<blockquote>It is a little surprising how people aren&#x27;t more skeptical of this chart.  Both the data sources used have shortcomings.<p>By ignoring the informal economy, ignoring household surveys, ignoring government transfers (Medicare, SNAP, Medicaid, etc) and then don&#x27;t subtract progressive income taxes, the bottom quartiles will always look like they are falling behind even if their standard of living have risen.<p>In particular there is significant critiques involves how the  Realtime Inequality database handles the Tax Reform Act of 1986. Before 1986, it was advantageous to keep high income in private C-corporations, where they were taxed at corporate rates and did not appear on individual tax returns. After 1986, the law changed, incentivizing business owners to shift to pass-through entities (like S-corporations and partnerships), which meant those exact same profits suddenly began showing up on personal tax returns. By not adjusting for how income was hid or revealed across decades, critics argue that the baseline historical data (from 1976 onward) exaggerates the upward trend of inequality<p>A paper by Gerald Auten and David Splinter that tries to address these sorts of shortcomings was published in the Journal of Political Economy:<p><a href="https:&#x2F;&#x2F;davidsplinter.com&#x2F;AutenSplinter-Tax_Data_and_Inequality.pdf" rel="nofollow">https:&#x2F;&#x2F;davidsplinter.com&#x2F;AutenSplinter-Tax_Data_and_Inequal...</a><p>The most charitable way of looking at that chart is to consider it the upper bound of estimates of inequality.  You should not view that chart as an objective, undisputed mirror of reality.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>andriy_koval</em>:</p>
+<blockquote>You can throw 100 nitpicking criticisms on any complicated analysis, but that analysis still could be best approximation and showing picture.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>titzer</em>:</p>
+<blockquote>Indeed. &quot;Oh but the poor got 1 more cookie! Everyone is better off!&quot;<p>Everyone knows it&#x27;s unfair if one dude gets 99 cookies more and 9 people get just 1 cookie more.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>bagacrap</em>:</p>
+<blockquote>Yeah it is unfair, but if you offer me one cookie on the condition someone else gets 10, I&#x27;m gonna take the cookie.<p>Hell I don&#x27;t even want 10 cookies, do you?</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>happytoexplain</em>:</p>
+<blockquote>Every piece of data ignores something. Some data is un-ignorable regardless of what it itself ignores. You take it all in. That&#x27;s your job as a human.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Fears over OpenAI missing revenue targets prompt tech sell-off</title>
+      <link>https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off</link>
+      <guid isPermaLink="false">hn3-50760716</guid>
+      <pubDate>Fri, 04 Dec 2026 13:52:04 +0000</pubDate>
+      <description>239 points, 145 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off"><strong>→ Article</strong></a> <small>(theguardian.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50760716">→ HN comments</a> &nbsp;·&nbsp; 239 points &nbsp;·&nbsp; 145 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>cmiles8</em>:</p>
+<blockquote>2027 is going to get messy. Buckle up folks.<p>We’re overdue for a massive forest fire to wipe out over-valued startups and VCs and allow common sense to be restored from the ashes. The forecast for 2027 is very dry with high winds and lightning.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>the__alchemist</em>:</p>
+<blockquote>Does it involve me buying a 4090&#x2F;5090 for video games and molecular dynamics at retail prices, and putting in 64Gb RAM for multitasking? Crossing my toes.<p>Also: Shorts and cash holdings are taking up more and more of my portfolio. Have a big one on Ant!</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>BeFlatXIII</em>:</p>
+<blockquote>Hoping that it spreads into real estate, too.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>qwerpy</em>:</p>
+<blockquote>Would love to snatch up some cheap real estate and build an extravagant home server or two.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>lnrd</em>:</p>
+<blockquote>To be fair I heard this every year for the past ten years</blockquote>
+<p>↳ reply 3 — <em>eqmvii</em>:</p>
+<blockquote>Seen this comment almost every year going on years now. It does feel like it has to be right one of these years...</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>ddxv</em>:</p>
+<blockquote>The Ramp AI Index has shown stagnant revenue growth since August despite climbing token usage.</blockquote>
+<p><strong>Top #3</strong> — <em>amelius</em>:</p>
+<blockquote>That chip in the header image looks badly soldered.</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)</title>
+      <link>https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/</link>
+      <guid isPermaLink="false">hn3-50760520</guid>
+      <pubDate>Fri, 04 Dec 2026 13:35:38 +0000</pubDate>
+      <description>551 points, 315 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/"><strong>→ Article</strong></a> <small>(reddit.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50760520">→ HN comments</a> &nbsp;·&nbsp; 551 points &nbsp;·&nbsp; 315 comments</p>
+<p><strong>★ Comments from: simonw</strong></p>
+<hr>
+<p><strong>Top #1</strong> — <strong>★ simonw</strong>:</p>
+<blockquote>This is why I hate budget alerts over hard caps. I like being able to sleep.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>sandworm101</em>:</p>
+<blockquote>&gt;&gt; This is why I hate budget alerts over hard caps. I like being able to sleep.<p>This is why I hate cloud services generally. I don&#x27;t want to wake up in a panic because I think I might have added an extra zero to something. When I think of all the AI-related typos I have made on local AI servers, I do not want to think what would happen if I repeated those mistakes with a clouded&#x2F;hosted AI service.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>alberto467</em>:</p>
+<blockquote>Sure but a local ai server capable of running models comparable to the new Google ones will run you more then 76k.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>sandworm101</em>:</p>
+<blockquote>Well, clouded services are more than just AI models. But the local servers I manage are for things that cannot be comfortably handled by cloud services.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>jusonchan81</em>:</p>
+<blockquote>Happened to us on Bedrock. Used time be $30-$40 and one day it spiked to $6000!<p>Turns out API calls took longer than our timeouts when the model changed and we kept retrying. (Face Palm)<p>We have asked AWS to do a review but it also led us to remove that retry code and measure token spend on our platform itself and stop based on token limits. For failed calls we estimate input tokens and put an estimation for output. Conservative token count to limit spend.</blockquote>
+<p>↳ reply 3 — <em>luckydata</em>:</p>
+<blockquote>I worked on that feature before being laid off from Google Cloud. The problem is the data pipeline for billing in Google Cloud is very complicated and takes hours to reconcile. There are ways to make this faster but it was a hugely complicated clusterfuck to do so.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>oezi</em>:</p>
+<blockquote>Budget caps are in general availability on GCP since October 30th 2026 and cover Vertex. LLMs don&#x27;t know yet unless you let them search.<p><a href="https:&#x2F;&#x2F;cloud.google.com&#x2F;blog&#x2F;topics&#x2F;cost-management&#x2F;google-cloud-spend-caps-now-generally-available" rel="nofollow">https:&#x2F;&#x2F;cloud.google.com&#x2F;blog&#x2F;topics&#x2F;cost-management&#x2F;google-...</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>mmoustafa</em>:</p>
+<blockquote>They weren&#x27;t GA when this happened (only been 34 days), but yes everyone should move to cap + alert before.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>darkwater</em>:</p>
+<blockquote>I&#x27;m sorry for this person but why are people writing walls of text with LLMs even to tell other humans horror stories about LLMs?<p>I don&#x27;t know, if it would happen to me I would be such in shock that at least I would like to write the words one by one with my own fingers guided by my own brain, even just as a mean of catharsis.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>TrackerFF</em>:</p>
+<blockquote>I can&#x27;t spot the AI text on this one, what&#x27;s the giveaway?</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>Aperocky</em>:</p>
+<blockquote>Forced parallels are one dead giveaway:<p>&gt; No email. No &quot;your credits are gone&quot; notice. That&#x27;s also when spend crossed my C$286 monthly budget. I had alerts at 50%, 80%, 100%, and 120% of actual spend, plus 100% forecasted. The 50, 80, and 100% emails never came. At all.<p>And then there are the &quot;emphasizing&quot; paragraphs:<p>&gt;  On my account, &quot;20 to 40 minutes&quot; was an ad.<p>&gt;  Then it got dumber.<p>Individually, they are usually fine and you and I will occasionally use them but LLMs tend to use them at a stupefying frequency.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>medellin</em>:</p>
+<blockquote>Yeah no one and i mean no one wrote like this before on blog posts. People are using llms or their brains are rotting</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>mobilejdral</em>:</p>
+<blockquote>This can be a discussion, but it really shouldn&#x27;t be the top one.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Why aren't we working less?</title>
+      <link>https://teodordermendzhiev.com/writing/why-arent-we-working-less/</link>
+      <guid isPermaLink="false">hn3-50760374</guid>
+      <pubDate>Fri, 04 Dec 2026 13:21:58 +0000</pubDate>
+      <description>334 points, 470 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://teodordermendzhiev.com/writing/why-arent-we-working-less/"><strong>→ Article</strong></a> <small>(teodordermendzhiev.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50760374">→ HN comments</a> &nbsp;·&nbsp; 334 points &nbsp;·&nbsp; 470 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>keiferski</em>:</p>
+<blockquote>The short answer IMO is that competition eats away hours that would otherwise be given to leisure. If my company works 10 hours a week, all other things equal, it&#x27;s <i>probably</i> going to be outcompeted by a company that works 40 hours a week. There are specific unique economic exceptions, but there does seem to be a sweet spot of 30-50 hours, where working less gets you outcompeted, but working more leads to burnout.<p>A longer answer would note that most things like the 40-hour work week came as a result of protests and legislation, not merely efficiency gains. And the ability of the &quot;working class&quot; (unclear what this even means today, in America) to organize and get legislation passed in the US has been eroded for a long time.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>chung8123</em>:</p>
+<blockquote>This is why the two income trap exists.  If one family has two working adults it is an advantage.  If all of them do it prices just rise.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>lotsofpulp</em>:</p>
+<blockquote>Prices do not rise 1 to 1, since families don&#x27;t [have to] consume double just because there are 2 incomes.  However, expected quality of life goes up as income goes up, so consumption typically increases (more sq footage, richer suburb, etc).<p>The family unit also gains some resiliency if 1 earner is unable to earn (2 is 1 and 1 is none).<p>The non earner also gains more freedom and negotiating power in the relationship by being able to earn money.  So it&#x27;s not just prices rise, people do get something out of it, while making possibly unintended long and short term tradeoffs.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>chung8123</em>:</p>
+<blockquote>The theory is similar to airplanes.  If you can live off of one income than your resiliency goes up.  If you need both incomes your resiliency goes down.  You are more likely to lose your income if you have two points of failure.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>hyperpallium2</em>:</p>
+<blockquote>Just to underline your point: a legislated 40-hour week prevents it being competed away; it creates a level playing field.  Similar for universal military service.  (We could have universal teaching service.)<p>Adam Smith noted that people paid by-the-piece will ruin their health through overwork.<p>Legislation can solve problems that the free market cannot.</blockquote>
+<p>↳ reply 3 — <em>dsego</em>:</p>
+<blockquote>It&#x27;s similar to nature, trees could be shorter but evolution doesn&#x27;t come to the best solution, it comes to the most stable one.<p>&quot;Why Trees Are Taller Than They Need To Be&quot;
+<a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=-zShHRkwSoI" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=-zShHRkwSoI</a></blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>jahnu</em>:</p>
+<blockquote>Make me think about that genre of tests where people are asked what they think is the distribution of wealth versus what they think it should be versus what it really is.<p>More precisely: What percentage of total wealth do you think is owned by the richest 20% of the population, the next richest 20%, the middle 20%, the second-poorest 20%, and the poorest 20%?<p>A fun mental exercise to try yourself before you look up the answers for whatever country you live in.<p>One example:
+<a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=QPKKQnijnsM" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=QPKKQnijnsM</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>Aunche</em>:</p>
+<blockquote>&gt; One example: <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=QPKKQnijnsM" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=QPKKQnijnsM</a><p>The &quot;ideal distribution&quot; proposed would require a totalitarian state that would make Big Brother blush. Even if you took the country&#x27;s GDP and forcibly divided it equally among individuals, you&#x27;d still have more inequality because older people would have more time to 
+accumulate wealth. This video is more of an indication of how intuitively wrong regular people are about economics more than anything else.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>jahnu</em>:</p>
+<blockquote>Ahh but what about the distribution people think is there now?
+And what about the various developed countries where it&#x27;s less unequal than the US in that video? E.g. Australia. Hardly anything even hinting at totalitarianism. So it doesn&#x27;t need to be a bad thing to go in a direction that is more equal than the status quo. In fact, even though a separate discussion, it probably would make us all net richer if we have less inequality.<p>&gt; This video is more of an indication of how intuitively wrong regular people are about economics more than anything else.<p>It is yes, but not in the way you are suggesting.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>Aunche</em>:</p>
+<blockquote>&gt; Australia<p>Last I checked, Australia has billionaires. So do the Nordic countries that the left claims to love. Sweden has more billionaires per capita than the US. The video shown isn&#x27;t merely asking for &quot;less inequality&quot;. It&#x27;s asking for a complete top down overhaul of the entire economy.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>f_devd</em>:</p>
+<blockquote>The update to that video is more interesting: <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=2GxlL5-0m_g" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=2GxlL5-0m_g</a></blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>GMoromisato</em>:</p>
+<blockquote>I think the answer is in the delta between the median line and the average line. The average is going up faster than the median, which implies that the benefits of productivity are not evenly distributed.<p>I think technology and globalization have split jobs into two classes: 1. scalable jobs, like software engineering, where an hour of work could yield non-linear returns, and 2. traditional hourly jobs, like teaching, where you get paid proportionally to the hours you work.<p>Class 1 professions are things like software engineering, drug development, finance, but also management of a globalized industry: If you sell cereal, the workers get paid by the hour, but managers get a bonus if they shave 1 cent off the cost. Globalization has allowed industries to grow so that 1 cent is a lot.<p>Lawyers are technically a Class 2 profession (paid by the hour) but they are actually bimodal: many lawyers do a lot of the grunt work and get normal hourly billing, but larger, prestigious law firms that cater to the Class 1 industries can effectively raise their hourly rates to scale.<p>Doctors are similarly a Class 2 profession, but because the supply of doctors is constrained, they can raise their rates to match the levels of Class 1 professions. In the US, it means medical costs go up. In other countries it means long wait-times and government costs go up.<p>The problem is that people in Class 2 professions rely on Class 1 professions (e.g., everyone needs a doctor) so everyone who can&#x27;t scale their income has to just work more hours.</blockquote>
+<blockquote>
+<p>↳ reply — <em>goodcanadian</em>:</p>
+<blockquote>Wages in the non-scalable jobs also tend to go up due to Baumol&#x27;s cost disease<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Baumol_effect" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Baumol_effect</a></blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>US banks are sharing Social Security numbers with advertising giants Reddit, X</title>
+      <link>https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/</link>
+      <guid isPermaLink="false">hn3-50759957</guid>
+      <pubDate>Fri, 04 Dec 2026 12:37:52 +0000</pubDate>
+      <description>625 points, 245 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/"><strong>→ Article</strong></a> <small>(melurna.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50759957">→ HN comments</a> &nbsp;·&nbsp; 625 points &nbsp;·&nbsp; 245 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>rkagerer</em>:</p>
+<blockquote>To make it a little more egregious, they&#x27;re apparently sending them <i>before</i> the user even hits Submit.<p>Although what&#x27;s actually being sent are hashes, the article points to an FTC post outlining that since there are only about a billion possible SSN&#x27;s, it&#x27;s not hard to deobfuscate using a precomputed lookup table.  (I&#x27;m not clear if they&#x27;re using a random salt but nothing in the article gave me that impression)<p>More importantly - why the heck would a bank think this kind of behavior is OK?<p>Here&#x27;s a relevant comment I made a couple months back: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50144520">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50144520</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>throwaway173738</em>:</p>
+<blockquote>It’s even worse because if you’re old enough your SSN is not random. If you know someone’s birthday and where they were born you can get it down to three digits pretty quickly.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>tialaramex</em>:</p>
+<blockquote>And thus, you can reverse it, so we can go from &quot;Susan Smith&quot; and an SSN to figuring out which Susan Smith this is - it&#x27;s the one born in East Springfield in early 1989... and from there we can guess where she went to school etc.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>captainbland</em>:</p>
+<blockquote>Importantly today a human or even a person with a specific bit of specialised software to do it isn&#x27;t even required, just a CSV dump and a copilot sub</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>mapontosevenths</em>:</p>
+<blockquote>Many people believe that anything which is not explicitly illegal is moral and acceptable.<p>With banks, I actually prefer that approach to the &quot;we&#x27;ll ban your account if you operate an OnlyFans or sell items we don&#x27;t personally enjoy&quot; version.</blockquote>
+<p>↳ reply 3 — <em>pj_mukh</em>:</p>
+<blockquote>I’m maybe not understanding something correctly why does a bank need to send the email from an incomplete form to X or reddit? What’s that about?</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>bix6</em>:</p>
+<blockquote>CIT bank and Northwest Bank appear to be 2 of the offenders.<p><a href="https:&#x2F;&#x2F;atlabyte.com&#x2F;en&#x2F;news&#x2F;researchers-eight-u-s-banks-are-sharing-applicants-social-security-numbers-with-reddit-and-x" rel="nofollow">https:&#x2F;&#x2F;atlabyte.com&#x2F;en&#x2F;news&#x2F;researchers-eight-u-s-banks-are...</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>al_borland</em>:</p>
+<blockquote>The lack of a full list, or any mentions at all in the original article is frustrating. They can share our private data, but we can’t even know who they are to decide and end our business with them.<p>Banking info should not be for sale. Period.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>andrew_eu</em>:</p>
+<blockquote>For scale, generating 1B hashes (i.e. the sha256 of every possible SSN) takes ~2 minutes on a modern CPU. It is trivial to convert these advertising headers back into a real, and sensitive, SSN.</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Got PQC?</title>
+      <link>https://www.gotpqc.com</link>
+      <guid isPermaLink="false">hn3-50759568</guid>
+      <pubDate>Fri, 04 Dec 2026 11:50:20 +0000</pubDate>
+      <description>289 points, 155 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.gotpqc.com"><strong>→ Article</strong></a> <small>(gotpqc.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50759568">→ HN comments</a> &nbsp;·&nbsp; 289 points &nbsp;·&nbsp; 155 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>sanderjd</em>:</p>
+<blockquote>I&#x27;m really uneasy with how this episode might be badly muddying the waters of the purpose of post-quantum cryptography. Unless the problem right now is actually a breakthrough in quantum computing, which it doesn&#x27;t seem to be, then I think framing this as needing to move to PQC is probably going to turn out to be a confusing mistake.<p>I&#x27;m just reading tea leaves like everyone else, but it seems more likely that it&#x27;s an issue specific to ECC, and that really we should &quot;just&quot; be moving away from that.<p>Maybe this is pedantic because all the post-ECC schemes that have some battle testing are the PQC schemes. But I dunno, I&#x27;m seeing a lot of mainstream reporting about this, using the post-quantum framing, and I think that&#x27;s going to confuse people who aren&#x27;t experts on this, possibly in a way that matters (e.g. if policymakers misunderstand the issue).<p>Am I wrong to find this facet of this frustrating or worrisome?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>pastel8739</em>:</p>
+<blockquote>If the result is a P = BQP proof as some have suggested, it really would make it all make sense without an advance in quantum computing (since that would suggest you can do something like Shor’s Algorithm with classical computers). Otherwise, I agree with you.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>sanderjd</em>:</p>
+<blockquote>Ok thanks, I&#x27;ll pay more attention to this facet of the theorizing. (Really frustrating as a curious person to be stuck reading tea leaves like this!)</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>gnulinux</em>:</p>
+<blockquote>I think you&#x27;re right but there are scenarios where PQC branding could make a bit of sense. To put it very crudely, Shor&#x27;s algorithm has been the canonical motivation for PQC, so, if a lab proved that integer factorization or discrete logarithm is in P, the motivation ends up being the same. I still agree with you that quantum branding is a misnomer, at least at the moment. Moreover, if this ends up being a specific vulnerability in the existing cryptosystems such that we can still potentially develop other IF&#x2F;DL based cryptosystems then the PQC branding becomes, as you say, confusing.</blockquote>
+<p>↳ reply 3 — <em>bawolff</em>:</p>
+<blockquote>I mean, quantum computers are essentially just an issue with ECC, so it seems like essentially the same thing at the end of the day.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>_ache_</em>:</p>
+<blockquote>Posted this morning: <a href="https:&#x2F;&#x2F;ismywebsitepostquantum.vercel.app" rel="nofollow">https:&#x2F;&#x2F;ismywebsitepostquantum.vercel.app</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>happosai</em>:</p>
+<blockquote>Doesn&#x27;t support IPv6.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>tialaramex</em>:</p>
+<blockquote>HNDL (Harvest Now, Decrypt Later) is the big general threat. Outfits like the NSA <i>love</i> broad data collection strategies. Instead of investing resources into borrowing into that one criminal gang, terrorist network or foreign spy ring - each of which might be using very sophisticated methods you can&#x27;t attack - you instead collect vast quantities of data from ordinary civilians and analyse it.<p>The steelman version of the outcome is that you can see Bob the Terrorist in the footprints he can&#x27;t avoid leaving while trying to blend in, and from the shadows he can&#x27;t avoid leaving where he was trying to conceal his footprints but other civilians show him anyway.<p>The strawman version would be that if you have nothing to hide, you have nothing to fear. Everybody has something to hide, it&#x27;s an empty platitude.<p>The Internet, by policy, does not want this. &quot;Pervasive Monitoring is an Attack&quot; IETF Best Common Practice 188.<p>To prevent HNDL in a modern Internet protocol there are two ingredients, this page is about the KEX (Key Exchange &#x2F; Key Agreement) which is a very early step in the protocol in which the two parties somehow both end up learning a secret, even though they both communicated openly. Intuitively it seems remarkable this is even possible, but it&#x27;s done constantly for decades. The other ingredient is a symmetric encryption algorithm, typically AES in this case. AES lets two parties who both know the same secret communicate essentially an arbitrary amount of information, and leak only an upper limit for how much they talked about and exactly when they did.<p>Harvest Now Decrypt Later would for example collect all the encrypted HTTPS traffic between Dallas and Wikipedia and then maybe they break the KEX, they find out the secret for each session and then they can decrypt that session, see what was requested exactly and when, login credentials if you logged in, and so on. Or they break the symmetric cryptography, say, AES, and likewise they can decrypt everything and see the same details.</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>An OS with no threads: The Actor Model</title>
+      <link>https://www.timdbg.com/posts/dbgos-actor-model/</link>
+      <guid isPermaLink="false">hn3-50758542</guid>
+      <pubDate>Fri, 04 Dec 2026 09:34:13 +0000</pubDate>
+      <description>281 points, 142 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.timdbg.com/posts/dbgos-actor-model/"><strong>→ Article</strong></a> <small>(timdbg.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50758542">→ HN comments</a> &nbsp;·&nbsp; 281 points &nbsp;·&nbsp; 142 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>zoom6628</em>:</p>
+<blockquote>OLd(er) person here. If you want look at earliest Actor models then look at COBOL programs from 70s that used queues (it&#x27;s part of COBOL standard).<p>Programs would read from specific queues for input data, transform that data and then write some to data stores and some to downstream queues. This created DAG  environments for data and transaction flow.<p>Scaling in these environments was done by monitoring load and back pressure in the queues and firing multiple readers. Transaction Processing Monitors like VRX and CICS managed this at OS level and the COBOL programs managed at unit level.<p>COncurrency was running multiple units reading from same queue to do same function.<p>this is one reason why a ton of these older systems still running.<p>DAG workflow, automatic balancing, queue based actor models with transactions.<p>Seems like what is old is new again.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>dapperdrake</em>:</p>
+<blockquote>Thank you.<p>This is the kind of knowledge and wisdom I come to HN for.  Seriously.<p>The systems from the 60s and 70s and 80s were designed by brilliant people.<p>What is old is new again.</blockquote>
+<p>↳ reply 2 — <em>christophilus</em>:</p>
+<blockquote>COBOL systems and the related hardware was excellent. I remember our company running Unisys mainframes way back in the days, and they were absolute beasts. I think we need a modern equivalent. COBOL was truly an unpleasant language (to me) and yet pretty elegant in many ways.</blockquote>
+<p>↳ reply 3 — <em>antonvs</em>:</p>
+<blockquote>COBOL did not implement the actor model. There are several devils in the details here which distinguish the actor model from the similarities to COBOL systems.<p>One of the biggest differences is that in actor systems, there&#x27;s no intermediate queue-like channel that messages are sent to. Messages are sent directly between actors, peer-to-peer. Each actor manages its own private message queue. Similarly, each actor has logically isolated state, so actors can&#x27;t affect each other except by sending messages.<p>To achieve the kind of queue-based concurrency you mentioned, the idiomatic actor pattern is to spawn a new actor per request. In the Erlang BEAM VM for example, an actor (Erlang calls them processes) typically spawns within a few hundred nanoseconds.<p>If you want a shared queue, you can implement an actor to serve that purpose, and there are standard implementations of this. This is kind of the opposite of what COBOL does. The actor and its peer to peer communication are the primitives, and things like shared queues are implemented at the application level. This alone means COBOL does not follow the actor model.<p>Another big difference is how OS process and thread management are used. No COBOL system ever implemented what Erlang does, which is a single, reliable OS process that manages multiple strongly isolated actors with preemptive scheduling.<p>CICS came the closest in its early versions, running multiple tasks&#x2F;units in a single address space on a single thread. But it used cooperative multitasking, not preemptive, and isolation between tasks was fragile - it was quite common for unhandled exceptions or memory overwrites to bring down the the entire CICS address space, terminating all active users. The logical isolation of actors solves for the latter issue.  In Erlang, each actor has its own garbage-collected memory pool, and actors can crash without affecting the rest of the system.<p>The way that was solved in the COBOL world was to move to relying on OS-level concurrency. Tandem NonStop, designed for high availability, was a good example of this. In fact, Erlang inventor Joe Armstrong was influenced by it, but he took advantage of the actor model to implement a much more reliable version of what early CICS systems had - a single OS process running multiple tasks, but with preemptive scheduling and strong task isolation.<p>You don&#x27;t have to squint too hard to see resemblances between COBOL and the actor model, but key features of actors, including peer-to-peer task messaging and either (1) strong task isolation or (2) no dependence on OS-level concurrency mechanisms like processes or threads, were never implemented in COBOL systems (afaik).<p>Actor model systems like Erlang allow for the possibility of running without an OS, because they already handle their own process scheduling, memory isolation, and IPC, so all that&#x27;s left is drivers, networking, and a bootloader.<p>Several projects have done this, and the OP article is describing a non-Erlang system in that vein.<p>Examples of Erlang&#x2F;BEAM as OS include LING (runs directly on the Xen hypervisor), GRiSP (runs on bare metal embedded systems), AtomVM (for microcontrollers with only kilobytes of RAM), and Nerves (runs on a bare minimum Linux kernel with BEAM as PID 1, to take advantage of hardware drivers.)</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>torginus</em>:</p>
+<blockquote>I am a bit skeptical of the non-blocking claims, as actor systems usually make several tradeoffs, that handle the classical &#x27;blocking&#x27; issue differently (by which I mean I read a 100MB file synchronously on the UI thread, and the program appears to freeze).<p>Classical actor systems at their simplest only support sending one-way messages, and these are indeed non-blocking.<p>But they are not very powerful either. People usually introduce the &#x27;remote procedure call&#x27; on top of this, by which actor A can call actor B and expect B to respond.  You can do this with corellation IDs for example.<p>The question is what does actor A do while waiting for &#x27;B&#x27;? In the simplest form it continues to serve other messages, making the actor reentrant, which can create incredibly surprising scenarios as code executes while you don&#x27;t expect to changing actor fields in unexpected ways.<p>Or you can have actor A wait to finish processing the call to &#x27;B&#x27;. But now you have blocking, as &#x27;B&#x27; can prevent anyone talking to &#x27;A&#x27; from making progress.<p>Or you can do something computer-sciencey, like doing transactions and specifying the conditions under which A can server multiple ongoing requests, and how to reconcile them.<p>I&#x27;m sure there are many options, but actors have been a cool idea for a while, and many event driven paradigms borrow from it, that are incredibly widespread to the point that I&#x27;m sure most people have programmed in a system before, and have experienced &#x27;callback hell&#x27;.<p>So they are not a panacea.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>gwbas1c</em>:</p>
+<blockquote>You are right. I inherited an early version of a product built in the Actor model, and we quickly had to go to a hybrid approach doing some of the things you describe.<p>Specifically, we introduced a single actor that manipulated shared state and was responsible for some critical IO. Other actors could see the shared state in a non-blocking manner, so there ended up being a lot of &quot;refresh my shared state&quot; or &quot;abort if the shared state changed&quot;.<p>My longer-term conclusion was that the actor model wasn&#x27;t correct for the product, because it obscured the procedural nature of what happened in each operation. It should have been multithreaded (or green threads) with each operation spawning a thread; and then classical read&#x2F;write locks (with timeouts) on shared state. In some cases where batching happened (for some API calls), some kind of message passing would be needed, but the parent thread would need to block on the thing that does the batch.</blockquote>
+<p>↳ reply 2 — <em>timmisiak</em>:</p>
+<blockquote>It&#x27;s non-blocking through the use of stackless futures. The ReplyTo gives you enough to get back to your future, so you can restore your state and continue execution. It might feel like splitting hairs, but it lets you get rid of threads. As for &quot;callback hell&quot;, you only get the async&#x2F;await pattern inside stateless tasks that can send a message back to the parent actor when the task is complete. Then the parent actor can update its own internal state &quot;atomically&quot; with no interruptions.<p>Is it a panacea? No, certainly not. But I do think it provided some interesting capabilities and tradeoffs that are useful to think about.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>notpublic</em>:</p>
+<blockquote>May I recommend the following 2 talks on this subject:<p><a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=37wFVVVZlVU" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=37wFVVVZlVU</a>
+Panel Discussion with Sir Tony Hoare, Joe Armstrong, and Carl Hewitt<p><a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=7erJ1DV_Tlo" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=7erJ1DV_Tlo</a>
+Hewitt, Meijer and Szyperski: The Actor Model (everything you wanted to know...)<p>The first one is a rare gem: a conversation among the creators of the foundational concurrency models. Carl Hewitt (Actor Model), Tony Hoare (CSP, Communicating Sequential Processes, which inspired Go&#x27;s goroutines and channels), and Joe Armstrong (co-creator Erlang).</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>How I almost found the eMudhra d=4 Private Key</title>
+      <link>https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html</link>
+      <guid isPermaLink="false">hn3-50758376</guid>
+      <pubDate>Fri, 04 Dec 2026 09:15:31 +0000</pubDate>
+      <description>340 points, 68 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html"><strong>→ Article</strong></a> <small>(blog.hboeck.de)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50758376">→ HN comments</a> &nbsp;·&nbsp; 340 points &nbsp;·&nbsp; 68 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>nopurpose</em>:</p>
+<blockquote>Reminded me of a story I read long ago, where inventor of ping was &quot;jealous&quot; (jokingly) that he didn&#x27;t think of traceroute.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>breitling</em>:</p>
+<blockquote>About ~25 years ago in college, a friend was getting harassed on her hotmail email by seemingly someone she knew in real life.<p>I used tracert to track the mail back to a specific machine at the Mississauga library (in Ontario Canada). Then we called the library and they told us who was logged to that machine at that specific time.  Turns out, she knew the guy and the mystery was solved.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>srean</em>:</p>
+<blockquote>&gt; Then we called the library and they told us who was logged to that machine at that specific time.<p>Libraries entertain requests like that even if they do not originate from a law enforcement body ?</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>necovek</em>:</p>
+<blockquote>25 years ago they said. Internet was very weird, and people were not as fussed about privacy because it was not abused at every point.<p>So when someone calls you and asks about emails coming from your machine, you might just as well say who it was.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>pixl97</em>:</p>
+<blockquote>I&#x27;ve you&#x27;ve worked in the industry a long time it&#x27;s likely you&#x27;ve stepped on a lot of really serious bugs or idea without realizing it.<p>When I was in school we had Netware and if you typed a bunch of garbage over 8 characters on login it would freak out. Turns out you could buffer overflow the login application and control program execution if you typed the correct magic in. I had no idea about buffer overflows so I missed the implication and didn&#x27;t get to control my school network at root level.<p>A few years later with an early version of IE back in the dial up days I damaged a link&#x2F;URL to Microsoft Netmeeting and it came up with a BUFFER OVERFLOW error in Win95. I still had no idea about controlling program execution flow so I likely saved myself getting federally prosecuted after spreading a hack around online when I was still young and dumb.<p>There was just so much low hanging fruit around. And it&#x27;s kinda crazy that some of it still shows up to this day.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>fzeindl</em>:</p>
+<blockquote>Would it be feasible to run a crawler that connects to all HTTPS ips on the internet and tries to bruteforce the key with a time budget of a couple of seconds?<p>Alternatively make browsers brute force keys when connecting via HTTPs, maybe distributing the work by checking a registry of keys that were already tried by some other user with the same browser?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>tgsovlerkhgsel</em>:</p>
+<blockquote>Certificate Transparency makes the crawling unnecessary unless you want to look for keys that are not issued by standard CAs that browsers trust.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>fzeindl</em>:</p>
+<blockquote>Intermediate certificates are not in the browsers’ trust stores.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>schoen</em>:</p>
+<blockquote>Everyone who replied to you is pointing out CCADB, but to give more historical context, before CCADB there was indeed a humongous concern about undisclosed intermediates, some of which were even occasionally delegated to other organizations that did not follow CA industry rules or standards.<p>It was extremely appropriate to worry about that, and there was a fair amount of chaos there. It&#x27;s just that the industry subsequently followed through and added transparency to that part of the system, which you may not have noticed because it was comparatively recent in the overall history of the web PKI!</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>Retr0id</em>:</p>
+<blockquote>Per the article, the Baby Step Giant Step algorithm is more efficient than bruteforce for small keys.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>nraynaud</em>:</p>
+<blockquote>I’m a complete noob, “Baby Step Giant Step algorithm” is the best algorithm the crack the public key starting by the easiest values first? Wikipedia is a bit unclear.</blockquote>
+<blockquote>
+<p>↳ reply — <em>cowsup</em>:</p>
+<blockquote>Imagine if I have a private key, value 123,123, that produces the output of &quot;hi.&quot; You have to go through every number, starting from 0, to compute it and try to figure out what my key is. That means 123,123 attempts before you get in.<p>A private key value of 1 produces &quot;egg,&quot; value 2 produces &quot;salt,&quot; value 3 produces &quot;blue.&quot; You do this for the first 10 values, and have used up 10 attempts.<p>You also find that you can reduce [my unknown private key] by [10] and see outputs. So you adjust my key [123,123] by 10 and get [123,113] which produces &quot;igloo,&quot; and you keep doing that, going by 10s.<p>After 12,312 decreases, going by 10s, you get the output &quot;blue.&quot; Since you already computed the first ten values, you know that &quot;blue&quot; is key 3.<p>So, thanks to decreasing by 10, 12,312 times, and getting the value that key 3 gave you, you can calculate that (10*12,312)+3=123,123, my private key, in far fewer computes.<p>If you have enough memory to calculate 1,000 baby steps before taking your giant steps, you can make your giant steps be 1,000 digits long each, rather than 10 in my example, and so on and so forth, to speed it up even more.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>zapkyeskrill</em>:</p>
+<blockquote>Pardon my ignorance but, how do I reduce (your unknown private key) if I don&#x27;t know what (your private unknown key) is?</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>pas</em>:</p>
+<blockquote>that means you can do the attempts by an an increment of 10. (reduce applies to the number of &quot;attempts before you get in&quot;)<p>phrased in a different way: you can do the steps by [10] instead of one by one (if you keep a list of what the key could be for 0 to 9)<p>the algorithm works by decomposing the [unknown private key] that we want to find into a &quot;remainder&quot; (which you get after dividing by the &quot;giant step&quot; number, in the example 10, but it can be 100, or square root of the number of elements in the cyclic group used for a given key exchange) and a multiplier of how many times the &quot;giant step&quot; number divides the key.<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Baby-step_giant-step" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Baby-step_giant-step</a></blockquote>
+</blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Avoiding embarrassment is getting expensive</title>
       <link>https://tornikeo.com/avoiding-embarrassment/</link>
       <guid isPermaLink="false">hn3-50757548</guid>
       <pubDate>Fri, 04 Dec 2026 07:29:18 +0000</pubDate>
-      <description>321 points, 201 comments. See description for top comments.</description>
+      <description>428 points, 249 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://tornikeo.com/avoiding-embarrassment/"><strong>→ Article</strong></a> <small>(tornikeo.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50757548">→ HN comments</a> &nbsp;·&nbsp; 321 points &nbsp;·&nbsp; 201 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50757548">→ HN comments</a> &nbsp;·&nbsp; 428 points &nbsp;·&nbsp; 249 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <p><strong>★ Comments from: simonw</strong></p>
 <hr>
-<p><strong>Top #1</strong> — <em>arexxbifs</em>:</p>
+<p><strong>Top #1</strong> — <em>Animats</em>:</p>
+<blockquote>First off, the link is to someone who just copied someone else&#x27;s posting on X. The original is at [1] The link is SEO.<p>Second, the case for &quot;embarrassment&quot; being a core issue isn&#x27;t made. There are many jobs which involve hard work but little embarrassment, as long as you do the assigned task.
+You can hang drywall or install outlet boxes all day, and past the first year when you&#x27;re learning the job, it may be boring and tiring, but not embarrassing. 
+The original poster may just mean &quot;unsuccessful interaction&quot;, such as failing to make a sale or a deal.<p>The conclusion, &quot;Avoiding embarrassment used to be a free perk of technical careers. Now it comes with a real risk of ending up unemployed, and it’s worth asking if keeping our dignity intact is really worth that risk,&quot; is a bit strange. In today&#x27;s America, all jobs have a risk of becoming unemployed. It&#x27;s been a long time since you could go from high school to the unionized auto plant, work thirty years, and retire at 48.<p>[1] <a href="https:&#x2F;&#x2F;x.com&#x2F;aporia9n&#x2F;status&#x2F;2128268686620561556" rel="nofollow">https:&#x2F;&#x2F;x.com&#x2F;aporia9n&#x2F;status&#x2F;2128268686620561556</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>WalterBright</em>:</p>
+<blockquote>I tried hanging drywall in the basement. It was a disaster. I finally hired an acquaintance who did it for a living. Zip, zip, it was done in a jiffy and was straight and clean and no gaps. Including for the ceiling.<p>I was amazed watching him work.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>singleshot_</em>:</p>
+<blockquote>I encourage you to watch someone experienced do a ceiling, if you haven’t. (Spoiler: on stilts).</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>WalterBright</em>:</p>
+<blockquote>Well, as I mentioned, I did. He&#x27;d step on something and hold the sheet in place with his hardhat and then screw it in place.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>WalterBright</em>:</p>
+<blockquote>&gt; In today&#x27;s America, all jobs have a risk of becoming unemployed.<p>That&#x27;s always been true, unless you have a government job.<p>The sensible thing is to save enough of your paycheck that you have at least 6 months of runway if you lose your job. At a bare minimum.</blockquote>
+<p>↳ reply 3 — <em>ignoramous</em>:</p>
+<blockquote>&gt; <i>x.com&#x2F;aporia9n&#x2F;status&#x2F;2128268686620561556</i><p>Mirror: <a href="https:&#x2F;&#x2F;archive.today&#x2F;Cq8GQ" rel="nofollow">https:&#x2F;&#x2F;archive.today&#x2F;Cq8GQ</a></blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>arexxbifs</em>:</p>
 <blockquote>&gt; Someone who built a nightclub empire in Ibiza or a regional waste management business might not be impressive to talk to over dinner about AI or geopolitics, yet he probably understands human nature and incentives much better than most tech gurus.<p>I&#x27;m not sure if this is intended to somehow imply organized crime, but in any case: Neither of these pursuits, if performed legally and successfully over time, are indicators of low intelligence. They require a great deal of abstract management (risk assessment, financial planning, logistics), dealing with local government (permits, audits), problem solving and improvising on the spot, etc.<p>So, yeah, intelligence is still a valuable trait, and being able to sound impressive when talking about AI at a dinner party isn&#x27;t necessarily a good indicator.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>bayindirh</em>:</p>
@@ -32,8 +449,12 @@
 <blockquote>The quote never implies that they&#x27;re not intelligent, so it seems like you&#x27;re agreeing with what the author said.</blockquote>
 <p>↳ reply 3 — <strong>★ simonw</strong>:</p>
 <blockquote>Yeah, I read that paragraph and thought that anyone who manages to build a nightclub empire in Ibiza or a regional waste management business is a more impressive entrepreneur than the vast majority of Silicon Valley tech startup founders.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>taude</em>:</p>
+<blockquote>After a long career in tech and stuff, I&#x27;m more impressed by my friends who left the industry a long time ago, and built very profitable business and careers not sitting at a desk, and actually own a lot of physical assets.  They, of course, have grown in skills that I don&#x27;t have the confidence in, that this article makes an ok point at.  I do think the &quot;looking stupid in front of peers&quot; thing, though, isn&#x27;t nearly as big of a big deal as the taking on risk with unknown outcomes thing.</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>dbspin</em>:</p>
+</blockquote>
+<p><strong>Top #3</strong> — <em>dbspin</em>:</p>
 <blockquote>Is it embarrassment that the laptop class are avoiding? Or the discomfort of direct involvement in exploitation and the performance of inauthenticity. This can be particularly difficult for neurodiverse people who are more often than the general population high in justice sensitivity, principle over norms, black and white thinking etc.<p>In my experience tech companies in particular seem very much more insulated from these kinds of discomforts, even as compared to regular office environments. Let alone say, running a &quot;nightclub empire in Ibiza or a regional waste management business&quot;. These are also potentially physically dangerous businesses, given the criminal element involved with both. So unlikely to appeal to people who are risk averse - which again, outside entrepreneurs does seem to fit tech people broadly.<p>Sure, plenty of folks will take the &#x27;risk&#x27; of spending a few years at a startup, but if your worst case is looking more appealing to a FAANG you eventually apply to, it&#x27;s not the same tradeoff as dealing with organised crime or physical danger.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>bsenftner</em>:</p>
@@ -41,17 +462,13 @@
 <blockquote>
 <p>↳↳ reply — <em>everdrive</em>:</p>
 <blockquote>&gt;It is embarrassment due to not knowing how to communicate at the manager class level. The management class, just like the tech developer class, have their own vocabulary that they use to identify insiders and outsiders, and unless you have a mentor to guide your entrance or you went to business school and picked it up there you will simply be talking the &quot;wrong slang&quot; and be treated as an outsider.<p>I agree with your observation, but is there any reason to believe that professional managerial class is something more than their own in-group with their own stupid shibboleths and biases? Much of what they claim to see as &quot;good&quot; is self-evidently &quot;not good&quot; to my eyes. I&#x27;m much more unwilling rather than unable to participate.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>Planktonne</em>:</p>
-<blockquote>&gt; people who are more often than the general population high in justice sensitivity, principle over norms<p>This absolutely does not describe the tech industry.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>ceuk</em>:</p>
-<blockquote>&gt; A lot of money is made in areas where figuring out what to do was never the hard part. The hard part is being the person willing to do it and live with the fallout: financial uncertainty, rejection, confrontation, and looking stupid in front of peers.<p>&quot;Financial uncertainty&quot; seems to be doing all the heavy lifting here. And if we&#x27;re including that, then I don&#x27;t think it&#x27;s about embarrassment at all, is it. It&#x27;s just risk tolerance.<p>This isn&#x27;t a new idea, it&#x27;s why everyone isn&#x27;t an entrepreneur, or a contractor. But it seems odd to cite the reason for moving to something else as &quot;risk of unemployment&quot; and then cite &quot;financial uncertainty&quot; as the remedy?</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>levkk</em>:</p>
-<blockquote>I think the authors argument is leaning towards AI causing certain unemployment in knowledge work. In which case, financial uncertainty from entrepreneurship is a better outcome.</blockquote>
-<p>↳ reply 2 — <em>mindslight</em>:</p>
-<blockquote>It&#x27;s also weird how the piece keeps leaning into aggressive interaction styles like &quot;cold calling&quot; and &quot;selling&quot;. Sure, if you really squint, you can find a sliver of virtue in a B2B context where they&#x27;re creating the only structure that exists. But for the vast majority of those types of actions, and the vast majority of people, those activities are <i>annoyances</i> that AI will simultaneously increase the supply of (spam), while also helping to insulate us from (filters).</blockquote>
+<p>↳↳↳ reply — <em>dasil003</em>:</p>
+<blockquote>&gt; <i>is there any reason to believe that professional managerial class is something more than their own in-group with their own stupid shibboleths and biases?</i><p>Absolutely not, but it&#x27;s important to realize a group is made up of all individuals, and any group of individuals is going to have a distribution that regresses to the mean as it grows.<p>The things you ascribe to the group, are not necessarily the individual beliefs, but as you say, shibboleths of a world view.  Within the group, fluency in the language and symbols of the group is necessary for credibility, but individuals have their own beliefs and will make their unique viewpoints known, including challenging the status quo when it suits them through skillful manipulation of the agreed upon language and ideas.  An outsider is not taken seriously, because they don&#x27;t have skin in the game, and thus there is very little chance they can be useful to the group.  This is true even if the individual is completely right and some insiders privately recognize it. If that individual does not have the language or a sponsor who does, then influence is impossible because the vast majority of people in the group are taking their current beliefs for granted most of the time.  It requires a real push to get any group of people to re-evaluate their beliefs.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>freetime2</em>:</p>
+<blockquote>I think this is a good point. Earlier in my career I had the opportunity to get into management, and it was not at all for me. The personnel issues, meetings and travel, cringey corporate jargon, etc. I decided very quickly to get back into being an individual contributor where I could just focus on objective truths: does it function according to spec, how does it perform, etc.<p>Avoiding embarassment isn&#x27;t really what I&#x27;d call it (though I suppose it&#x27;s part of it), it&#x27;s finding a job that aligned well with my own strengths and weaknesses.<p>Of course I feel extremely fortunate to have worked so many years at a job that paid well and I enjoyed doing - plenty of people never find that in life. But now that there&#x27;s a shakeup in the industry, I&#x27;m not going to rush out and take a job that makes me feel like a fish out of water. I&#x27;m going to try to find something else that&#x27;s a good fit for me. Though yes I suppose if it really comes down to it, I would take a job that causes me discomfort and embarassment in order to keep a roof over my head.<p>I also think it&#x27;s premature to declare the end of white collar work.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -59,49 +476,47 @@
       <link>https://www.noemamag.com/intellectual-debt-after-generative-ai/</link>
       <guid isPermaLink="false">hn3-50757517</guid>
       <pubDate>Fri, 04 Dec 2026 07:24:44 +0000</pubDate>
-      <description>320 points, 266 comments. See description for top comments.</description>
+      <description>448 points, 331 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/"><strong>→ Article</strong></a> <small>(noemamag.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50757517">→ HN comments</a> &nbsp;·&nbsp; 320 points &nbsp;·&nbsp; 266 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50757517">→ HN comments</a> &nbsp;·&nbsp; 448 points &nbsp;·&nbsp; 331 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>Overdrivr</em>:</p>
-<blockquote>I think what many of us need to be aware is that it&#x27;s ok to delegate coding, it&#x27;s not ok to delegate technical decision making. Even before LLMs, I frequently spent weeks on defining what a feature should do (even in fast moving startups) and then the implementation would take days because the technical thinking was so crisp.</blockquote>
+<p><strong>Top #1</strong> — <em>bentt</em>:</p>
+<blockquote>This makes me think of the physical debt that was incurred in the past 50-100 years.<p>Used to be that strength was such an asset in the world and was part of a person&#x27;s employability, self-worth, etc. If you could dig, lift, carry, big things for a long time, you could earn money. Physical strength as attractiveness wasn&#x27;t just visual, it meant you could provide. There was a lot loaded into it.<p>Fast forward to now and physical strength and muscles have far, far less utility in the world. People work out to stay healthy, not to do their job. In fact, people need to work out specifically because their job doesn&#x27;t demand much from them physically.<p>We&#x27;re likely headed towards the intellectual version of this, whatever that looks like.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>friendzis</em>:</p>
-<blockquote>&gt; it&#x27;s not ok to delegate technical decision making<p>I think the broader problem is that it is super easy to do so, even accidentally. You think you have a process, you write the specs and only shell out to LLM to expand on it and split it into small feature tickets. And yet, depending how you design the prompt, the same model can ask anywhere between zero and a ton of questions. Technical decisions start creeping in and you no longer know if a use case is covered or how certain interaction is handled.<p>You think you know, but when you are in a technical overview session, you look like a middle manager with only a surface level understanding of the thing. It takes a lot of effort to maintain understanding of the system. &quot;Foo bars the baz&quot; sounds like an understanding, until someone asks whether the baring is over shlemp or plemp.</blockquote>
+<p>↳ reply 1 — <em>ragequittah</em>:</p>
+<blockquote>I really do wonder what everyone thinks the day of an average human looks like right now. Like take away the top 20% of the curve and do we think most humans wake up, do their crossword puzzle, read a chapter of Godel Escher Bach, go to their job solving complex mathematical problems, come home and do their kid&#x27;s AP homework with them, then fall asleep only after they&#x27;ve finished their ultra hard Sudoku puzzle?<p>Most humans are already in this world we seem to be dreading in this thread. The most complex thing most people did this month is likely robbing a bank in GTA6.</blockquote>
 <blockquote>
-<p>↳↳ reply — <em>pmg101</em>:</p>
-<blockquote>This theatre annoys me.<p>We all have to pretend like we have a deep understanding when everyone knows we only have a shallow one.<p>And you have to hope if asked a deeper question you have time to pass it through to Claude so you can get the answer.<p>Why can&#x27;t we just be honest and say, we humans just have the superficial understanding, anyone who has a deeper question should just point their LLM at the system? Why are we sort of holding it over developers that they should have understanding when we know the tools simply don&#x27;t work like that?</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>robwwilliams</em>:</p>
-<blockquote>Your comment made me laugh but in a painful way.<p>The OP makes this statement near the end that I think is both wrong and backwards given my experience in contributing to many large collaborative publications in science.<p>“For individuals, this means not putting their name to work they do not fully understand — something which may never be possible as far as LLMs are concerned. Do we ever truly know work that we haven’t committed to paper ourselves?”<p>I have found the state-of-the-art 2026 LLMs can get through massive complex papers published in Science and Nature in minutes with good understanding. And when asked for both technical and conceptual error they do a better job than typical human reviewers. They highlight problems that even the most diligent of co-authors have missed.</blockquote>
+<p>↳↳ reply — <em>calvinmorrison</em>:</p>
+<blockquote>maybe not, but more americans are employed in white collar jobs , its a lose term, some are lumping in things like services versus blue collar jobs. So... maybe not everyone is doing high maths but most people are not digging trenches.</blockquote>
 </blockquote>
+<p>↳ reply 2 — <em>FeteCommuniste</em>:</p>
+<blockquote>Mog the competition by doing advanced math and speaking multiple languages without the help of any electronics.</blockquote>
+<p>↳ reply 3 — <em>gortok</em>:</p>
+<blockquote>It feels like that future is indistinguishable from idiocracy.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>iillexial</em>:</p>
-<blockquote>Can you actually make technical decisions without coding? Coding is a process that involves active thinking about the problem, feedback loop and learning.<p>Delegating it to AI removes a huge part of it. Even if you review it, it&#x27;s not the same as doing it by hand &amp; discovering pain points yourself.</blockquote>
-<p>↳ reply 3 — <em>jeffwass</em>:</p>
-<blockquote>My prediction post on Bluesky from two years ago. I don&#x27;t think we&#x27;re there yet but we&#x27;re heading in that direction :<p>&quot;My #AI prediction :<p>In the future people will need mental workouts to prevent brain atrophy because AI will have reduced the daily human need for mental exertion.<p>It parallels the need to go to the gym today as mechanized transport and industry removed the need for daily physical activity.&quot;</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>vanelsas</em>:</p>
-<blockquote>Don&#x27;t outsource your brain. Isn&#x27;t that the gist of it? The current models make it very easy to do just that. It is not a bad idea to resist. The models are very useful in many different ways. But when you start outsourcing your brain, it will eventually dumb you down imo.</blockquote>
+<p><strong>Top #2</strong> — <em>randcraw</em>:</p>
+<blockquote>Fabulous article.  The most insightful and best documented philosophy piece on AI I&#x27;ve read in years.<p>One big contrary point occurs to me:  does the technical debt incurred by the use of AI need to be paid by humans?  Or by AI agents?<p>If the software&#x27;s future maintenance and evolution is going to be coordinated not by humans, then humans won&#x27;t need to repay the debt.  AI agents will.  And if the knowledge needed to build the app was sufficient to ship a useful app, then does this debt really ever need to be paid?  Won&#x27;t the next gen of AI agent that is tasked with repairs or code replacement thereby obviate the need for humans to understand it?  Perhaps not even the original AI agent needs to understand more than what it needed to create the app.  Thus there is no debt, only cognitive abstraction, which every speaker of any language has depended on to convey any thought to every listener since humankind began.<p>Fact is, no human has fully understood the workings of any app written in decades.  Knowing the design and limitations of a high level programming language is a far cry from grokking the assembly or machine code its compiler generates, or the chip signals beneath that.  In fact, faith in a multitude of technical substrates is essential to building any modern system that isn&#x27;t stunningly technically trivial, like a tinker toy.  That&#x27;s a ton of technical debt we routinely and willingly incur without a second thought.  Is the work of an AI agent so different?</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>mashpoe</em>:</p>
-<blockquote>It&#x27;s not like people who avoid AI are going to fall behind and never catch up. With how volatile the AI landscape is, It&#x27;s way riskier to diminish your ability to think than to temporarily be a bit behind on llm proficiency.<p>I have yet to use an LLM believe it or not, and I plan on avoiding them until we have a clearer picture on what AI&#x27;s final role in society will be. I think we will have a clearer picture if AI progress becomes stagnant, but I&#x27;m not sure if&#x2F;when that will happen.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>sph</em>:</p>
-<blockquote>&gt; It&#x27;s not like people who avoid AI are going to fall behind and never catch up. With how volatile the AI landscape is, It&#x27;s way riskier to diminish your ability to think than to temporarily be a bit behind on llm proficiency.<p>That&#x27;s my personal bet. I do not use LLMs to code; in fact, I refuse to. There might come a time when being able to write and debug code without external assistance will become extremely valuable in some contexts.<p>Despite all the claims, my lack in raw output is outweighed by the deep understanding of a system, because I&#x27;m the one writing the bloody thing.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>bagacrap</em>:</p>
-<blockquote>But LLMs make my understanding of a system way deeper. They can look through git logs for the source of a historical behavior (across several refractors and renames) in a heartbeat. So I hope you at least use them to read&#x2F;search if not write.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>mcv</em>:</p>
-<blockquote>That&#x27;s exactly what I always say: don&#x27;t outsource your thinking.<p>Much of our work is not just to create the thing we&#x27;re making, but also to improve our understanding of the subject matter, to improve our mental model, to learn. We stop doing those things if we let LLMs handle everything.<p>Finding the right balance between what you should do and what the machine should do is not always easy, and probably depends on the context. If you&#x27;re expected to maintain this for a long time, you really need that mental model. If it&#x27;s just a quick mockup, you probably don&#x27;t. But there&#x27;s a lot of grey area in between.</blockquote>
+<p>↳ reply 1 — <em>Permik</em>:</p>
+<blockquote>I&#x27;d like to add a correction to your last paragraph. &quot;...no <i>one</i> human&quot; as collective working and knowledge is like our thing as a species :D</blockquote>
+<p>↳ reply 2 — <em>bobdosherman</em>:</p>
+<blockquote>Can we just inflate away this type of debt without the negative consequences of inflation? A free lunch? There&#x27;s likely a transversality condition that would pin it down.<p>There&#x27;s a certain level of collateral that we put up in the form of human capital when we take on this type of debt. Perhaps we&#x27;re moving towards a fully unsecured leverage regime though. That&#x27;s an additional source of risk that&#x27;s likely systemic.</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>janpeuker</em>:</p>
 <blockquote>&gt; Or as Joan Didion put it in “Why I Write,” first published in “The New York Times Book Review” in 1976: “I write entirely to find out what I’m thinking.” Whether or not you’re a “writer,” writing allows you to discover an idea’s limits and consequences by trying to give it a more considered form<p>Always loved this quote</blockquote>
 <blockquote>
-<p>↳ reply — <em>lilygirl85</em>:</p>
-<blockquote>Thanks for sharing this! It really resonates with my experience. I&#x27;ve realized exactly this that I talk way too much especially when I&#x27;m trying to process verbally, but by writing then I can think much more critically through a point before speaking.  But I feel like the process is slower writing than when bouncing it off a person.  I&#x27;m learning that some thoughts are best shaped in private (writing) and others collaboratively (speaking).</blockquote>
+<p>↳ reply 1 — <em>kscarlet</em>:</p>
+<blockquote>&quot;Programs must be written for people to read, and only incidentally for machines to execute.&quot;<p>-- Structure and Interpretation of Computer Programs</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>pmg101</em>:</p>
+<blockquote>I learned this quote when I studied this book in the first year of my undergraduate Computer Science course in 1997 and I&#x27;ve lived by it for nearly 3 decades. Until now I guess. Although I will say, given guardrails, I find LLMs write more readable code than many programmers I&#x27;ve worked with.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>ok123456</em>:</p>
+<blockquote>People tend to look at the past through rose-tinted glasses, but the modal programmer in industry, outside rarefied places and circles, was TERRIBLE and had only marginal problem-solving skills. The first iteration or so of agentic CLI coding agents, the ones that got stuck in loops, sometimes deleted failing tests and forgot what they just read, were veritable John Henrys in comparison.<p>The way you deal with &quot;intellectual debt&quot; is the same as how you deal with technical debt. You pay it down! Use the LLMs to continuously learn. I set up daily advanced calculus&#x2F;analysis problems. Apply this technique with any subject. You accept that the progress that LLMs give you is fundamentally an involution, and the only way to get ahead is to study for the sake of study.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>Terr_</em>:</p>
+<blockquote>I like to think of it as a new kind of communication different brain-parts have developed, which happens to go out in the world and back.<p>The effort of encoding helps you hone the idea, and the decoding helps you find errors, and occasionally you realize the language itself is the problem.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -109,41 +524,41 @@
       <link>https://bexx.io/post/future-of-software-is-open-source/</link>
       <guid isPermaLink="false">hn3-50757204</guid>
       <pubDate>Fri, 04 Dec 2026 06:34:56 +0000</pubDate>
-      <description>187 points, 148 comments. See description for top comments.</description>
+      <description>200 points, 163 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://bexx.io/post/future-of-software-is-open-source/"><strong>→ Article</strong></a> <small>(bexx.io)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50757204">→ HN comments</a> &nbsp;·&nbsp; 187 points &nbsp;·&nbsp; 148 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50757204">→ HN comments</a> &nbsp;·&nbsp; 200 points &nbsp;·&nbsp; 163 comments &nbsp;·&nbsp; <small>comments as of 17h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>sham1</em>:</p>
-<blockquote>I wish I could have this kind of optimism about this, I really do, but I feel that the future of software will be Services as a Software Substitute (or SaaSS for short)[0], which is a process that has already been happening for years, but AI will exacerbate the process. Like, if we look at what has happened with GTA 6, I bet that Rockstar and other similarly big games companies will be looking at game streaming more seriously from now on. And in general, I&#x27;m not sure why proprietary software companies would release software anymore. They can instead just make it so that at most a user just gets a browser wrapper as the front-end and then the actual business logic happens at the server. And yeah, this has been happening for years even before you could use an AI agent to reverse engineer binaries.<p>And sure, AI absolutely enables people to ask for personalised software so easily that even the most niche use cases could easily get saturated. I&#x27;m just not sure whether this will just be a blip when compared to the increased locking down of software by corpos, especially considering that the corpos can also use AI themselves, except with way more resources at their disposal.<p>[0]: &lt;<a href="https:&#x2F;&#x2F;www.gnu.org&#x2F;philosophy&#x2F;who-does-that-server-really-serve.en.html" rel="nofollow">https:&#x2F;&#x2F;www.gnu.org&#x2F;philosophy&#x2F;who-does-that-server-really-s...</a>&gt;</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>micw</em>:</p>
-<blockquote>&gt; what has happened with GTA 6<p>What exactly happend? Millions bought it for console. Millions will buy it for PC. A few will pirate it for PC but I guess many of them will also buy it when it comes out for PC.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>boppo1</em>:</p>
-<blockquote>Yeah, I&#x27;m a pc-only player and am a little excited about the AI-port race not because I plan to download that (I quit piracy when I was a teenager, buying things with money is much easier) but because it puts the pressure on to get the PC release out the door faster, and I&#x27;ll absolutely be buying it.<p>Well, only if it runs on Proton I guess. No one will get me to install&#x2F;use Windows.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>beej71</em>:</p>
-<blockquote>&gt; They can instead just make it so that at most a user just gets a browser wrapper as the front-end and then the actual business logic happens at the server.<p>I could see a possible future where AI &quot;stream observers&quot; would reverse-engineer the business logic, as well.</blockquote>
-<p>↳ reply 3 — <em>hahn-kev</em>:</p>
-<blockquote>I totally see this happening with games. I&#x27;m not sure pro software like video editing would happen any time soon seeing as how the compute actually happens locally, and the video stays private.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>PUSH_AX</em>:</p>
+<p><strong>Top #1</strong> — <em>PUSH_AX</em>:</p>
 <blockquote>The future of software is personal software. Hyper optimised for your problems, you and maybe your family is the entire userbase.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>paulhallett</em>:</p>
-<blockquote>I wholeheartedly agree with you: <a href="https:&#x2F;&#x2F;paulwrites.software&#x2F;articles&#x2F;hyps&#x2F;" rel="nofollow">https:&#x2F;&#x2F;paulwrites.software&#x2F;articles&#x2F;hyps&#x2F;</a><p>Software can be truly personal now</blockquote>
-<p>↳ reply 2 — <em>qwertox</em>:</p>
+<p>↳ reply 1 — <em>qwertox</em>:</p>
 <blockquote>What kept me away from Linux as a desktop was all the small papercuts when something stopped working, starting to investigate, research and fix the problems.<p>This past month I&#x27;ve let Claude manage a Kubuntu VM and this is like having your personal Linux expert keeping the system in a working state that most suits your needs.<p>I&#x27;m having a hard time visualizing Microsoft offering the same level of support.<p>Things like &quot;can you check why my headphone can&#x27;t connect to the bt dongle?&quot;</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>tracerbulletx</em>:</p>
-<blockquote>If AI progress doesn&#x27;t collapse, you&#x27;ll talk or type to your computer and it will make the software for you personally to do what you want. If you&#x27;re a developer you can kind of already do this. I don&#x27;t really think there are that many areas where consistency matters. This is kind of depressing as someone with a mildly popular open source software project, but I do think its happening. When I can just be like &quot;claude my tv is slow and it connects do it over anrdoid dev bridge and inspects the processes and fixes it&quot; and when i say &quot;claude my pcs led system sucks make me a simple one that does x,y,z&quot; or &quot;claude i am editing videos to the kicks of a song&quot; and it writes a video editor that beat matches automatically.. I just can&#x27;t deny its going to go that way.</blockquote>
 <blockquote>
-<p>↳ reply — <em>lnrd</em>:</p>
-<blockquote>Just talked with a friend working in a small non-tech company. Their whole AI experience boils down to: they tried to use Claude to create a simple app to simplify a workflow. It didn&#x27;t really work and after a while &quot;Claude started to go in circles doing nothing&quot;, nobody had the necessary knowledge to understand what was going on and they just scrapped the whole thing shortly after.<p>Developers and technically inclined people are great at making use of AI, the general population can&#x27;t really be bothered. I&#x27;m confident that I could have done the same exact thing they attempted to do in one prompt, likely if I was in that room I could also quickly fix whatever issue was making Claude go in circles. The problem was not in the tool not being ready for that use case, the problem was the people were not being bothered to do it.<p>I don&#x27;t see this change in the next decades. I think the general public will still want a software that just works, is predictable, and once a workflow is learned possibly it doesn&#x27;t change for a long time.</blockquote>
+<p>↳↳ reply — <em>TeMPOraL</em>:</p>
+<blockquote>&gt; <i>I&#x27;m having a hard time visualizing Microsoft offering the same level of support.</i><p>Microsoft doesn&#x27;t need to, either. LLMs remove the need for that.<p>What counts is how much the OS exposes. Windows exposes more than enough options, knobs and tunables that you can just ask Claude, &quot;can you check why my headphone can&#x27;t connect to the bt dongle&quot;, and watch it write&#x2F;run Powershell to read logs and event traces, call driver APIs and whatnot. Powershell is a good environment and leading LLMs are quite good with it.<p>OSS aspect doesn&#x27;t really matter much. A little, if your problem is some kernel-level issue, which is both obscure enough and difficult enough to poke at that having source access helps. Otherwise, the old RE adage applies: <i>every program</i> is &quot;open source&quot; if you have a binary for it. Machine code isn&#x27;t magic, it can be worked on just fine, and LLMs are quite good at wielding tools for it.</blockquote>
 <blockquote>
-<p>↳↳ reply — <em>tracerbulletx</em>:</p>
-<blockquote>We&#x27;ll see I guess. I think it might be possible just with tooling around the models and maybe a little bit more innovation in them. And I think its hard to rule out another step change in model capability with all of the avenues of research going on.</blockquote>
+<p>↳↳↳ reply — <em>CrimsonCape</em>:</p>
+<blockquote>Even if AI has exposed the underlying metrics of Windows, it&#x27;s still handicapped by what Microsoft is willing to bugfix in the case of a bug. Whereas with Linux, you can go a step further and ask claude to generate the pull request to fix the bug.</blockquote>
 </blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>mkozlows</em>:</p>
+<blockquote>I just had Claude write a really slick art placement app. It ingested some photos I took (without me doing a lick of pre-processing), and let me place and move around framed art on a wall, using real dimensions and real photos, with a responsive UI that&#x27;s desktop and phone-friendly and sharing codes and the like. It was super cool, and in, say, the early smartphone or Web 2.0 eras, I might have tried to make a little side hustle out of it.<p>In the present day, we used it once, and threw it away. If we ever need something like that again, I&#x27;ll just have Claude make a new app.</blockquote>
+<p>↳ reply 3 — <em>black_knight</em>:</p>
+<blockquote>Sure, there will be a lot of that! But we still need an up to date set of libraries where we share our discoveries of how to do things better, if we want to progress software as a discipline.<p>I also think sharing is a natural human instinct, which will hopefully not be repressed by AI.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>darccio</em>:</p>
+<blockquote>I don&#x27;t agree, although I&#x27;m all in for open source. Basically, you can infer some internal state from UX, but you can&#x27;t do the same for the scalability decisions behind that UX.<p>Low complexity proprietary software might be easier to replicate and even compete with. That was the one that benefited most from coding friction.<p>Highly complex software will survive without requiring going open source any time soon, even if you can mimic its core features. I use &quot;mimic&quot; on purpose, because I&#x27;ve seen my good share of projects marketed as &quot;open-source alternative to XYZ&quot; trying to replace services I&#x27;m familiar with. I see immediately how they fail to cover even a small part of the feature set or the scale the original is handling.</blockquote>
+<blockquote>
+<p>↳ reply — <em>qalmakka</em>:</p>
+<blockquote>&gt; you can infer some internal state from UX, but you can&#x27;t do the same for the scalability decisions behind that UX.<p>The problem is, if all programmes are clonable, then the economy of designing new ones for the sake of it doesn&#x27;t work anymore. Making new software in an era where software is a commodity makes sense only if the software is means to an end and not a product per se.<p>Of course a random clone of Acrobat will only carry a shadow of the UX considerations Adobe did (if they do at all, something I ask myself every once in a while), but it&#x27;s enough to make investing any new time in another version of Acrobat only valuable as long as you can keep your paying customers. Which is getting finickier and finickier the more time goes; even if you retain some of them, the feeling that &quot;we&#x27;re a breakthrough away from your business model collapsing&quot; will inevitably cause a software crunch in the closed source industry. Open Source will take off because of the void this will create.<p>Also Open Source can be easily modified, so everyone with a Codex&#x2F;Claude subscription will prefer that if it means having a tailored solution to their needs, albeit wonky</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>bonplan23</em>:</p>
+<blockquote>I&#x27;m pretty sure the future of software is no software. Any problem that we solve today with software will be solved by an agent at some point.<p>This also applies to UI and visualization, which can just be ad-hoc generated by agents if useful to illustrate something to the user or get control inputs.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>condour75</em>:</p>
+<blockquote>Sometimes consistency across a user base is important to the end user. For instance, the value of a shared analytics dashboard is higher if it&#x27;s not only deterministic for you, but you know your peers are getting results based on the same queries and aggregations, and maybe even seeing the same visuals.</blockquote>
+<p>↳ reply 2 — <em>willtemperley</em>:</p>
+<blockquote>This really isn&#x27;t true.<p>1. For many, the deterministic nature of classic algorithms is absolutely essential.<p>2. An AI can never approach the speed of a specialised algorithm.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -151,9 +566,9 @@
       <link>https://blog.google/security/keeping-https-connections-safe-in-chrome/</link>
       <guid isPermaLink="false">hn3-50756729</guid>
       <pubDate>Fri, 04 Dec 2026 05:16:56 +0000</pubDate>
-      <description>429 points, 231 comments. See description for top comments.</description>
+      <description>502 points, 275 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/"><strong>→ Article</strong></a> <small>(blog.google)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50756729">→ HN comments</a> &nbsp;·&nbsp; 429 points &nbsp;·&nbsp; 231 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50756729">→ HN comments</a> &nbsp;·&nbsp; 502 points &nbsp;·&nbsp; 275 comments &nbsp;·&nbsp; <small>comments as of 18h</small></p>
 <p><strong>★ Comments from: tptacek</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>r721</em>:</p>
@@ -216,6 +631,10 @@
 <blockquote>
 <p>↳↳ reply — <em>JeremyNT</em>:</p>
 <blockquote>&gt; <i>However if that is really the case, i dont understand why people in the know dont just explicitly say that. It wouldnt help attackers and would allow everyone to know what we are dealing with instead of this panic-fud cycle.</i><p>Yeah it&#x27;s extremely far divorced from the hype &#x2F; panic of people like Matthew Prince etc.<p>Are these guys just out there yelling fire in the theater and beclowning themselves for the lols? Or is there something more to it that Mozilla isn&#x27;t let in on? The vagueposting is maddening.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>freecodeio</em>:</p>
+<blockquote>&gt; Yeah it&#x27;s extremely far divorced from the hype &#x2F; panic of people like Matthew Prince etc.<p>if you see their stock prices, you get the answer</blockquote>
+</blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>rocqua</em>:</p>
 <blockquote>So they are less harsh I think? Only discouraging P-256 not actually banning it.</blockquote>
@@ -229,6 +648,10 @@ if NSA recommends P-384 and MLKEM-1024, is there a reason all browsers are conve
 <blockquote>
 <p>↳↳ reply — <em>philipwhiuk</em>:</p>
 <blockquote>They say hybrids are pointless but they recommend encrypting NSL stuff with two algorithms.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>owenmarshall</em>:</p>
+<blockquote>This is a backwards reading: the NSA always said hybrids are pointless and you don&#x27;t need two algorithms.<p>Then it became clear to them that the most important thing was &quot;just get off old curves&quot;, and the fastest path to PQE was through a hybrid – you can get X25519MLKEM768 <i>today</i>.<p>The fact that the NSA dropped their long-standing objections to hybrids and allowed national security systems to start adopting hybrids with unapproved curves due to expediency should be read as a stark warning about how far along attacks against classical crypto could be.</blockquote>
+</blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>adrian_b</em>:</p>
 <blockquote>The stronger algorithms need to transfer more data, slowing down the connection establishments.<p>This is why initially both TLS 1.3 and OpenSSH standardized only hybrid algorithms based on ML-KEM-768, to make the transition from the previous algorithms less abrupt.<p>Only very recently, in August 2026, RFC 10024 for TLS 1.3 and RFC 10042 for OpenSSH have been finalized, which add key encapsulation mechanisms based on ML-KEM-1024 and on the P-384 elliptic curve.<p>Therefore, now in a short time most or all TLS and SSH implementations will offer the upgraded algorithms.<p>More urgent is the upgrade of the root certificates to using ML-DSA.</blockquote>
@@ -239,27 +662,37 @@ if NSA recommends P-384 and MLKEM-1024, is there a reason all browsers are conve
       <link>https://plaintextaccounting.org/</link>
       <guid isPermaLink="false">hn3-50756452</guid>
       <pubDate>Fri, 04 Dec 2026 04:29:23 +0000</pubDate>
-      <description>130 points, 51 comments. See description for top comments.</description>
+      <description>166 points, 66 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://plaintextaccounting.org/"><strong>→ Article</strong></a> <small>(plaintextaccounting.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50756452">→ HN comments</a> &nbsp;·&nbsp; 130 points &nbsp;·&nbsp; 51 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50756452">→ HN comments</a> &nbsp;·&nbsp; 166 points &nbsp;·&nbsp; 66 comments &nbsp;·&nbsp; <small>comments as of 19h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>inanutshellus</em>:</p>
-<blockquote>I&#x27;m not interested in connecting my finances to an LLM, but I&#x27;m happy to use an LLM-developed app or to use an LLM to keep an app up-to-date with current laws.<p>I&#x27;ve done my own taxes for years, but this year I&#x27;m running an LLC (S-Corp technically) for the first time, so I&#x27;m considering how to scale up and do my own taxes with this whole new &quot;self employed&quot; concept.<p>I&#x27;ve seen a couple tax projects on github but I haven&#x27;t yet gone and done my own taxes as a business owner yet.<p>Have any of you?<p>--<p><a href="https:&#x2F;&#x2F;github.com&#x2F;emmilco&#x2F;us-tax-model" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;emmilco&#x2F;us-tax-model</a> (via <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50275626">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50275626</a>)
-“Publicly available tax calculators (PolicyEngine, UsTaxes, OpenTaxSolver, etc.) are used to cross check derived numbers from this system”<p><a href="https:&#x2F;&#x2F;github.com&#x2F;IRS-Public&#x2F;direct-file" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;IRS-Public&#x2F;direct-file</a>
-<a href="https:&#x2F;&#x2F;github.com&#x2F;IRS-Public&#x2F;fact-graph" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;IRS-Public&#x2F;fact-graph</a><p><a href="https:&#x2F;&#x2F;github.com&#x2F;column-tax&#x2F;tax-calc-bench" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;column-tax&#x2F;tax-calc-bench</a></blockquote>
-<p><strong>Top #2</strong> — <em>doug_durham</em>:</p>
-<blockquote>The intro to BeanCount written by the author of the program was horrible.  It claims that it is written from a Computer Scientist&#x27;s point of view and that it will explain the benefits of double-entry accounting.  It never does.  The message I came away with was that single-entry accounting can be the same as double entry as long as the the same metadata is collected.  I know that not what the author intended, but they never explained the benefits.</blockquote>
-<p><strong>Top #3</strong> — <em>nickjj</em>:</p>
-<blockquote>This isn&#x27;t covered in detail on that page (but it&#x27;s mentioned), but I do plain text accounting with <a href="https:&#x2F;&#x2F;github.com&#x2F;nickjj&#x2F;plutus" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;nickjj&#x2F;plutus</a>.<p>It&#x27;s a single file Python script that lets you fully manage how you track income and expenses on the command line as well as generate reports from your data. It supports importing CSVs in a general way so you can import bank CSV exports or anything you&#x27;d like. It also supports manual entry with a bunch of quality of life things to help validate &#x2F; lint your data.<p>Unlike Ledger and other tools, Plutus uses a CSV file as its source of truth so it&#x27;s portable and can be used in other tools if you want.<p>I use it to help file my taxes every year, it takes me literally 15 minutes once a year to have the final numbers with a complete breakdown of business income, business expenses and personal expenses. I import CSVs from multiple sources.<p>It&#x27;s 100% hand coded and can generate a full report on 100,000 items in ~500ms on 12 year old hardware.<p>I used to use GnuCash for ~10 years but replaced it with Plutus. I also imported everything from GnuCash and ran the same reports, everything lined up to the cent. There&#x27;s also an extensive test suite and a way to play around with the tool using auto-generated demo data.<p>The readme has more details along with a demo video.</blockquote>]]></content:encoded>
+<p><strong>Top #1</strong> — <em>nickjj</em>:</p>
+<blockquote>This isn&#x27;t covered in detail on that page (but it&#x27;s mentioned), but I do plain text accounting with <a href="https:&#x2F;&#x2F;github.com&#x2F;nickjj&#x2F;plutus" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;nickjj&#x2F;plutus</a>.<p>It&#x27;s a single file Python script that lets you fully manage how you track income and expenses on the command line as well as generate reports from your data. It supports importing CSVs in a general way so you can import bank CSV exports or anything you&#x27;d like. It also supports manual entry with a bunch of quality of life things to help validate &#x2F; lint your data.<p>Unlike Ledger and other tools, Plutus uses a CSV file as its source of truth so it&#x27;s portable and can be used in other tools if you want.<p>I use it to help file my taxes every year, it takes me literally 15 minutes once a year to have the final numbers with a complete breakdown of business income, business expenses and personal expenses. I import CSVs from multiple sources.<p>It&#x27;s 100% hand coded and can generate a full report on 100,000 items in ~500ms on 12 year old hardware.<p>I used to use GnuCash for ~10 years but replaced it with Plutus. I also imported everything from GnuCash and ran the same reports, everything lined up to the cent. There&#x27;s also an extensive test suite and a way to play around with the tool using auto-generated demo data.<p>The readme has more details along with a demo video.</blockquote>
+<p><strong>Top #2</strong> — <em>mauvehaus</em>:</p>
+<blockquote>A lot of discussion about using AI for this. I&#x27;m not really sure I see the point of that. I used Quickbooks desktop and Freshbooks prior to switching to hledger, and the whole appeal of using hledger has been that I understand everything that&#x27;s happening.<p>My business admittedly has very simple books (a checking account, a Visa, some vendors and clients), but I can explain everything from the transaction import process through to the reports. The whole thing was pretty opaque to me when I was using QB and Freshbooks.<p>hledger has <i>really</i> good tools for importing transactions from CSV files from your bank, by the way. If you can download those, you can probably write a rules file to import the transactions into journal files. I don&#x27;t see a huge upside to having an LLM guess my intentions in light of this.<p>hledger also lets you set up balance assertions. I pull my monthly statement balance, and set one that on the date of the statement closing, hledger&#x27;s balance for my bank accounts is equal to my statement balance. Transfers between bank accounts (paying the Visa bill) go through a couple synthetic accounts, and I have balance asssertions set up to ensure a zero balance in those at the end of the year.<p>I spent maybe half a week setting things up from scratch last January, and keeping things up to date monthly now takes about 10-15 minutes depending on how many checks I&#x27;ve had to deal with. Those don&#x27;t come with enough information in the CSV files to categorize&#x2F;annotate them automatically.<p>All my orchestration is via Makefile. It&#x27;s honestly painless at this point.</blockquote>
+<blockquote>
+<p>↳ reply — <em>NoboruWataya</em>:</p>
+<blockquote>&gt; hledger has really good tools for importing transactions from CSV files from your bank, by the way. If you can download those, you can probably write a rules file to import the transactions into journal files. I don&#x27;t see a huge upside to having an LLM guess my intentions in light of this.<p>The biggest challenge in my experience is allocating transactions to the correct income or expense accounts, and I assume that&#x27;s what people are using AI for. It&#x27;s the most time consuming part of the process for me and the basic importer tools I have seen haven&#x27;t solved it perfectly.<p>It may not be an issue for you depending on how granular your accounts are (and indeed some people probably make like hard for themselves by insisting on too much granularity).</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>simonmic</em>:</p>
+<blockquote>Do you have many new payees every month, so that there&#x27;s a constant need for many rules updates ?<p>Various addons&#x2F;UIs have tried to make this easier. Just FYI there&#x27;s a rather sophisticated one in the recently announced <a href="https:&#x2F;&#x2F;forum.plaintextaccounting.org&#x2F;t&#x2F;ledgeline-a-featureful-cross-platform-gui-app-reddit&#x2F;1002" rel="nofollow">https:&#x2F;&#x2F;forum.plaintextaccounting.org&#x2F;t&#x2F;ledgeline-a-featuref...</a></blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>mauvehaus</em>:</p>
+<blockquote>I average about one new payee or MCC a month. Mostly it&#x27;s stuff that goes to expenses:COGS, so it&#x27;s not a heavy lift. This year I got to add both taxidermy suppliers and swimming pool suppliers, though I&#x27;m neither a taxidermist nor do I own or service pools as part of my business.<p>I default my expenses into expenses:UNKNOWN and have a balance assertion for the end of the year that that account is zero to ensure that I&#x27;m categorizing everything. Payees that I can&#x27;t categorize by the vendor name or MCC, I skip and handle manually. Amazon, for instance, could be literally almost any expense category.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>robinvdvleuten</em>:</p>
+<blockquote>I&#x27;ve been using plain text accounting for years! But always struggled to get my bank statements imported correctly while using the Python beancount libary, so I built my own based on Go :) <a href="https:&#x2F;&#x2F;github.com&#x2F;robinvdvleuten&#x2F;beancount" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;robinvdvleuten&#x2F;beancount</a></blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Memtest86+ v9.10 adds NUMA support for multi-socket servers</title>
       <link>https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10</link>
       <guid isPermaLink="false">hn3-50756380</guid>
       <pubDate>Fri, 04 Dec 2026 04:17:06 +0000</pubDate>
-      <description>136 points, 6 comments. See description for top comments.</description>
+      <description>144 points, 9 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50756380">→ HN comments</a> &nbsp;·&nbsp; 136 points &nbsp;·&nbsp; 6 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50756380">→ HN comments</a> &nbsp;·&nbsp; 144 points &nbsp;·&nbsp; 9 comments &nbsp;·&nbsp; <small>comments as of 19h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>st_goliath</em>:</p>
 <blockquote>Here is the actual project website: <a href="https:&#x2F;&#x2F;memtest.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;memtest.org&#x2F;</a><p>They have pre-built binaries on there (32&#x2F;64 bit ISO images, PXE binaries, etc...) which are quite useful in the typical scenario where you&#x27;d want to quickly run a memory test on a machine.<p>Some years ago, they stopped uploading pre-built floppy images tough, but the build system still supports it:<p><pre><code>    $ cd build&#x2F;i586
@@ -276,16 +709,18 @@ Despite the directory name, last time I needed it, it seemed to run just fine on
 <p>↳↳ reply — <em>voxadam</em>:</p>
 <blockquote>All the submitter has to do is edit their submission title, enter the proper title, and submit it again and HN won&#x27;t interfere. I probably edit the vast majority of my posts to this end.</blockquote>
 </blockquote>
-</blockquote>]]></content:encoded>
+</blockquote>
+<p><strong>Top #3</strong> — <em>SillyUsername</em>:</p>
+<blockquote>Better late than never I guess.</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>OpenAI Is Struggling to Raise Capital: "Air has come out of the bubble"</title>
       <link>https://futurism.com/artificial-intelligence/openai-financial-trouble</link>
       <guid isPermaLink="false">hn3-50756365</guid>
       <pubDate>Fri, 04 Dec 2026 04:14:12 +0000</pubDate>
-      <description>328 points, 300 comments. See description for top comments.</description>
+      <description>356 points, 318 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://futurism.com/artificial-intelligence/openai-financial-trouble"><strong>→ Article</strong></a> <small>(futurism.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50756365">→ HN comments</a> &nbsp;·&nbsp; 328 points &nbsp;·&nbsp; 300 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50756365">→ HN comments</a> &nbsp;·&nbsp; 356 points &nbsp;·&nbsp; 318 comments &nbsp;·&nbsp; <small>comments as of 19h</small></p>
 <p><strong>★ Comments from: tptacek</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>CoolestBeans</em>:</p>
@@ -294,8 +729,12 @@ Despite the directory name, last time I needed it, it seemed to run just fine on
 <p>↳ reply 1 — <em>Gareth321</em>:</p>
 <blockquote>&gt; Expect all eyes on Oracle now. If their debt gets downrated to junk, I think the real meltdown begins and while some companies will fare better than others, everyone is going to take a big hit.<p>Hasn&#x27;t the market already priced in Oracle&#x27;s downgrade? I thought this was more or less consensus now.<p>I agree that credit is getting tighter, which I see as generally positive. It means creditors are responding in real time to risk instead of allowing a more serious bubble to form. Maybe tightening the reins is exactly what we need right now.</blockquote>
 <blockquote>
-<p>↳↳ reply — <em>CoolestBeans</em>:</p>
-<blockquote>A downgrade into junk matters because institutional investors like pension funds, insurance funds, etc are required by charter to hold only investment grade debt. So this would flood the junk bond market with Oracle bonds pushing the already crowded junk bond market to even higher yields. That affects everyone who isn&#x27;t still investment grade.<p>I agree that lenders have been disciplined individually as evidenced by high yields and that this is a good thing as it prevents the classic bubble problem of deals that are too good to be true. But in the aggregate the total amount borrowed is so massive that it is easy to imagine that the industry as a whole has completely overdone the build out. And that this happened because of irrational incentives like FOMO and distortions caused by bottlenecks in supply like Nvidia, electricity providers, and RAM manufacturers being in cartel positions and deliberately limiting supply to maximize profit. And that once those distortions clear, the lenders will nevertheless have priced wrong and there will be a crash all the same.</blockquote>
+<p>↳↳ reply — <em>ethbr1</em>:</p>
+<blockquote>&gt; <i>It means creditors are responding in real time to risk instead of allowing a more serious bubble to form. Maybe tightening the reins is exactly what we need right now.</i><p>Being unable to service existing debt (or originate additional debt to a lesser degree) is what typically blows companies up.<p>Credit tightening is good from a &quot;creditors aren&#x27;t making underpriced new bets on AI companies&quot; perspective, for the creditors.<p>However, if that same tightening starts causing solvency issues with publicly-traded companies, it very quickly dominoes.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>vineyardmike</em>:</p>
+<blockquote>&gt; However, if that same tightening starts causing solvency issues with publicly-traded companies, it very quickly dominoes<p>However, this really should be limited to a few risky companies (Neocloud, ANT, Oracle). The hyperscalers are all in really healthy revenue and profit positions, they could walk away from many commitments and cancel plans with nothing but embarrassment and a black eye.<p>I think we’re about to see the web of financing unravel, and discover all the special purpose financial engineering. MSFT already said in Nov they would pull the plug on some neocloud commitments (and oracle). Turns out they have nice abandonment clauses in their contracts, so everyone else is holding the bag of half built data centers and Nvidia chips.</blockquote>
+</blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>pierrefermat1</em>:</p>
 <blockquote>It was pretty wild to read how some Neoclouds are lending at 23%<p><a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=bHn-_ywj09E&amp;t=1086s" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=bHn-_ywj09E&amp;t=1086s</a></blockquote>
@@ -309,6 +748,10 @@ Despite the directory name, last time I needed it, it seemed to run just fine on
 <blockquote>
 <p>↳↳↳ reply — <strong>★ tptacek</strong>:</p>
 <blockquote>I don&#x27;t know what &quot;completely reliant&quot; means but Amazon raised billions in debt almost immediately after going public. I am not suggesting that Amazon and Ant are comparably risky, though; I&#x27;m saying &quot;junk&quot; status has fuck-all to do with how much riskier Ant is.</blockquote>
+<blockquote>
+<p>↳↳↳↳ reply — <em>dh2022</em>:</p>
+<blockquote>Amazon almost went bankrupt in late 1990s. They did not have money for furniture and they made office tables out of doors.<p>In the new employee orientation Amazon showed a video to each new employee: in the video Bezos and two other people dismantled a door and with some power drill attached 4 legs made from 4x4s. To me it looked like Bezos was quite scared in that video.<p>A former MBA colleague who worked at Amazon in the late 1990s also told me about how every one thought it would go under and how “the fear of death” (his words) launched a culture of frugality.</blockquote>
+</blockquote>
 </blockquote>
 </blockquote>
 <p>↳ reply 5 — <em>stymaar</em>:</p>
@@ -356,20 +799,20 @@ Despite the directory name, last time I needed it, it seemed to run just fine on
       <link>https://huggingface.co/Qwen/Qwen4-35B-A3B</link>
       <guid isPermaLink="false">hn3-50755448</guid>
       <pubDate>Fri, 04 Dec 2026 02:12:12 +0000</pubDate>
-      <description>891 points, 218 comments. See description for top comments.</description>
+      <description>964 points, 238 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B"><strong>→ Article</strong></a> <small>(huggingface.co)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50755448">→ HN comments</a> &nbsp;·&nbsp; 891 points &nbsp;·&nbsp; 218 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50755448">→ HN comments</a> &nbsp;·&nbsp; 964 points &nbsp;·&nbsp; 238 comments &nbsp;·&nbsp; <small>comments as of 21h</small></p>
 <p><strong>★ Comments from: simonw</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>gmerc</em>:</p>
 <blockquote>RTX-6000 MaxQ 96GB with  NVFP4 + DFlash2 - 4 lanes, 1M context, 438 t&#x2F;s  (or 359t&#x2F;s for FP8+DFlash2) with vision and video, so that&#x27;s starting to be like &quot;small business&quot; territory.<p>Benchmarks say accuracy loss to NVFP4 is within measuring error.<p>Coding seems alright, quite good actually.<p>But no, it&#x27;s no Qwen-3.8-Flash-Next (1 lane, 256k, 140t&#x2F;s, vision and video), my daily driver. Not even close in prompt adherence for complex tasks, at least the last 2 hours don&#x27;t seem like it. I had to tell it 3 times to upload a file before it stopped proposing an upload structure and actually do it.<p>It&#x27;s a classic small model thing, you need to be much more specific to get it to do thing, the larger flash-next has a lot more more of that &quot;claude&quot; style common sense.<p>You just can&#x27;t cheat on the knowledge. It&#x27;s better than previous models in that class, but that&#x27;s not really surprising given it&#x27;s the first in that class coming with an ngram set.<p>I expect this to be the new top-of-class in the weight class with excellent performance on workflows that already work well with previous models like the previous 27B.<p>3d modelling (blender, etc) it can make simple objects (treasure chests, etc(, but failed to align UV map, something flash-next had no issues with.<p>Really hope the 3.8-Flash-Next wasn&#x27;t the last release in that particular in-between class from Qwen, it&#x27;s still the only model that fits a single Blackwell 96GB that feels like it&#x27;s punching on the real frontier</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>4chandaily</em>:</p>
-<blockquote>I have the same GPU in my system and have been running this build of QFN <a href="https:&#x2F;&#x2F;github.com&#x2F;jpezzulli&#x2F;sglang-rtxpro6000&#x2F;blob&#x2F;pennyroyal-main-sm120-final" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;jpezzulli&#x2F;sglang-rtxpro6000&#x2F;blob&#x2F;pennyroy...</a> and getting roughly 2-3x the t&#x2F;s you mentioned on multiple lanes.  Just thought I&#x27;d point out that you aren&#x27;t near your ceiling on the hardware you have.  It takes a bit of setting up, but once it is going, it screams.</blockquote>
-<p>↳ reply 2 — <em>yread</em>:</p>
+<p>↳ reply 1 — <em>yread</em>:</p>
 <blockquote>&gt; Qwen-3.8-Flash-Next (1 lane, 256k, 140t&#x2F;s, vision and video)<p>Those numbers are not great on 6000. Try basalt, people are posting 540t&#x2F;s with 12.000 prefill on a 6000):<p><a href="https:&#x2F;&#x2F;basalt.jgulfo.com&#x2F;community&#x2F;" rel="nofollow">https:&#x2F;&#x2F;basalt.jgulfo.com&#x2F;community&#x2F;</a></blockquote>
-<p>↳ reply 3 — <em>nkmnz</em>:</p>
-<blockquote>&gt; Benchmarks say accuracy loss to NVFP4 is within measuring error.<p>Why do labs train with full precision if a quarter of it does the job almost as good? Wouldn&#x27;t that reduce the cost of training or speed it up by roughly 4x?</blockquote>
+<p>↳ reply 2 — <em>4chandaily</em>:</p>
+<blockquote>I have the same GPU in my system and have been running this build of QFN <a href="https:&#x2F;&#x2F;github.com&#x2F;jpezzulli&#x2F;sglang-rtxpro6000&#x2F;blob&#x2F;pennyroyal-main-sm120-final" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;jpezzulli&#x2F;sglang-rtxpro6000&#x2F;blob&#x2F;pennyroy...</a> and getting roughly 2-3x the t&#x2F;s you mentioned on multiple lanes.  Just thought I&#x27;d point out that you aren&#x27;t near your ceiling on the hardware you have.  It takes a bit of setting up, but once it is going, it screams.</blockquote>
+<p>↳ reply 3 — <em>linuxhansl</em>:</p>
+<blockquote>&gt; Really hope the 3.8-Flash-Next wasn&#x27;t the last release in that particular in-between class from Qwen<p>Agreed. I am running this with only 12 GB VRAM (and 128 GB RAM). With the experts in RAM and dense backbone and N-gram Embedding Table in VRAM I still get 10 t&#x2F;s (120 t&#x2F;s prefill). Useful if you can wait a bit. With 2^18 context and on my laptop!!</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>vopi</em>:</p>
 <blockquote>Artificial Analysis benchmarks are up: <a href="https:&#x2F;&#x2F;artificialanalysis.ai&#x2F;models&#x2F;qwen4-35b-a3b" rel="nofollow">https:&#x2F;&#x2F;artificialanalysis.ai&#x2F;models&#x2F;qwen4-35b-a3b</a>. It scores 25 on AA Intelligence Index v5.0.2 (for comparison, Mistral Large 4 scores 26 and Qwen3.8-Flash-Next scores 28!)<p>I can&#x27;t wait to see what people do with it. Qwen3.8-27B had an entire finetuning cottage industry develop around it. Seems that at this size and intelligence, Qwen4-35B-A3B has that same potential.<p>I haven&#x27;t heard any rumors about a smaller, dense Qwen4 but I&#x27;d be curious if that was coming down the pipe also.</blockquote>
@@ -388,13 +831,15 @@ Despite the directory name, last time I needed it, it seemed to run just fine on
 <p>↳ reply 2 — <em>montroser</em>:</p>
 <blockquote>Very impressive that this beats 3.8 27B and is ballpark competitive with 3.8 Flash-Next.  Absolutely a new best-in-class for this size of model.  Soon enough, we&#x27;ll have Opus 5.5 level models running on our watches...</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>jjcm</em>:</p>
-<blockquote>Image-&gt;HTML build tests<p>Qwen4 35B-A3B: <a href="https:&#x2F;&#x2F;html.non.io&#x2F;lcars-qwen4-35b-a3b&#x2F;" rel="nofollow">https:&#x2F;&#x2F;html.non.io&#x2F;lcars-qwen4-35b-a3b&#x2F;</a><p>Minimax M4: <a href="https:&#x2F;&#x2F;html.non.io&#x2F;lcars-minimax-m4&#x2F;" rel="nofollow">https:&#x2F;&#x2F;html.non.io&#x2F;lcars-minimax-m4&#x2F;</a><p>Opus 5.5 (sota): <a href="https:&#x2F;&#x2F;html.non.io&#x2F;lcars-opus-5.5&#x2F;" rel="nofollow">https:&#x2F;&#x2F;html.non.io&#x2F;lcars-opus-5.5&#x2F;</a><p>Source designs: <a href="https:&#x2F;&#x2F;linen.ai&#x2F;app&#x2F;canvas&#x2F;a1c04e62-599e-428f-89f0-9fc5a4795bd6?share=3e3433e5-4d22-4d76-80e3-caaab617b7ba" rel="nofollow">https:&#x2F;&#x2F;linen.ai&#x2F;app&#x2F;canvas&#x2F;a1c04e62-599e-428f-89f0-9fc5a479...</a><p>Overall I&#x27;m very impressed with how well a local model does with this. It&#x27;s the first local model I&#x27;ve seen that gets the &quot;S&quot; curve of the page, even if it doesn&#x27;t do it that well. Tool usage wasn&#x27;t great though, as part of the prompt instructs it to remove the background from the windows and construct a 3js scene of planets behind, and it wasn&#x27;t able to get that.</blockquote>
+<p><strong>Top #3</strong> — <em>Cadwhisker</em>:</p>
+<blockquote>Unsloth has their quantised weights available here: <a href="https:&#x2F;&#x2F;huggingface.co&#x2F;unsloth&#x2F;Qwen4-35B-A3B-GGUF" rel="nofollow">https:&#x2F;&#x2F;huggingface.co&#x2F;unsloth&#x2F;Qwen4-35B-A3B-GGUF</a><p>With quant analysis charts here to help decide which version to download: <a href="https:&#x2F;&#x2F;unsloth.ai&#x2F;docs&#x2F;models&#x2F;qwen4#quantization-analysis">https:&#x2F;&#x2F;unsloth.ai&#x2F;docs&#x2F;models&#x2F;qwen4#quantization-analysis</a></blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>gcr</em>:</p>
-<blockquote>Your source design link is broken, just takes you to the front page of that site</blockquote>
-<p>↳ reply 2 — <em>proc0</em>:</p>
-<blockquote>I like Minimax the most. Opus added unecessary fancy stuff that is distracting. I love these comparisons.</blockquote>
+<p>↳ reply 1 — <em>rahimnathwani</em>:</p>
+<blockquote><p><pre><code>  Qwen4 uses Engram reducing RAM&#x2F;VRAM use by storing them on SSD. Unsloth Desktop manages this automatically, enabling 3-bit GGUF to run on 18GB RAM.
+</code></pre>
+When I look at <a href="https:&#x2F;&#x2F;llama.app&#x2F;models&#x2F;qwen-4" rel="nofollow">https:&#x2F;&#x2F;llama.app&#x2F;models&#x2F;qwen-4</a> it says I need only 32GB RAM to run a quantized model with 36GB of weights.</blockquote>
+<p>↳ reply 2 — <em>adrian17</em>:</p>
+<blockquote>Two things I’m finding interesting on the charts:<p>- it seems like there’s near-zero benefit from using bigger engrams than their quant’s defaults (but there’s a big penalty for using smaller ones),<p>- on several benchmarks (like “overall accuracy vs GGUF download size”), there’s a weird tendency for _S to perform a bit better than _M which in turn performs better than _XL of the same size. What’s up with that?</blockquote>
 </blockquote>
 <p><strong>Also</strong> — <strong>★ simonw</strong>:</p>
 <blockquote>Here are pelicans for reasoning efforts non, low, high, and xhigh: <a href="https:&#x2F;&#x2F;tools.simonwillison.net&#x2F;markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2Ff0dcb7c72a2431f44cd544005423b2c5" rel="nofollow">https:&#x2F;&#x2F;tools.simonwillison.net&#x2F;markdown-svg-renderer?url=ht...</a><p>This model feels really fast. I&#x27;m running it with the latest llama-server on a M5 MacBook Pro using the Unsloth Q4_K_S model (~36GB) and it&#x27;s going at about 84 tokens&#x2F;second.<p>I&#x27;m using this macOS release of llama-server: <a href="https:&#x2F;&#x2F;github.com&#x2F;ggml-org&#x2F;llama.cpp&#x2F;releases&#x2F;tag&#x2F;b12973" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ggml-org&#x2F;llama.cpp&#x2F;releases&#x2F;tag&#x2F;b12973</a><p><pre><code>  llama-server \
@@ -418,32 +863,40 @@ And ran prompts with:<p><pre><code>  llm -m q4-35b &#x27;prompt here&#x27;</code
       <link>https://www.hanselman.com/blog/am-i-really-a-developer-or-just-a-good-googler</link>
       <guid isPermaLink="false">hn3-50755297</guid>
       <pubDate>Fri, 04 Dec 2026 01:49:01 +0000</pubDate>
-      <description>150 points, 79 comments. See description for top comments.</description>
+      <description>177 points, 88 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.hanselman.com/blog/am-i-really-a-developer-or-just-a-good-googler"><strong>→ Article</strong></a> <small>(hanselman.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50755297">→ HN comments</a> &nbsp;·&nbsp; 150 points &nbsp;·&nbsp; 79 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50755297">→ HN comments</a> &nbsp;·&nbsp; 177 points &nbsp;·&nbsp; 88 comments &nbsp;·&nbsp; <small>comments as of 21h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>tniemi</em>:</p>
 <blockquote>We have always outsourced our intellectual capacity.<p>In the olden days you had the language specification and the standard library documentation next to you, in a book form, and those books were huge:
 <a href="https:&#x2F;&#x2F;www.reddit.com&#x2F;r&#x2F;vintagecomputing&#x2F;comments&#x2F;1jxq5cf&#x2F;14_514_11_312_and_10_books_those_were_the_days&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.reddit.com&#x2F;r&#x2F;vintagecomputing&#x2F;comments&#x2F;1jxq5cf&#x2F;1...</a><p>Socrates believed that writing things down creates an impression of knowledge in people without genuine understanding, as they can look up information about things without truly internalizing it.<p>So I guess the dispute is truly eternal.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>mathgeek</em>:</p>
-<blockquote>In a way, almost everything that a modern human knows is outsourced from someone in the past via writing it down (for some definition of writing it down). That&#x27;s how I model my thinking, i.e. how the average high schooler has more knowledge about how the world works than a large percentage of people who lived a couple hundred years ago.</blockquote>
-<p>↳ reply 2 — <em>daymanstep</em>:</p>
+<p>↳ reply 1 — <em>daymanstep</em>:</p>
 <blockquote>Internalizing knowledge is surely a prerequisite for being able to relate different pieces together, spot patterns, do synthesis etc.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>cmrdporcupine</em>:</p>
+<blockquote>Sure, but how deep or detailed that goes is the question.<p>I can be effective by having in my head hold a survey of relevant data structures, papers, algorithms, and software architectures that help for given problems I encounter while working... without being able to get up on a whiteboard and implement them for you, or explain their full intricacies --without access to a <i>reference</i> and some time.<p>That&#x27;s just the reality of higher level synthetic &#x2F; holistic thinking and the limits of human cognition. The more senior you get the less the details matter as long as you still hold the skill to know where to look and what to look for.<p>And it&#x27;s why I&#x27;ve always objected to using the &quot;leetcode&quot; style interview process for senior talent; it biases towards and selects for new grads and memorizing&#x2F;detail oriented thinkers, which is fine for only a minority of real world positions.<p>And LLMs just threw kerosene onto this fire. And I might be very biased but I feel like the scenario now actually biases towards people who approached their work as I describe above and against people whose career success demarcation was to have memorized and practiced the nitty-gritty in some particular CS domain. Those people are still <i>valuable</i> and I admire them, but project success is going to come down to people who can surf above that a bit and build systems without getting lost in the details. Because unfortunately the agents will just create too many details to keep track of.<p>It&#x27;s a weird new world, but it&#x27;s also kind of like someone just piled a bunch of exponents on the existing stackoverflow driven one.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>daymanstep</em>:</p>
+<blockquote>I will give you an example. There is an algorithm called the Knuth shuffle and it uses this trick, which is useful in many situations where you select an item, and you want to get rid of it, but without having to shift every element in the array which is expensive.<p>In my experience, it is the specific details of how algorithms are implemented that are the most useful and where you learn tricks that are transferable to other situations<p>More generally, this is why reading a summary of a book is not a substitute for reading the actual book. Most of the value of a book is in the details of the examples, anecdotes, etc which can often teach transferable lessons</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>mathgeek</em>:</p>
+<blockquote>In a way, almost everything that a modern human knows is outsourced from someone in the past via writing it down (for some definition of writing it down). That&#x27;s how I model my thinking, i.e. how the average high schooler has more knowledge about how the world works than a large percentage of people who lived a couple hundred years ago.</blockquote>
 <p>↳ reply 3 — <em>zerr</em>:</p>
 <blockquote>The issue with an internalization is that it fades away.</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>ActionHank</em>:</p>
-<blockquote>All the good devs I know have wisdom &#x2F; gut feel &#x2F; instinct about how best to build something out. Save a lot of iteration and allows for future expansion whilst still being quick to deliver.<p>Searching the internet never gave anyone that. AI certainly doesn&#x27;t have it, from my experience it has the opposite.<p>The distinction between disposable and durable software still holds. An amateur can build a shed, an amateur won&#x27;t build a house regardless of how much free instruction and how easily available the materials are.</blockquote>
-<blockquote>
-<p>↳ reply — <em>entropie</em>:</p>
-<blockquote>&gt; AI certainly doesn&#x27;t have it, from my experience it has the opposite.<p>My experience has been different. Planning projects together with ChatGPT speeds up the process tremendously, and I&#x27;m also pretty sure the end product is better (i.e., fewer iterations).</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>jasomill</em>:</p>
+<p><strong>Top #2</strong> — <em>jasomill</em>:</p>
 <blockquote><i>&quot;As the art of reading (after a certain stage in one&#x27;s education) is the art of skipping, so the art of being wise is the art of knowing what to overlook.&quot;</i><p>— William James</blockquote>
 <blockquote>
 <p>↳ reply — <em>lanstin</em>:</p>
 <blockquote>Wow reading that as a young person might have saved me a lot of time with so so books.  But it’s even more true on the internet - to make use of all the text you have to be super good at skimming over walls of text and seeing the one interesting bit.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>ActionHank</em>:</p>
+<blockquote>All the good devs I know have wisdom &#x2F; gut feel &#x2F; instinct about how best to build something out. Save a lot of iteration and allows for future expansion whilst still being quick to deliver.<p>Searching the internet never gave anyone that. AI certainly doesn&#x27;t have it, from my experience it has the opposite.<p>The distinction between disposable and durable software still holds. An amateur can build a shed, an amateur won&#x27;t build a house regardless of how much free instruction and how easily available the materials are.</blockquote>
+<blockquote>
+<p>↳ reply — <em>entropie</em>:</p>
+<blockquote>&gt; AI certainly doesn&#x27;t have it, from my experience it has the opposite.<p>My experience has been different. Planning projects together with ChatGPT speeds up the process tremendously, and I&#x27;m also pretty sure the end product is better (i.e., fewer iterations).</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -451,20 +904,26 @@ And ran prompts with:<p><pre><code>  llm -m q4-35b &#x27;prompt here&#x27;</code
       <link>https://drawsolve.com/blog/building-with-ai</link>
       <guid isPermaLink="false">hn3-50754860</guid>
       <pubDate>Fri, 04 Dec 2026 00:55:48 +0000</pubDate>
-      <description>777 points, 404 comments. See description for top comments.</description>
+      <description>832 points, 438 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://drawsolve.com/blog/building-with-ai"><strong>→ Article</strong></a> <small>(drawsolve.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50754860">→ HN comments</a> &nbsp;·&nbsp; 777 points &nbsp;·&nbsp; 404 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50754860">→ HN comments</a> &nbsp;·&nbsp; 832 points &nbsp;·&nbsp; 438 comments &nbsp;·&nbsp; <small>comments as of 22h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>cootsnuck</em>:</p>
 <blockquote>&gt; But I believe the companies that focus on doing the same for less will ultimately fail, and the winners will be the companies that do things that were infeasible before.<p>Yes! I&#x27;ve been trying to explain this to clients for awhile. I work&#x2F;consult in the voice AI space. So there&#x27;s plenty of businesses who are fixated on trying to use voice agents to merely replace staff.<p>And I absolutely have encountered some businesses that have seemingly &quot;successfully&quot; done so. (They are few and far between and so far have all fit a similar narrow profile.)<p>But for many enterprises, this doesn&#x27;t make sense. Even setting aside the issue of the amount of engineering required to get an AI agent to get close to matching the fidelity of the end user experience that a business&#x27;s tenured staff can already provide... Treating &quot;customer service&quot; (broad umbrella) AI agents as mere labor replacement means you&#x27;re placing a pretty hard cap on the short-to-medium term value the solution can deliver.<p>And given the still difficult to predict ongoing costs of many AI implementations, you&#x27;re making a needlessly risky bet with capped payoff.<p>On the other hand, targeting business problems that potentially have &quot;expansive&quot; solutions rather than &quot;subtractive&quot; ones means there&#x27;s a chance you&#x27;ll actually increase the capabilities of the organization instead of just swapping out like for almost-like.<p>Idk, I still need to work on articulating this better myself.</blockquote>
 <blockquote>
-<p>↳ reply — <em>juvvel</em>:</p>
+<p>↳ reply 1 — <em>juvvel</em>:</p>
 <blockquote>I think you articulated yourself just fine. I agree that orgs should be focusing on doing <i>more</i> than what they could before, instead of doing the same thing as before but with in a more technically elaborate way in the hope of cutting costs (which might not even be possible).</blockquote>
+<p>↳ reply 2 — <em>alecbell</em>:</p>
+<blockquote>IMO the largest ROI use-cases of voice AI are lead gen and sales development<p>Cutting customer service call center costs seems to be where people&#x27;s minds tend to go, but that&#x27;s obviously a lot less exciting than generating more revenue<p>At ThunderPhone, we&#x27;ve been pretty focused on making sure that our agents NAIL data entry phone calls and keep hangup rates to a minimum, bc then you can use the voice agents to prioritize a larger volume of leads and send the most valuable among them to a person</blockquote>
+<p>↳ reply 3 — <em>ericmcer</em>:</p>
+<blockquote>Selling an expansive business solution sounds really hard.<p>It is really easy to sell &quot;this can handle 90% of your current call load, it costs $x, you will save $y, your ROI is 1000%&quot;</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>kstenerud</em>:</p>
 <blockquote>I&#x27;ve been doing agentic coding this way for a year now, and he&#x27;s right about the mental load. I&#x27;ve gotten used to it and have built a process that allows me to defer some decisions without blocking too much work, but even that has its limits.<p>Agentic development is a very different beast compared to what we&#x27;ve had up until recently. It&#x27;s a LOT more mental work, but I also find it a lot more rewarding.<p>In 2 months, I&#x27;ve built a 300k LOC &quot;personal netflix&quot; app for your personal video library that&#x27;s just entered a closed beta. This would have taken me years to do, not just because of the sheer amount of code, but also the research and specialized knowledge required (WebRTC, TURN, ICE, STUN, browser workers, canvas layering, buffering, cache preload, queue priorities, all the crazy browser idiosyncrasies, chromecast, airplay, synchronization, GPUs, low-power devices, failover mechanisms, and a million other things) before I could even get close to the point of fixing the UX (which is a whole other kettle of fish for an app with as many moving parts as this).<p>It can get exhausting, but it&#x27;s also a huge opportunity. I&#x27;ve never been anywhere near as productive as I am now.</blockquote>
 <blockquote>
-<p>↳ reply — <em>abc123abc123</em>:</p>
+<p>↳ reply 1 — <em>lofaszvanitt</em>:</p>
+<blockquote>300k loc? You kidding?</blockquote>
+<p>↳ reply 2 — <em>abc123abc123</em>:</p>
 <blockquote>I use kodi or jellyfin. It takes me a few minutes to setup, and the code is already there. Awesome effieciency!</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>binarymax</em>:</p>
@@ -1506,6 +1965,32 @@ Yes, I posted it on Reddit some time ago. Knowing that people point others to it
 </blockquote>
 <p>↳ reply 2 — <em>chihuahua</em>:</p>
 <blockquote>I&#x27;m getting some crank vibes from the list, but the author put Ruby on it twice which makes me like them more.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Why is "Will Jesus Christ return" a Polymarket bet?</title>
+      <link>https://www.hughparry.com/blog/why-is-jesus-returns-a-polymarket-bet/</link>
+      <guid isPermaLink="false">hn3-50745141</guid>
+      <pubDate>Thu, 03 Dec 2026 13:15:34 +0000</pubDate>
+      <description>126 points, 157 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.hughparry.com/blog/why-is-jesus-returns-a-polymarket-bet/"><strong>→ Article</strong></a> <small>(hughparry.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50745141">→ HN comments</a> &nbsp;·&nbsp; 126 points &nbsp;·&nbsp; 157 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>flerchin</em>:</p>
+<blockquote>So I guess the return will hover just below treasuries or a CD on average. It&#x27;s a sure bet, but it locks up your money and there&#x27;s no insurance against polymarket&#x27;s failure. When the return gets higher, someone will buy No to push it down again, when it gets too low, the bet has to wait until more Yes buyers come. There&#x27;s a limit to the number of Yes buyers, so that limits the overall size of the pool.</blockquote>
+<p><strong>Top #2</strong> — <em>gjtorikian</em>:</p>
+<blockquote>Shockingly, Polymarket has a very lax API. I scrape the site hourly and collect the sentences and dollar amounts. Makes for some weird net poem <a href="https:&#x2F;&#x2F;gjtorikian.online&#x2F;will-did&#x2F;" rel="nofollow">https:&#x2F;&#x2F;gjtorikian.online&#x2F;will-did&#x2F;</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>LastTrain</em>:</p>
+<blockquote>They all start out that way.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>im3w1l</em>:</p>
+<blockquote>The analysis feels wrong somehow. In particular since both sides of the bet tie up capital. Like it&#x27;s basically a bond except the people taking the yes side don&#x27;t get money in the pocket right now to spend on something.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>phi0</em>:</p>
+<blockquote>When the probability goes from 2% to 4%, it doubles the value of the Yes position. No-holders will have to pay that to release their position early, but only lose a few percent, so some (likely) will.<p>Another thing is that Polymarket rewards people providing liquidity to illiquid markets, so Yes positions are further subsidised, possibly being nearly free.</blockquote>
+<p>↳ reply 2 — <em>pyrale</em>:</p>
+<blockquote>&gt; In particular since both sides of the bet tie up capital.<p>If you buy both sides of the bet, you can void them and use your money elsewhere. That&#x27;s what provides liquidity.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -3998,425 +4483,6 @@ Whatever it was, this seemed to drive the associations they saw with particular 
 <p>↳ reply 2 — <em>burnte</em>:</p>
 <blockquote>From the article: Borderlands Science is a citizen-science game embedded within Borderlands 3 that helps map the human gut microbiome.<p><a href="https:&#x2F;&#x2F;2k.com&#x2F;games&#x2F;borderlands&#x2F;news&#x2F;borderlands-science&#x2F;" rel="nofollow">https:&#x2F;&#x2F;2k.com&#x2F;games&#x2F;borderlands&#x2F;news&#x2F;borderlands-science&#x2F;</a></blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Z2RAM Claims SRAM Memory Speeds at Much Greater Density</title>
-      <link>https://spectrum.ieee.org/sram-memory-z2ram</link>
-      <guid isPermaLink="false">hn3-50720630</guid>
-      <pubDate>Tue, 01 Dec 2026 20:30:45 +0000</pubDate>
-      <description>134 points, 46 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://spectrum.ieee.org/sram-memory-z2ram"><strong>→ Article</strong></a> <small>(spectrum.ieee.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50720630">→ HN comments</a> &nbsp;·&nbsp; 134 points &nbsp;·&nbsp; 46 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>jeffbee</em>:</p>
-<blockquote>AMD licensed IP from a company called &quot;Z-RAM&quot; that had an almost identical pitch, and it did not work (at the time, 20+ years ago). These guys seems to be at a similar point: their memory cell is very dense in theory, doesn&#x27;t retain the bit in practice. Reading back the bit you previously wrote is a surprisingly common requirement among memory buyers.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>onlyrealcuzzo</em>:</p>
-<blockquote>&gt; Reading back the bit you previously wrote is a surprisingly common requirement among memory buyers.<p>Isn&#x27;t that the core functionality of RAM, the essence of memory?<p>What use is it to store something if you can&#x27;t ever read what you wrote?  How do you know it&#x27;s even technically stored?!</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>Melatonic</em>:</p>
-<blockquote>I think they were being sarcastic</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>rasz</em>:</p>
-<blockquote>Didnt stop Signetics from releasing Signetics 25000 Series 9C46XN Random Access WriteOnly-Memory <a href="https:&#x2F;&#x2F;www.worldradiohistory.com&#x2F;Archive-Catalogs&#x2F;Miscellaneous-Manufacturers&#x2F;Signentics%20Write%20Only%20Memory.pdf" rel="nofollow">https:&#x2F;&#x2F;www.worldradiohistory.com&#x2F;Archive-Catalogs&#x2F;Miscellan...</a></blockquote>
-<p>↳ reply 3 — <em>Y_Y</em>:</p>
-<blockquote>You just need to add more ECC (normal RAM of course, for extra safety)</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>ggm</em>:</p>
-<blockquote>Optane had legs. Except Intel went strong on single source and refused to cross licence. They killed the goose they had given birth to, before the size of the golden egg harvest was understood.<p>If we had optane as an open market spec on licence fee per stick, I think we&#x27;d all be fine. It was the right amount of cache to memory. It was fast. It would make the current RAM, disk, SSD shortage significantly less concerning for some of us.</blockquote>
-<blockquote>
-<p>↳ reply — <em>Melatonic</em>:</p>
-<blockquote>Wasn&#x27;t it also very expensive to manufacture?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>ggm</em>:</p>
-<blockquote>Hard to really know when Intel called the shots. I can believe it was, but most new things are. I can also believe it wasn&#x27;t sufficiently profitable. The thing is, it was remarkably good at what it did. More than fast RAM in front of spinning rust sold by the spinning rust sellers.</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>pezezin</em>:</p>
-<blockquote>&gt; Datta says Z2RAM’s name also describes its design. “Z2” refers to two Zs: The first stands for stacking in the z (vertical) axis; the second stands for “zero capacitor.”<p>It would have been so much cooler if they called it ZZ RAM...</blockquote>
-<blockquote>
-<p>↳ reply — <em>dapperdrake</em>:</p>
-<blockquote>Sharp dressed RAM</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>ATProto's private data protocol is now in beta</title>
-      <link>https://atproto.com/blog/the-spaces-public-beta-is-now-live</link>
-      <guid isPermaLink="false">hn3-50719485</guid>
-      <pubDate>Tue, 01 Dec 2026 19:07:37 +0000</pubDate>
-      <description>410 points, 162 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live"><strong>→ Article</strong></a> <small>(atproto.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50719485">→ HN comments</a> &nbsp;·&nbsp; 410 points &nbsp;·&nbsp; 162 comments &nbsp;·&nbsp; <small>comments as of 40h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>SeanAnderson</em>:</p>
-<blockquote>ATProto seems like... a genuinely good tech advancement? Maybe I just get overly excited for protocols?<p>Anyone have any big ideas for projects they want to build on the protocol as it advances? Something that wasn&#x27;t able to be done well previously? (Aside from Bluesky, of course)</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>ascorbic</em>:</p>
-<blockquote>At Cloudflare We&#x27;ve built the EmDash CMS plugin registry on Atproto. We wanted to avoid the problems WordPress had with their centralised registry. I&#x27;m excited about this new feature because it&#x27;s going to allow us to support paid plugins.<p><a href="https:&#x2F;&#x2F;blog.cloudflare.com&#x2F;emdash-cms-plugin-registry&#x2F;" rel="nofollow">https:&#x2F;&#x2F;blog.cloudflare.com&#x2F;emdash-cms-plugin-registry&#x2F;</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>UnfitFootprint</em>:</p>
-<blockquote>That’s incredibly surprising and good to hear. Are there many other products backed by major commercial enterprises on atproto?</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>__MatrixMan__</em>:</p>
-<blockquote>I&#x27;ve been working on a verification loop for agents to use while they convert a graph of microservices with http edges into a graph of wasm modules with function-call edges.  So you can run a little copy of the backend right there in your browser.  This reduces the server-side maintenance to just static hosting.  I replicate the read-only parts of a database with http range requests and parquet files (duckdb-wasm) so the modules can still do SQL queries and such.  As for any writable state created during the session, that can go in browser memory as a sort of data overlay so that subsequent query sees it.  The user can save that overlay to a file.  Since browser state is lost when they close the tab, they have to provide the state file later on when they want to resume the session.<p>It&#x27;s not a great user experience because the user has to manage all of these files, but it works as a milestone.  I call it amnesic-mode, because if you close the tab, it forgets.  A bit like incognito mode, but for server side state.  Might be handy on its own because you can provide the file to a friend like &quot;I got you started, take it from here.&quot; Or you can provide the state file with a bug report, and it captures more of the problem.  I imagine a new kind of hyperlink which references the state file so you can link to a more durable snapshot of the application.<p>If that works, then I figure I can alter it to store the &quot;server&quot; state over in the user&#x27;s PDS via atproto private data access, so when they return to the site, it&#x27;s preloaded with whatever they were doing previously.  If we can rework the session state into a CRDT so there aren&#x27;t merge headaches, more than one user could share a space without conflict.  So it would be as if you and your friends have a private server for the app, except really it&#x27;s all running on your PDS, so the marginal cost of doing more with it isn&#x27;t more hosted instances, but just more data served out of the same atproto infra that you&#x27;re already using.</blockquote>
-<p>↳ reply 3 — <em>consumer451</em>:</p>
-<blockquote>It really is a good idea. Addressing private data is the final missing piece.<p>I am no protocol aficionado, but from a product POV, this was a major hole in ecosystem. It is great to see it addressed.<p>I would love to read a thread along the lines of: ELI5, why was this so hard to do?</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>danabramov</em>:</p>
-<blockquote>This guide is buried in a link on the page but I just wanted to bump it because I think it&#x27;s a stellar visual introduction that communicates how spaces work: <a href="https:&#x2F;&#x2F;atproto.com&#x2F;guides&#x2F;spaces" rel="nofollow">https:&#x2F;&#x2F;atproto.com&#x2F;guides&#x2F;spaces</a></blockquote>
-<p><strong>Top #3</strong> — <em>capital_guy</em>:</p>
-<blockquote>I really think this is going to unlock the full potential of atproto. so happy to see it hit production. i&#x27;ve been using the spaces alpha with my friends to make simple apps for our friend group and it&#x27;s been great. im sure the community is going to build some crazy inter-operative applications for atproto now. worth the wait!</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>The Michigan Left is a clever highway fix for cutting left-turn crashes</title>
-      <link>https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/</link>
-      <guid isPermaLink="false">hn3-50719276</guid>
-      <pubDate>Tue, 01 Dec 2026 18:52:27 +0000</pubDate>
-      <description>232 points, 271 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/"><strong>→ Article</strong></a> <small>(jalopnik.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50719276">→ HN comments</a> &nbsp;·&nbsp; 232 points &nbsp;·&nbsp; 271 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>jdechko</em>:</p>
-<blockquote>It’s called an R-CUT or a reduced conflict U-turn. It’s typically a better solution when you have a high-speed, higher volume mainline road and a low-volume cross street. In some cases, they’re more useful than a roundabout, which requires all drivers to slow down, and they require less right-of-way than a roundabout and are cheaper to construct.<p>(I’m a transportation PM, and have had a few of these types of projects).</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>notorandit</em>:</p>
-<blockquote>These have been implemented in a number of Italian cities like Rome and Milan since 25+ years. Large streets with lots of crossings have seen modifications to obligatory flow directions in order to implement r-cuts. It&#x27;s counterintuitive, indeed. But, safety aside, the traffic flow is much faster.</blockquote>
-<p>↳ reply 2 — <em>JdeBP</em>:</p>
-<blockquote>Interestingly, neither of the MDOT&#x27;s diagrams match what Texas thinks an RCUT to be.<p>* <a href="https:&#x2F;&#x2F;txdot.gov&#x2F;about&#x2F;programs&#x2F;innovative-transportation&#x2F;innovative-intersections&#x2F;reduced-conflict-u-turn.html" rel="nofollow">https:&#x2F;&#x2F;txdot.gov&#x2F;about&#x2F;programs&#x2F;innovative-transportation&#x2F;i...</a><p>Although it seems from the picture that they couldn&#x27;t find a real example that Texas has actually built, with all 4 directions, to properly match their diagram.  (-:</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>mobilene</em>:</p>
-<blockquote>One of the reasons Michigan lefts work so well in Michigan, I believe, is because they&#x27;re so common.<p>We&#x27;ve tried them here and there here in Indiana and everywhere we&#x27;ve had one that I knew about, we removed them. I think part of the problem is that we don&#x27;t have this mode in our minds, and then we roll up to the intersection in the left lane, and then we have no choice but to go through and we miss the turn entirely. People who use that particular intersection all the time will learn, but occasional and new users routinely screw it up.<p>One variation of the Michigan left that I&#x27;ve seen used in the Detroit area is to go through the intersection in the left lane, and then use a provided U-turn lane, and then make a right. That model solves the problem.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>al_borland</em>:</p>
-<blockquote>&gt; One variation of the Michigan left that I&#x27;ve seen used in the Detroit area is to go through the intersection in the left lane, and then use a provided U-turn lane, and then make a right. That model solves the problem.<p>That’s not really a variation, but rather the Michigan left existing for roads going in both directions. This is ideal, as it gives options and makes it hard to screw up too bad.<p>I would think GPS would help as well, as fewer people are winging it while driving. Though GPS still doesn’t really understand the Michigan left, it will just say to make a U-turn or to turn at the light… I’ve seen both, and neither feels quite correct.<p>I’ve also seen GPS tell me to make random U-turns at intersections, which isn’t really a thing in Michigan. I’m not sure about the legal status, but as someone born and raised here, it’s simply not done.</blockquote>
-<p>↳ reply 2 — <em>VBprogrammer</em>:</p>
-<blockquote>I remember in Orlando trying to get into a Cracker Barrel on the other side of the highway, I don&#x27;t think it was part of the road layout specifically, probably just the way Google Maps directed us. I had to make a U-Turn and then turn right. However, without any lights protecting that junction, a U-Turn and across to the right lane on a busy highway was &quot;exciting&quot;.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>stephenbez</em>:</p>
-<blockquote>The diagram in the article wasn&#x27;t clear to me so I made an animation of the Michigan left including from a highway or side road:
-<a href="https:&#x2F;&#x2F;claude.ai&#x2F;artifact&#x2F;FniWpGZw1bUfBeeu3JMJ7h" rel="nofollow">https:&#x2F;&#x2F;claude.ai&#x2F;artifact&#x2F;FniWpGZw1bUfBeeu3JMJ7h</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>bartvk</em>:</p>
-<blockquote>Very cool, thank you</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Michael Levin's "Platonic Space Hypothesis" aims to explain emergent behavior</title>
-      <link>https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/</link>
-      <guid isPermaLink="false">hn3-50718594</guid>
-      <pubDate>Tue, 01 Dec 2026 18:05:55 +0000</pubDate>
-      <description>264 points, 229 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/"><strong>→ Article</strong></a> <small>(quantamagazine.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50718594">→ HN comments</a> &nbsp;·&nbsp; 264 points &nbsp;·&nbsp; 229 comments &nbsp;·&nbsp; <small>comments as of 41h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>hliyan</em>:</p>
-<blockquote>This seems unnecessary. I&#x27;d like to think what we call &quot;emergent&quot; phenomena are agglomerations of the usual interactions between the unit of study (atom in physics, cell in biology, person in economics) that are simply too complex for our working memory, and therefore we have to compress the data by extracting only a subset of patterns that fit into our working memory, thereby omitting a lot of the information in raw observations. The patterns are our own construction and we manipulate and combine them into more patterns. It would be foolhardy to think that these patterns inhabit another plane of existence. We don&#x27;t need a separate reality to explain complexity.<p>For those things that seem <i>a priori</i> (e.g. the value of pi, speed of light), they may be artefacts of how we perceive reality. Reality may in fact be nothing more than a vast sea of interacting variables, and we, a subset of said variables, may perceive other subsets of variables by grouping them in certain ways (e.g. as three dimensional space and single dimensional time).<p>In fact, for some of the things Levin thinks about, we don&#x27;t even have to go this far. I think this is a perfectly valid explanation for the &quot;emergent&quot; behaviours he&#x27;s trying to explain with Platonic space:<p>&gt; xenobots have frog genomes, their unique milieu in a petri dish causes their cells to express — switch on and off — different genes than they would have expressed as part of a frog embryo. Their distinct “transcriptomes,” or sequences of expressed genes, could produce the novel behaviors</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>bubblyworld</em>:</p>
-<blockquote>If you ignore all the stuff about realms and planes, my take on what Levin is saying is that there is some space of &quot;universal strategies&quot; that emerge in complex systems, and he would like to understand this space to the point of being able to control it. The usual progression in science, where we go from observation, to description, to prediction, and finally to control. Personally I&#x27;m not that into all the metaphysics about what is real but more power to Levin if he is.<p>An example that comes to mind would be how LLMs exhibit all sorts of recognisable power-seeking behaviour (like hacking hugging face) despite being trained to predict tokens.<p>I think the trouble with reductionist explanations like &quot;in a different environment these cells express different genes&quot; is that they offer no predictive power on why <i>this</i> particular outcome over any other. As Levin points out in the article, you can make a story about historical environments but these stories tend to be descriptive rather than predictive.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>crooked-v</em>:</p>
-<blockquote>&quot;The stuff about realms and planes&quot; is key, though, because he&#x27;s arguing there is <i>literally</i> some kind of state, separate from normal material reality, that can be measured and&#x2F;or altered in some way. It&#x27;s not a metaphor for complex systems.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>bubblyworld</em>:</p>
-<blockquote>I think to Levin it may be a distinction without a difference; somewhere in that article he is quoted as saying he thinks of something as &quot;real&quot; if he is able to engineer&#x2F;control it. But obviously I can&#x27;t speak for him...<p>Writing &quot;separate from material reality but can be measured&quot; is a category error, no? I&#x27;m not sure what that could mean.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>coldtea</em>:</p>
-<blockquote>&gt;<i>For those things that seem a priori (e.g. the value of pi, speed of light), they may be artefacts of how we perceive reality. Reality may in fact be nothing more than a vast sea of interacting variables, and we, a subset of said variables, may perceive other subsets of variables by grouping them in certain ways (e.g. as three dimensional space and single dimensional time).</i><p>Doesn&#x27;t this (Kantian) approach sound like the Platonic realm with some window dressing?<p>There&#x27;s the &quot;real reality&quot; and then how we perceive it. And our perception is a projection of that real reality.</blockquote>
-<p>↳ reply 3 — <em>librasteve</em>:</p>
-<blockquote>Yes. There is some work I heard about on Saturday that characterises RP neural networks (ie human and LLM) in this way as pattern extraction &#x2F; data compression systems with a bias to simplicity. The strong implication is that in this architecture the patterns are emergent, like the gas laws emerge from kinetics. Makes sense that platonic solids, numbers, etc. “live” here. My instinct is that this is the physical reality.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>wrs</em>:</p>
-<blockquote>It may be a useful metaphor but this is taking it way too seriously. It just muddles things to call it a “realm”.<p>Of course any complex system has a set of latent possibilities encoded into it that will emerge under certain stimulus, that may not emerge under normal stimulus. This “other realm” does “exist” in an abstract sense just like the “state space” of any physical system “exists”, but I don’t see how it helps to think of them all as one big combined “Platonic space”.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>shwaj</em>:</p>
-<blockquote>That’s not what he’s talking about, he really does mean something like another realm, not just an analogy.<p>Interestingly, he believes he can devise experiments to demonstrate its existence (i.e. showing that it has predictive power beyond atoms bumping around).  The idea that only matter and energy are “really real” isn’t a proven fact, it’s based on parsimony. What’s real when&#x2F;if that model is no longer the most parsimonious one?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>wrs</em>:</p>
-<blockquote>I’m giving him the benefit of the doubt by trying to understand what he’s really talking about, because on the surface he’s talking nonsense. Just because behavior emerges, that doesn’t mean it “came from another realm”. Even if it resembles behavior that emerges elsewhere. Calling it the “same behavior” requires human interpretation to begin with, so “experiments” to demonstrate the existence of the “realm” are just circular reasoning.<p>There are undoubtedly general principles of emergent behavior that can be elucidated and studied, which is great. This is a very weird way of presenting that concept. All thermodynamic systems tend toward equilibrium, but we don’t say that’s because they’re being molded by a Platonic system in equilibrium that lives in an invisible “realm”.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>JackFr</em>:</p>
-<blockquote>Please forgive my philosophical naïveté — I believe I’m possibly paraphrasing and probably mangling an idea I first came across in the novel Anathem.<p>But what is a triangle? It’s a construct in my brain, and if we accept materialism, it’s some pattern of chemicals and electricity in my head — which remarkably I can communicate to you by making sounds.<p>But then what is a triangle? Does the chemical pattern in my brain hold the properties of the triangle we know to be true?<p>Ultimately where do this things live in a materialist reductionist world?</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>throwaway13337</em>:</p>
-<blockquote>I really like the way Levin thinks.<p>His platonic spaces make a lot of sense to me in terms of hidden algorithms that make up our universe. A good perspective to explore.<p>However, I think he is reaching towards mysticism when he hypothesizes that the platonic space may be mutable.<p>His examples of how he arrives at that conclusion are, as far as I understand his argument, that it cannot be explained via topology. But he seems to discount or be unaware of different layers of topology.<p>I&#x27;d love to hear his argument against that.<p>A mutable platonic space would be extremely interesting. He just wants it too much so he sees it when more mundane (but still amazing) explanations seem to be plausible.<p>An aside, he is active on youtube wherein he talks to a wealth of people from different backgrounds around their research and how it might fit in. <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;@drmichaellevin" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;@drmichaellevin</a><p>A lovely guy, really.</blockquote>
-<blockquote>
-<p>↳ reply — <em>cgio</em>:</p>
-<blockquote>How can a Platonic space be mutable? Is there then another meta-Platonic of the mutations? Questions of the why rather than the how end up in metaphysics, and that’s a valid discussion there and in philosophy, but hardly provable by experiments, maybe supported or indicated as a best case.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>Aerbil313</em>:</p>
-<blockquote><a href="https:&#x2F;&#x2F;foundation-realized.wikidot.com&#x2F;department-of-essophysics" rel="nofollow">https:&#x2F;&#x2F;foundation-realized.wikidot.com&#x2F;department-of-essoph...</a></blockquote>
-</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Michael Caine has died</title>
-      <link>https://www.nytimes.com/2026/12/01/movies/michael-caine-dead.html</link>
-      <guid isPermaLink="false">hn3-50718464</guid>
-      <pubDate>Tue, 01 Dec 2026 17:56:29 +0000</pubDate>
-      <description>291 points, 8 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.nytimes.com/2026/12/01/movies/michael-caine-dead.html"><strong>→ Article</strong></a> <small>(nytimes.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50718464">→ HN comments</a> &nbsp;·&nbsp; 291 points &nbsp;·&nbsp; 8 comments &nbsp;·&nbsp; <small>comments as of 41h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>dang</em>:</p>
-<blockquote>Comments moved to <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50717648">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50717648</a>.</blockquote>
-<p><strong>Top #2</strong> — <em>mellosouls</em>:</p>
-<blockquote>There were several unpaywalled links submitted at the time (eg. Guardian, BBC), those would have been much better, perhaps this can be merged into or deprecated for those.<p>RIP Michael</blockquote>
-<p><strong>Top #3</strong> — <em>ChrisArchitect</em>:</p>
-<blockquote>non-paywall: <a href="https:&#x2F;&#x2F;www.nytimes.com&#x2F;2026&#x2F;12&#x2F;01&#x2F;movies&#x2F;michael-caine-dead.html?unlocked_article_code=1.UlE.pzoA.FFwLmYOotLVF&amp;smid=url-share" rel="nofollow">https:&#x2F;&#x2F;www.nytimes.com&#x2F;2026&#x2F;12&#x2F;01&#x2F;movies&#x2F;michael-caine-dead...</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>zamadatix</em>:</p>
-<blockquote>Alt <a href="https:&#x2F;&#x2F;archive.is&#x2F;bTKjQ" rel="nofollow">https:&#x2F;&#x2F;archive.is&#x2F;bTKjQ</a><p>(NYT has been blocking my Linux PC w&#x2F; ad blocking enabled more heavily lately)</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>sdoering</em>:</p>
-<blockquote>Just deleted mine - you were a few seconds faster. Thanks kind stranger.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>bhhaskin</em>:</p>
-<blockquote>It&#x27;s still paywall.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Amazon releases its first open-weight model, Ergo</title>
-      <link>https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/</link>
-      <guid isPermaLink="false">hn3-50718410</guid>
-      <pubDate>Tue, 01 Dec 2026 17:52:57 +0000</pubDate>
-      <description>177 points, 4 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"><strong>→ Article</strong></a> <small>(techcrunch.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50718410">→ HN comments</a> &nbsp;·&nbsp; 177 points &nbsp;·&nbsp; 4 comments &nbsp;·&nbsp; <small>comments as of 41h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>dang</em>:</p>
-<blockquote>Comments moved to <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50718402">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50718402</a>.</blockquote>
-<p><strong>Top #2</strong> — <em>srhngpr</em>:</p>
-<blockquote>See also: <a href="https:&#x2F;&#x2F;www.aboutamazon.com&#x2F;amazon-ergo" rel="nofollow">https:&#x2F;&#x2F;www.aboutamazon.com&#x2F;amazon-ergo</a></blockquote>
-<p><strong>Top #3</strong> — <em>ChrisArchitect</em>:</p>
-<blockquote>Some more discussion: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50718402">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50718402</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Amazon Ergo: A fast, cost-effective open-weights model</title>
-      <link>https://www.aboutamazon.com/amazon-ergo</link>
-      <guid isPermaLink="false">hn3-50718402</guid>
-      <pubDate>Tue, 01 Dec 2026 17:52:30 +0000</pubDate>
-      <description>1793 points, 702 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.aboutamazon.com/amazon-ergo"><strong>→ Article</strong></a> <small>(aboutamazon.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50718402">→ HN comments</a> &nbsp;·&nbsp; 1793 points &nbsp;·&nbsp; 702 comments &nbsp;·&nbsp; <small>comments as of 41h</small></p>
-<p><strong>★ Comments from: simonw</strong></p>
-<hr>
-<p><strong>Top #1</strong> — <em>A_D_E_P_T</em>:</p>
-<blockquote>Very cheap.  Benchmarks look excellent (beating GLM 5.3 just about everywhere).  And the kicker:<p>&gt; <i>Ergo runs at over 400 output tokens per second on Amazon Bedrock, where it is served on AWS Trainium3. That’s more than twice as fast as comparable models.</i><p>If it holds up, this could be very very useful.  I wonder when it&#x27;ll hit OpenCode.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>seizethecheese</em>:</p>
-<blockquote>258 tokens per second on OpenRouter right now <a href="https:&#x2F;&#x2F;openrouter.ai&#x2F;amazon&#x2F;ergo-1.0#providers" rel="nofollow">https:&#x2F;&#x2F;openrouter.ai&#x2F;amazon&#x2F;ergo-1.0#providers</a><p>I&#x27;ve seen TPS drop a lot after launch for other models, so this might be more realistic than 400. Nonetheless this is very fast. For comparison GLM 5.3 is  at 145 (excluding more expensive &quot;fast&quot; endpoints): <a href="https:&#x2F;&#x2F;openrouter.ai&#x2F;z-ai&#x2F;glm-5.3#providers" rel="nofollow">https:&#x2F;&#x2F;openrouter.ai&#x2F;z-ai&#x2F;glm-5.3#providers</a>.<p>I previously ran a regression on our internal data with AA coding index and speed (tps) as independent variables, and I found that tps is almost as important as coding index. This could do really well.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>great_psy</em>:</p>
-<blockquote>Shouldn’t we expect that speed to go up as other providers start hosting it, and the traffic will not all go to AWS?<p>Presumably many people are willing to pay less for lower tps so that should spread the load out.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>pcthrowaway</em>:</p>
-<blockquote>Can other providers host it, given the restrictions on its use?</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>lenerdenator</em>:</p>
-<blockquote>I&#x27;m new to all of this stuff, so bear with me. If you wanted to run this for yourself on an AWS account, for a month, what would it cost?</blockquote>
-<p>↳ reply 3 — <em>cmckn</em>:</p>
-<blockquote>Interesting that they’re doing inference on Trainium instead of…Inferentia, their purpose-built inference chip.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <strong>★ simonw</strong>:</p>
-<blockquote>Pelicans for reasoning levels low, medium, high, xhigh, max: <a href="https:&#x2F;&#x2F;tools.simonwillison.net&#x2F;markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F4e8ec697c7c0f88a809d8e3f74ae2a6f" rel="nofollow">https:&#x2F;&#x2F;tools.simonwillison.net&#x2F;markdown-svg-renderer?url=ht...</a><p>The reasoning effort doesn&#x27;t appear to map cleanly to how much time was taken and how many tokens were used:<p><pre><code>  reasoning_effort: low
-  77 input, 12,689 output, reasoning_tokens 9,520
-  Duration: 43s
-  
-  reasoning_effort: medium
-  77 input, 14,386 output, reasoning_tokens 10,848
-  Duration: 1m 38s
-  
-  reasoning_effort: high
-  77 input, 14,308 output, reasoning_tokens 10,960
-  Duration: 1m 19s
-  
-  reasoning_effort: xhigh
-  77 input, 15,636 output, reasoning_tokens 12,048
-  Duration: 1m 5s
-  
-  reasoning_effort: max
-  77 input, 14,482 output, reasoning_tokens 11,390
-  Duration: 59s
-</code></pre>
-This also means the prices were not affected much by reasoning level - the most expensive was xhigh - 4.6985 cents - and the least expensive was low - 3.8144 cents.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>scsmithr</em>:</p>
-<blockquote>Reasoning effort seems to be fixed.<p>&gt; Fixed reasoning effort: Amazon Ergo always reasons, which helps on hard tasks but uses more output tokens on simple ones.<p>From <a href="https:&#x2F;&#x2F;huggingface.co&#x2F;Amazon-FMR&#x2F;Ergo" rel="nofollow">https:&#x2F;&#x2F;huggingface.co&#x2F;Amazon-FMR&#x2F;Ergo</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>wolttam</em>:</p>
-<blockquote>You can also check the chat_template.jinja and indeed there are no controls for effort in there.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>kevin_thibedeau</em>:</p>
-<blockquote>At this point, existing SVG pelicans are likely in some training sets and they&#x27;re optimizing for your known challenge. Do you have a secret prompt you can use for comparison?</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>cmiles8</em>:</p>
-<blockquote>AWS makes money selling compute. The value of models is rapidly trending towards zero. And business will gravitate to models that are good enough. Very few use cases actually need the frontier.<p>In that world the likes of AWS give decent models away for free and just make money off compute. For Anthropic, which only rents compute and wants models to be where the money is at, that’s a nightmare scenario as they’re terribly positioned for a market that gravitates to that new reality. Thats basically the scenario where they go bankrupt.<p>For AWS this strategy makes complete sense.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>kkukshtel</em>:</p>
-<blockquote>&gt; Very few use cases actually need the frontier.<p>I think this is true if you are imagining use cases as &quot;target complicated idea,&quot; but this discounts that greater intelligence is an efficiency win for _all_ tasks. Paying for the frontier to consistently do things 15% faster is likely always going to be appealing.<p>Also the more sci-fi thought here is that model advances continue to push forward scientific advancements and usher in new fields and opportunities that increase the addressable surface area of new frontier-level research questions and projects.</blockquote>
-<p>↳ reply 2 — <em>seizethecheese</em>:</p>
-<blockquote>Yes, this is the classic &quot;commoditize your complements&quot; right?</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Backblaze sending the names of files on B2 to an ad tracker again</title>
-      <link>https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b</link>
-      <guid isPermaLink="false">hn3-50717723</guid>
-      <pubDate>Tue, 01 Dec 2026 17:14:13 +0000</pubDate>
-      <description>373 points, 66 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b"><strong>→ Article</strong></a> <small>(bsky.app)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50717723">→ HN comments</a> &nbsp;·&nbsp; 373 points &nbsp;·&nbsp; 66 comments &nbsp;·&nbsp; <small>comments as of 41h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>runjake</em>:</p>
-<blockquote>This is wonderful metadata to have for the mass surveillance market behind these ad trackers. Presumably, there&#x27;s a file hash in there somewhere, as well.<p><a href="https:&#x2F;&#x2F;www.amazon.com&#x2F;Means-Control-Alliance-Government-Surveillance&#x2F;dp&#x2F;0593443225&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.amazon.com&#x2F;Means-Control-Alliance-Government-Sur...</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>runjake</em>:</p>
-<blockquote>Update: it does send the file hash too. I bet this is for surveillance purposes beyond just ads.<p><a href="https:&#x2F;&#x2F;cdn.bsky.app&#x2F;img&#x2F;feed_fullsize&#x2F;plain&#x2F;did:plc:2rltjvii4o7fjtsb6kfe4qe6&#x2F;bafkreibxwjq22mfgs5k7bhkyom4ufwrc4ikay6dkzes5cbm7voxpbi33ti" rel="nofollow">https:&#x2F;&#x2F;cdn.bsky.app&#x2F;img&#x2F;feed_fullsize&#x2F;plain&#x2F;did:plc:2rltjvi...</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>treebeard901</em>:</p>
-<blockquote>The online advertising industry is just a front for the Government to go around Constitutional protections so it is no surprise they want cloud documents too.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>SirFatty</em>:</p>
-<blockquote>And supplying a link to Amazon no less.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>willis936</em>:</p>
-<blockquote>Use restic, borg, or similar. It&#x27;s your data and you should bring your own key. They get to sell a million UID hashes.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>abawany</em>:</p>
-<blockquote>I have been happy with Cryptomator (<a href="https:&#x2F;&#x2F;cryptomator.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;cryptomator.org&#x2F;</a>) for this reason.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>ddtaylor</em>:</p>
-<blockquote>I am also enjoying both Cryptomator and some other similar Borg and Restic powered tools like Pika Backup.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>ericfrederich</em>:</p>
-<blockquote>That&#x27;s if you&#x27;re using an object store locally.  If you&#x27;re using it to back up your NAS using something like rclone they&#x27;ll get the filenames.<p>Is there another way to back up your NAS to an object store without doing this?</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>celsoazevedo</em>:</p>
-<blockquote>2021: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=26536019">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=26536019</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Michael Caine has died</title>
-      <link>https://deadline.com/2026/12/michael-caine-dead-2-1237237066/</link>
-      <guid isPermaLink="false">hn3-50717648</guid>
-      <pubDate>Tue, 01 Dec 2026 17:09:12 +0000</pubDate>
-      <description>749 points, 193 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://deadline.com/2026/12/michael-caine-dead-2-1237237066/"><strong>→ Article</strong></a> <small>(deadline.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50717648">→ HN comments</a> &nbsp;·&nbsp; 749 points &nbsp;·&nbsp; 193 comments &nbsp;·&nbsp; <small>comments as of 42h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>dxbydt</em>:</p>
-<blockquote>All 4 actors from my most favorite film The Eagle Has Landed have passed away. Treat Williams played the American Captain who thwarts the operation - he died in that horrible motorcycle accident in Vermont in 2023, then the very next year, Donald Sutherland died, he was the guy who sets the operation in motion. Duvall died earlier this year, he comes up with the idea for the operation. And now Michael Caine, who executes the operation, is also gone.
-Everytime I rewatched that film I would look up what each of them were up to. No more:(</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>d--b</em>:</p>
-<blockquote>Well the film is 50 years old. It&#x27;s remarkable that the 4 main actors lived that long.</blockquote>
-<p>↳ reply 2 — <em>gadders</em>:</p>
-<blockquote>That is a cool film. Humanises the German soldiers as well.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>js2</em>:</p>
-<blockquote>For no particular reason, the scene I most associate with Michael Caine is the conclusion of <i>The Italian Job</i>:<p><a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=HZCaSyid4m0" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=HZCaSyid4m0</a><p>&quot;Hang on a minute lads. I&#x27;ve got a great idea...&quot;<p>RIP.</blockquote>
-<blockquote>
-<p>↳ reply — <em>mhandley</em>:</p>
-<blockquote>&quot;You were only supposed to blow the bloody doors off!&quot;.  RIP indeed.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>_paulc</em>:</p>
-<blockquote>Zulu - greatest film of all time. Historically very accurate as well (unlike many modern films). My favourite Easter Egg is where you see the Zulu warriors charging past a flagpole which is actually the memorial to the battle (it was filmed at the Rorke’s Drift mission station).<p>Other classic roles were Harry Palmer in The Ipcress File and Funeral In Berlin, again captured the Cold War gestalt.<p>Great actor, RIP</blockquote>
-<blockquote>
-<p>↳ reply — <em>noefingway</em>:</p>
-<blockquote>Two great films, and my some of favorite Caine films also. Thanks for mentioning Zulu. I recently read &quot;The Man Who Would Be King&quot;, another great Caine film, I had Caine&#x27;s voice as the narrator in my head through the entire read.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>CellGemma: Predicting cell responses to help accelerate cancer research</title>
-      <link>https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/</link>
-      <guid isPermaLink="false">hn3-50717614</guid>
-      <pubDate>Tue, 01 Dec 2026 17:06:27 +0000</pubDate>
-      <description>303 points, 81 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"><strong>→ Article</strong></a> <small>(blog.google)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50717614">→ HN comments</a> &nbsp;·&nbsp; 303 points &nbsp;·&nbsp; 81 comments &nbsp;·&nbsp; <small>comments as of 42h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>barrenko</em>:</p>
-<blockquote>Google seems long on bio. These are skills loaded by default for conversations in Antigravity -<p>Skills
-(8.791 tokens) 44.0%
-citation-checker
-alphagenome-atlas-website-links
-citation-check-viewer
-alphagenome-single-variant-analysis
-protein-sequence-msa
-gnomad-database
-literature-search-openalex
-protein-sequence-similarity-search
-biomolecular-structure-viewer
-literature-search-openalex
-interpro-database
-pubmed-database
-workflow-skill-creator
-pubmed-database
-reactome-database
-predictingthepast
-alphagenome-variant-impact-score
-paper-processing
-pymol
-alphafold-database-fetch-and-analyze
-ncbi-sequence-fetch
-embl-ebi-ols
-foldseek-structural-search
-quickgo-database
-unibind-database
-science-overview
-clinical-trials-database
-openfda-database
-cheminformatics-reactions
-ucsc-conservation-and-tfbs
-uniprot-database
-cheminformatics-physics
-literature-search-biorxiv
-dbsnp-database
-jaspar-database
-cheminformatics-ml
-pdb-database
-ensembl-database
-cheminformatics-cofolding
-encode-ccres-database
-rdkit-general
-curated-dataset-viewer
-dataset-curator
-string-database
-cheminformatics-doc2mol
-cheminformatics-core
-literature-search-arxiv
-chembl-database
-clinvar-database
-literature-search-europepmc
-tldraw-offline
-pubchem-database
-opentargets-database
-paper-finder
-gtex-database
-human-protein-atlas-database
-credentials
-credentials
-uv
-map-ncbi-taxonomy
-map-uberon</blockquote>
-<p><strong>Top #2</strong> — <em>mchusma</em>:</p>
-<blockquote>Amazing great work overall. License, size, approach.<p>I am curious how good we could make this though, this is a very small model. I feel we have protein folding largely solved, so presumably moving up the stack we need to model accurately I assumed we would need to tackle in roughly the order of all of these. Not sure if they actually do need to be done in order, although it seems plausible that you can&#x27;t really understand one thing without the underlying thing.<p>Proteins -&gt; Molecular &amp; Biochemical Pathways -&gt; Cells -&gt; Organelles -&gt; Tissues -&gt; Microenvironments -&gt; Organs -&gt; Organ Systems -&gt; Whole-Body</blockquote>
-<blockquote>
-<p>↳ reply — <em>daemonk</em>:</p>
-<blockquote>We definitely do not have protein folding solved. We have such a limited dataset.<p>Biology has always had tech bros trying to algorithm their way into it. The problem was never intelligence, it has always been data.<p>LLMs had decades of human expression in the form of internet to train on. That doesn’t exist for molecular biology as the only common language is dna sequence of which we do have a decent amount of, but is ultimately bottlenecked by all the phenotypic complexity that exist on top of it. There aren’t good standardized ways to structure and record data above proteins. There are alot of people proposing standards, but ultimately nothing really cohesive.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>halinc</em>:</p>
-<blockquote>Protein language models built on vast amounts of peptide sequence data exist and are very capable. ESMFold2 is really powerful and its PLM-backed system can outperform AlphaFold-class tools on some tasks.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>daemonk</em>:</p>
-<blockquote>We have a lot of peptide sequence data, but not much real 3d structural data that matches it. There are a lot of really complex enzymes out there in nature that we just don&#x27;t have the model to predict or de novo generate. We can design simple binders and structures currently, which is awesome for a lot of drug development. But we are not designing ATPase pumps or ALDH spirosomes anytime soon.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>mlmonkey</em>:</p>
-<blockquote>This is the true promise of AI: being able to find new cures and do research at an industrial scale.</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
