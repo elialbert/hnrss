@@ -33,5 +33,15 @@ jobs:
             echo "No changes."
           else
             git commit -m "Update feed"
-            git push
+            # Retry: GitHub occasionally rejects pushes server-side
+            # ("fatal error in commit_refs_rules", 2026-12-10), and a push
+            # to main between checkout and now would be non-fast-forward.
+            for delay in 5 15 45 0; do
+              git push && exit 0
+              [ "$delay" = 0 ] && break
+              echo "Push failed; retrying in ${delay}s."
+              sleep "$delay"
+              git pull --rebase origin main
+            done
+            exit 1
           fi
