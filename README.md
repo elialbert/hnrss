@@ -14,15 +14,16 @@ RSS `<link>` points to the article; the HN comments link is the first thing insi
 ## How it works
 
 ```
-GitHub Actions (cron, hourly at :07)
-  → python fetch.py
+eli-desktop: systemd/hnrss.timer (hourly at :07) → run-local.sh
+  → git pull --rebase
+  → python3 fetch.py
       → Algolia HN search:   stories with points >= THRESHOLD, aged in [MIN_AGE, LOOKBACK]
       → Algolia HN search:   one query for comments by NOTABLE_AUTHORS on the new stories
       → HN Firebase API:     for each new story, walk kids[] in HN display order to build
                              the comment tree; look up commenter account ages;
                              walk parent links to thread notable comments in
       → write feed.xml + state.json
-  → commit & push if changed
+  → commit & push if changed (retries the push)
 GitHub Pages
   → serves feed.xml from the repo root
 ```
@@ -92,7 +93,9 @@ old render stays and it's retried on the next run.
 | `fetch.py` | The whole generator. Stdlib only — no `requirements.txt`. |
 | `feed.xml` | The published RSS feed. Regenerated each run. |
 | `state.json` | Story IDs we've already added, with their cached rendered HTML. Acts as the dedup set and lets us regenerate the feed without re-fetching. |
-| `.github/workflows/update.yml` | Hourly cron + commit + push. |
+| `run-local.sh` | The hourly job: pull, fetch, commit, push. Holds a lock so runs can't overlap. |
+| `systemd/hnrss.{service,timer}` | User units on eli-desktop, symlinked into `~/.config/systemd/user/`. Logs: `journalctl --user -u hnrss`. |
+| `.github/workflows/update.yml` | Manual fallback only (`workflow_dispatch`). Its hourly schedule was dropped on 2026-12-11 because GitHub had been skipping most scheduled runs (about 2 a day were starting by December). |
 
 ## Tuning
 
