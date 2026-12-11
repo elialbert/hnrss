@@ -1,0 +1,13 @@
+[Unit]
+Description=hnrss: fetch HN, rebuild feed.xml, push to GitHub Pages
+# User-mode unit. Install: symlink this and hnrss.timer into
+# ~/.config/systemd/user/, then `systemctl --user enable --now hnrss.timer`.
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/eli/Projects/hnrss/run-local.sh
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=20min
