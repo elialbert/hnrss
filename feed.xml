@@ -4,7 +4,40 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sat, 12 Dec 2026 07:07:20 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 08:07:44 +0000</lastBuildDate>
+    <item>
+      <title>Cosmopolitan v5.0</title>
+      <link>https://github.com/jart/cosmopolitan/releases/tag/5.0.0</link>
+      <guid isPermaLink="false">hn3-50860580</guid>
+      <pubDate>Fri, 11 Dec 2026 23:10:41 +0000</pubDate>
+      <description>257 points, 57 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://github.com/jart/cosmopolitan/releases/tag/5.0.0"><strong>→ Article</strong></a> <small>(github.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50860580">→ HN comments</a> &nbsp;·&nbsp; 257 points &nbsp;·&nbsp; 57 comments</p>
+<p><strong>★ Comments from: simonw</strong></p>
+<hr>
+<p><strong>Top #1</strong> — <em>zX41ZdbW</em>:</p>
+<blockquote>I&#x27;m a big fan of the &quot;bring your own libc&quot; approach. Cosmopolitan Libc was always considered.<p>However, today, for fully static builds of ClickHouse, we use a patched version of Musl. Musl does not work out of the box, as it requires replacing string functions (memcpy, etc), allocator, and fixing some rough edges in the DNS resolver, and adjusting some assembly fragments for various hardening modes, and adding unwind tables.<p>We considered taking string functions from Cosmopolitan Libc. But they are still far from ideal (on real data distributions). It will be worthwhile to publish a benchmark.<p>However, the &quot;bring your own libc&quot; approach gives a lot of benefits. For example, we randomized the clock time in CI and prepared for Y2038: <a href="https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;29" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;29</a>. We removed all non-thread-safe functions from libc and got rid of other libraries that required them. We are preparing to randomize file descriptors that the userspace code sees, so several classes of errors become impossible. We want to audit all usages of getenv. Get rid of all locales: <a href="https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;31" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;31</a>. Add hardening with BTI and CFI: <a href="https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;24" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;24</a> <a href="https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;19" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;19</a> <a href="https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;7" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;musl&#x2F;pull&#x2F;7</a><p>It is much easier when you have your own libc.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>HexDecOctBin</em>:</p>
+<blockquote>How do you bring your own libc on platforms like macOS where libc is the only interface to the kernel, or GNU&#x2F;Linux where Glibc interfaces directly with the loader to allow TLS and dlopen?</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>masklinn</em>:</p>
+<blockquote>Given their linking to musl, I’d guess the answer is “not”.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>zX41ZdbW</em>:</p>
+<blockquote>However, Cosmopolitan Libc does not support aarch64. Case closed.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>geokon</em>:</p>
+<blockquote>One of the interesting &quot;projects&quot; i&#x27;ve been watching is graalvm support for Cosmopolitan.<p><a href="https:&#x2F;&#x2F;github.com&#x2F;oracle&#x2F;graal&#x2F;issues&#x2F;8350" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;oracle&#x2F;graal&#x2F;issues&#x2F;8350</a><p>It&#x27;d bring the prospect of making JVM languages once again crossplatform (since the runtime has been deprecated). At a high level, it feels like the JVM would be a nice way to abstract away the OS layer entirely</blockquote>
+<p><strong>Top #3</strong> — <em>modeless</em>:</p>
+<blockquote>Cosmopolitan is awesome. I&#x27;ve always wondered if could be extended such that the binaries are also valid .apk and .ipa files that run on Android and iOS. Both .apk and .ipa files are structured as zip files, and Cosmopolitan already supports having its binaries be readable as zip files (redbean does this), so it seems plausible that it could work.</blockquote>
+<p><strong>Also</strong> — <em>amelius</em>:</p>
+<blockquote>Can I compile Python with it and then run Python anywhere?</blockquote>
+<blockquote>
+<p>↳ reply — <strong>★ simonw</strong>:</p>
+<blockquote>Yes. <a href="https:&#x2F;&#x2F;github.com&#x2F;metaist&#x2F;cosmofy" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;metaist&#x2F;cosmofy</a></blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>PostHog got attacked and what we're doing about it</title>
       <link>https://posthog.com/blog/posthog-attack-dec-2026</link>
@@ -797,9 +830,9 @@ My prediction is that people will gradually adopt LLMs as their primary interfac
       <link>https://www.techdirt.com/2026/12/11/france24-proves-iran-is-using-starlink-to-target-u-s-troops/</link>
       <guid isPermaLink="false">hn3-50854844</guid>
       <pubDate>Fri, 11 Dec 2026 15:58:02 +0000</pubDate>
-      <description>236 points, 97 comments. See description for top comments.</description>
+      <description>239 points, 105 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.techdirt.com/2026/12/11/france24-proves-iran-is-using-starlink-to-target-u-s-troops/"><strong>→ Article</strong></a> <small>(techdirt.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50854844">→ HN comments</a> &nbsp;·&nbsp; 236 points &nbsp;·&nbsp; 97 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50854844">→ HN comments</a> &nbsp;·&nbsp; 239 points &nbsp;·&nbsp; 105 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>Merrill</em>:</p>
 <blockquote>Lots of commercial-off-the-shelf technology is used for military purposes. The Toyota HiLux pickup is the favorite vehicle of terrorists everywhere.<p>There are a few technologies that are specific to the military such as nuclear explosives, field pieces, tanks, submarines, etc. But most equipment and supplies used by military, insurgent and terrorist forces is directly derived from commercial supplies.</blockquote>
@@ -817,25 +850,21 @@ My prediction is that people will gradually adopt LLMs as their primary interfac
       <link>https://news.ycombinator.com/item?id=50854831</link>
       <guid isPermaLink="false">hn3-50854831</guid>
       <pubDate>Fri, 11 Dec 2026 15:57:15 +0000</pubDate>
-      <description>148 points, 80 comments. See description for top comments.</description>
+      <description>200 points, 95 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=50854831"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=50854831">→ HN comments</a> &nbsp;·&nbsp; 148 points &nbsp;·&nbsp; 80 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50854831">→ HN comments</a> &nbsp;·&nbsp; 200 points &nbsp;·&nbsp; 95 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>__rito__</em>:</p>
 <blockquote>— Jeremy Howard&#x27;s Deep Learning for Coders would be my first choice. It&#x27;s practical. It&#x27;s taught in top-down approach which I love.<p>— Simon Prince&#x27;s Understanding Deep Learning (MIT Press) is what I would read next for the theory. There are free Jupyter notebooks for all chapters.<p>— NYU Deep Learning taught by Yann LeCun and Alfredo Canziani is for going deeper. It&#x27;s a grad course.<p>All of the above are free. I would not read Chollet in 2026.<p>For reading papers, understanding Math, I would go with ESL, and Deep Learning by Bengio et al.<p>Stanford also has a bunch of good courses like CS231n. Look them up.<p>Andrew Ng remains a really good intro to ML and DL. There are Machine Learning and Deep Learning &quot;specialization&quot;s on Coursera.<p>I studied basic Data Science, then ML, then DL, then Vision, and worked mostly in Vision. I studied Physics in undergrad, so I had the Math background.<p>But everything is LLM nowadays. So choose your own path.<p>Everything I suggested is good. Give them a go, and go with what suits your style.<p>One pitfall of Coursera courses are you don&#x27;t build enough in those. But Andrew Ng is a really good teacher.</blockquote>
-<p><strong>Top #2</strong> — <em>photon_collider</em>:</p>
+<p><strong>Top #2</strong> — <em>m11a</em>:</p>
+<blockquote>I’m not convinced spending months learning about everything from LSTMs and basic neural nets to today, using separate books for each written over the past decade, is productive. You’ll get bored before you finish and it has diminishing returns unless a historian.<p>Deep Learning by Chris Bishop is a pretty good book that goes through everything in a single text. Russell &amp; Norvig may also be worthwhile. After that, papers and blog posts and college course notes imo.</blockquote>
+<p><strong>Top #3</strong> — <em>photon_collider</em>:</p>
 <blockquote>Sebastian Raschka has a good book on this for learning about LLMs: <a href="https:&#x2F;&#x2F;www.manning.com&#x2F;books&#x2F;build-a-large-language-model-from-scratch" rel="nofollow">https:&#x2F;&#x2F;www.manning.com&#x2F;books&#x2F;build-a-large-language-model-f...</a></blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>libraryofbabel</em>:</p>
 <blockquote>This is a great book and I agree, the &quot;correct&quot; answer to OP&#x27;s question.<p>A lot of folks are recommending foundational &#x2F; classic texts or courses... well, that&#x27;s great background to have (and I have benefited from some of them myself) <i>but</i> if I was giving advice to someone starting out now, who is probably primarily interested in LLMs as their motivation for getting into AI, I would say:<p>1) Read Raschka cover to cover<p>2) Hack hands-on with a from-scratch PyTorch implementation of an open weight LLM a bit on your own, using a frontier model as a teacher to help you understand things<p>3) <i>only then</i> go back and read some more classic tests to understand the fundamentals that LLMs and LLM training are built from, like NN&#x27;s, backprop, gradient descent, and so forth. These are now best read with some 2026 LLM internals experience to relate things back to.<p>4) If you want, branch out deeper into AI that&#x27;s not LLMs. Yes, it&#x27;s still important for many applications. But it&#x27;s maybe not what the OP is interested in, so I wouldn&#x27;t <i>start</i> there.<p>Another way of putting this is that your learning trajectory <i>should not</i> mirror the development of the field or necessarily even what is most &quot;fundamental&quot; first, nor should it match the learning trajectory of people who got into the field 10 years ago. It&#x27;s ok to be nonlinear in your learning and start with some exposure to LLM internals without too many prereqs (and Raschka does an <i>excellent</i> job of minimizing prereqs), and <i>then</i> you go back and dig into fundamentals.</blockquote>
 <p>↳ reply 2 — <em>wjholden</em>:</p>
 <blockquote>It&#x27;s a great book. I read the whole thing and benefited greatly from it.<p>I occasionally felt like object-oriented Python got in the way of my understanding. That I was struggling more with the abstractions for the data loader with the structure of the model obscured by indirection, but don&#x27;t let this criticism dissuade you from enjoying this book. Even if you skip the exercises and the code, it is still a valuable read.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>cadamsdotcom</em>:</p>
-<blockquote>By the time a book has been written it&#x27;s outdated, things move too fast.<p>But there are massive and high quality web based guides linked from HN regularly. There&#x27;s SO much out there on the web, it&#x27;s never been easier to bootstrap your knowledge. For free!<p>Search for things like &quot;HN guide to transformers&quot; or put your agent to work to find you some resources.<p>&quot;Basically the title&quot; is too vague, so there is some narrowing down needed. That&#x27;s a choice to make. Do you want to learn about machine learning? Transformers? Agents? Robotics &amp; realtime stuff? Decision models? Non-transformer architecture? OCR? CNNs? RNNs? LSTMs? Again - you can help yourself make this choice by pasting in the list to an agent and asking what they are and what else there might be to learn. That list is extremely non-exhaustive - your agent can suggest other areas of interest.<p>Best of luck and have fun learning!</blockquote>
-<blockquote>
-<p>↳ reply — <em>dominotw</em>:</p>
-<blockquote>&gt; book has been written it&#x27;s outdated, things move too fast.<p>I thought its just transformer architecture thats been the king for many years. What has changed ?</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -843,9 +872,9 @@ My prediction is that people will gradually adopt LLMs as their primary interfac
       <link>https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/</link>
       <guid isPermaLink="false">hn3-50854703</guid>
       <pubDate>Fri, 11 Dec 2026 15:49:40 +0000</pubDate>
-      <description>754 points, 246 comments. See description for top comments.</description>
+      <description>776 points, 250 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/"><strong>→ Article</strong></a> <small>(blog.cryptographyengineering.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50854703">→ HN comments</a> &nbsp;·&nbsp; 754 points &nbsp;·&nbsp; 246 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50854703">→ HN comments</a> &nbsp;·&nbsp; 776 points &nbsp;·&nbsp; 250 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>hackingonempty</em>:</p>
 <blockquote>I respect Matt Green, and I&#x27;m certainly not a JHU professor or even a lawyer, but looking through the current bill text[0] It doesn&#x27;t look like it says what he thinks it says.  Not only would the law continue to require &quot;actual knowledge&quot; to incur liability, it has explicit provisions for E2E crypto.<p><pre><code>  “(g) Encryption technologies.—
@@ -902,17 +931,11 @@ So, on the one hand, a provider&#x27;s usage of end-to-end encryption is not suf
       <link>https://blog.adafruit.com/2026/11/18/drones-that-land-on-live-power-lines-and-recharge-from-the-magnetic-field/</link>
       <guid isPermaLink="false">hn3-50854365</guid>
       <pubDate>Fri, 11 Dec 2026 15:26:35 +0000</pubDate>
-      <description>125 points, 64 comments. See description for top comments.</description>
+      <description>151 points, 77 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://blog.adafruit.com/2026/11/18/drones-that-land-on-live-power-lines-and-recharge-from-the-magnetic-field/"><strong>→ Article</strong></a> <small>(blog.adafruit.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50854365">→ HN comments</a> &nbsp;·&nbsp; 125 points &nbsp;·&nbsp; 64 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50854365">→ HN comments</a> &nbsp;·&nbsp; 151 points &nbsp;·&nbsp; 77 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>tectonic</em>:</p>
-<blockquote>Finally! I&#x27;ve thought about this concept for years and wondered when someone would do it. Such a cool idea.</blockquote>
-<blockquote>
-<p>↳ reply — <em>bahmboo</em>:</p>
-<blockquote>Wow, thanks for letting us know.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>mlmonkey</em>:</p>
+<p><strong>Top #1</strong> — <em>mlmonkey</em>:</p>
 <blockquote>Reminds me of that guy who, in the old days of landlines, used to build various gadgets that ran off the meager voltage in phone lines.</blockquote>
 <blockquote>
 <p>↳ reply — <em>rationalist</em>:</p>
@@ -922,16 +945,14 @@ So, on the one hand, a provider&#x27;s usage of end-to-end encryption is not suf
 <blockquote>Not a lot of current</blockquote>
 </blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>Phelinofist</em>:</p>
-<blockquote>So, same as birds then.</blockquote>
+<p><strong>Top #2</strong> — <em>tectonic</em>:</p>
+<blockquote>Finally! I&#x27;ve thought about this concept for years and wondered when someone would do it. Such a cool idea.</blockquote>
 <blockquote>
-<p>↳ reply — <em>brookst</em>:</p>
-<blockquote>TIL birds siphon energy from EM fields</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>jpease</em>:</p>
-<blockquote>Birds are a lie. Don’t get suckered into the myth by big-bird inc.</blockquote>
+<p>↳ reply — <em>bahmboo</em>:</p>
+<blockquote>Wow, thanks for letting us know.</blockquote>
 </blockquote>
-</blockquote>]]></content:encoded>
+<p><strong>Top #3</strong> — <em>deadbabe</em>:</p>
+<blockquote>Seems like we need to come up with some kind of payment system for drones charging batteries this way.</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Radius</title>
@@ -4164,50 +4185,6 @@ That&#x27;s not the traffic of a monitoring service.. at least not a properly co
 </blockquote>
 <p>↳ reply 2 — <em>datadrivenangel</em>:</p>
 <blockquote>AI 2040 basically has the planet covered in solar panels by 2040...<p>Physical bottlenecks mean this will not be the case.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Quantum attacks on ECC within the block times of most cryptocurrencies</title>
-      <link>https://arxiv.org/abs/2612.13694</link>
-      <guid isPermaLink="false">hn3-50821821</guid>
-      <pubDate>Wed, 09 Dec 2026 12:34:13 +0000</pubDate>
-      <description>158 points, 181 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://arxiv.org/abs/2612.13694"><strong>→ Article</strong></a> <small>(arxiv.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50821821">→ HN comments</a> &nbsp;·&nbsp; 158 points &nbsp;·&nbsp; 181 comments</p>
-<p><strong>★ Comments from: tptacek</strong></p>
-<hr>
-<p><strong>Top #1</strong> — <em>tristanj</em>:</p>
-<blockquote>This attack requires 13 computers each with 1450 logical qubits, on quantum computers that do not exist yet. The current record for the largest quantum computer (by logical qubits) is 48.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>AlanYx</em>:</p>
-<blockquote>Not only that, but the paper&#x27;s analysis uses fast-clock quantum computers. These typically require 10-50x more physical qubits to achieve one logical qubit, and AFAIK all known fast-clock architectures require at least some component to have cryogenic cooling.</blockquote>
-<p>↳ reply 2 — <em>jvanderbot</em>:</p>
-<blockquote>The abstract says &quot;We estimate that at most 13 quantumly networked machines or at most 37 classically networked machines are sufficient to cut the private-key recovery time down to ∼ 21 seconds on a fast-clock superconducting architecture for the secp256k1 elliptic curve group used by major cryptocurrencies. This increases the success probability of on-spend attacks in Bitcoin from 
-∼ 69 % to ∼ 96 % and, for the first time, brings the specter of on-spend attacks to Ethereum.<p>So they also need quantum networks, or 37 machines.</blockquote>
-<p>↳ reply 3 — <em>rp-</em>:</p>
-<blockquote>depending on how you count, the highest number of logical qubits achieved so far might be as low as 2. 1450 would also be enough to factor rsa-2048.<p>1450 logical qubits might be like 1 million noisy physical qubits.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <strong>★ tptacek</strong>:</p>
-<blockquote>This could be important for computer science researchers but it&#x27;s immaterial for cryptocurrency. A CRQC (this attack is premised on a <i>fleet</i> of them) is existential for all non-PQ cryptography. It&#x27;s more or less a binary condition. So far, there is no evidence of an imminent CRQC (&quot;imminent&quot; meaning, say, within the next 5 years), and this paper doesn&#x27;t address that question.</blockquote>
-<blockquote>
-<p>↳ reply — <em>antonvs</em>:</p>
-<blockquote>There&#x27;s not even any evidence that such a system is physically or engineeringly possible.<p>(Yes I invented a word)</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>cma</em>:</p>
-<blockquote>Smaller systems that have factored tiny numbers using Shor&#x27;s algorithm seems like some amount of evidence. Observations of improvement of reliability of qubits over time in the state of the art provides some more evidence, along with development of quantum error correcting codes and major overhead improvements over time.<p>There&#x27;s a threshold where a scalable fault tolerant computer is feasible. That doesn&#x27;t mean we might not end up seeing something like certain collapse theories making it not work at a certain scale, but it is all significant evidence. Experimental evidence of a barrier to it would be a major upturning of physics breakthrough.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>antonvs</em>:</p>
-<blockquote>I was referring to evidence of the possibility of a sufficiently large quantum computer to perform tasks like encryption. That requires scaling up by orders of magnitude, and there’s no guarantee that issues like correlated noise and several other known problems, and possibly even currently unknown ones, won’t prevent scaling to that extent in practice.<p>&gt; Experimental evidence of a barrier to it would be a major upturning of physics breakthrough.<p>I’m not talking about some new physical law or explicitly defined barrier, but rather the cumulative effects of known laws and the corresponding behavior of quantum systems.<p>The quantum fault tolerance theorem doesn’t guarantee that an actual physical machine can satisfy its assumptions at significantly higher scales.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>jameskilton</em>:</p>
-<blockquote>&gt; 39 million Toffoli gates on 1457 logical qubits<p>Do note that today&#x27;s quantum computers have at most 8 logical qubits, most are still 1 or 2.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>neom</em>:</p>
-<blockquote>Interesting and somewhat related video from Sabine Hossenfelder yesterday: <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=yn0CqeYfmTM" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=yn0CqeYfmTM</a></blockquote>
-<p>↳ reply 2 — <em>codefeenix</em>:</p>
-<blockquote><a href="https:&#x2F;&#x2F;quantum.cloud.ibm.com&#x2F;computers" rel="nofollow">https:&#x2F;&#x2F;quantum.cloud.ibm.com&#x2F;computers</a><p>Some of these list 120 programmable and 458 physical qubits available to use for a workload.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
