@@ -4,7 +4,130 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Mon, 14 Dec 2026 20:07:12 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 21:07:31 +0000</lastBuildDate>
+    <item>
+      <title>HashiCorp HCP Terraform is still down after the weekend</title>
+      <link>https://status.hashicorp.com</link>
+      <guid isPermaLink="false">hn3-50889233</guid>
+      <pubDate>Mon, 14 Dec 2026 12:58:59 +0000</pubDate>
+      <description>452 points, 290 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://status.hashicorp.com"><strong>→ Article</strong></a> <small>(status.hashicorp.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50889233">→ HN comments</a> &nbsp;·&nbsp; 452 points &nbsp;·&nbsp; 290 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>hinkley</em>:</p>
+<blockquote>There’s a lesson that I think has been missed for the rest of us in this whole ordeal&#x2F;drama (depending on if you’re a spectator or trapped in the mud).<p>My end goal for any deployment process is that we still have a way to deploy even if CI is down. Ultimately I have more esoteric reasons for doing this that involve feedback loops and learned helplessness, but the CI should be mandatory until it is not.<p>All the best automation I’ve encountered began life as a person having a process, that process being documented as a runbook, the runbook being debugged, all the corner cases handled, and converted to code. Often with several of those loops running concurrently.<p>In a worse case scenario, two of your most senior staff should be able to pair program on running the entire build process by hand in a clean directory, and generating a valid build. Because eventually a hotfix and a CI problem will happen at the same time. Not like the one happening now hopefully, but raid arrays crap out sometimes. And us-east-1 is a sumbitch. You can also have one build that poisons every agent it touches and have a screaming customer on the phone at the same time.<p>The tricky bit is that once the automation works, people often forget to update the wiki with any new additions. It’s a flaw of wikis that a PR merge and a wiki update need to happen concurrently and even the best of us get preempted and forget once in a while, and it only takes once. In projects where the author doesn’t merge, this problem is rampant, if often short lived.<p>On my last project we had a way to inject a markdown file from the git repo into the middle of a wiki page, and I used that for a couple of the more critical workflows. The wiki had an intro section and then the rest was markdown from git. That way material changes could be in the PR and sink or swim together.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>seniorThrowaway</em>:</p>
+<blockquote>I always try to keep CI&#x2F;CD pipes as &quot;dumb&quot; as possible by having real logic live in scripts in the repo and CI&#x2F;CD pipe just calls them.  The only real value-add it&#x27;s doing is the integration with git events, and secret storage.  Both of which can be easily addressed manually.  This helps if CI&#x2F;CD system or provider is down, and if you ever have to migrate to a new system or provider.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>dijit</em>:</p>
+<blockquote>The logic starts creeping in though.<p>Multi-stage build (tar, zip, OCI, raw binary- tests against built binary)? Why not cache the build binaries between stages?<p>Want to deploy somewhere? Why not use variables on the CI platform to hold the keys?<p>Want to spin up a development site? Why not use a step that just spins up a container.<p>Eventually you&#x27;ve built a rube-goldberg machine of additions that cannot be easily turned back to a local script.<p>Though, truthfully, a lot of those you might not <i>want</i> as a local script because it&#x27;s CI specific optimisations.<p>If you don&#x27;t exercise a code-path, the path will become overgrown and difficult to use.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>seniorThrowaway</em>:</p>
+<blockquote>You can have those things, but still have them not be essential to doing a deploy if the CI system is down.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>lokar</em>:</p>
+<blockquote>At a previous job, leading a team managing a very large fleet, we had automated pretty much everything.  Real manual intervention at scale (eg more than just 2-3 hosts) happened like 1-2 times a year.<p>We scaled up the training for new hires.  They (gradually, over time) took the place of the automation for routine maintain, doing it by hand a few times.  They got comfortable with the tools, better understood the edge cases, and updated the docs.<p>That combined with other regular training was enough to keep everyone pretty much in sync with reality.</blockquote>
+<p>↳ reply 3 — <em>wafflemaker</em>:</p>
+<blockquote>Here I clicked a random topic on HN, ignored the linked and just checked comments, and right away got to read a bit like from ULSAH¹. Very informative, but accessible, the kind of ops knowledge that comes paid for with sweat and tears, available online free of charge. I mean, even writing a short post like that, error checking etc, takes like 15-20min.<p>Thanks hinkley!<p>edit: ad 1: ULSAH is Unix Linux System Administrator&#x27;s Handbook. Very good book about running things on Linux. It&#x27;s well written - not too dry, but not too shallow either. Reads well.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>dvgrn</em>:</p>
+<blockquote>It seems that there&#x27;s suddenly a bit of new news at that link -- restoration by 8pm EST today (Monday), with a customer re-enable step.<p>Very odd.  I remember clicking the &quot;Subscribe to updates&quot; button at the top of that page, but so far I haven&#x27;t seen any notification emails about this.<p>The page now says:<p><pre><code>  We are providing an update on the HCP Terraform environment (previously known as Terraform Cloud, Terraform SaaS).
+  
+  We are preparing for HCP Terraform service restoration. We expect return to service will be achieved by 8pm Eastern&#x2F;5pm Pacific on Monday December 14, 2026.
+  
+  Following the service suspension, we are implementing a feature that will require customers to re-enable operations for their tenant, and allow customers to resume operations at their discretion and control.
+</code></pre>
+(Oops, whalesalad got a post in a few minutes ahead of me.)</blockquote>
+<p><strong>Top #3</strong> — <em>dangoodmanUT</em>:</p>
+<blockquote>This seems pretty existential to an infra company.<p>It must be _really, really bad_ for this to happen, I&#x27;m sure leadership is aware of the bleeding their causing.<p>I hope that companies are still not locked up because of this and have been able to move off as needed (i&#x27;ve heard reports on X that people can&#x27;t get off it because they can&#x27;t get on to change configs&#x2F;DNS&#x2F;whatever)</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>nicce</em>:</p>
+<blockquote>It does not matter how bad it is. They can still be open and communicate frequently about it. The most important part when something happens. 
+That hasn&#x27;t been the case, as far as I know?<p>Bad things happen, only that matters how they handle it.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>wvh</em>:</p>
+<blockquote>I work for a consultancy company that deals with exactly these sort of situations often, and the most important lesson has been to assign somebody to be in charge of any customer(s) communication.<p>Engineers will engineer and fix, whatever or however long it takes; but never leave people hanging, because that&#x27;s where at least half of the anger and lost of trust comes from.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>stouset</em>:</p>
+<blockquote>As an engineer, it is <i>so</i> hard to internalize this when you’re in the thick of incident response. It feels so grating to be desperately trying to get a handle on what’s even going wrong in the first place—much less restore service—while a comms person continually butts in to ask questions you have no idea the answer to while everyone knows the only important thing is getting things back up and running.<p>I’ll try and keep this incident in mind the next time I’m faced with that. Getting service restored is important, but so is giving customers some sort of visibility into what’s happening. As much pressure as it often is to diagnose and resolve a live service issue affecting customers, it’s in many ways <i>worse</i> to be one of those customers who have to sit passively by on the sidelines with nothing to do but wait.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>danielmartins</em>:</p>
+<blockquote>Companies should plan for &#x27;break-glass&#x27; situations where the automation goes down. Detecting circular dependencies in critical systems is also very important and not many teams look out for those.<p>Remember the Meta incident where their badge system went offline and prevented staff from entering the building for fixing the issue?</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek-v4.1-Flash-1214</title>
+      <link>https://api-docs.deepseek.com/zh-cn/updates/</link>
+      <guid isPermaLink="false">hn3-50889013</guid>
+      <pubDate>Mon, 14 Dec 2026 12:40:17 +0000</pubDate>
+      <description>1613 points, 703 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://api-docs.deepseek.com/zh-cn/updates/"><strong>→ Article</strong></a> <small>(api-docs.deepseek.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50889013">→ HN comments</a> &nbsp;·&nbsp; 1613 points &nbsp;·&nbsp; 703 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>abybaddi009</em>:</p>
+<blockquote>Amazing! This is Dario&#x27;s nightmare coming to fruition. Deepseek should keep releasing models like this. It has been nothing short of amazing to use Deepseek Flash V4.1 1017 since it launched.<p>Edit: I have been using openrouter and Claude code but I have gotten significantly much more bang for my buck since October. Can&#x27;t wait to try the new model.<p>Here&#x27;s my openrouter activity, notice how the cost drops and tokens increased significantly: <a href="https:&#x2F;&#x2F;gist.github.com&#x2F;user-attachments&#x2F;assets&#x2F;9ca5f7bf-81e3-4691-bf35-5b4bd47f70cd" rel="nofollow">https:&#x2F;&#x2F;gist.github.com&#x2F;user-attachments&#x2F;assets&#x2F;9ca5f7bf-81e...</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>neuronexmachina</em>:</p>
+<blockquote>&gt; I have been using openrouter and Claude code<p>Just as a PSA, Claude Code is kind of cost-ineffective for Deepseek Flash due to a mismatch between Claude Code&#x27;s breakpoint-based caching (<a href="https:&#x2F;&#x2F;platform.claude.com&#x2F;docs&#x2F;en&#x2F;build-with-claude&#x2F;prompt-caching" rel="nofollow">https:&#x2F;&#x2F;platform.claude.com&#x2F;docs&#x2F;en&#x2F;build-with-claude&#x2F;prompt...</a>) and Deepseek&#x27;s prefix-caching. This is especially important with Deepseek Flash because its cache hits are 50x cheaper than cache misses. Pi or Deepseek&#x27;s own dsh  will generally get much better cache hit-rates -- I often see &gt;99% hit rates.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>Aurornis</em>:</p>
+<blockquote>Claude Code can work fine with DeepSeek with high cache hit rates. There are (or were?) some cases that invalidated this, but I don&#x27;t know if they&#x27;re still relevant.<p>DeepSeek&#x27;s own harness and API deserve some warnings, though. DeepSeek has a weakly worded opt-out for training data in their account settings, but it&#x27;s contradicted by their own terms of service which say they&#x27;re going to train on your prompts. The last attempts I saw to get clarity from DeepSeek could not get any response from customer service or through official channels.<p>So while DeepSeek is currently an open weights hero in the community for releasing the model weights, their official API and harness are almost the strongest embodiment of the data collection and training on your prompts that makes some people distrust OpenAI and Anthropic.<p>If data privacy is important to you, you should use open source harnesses and 3rd party providers that host their own models. Some of the very cheap DeepSeek deals you can find will route some or all of your requests to unnamed providers in China, which I suspect might be back to DeepSeek in some cases, so you have to read the fine print carefully when picking a provider.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>advael</em>:</p>
+<blockquote>I work under the assumption that there is no provider not collecting conversations, chinese or otherwise. If you want a real guarantee of privacy, you need to control the inference endpoint itself</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>sharperguy</em>:</p>
+<blockquote>I find deepseek to be extremely capable of solving problems and implementing solutions, especially when compared to other models of similar token pricing.<p>The biggest downside is that its textual output in terms of writing summaries of what it did, and writing comments and commit messages seems to be quite terrible. It overexplains, writes winding explanations, using notation form, throwing in irrelevant details into the middle of sentences, and generally producing massive unreadable walls of text.<p>I was really hoping part of this announcement would mention some improvement on that front, but at least improving its capabilities is also a good thing.</blockquote>
+<p>↳ reply 3 — <em>aomix</em>:</p>
+<blockquote>I was following some of the OpenCode teams patterns on swarm development to what I thought was great results. I paired a $20 Claude plan with a $40 OpenCode Go plan for Deepseek access and found the usage of an Opus orchestrator + dozens of Deepseek subagents to be very generous. I only popped the 5 hour usage caps when I tried to do like 6 simultaneous projects one afternoon. I&#x27;m not doing all the work in the world but just following my curiosity on this and that it felt practically unlimited.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>irthomasthomas</em>:</p>
+<blockquote><p><pre><code>  SWE-sweep
+    DeepSeek-V4.1-Flash-1214  13.1%
+    GPT-6.2 Sol               11.6% 
+    MiniMax M4                 3.9%
+    Claude Opus 5.5            3.6%
+    Claude Sonnet 5.5          3.1%
+    Kimi K3.1 Pro              2.9%
+
+  Terminal-Bench 4.1
+    Kimi K3.1 Pro             68.2%
+    GPT-6.3 Astra             66.7% (xhigh)
+    Claude Opus 5.5           65.8%
+    Claude Fable 5.2          65.8%
+    Claude Sonnet 5.5         63.9%
+    GPT-6.2 Sol               61.5%
+    DeepSeek-V4.1-Flash-1214  61.1%
+    MiniMax M4                56.6%
+
+  Terminal-Bench Science 0.1
+    GPT-6.3 Astra             78.9%
+    Claude Fable 5.2          74.6%
+    Claude Opus 5.5           58.7%
+    DeepSeek-V4.1-Flash-1214  46.5%
+    MiniMax M4                42.9%
+    Kimi K3.1 Pro             38.1%
+
+  OSWorld v2.1 
+    Claude Fable 5.2          89.3% 
+    DeepSeek-V4.1-Flash-1214  83.3%
+    Claude Opus 5.5           81.8%
+    Claude Sonnet 5.5         80.1% 
+    MiniMax M4                80.0%
+    Kimi K3.1 Pro             79.6%</code></pre></blockquote>
+<p><strong>Top #3</strong> — <em>seizethecheese</em>:</p>
+<blockquote>Competent flash models like DeepSeek Flash are systematically underserved by benchmarks.<p>There are three things that matter in an agent response: quality, cost and speed. Benchmarks move the goalpost on quality, to keep it calibrated, but this throws cost and speed out of whack.<p>Real users actually have a lot of tasks where they really just want a minimum quality bar, but the funny thing is these are all &quot;saturated&quot; questions in benchmarks!<p>I think there are two solutions.<p>1. Arena systems that let users vote early on a sufficient answer. (I added this to an arena system forked off OpenCode I&#x27;m building, but feel insecure about it since it&#x27;s counter to normal arena methodology.)<p>2. Benchmarks that calibrated for speed and cost, and allow the questions to be &quot;saturated&quot;.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>salt4034</em>:</p>
+<blockquote>I think you&#x27;re making a great point, which I hadn&#x27;t really considered before.<p>Suppose we initially have a benchmark composed by 100 tasks that everyone agrees are meaningful. Initially, models struggle and scores fluctuate in the lower range. Eventually, all models get better and now even cheap&#x2F;open source models can reliably solve 90 of the tasks, while the frontier models can solve, say, around 95. From what I understand, what current benchmark methodologies do is to declare the 90 easy tasks as &#x27;saturated&#x27; and either drop them from the benchmarks or reduce their weights in the final scores. This makes the cheap&#x2F;open source models score close to 0% in the new benchmark tests, while frontier models score 50%; they essentially amplify the difference, kind of like displaying a bar plot with non-zero baseline.<p>To understand the issue, we could push that to the extreme; in the future, benchmark sets would no longer include any &quot;simple&quot; tasks such as coding, data analysis, translation, reverse engineering, etc, since these are now all &#x27;saturated&#x27;. Benchmarks would include only Millennium-level problems. If your open source model cannot solve P=NP in 10 minutes from first principles, that&#x27;s a zero.</blockquote>
+<p>↳ reply 2 — <em>Onavo</em>:</p>
+<blockquote>Well the question primarily is whether they move the Pareto frontier. A flash model will be on the back of the curve, but it has to be on the curve for it to matter. The competitor here are Luna &amp; Terra class models.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>GitHub Sponsors is still not paying thousands of dollars to open source devs</title>
       <link>https://tadhglewis.dev/github-sponsors-not-paid/</link>
@@ -3954,72 +4077,6 @@ The decoded text matches earlier reasoning steps.</blockquote>
 <p>↳ reply 2 — <em>suddenlybananas</em>:</p>
 <blockquote>I&#x27;m sure the smart ones are already using Fable or Astra to find holes in their fake papers to patch them in advance.</blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Breaking HDCP 2.x – Part 1: Keys in the Firmware</title>
-      <link>https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html</link>
-      <guid isPermaLink="false">hn3-50846306</guid>
-      <pubDate>Thu, 10 Dec 2026 23:32:35 +0000</pubDate>
-      <description>232 points, 91 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html"><strong>→ Article</strong></a> <small>(binary.ninja)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50846306">→ HN comments</a> &nbsp;·&nbsp; 232 points &nbsp;·&nbsp; 91 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>jorl17</em>:</p>
-<blockquote>Tangentially related but I have a custom &quot;version&quot; of Firefox that I dubbed DeaRMedFox.<p>It changes nothing over the normal version other than two things: a dynamically replaced function, and a patch to the auto-update mechanisms so it can automatically be applied to any future versions.<p>What I do is use a DYLD_INSERT_LIBRARIES injection to prevent Firefox from marking any of its textures as &quot;protected content&quot;, essentially bypassing the part of macOS that prevents screen capture. I also added built-in support for it to survive auto-updates: I catch the Firefox update process and re-apply the patch. I also change up the Dock icon so that I always know if the patch is correctly applied or not.<p>Why? Because I often use an iPad as a second screen, and Apple makes it so that any DRM-protected content shows up as black (or is heavily throttled) if that&#x27;s the case (presumably because the screen data is sent over as a video stream, as if some screen were being recorded). It&#x27;s ridiculous to prevent me from watching LEGALLY PAID streams on my computer just because I use an iPad as a second screen -- noting that NONE of these streams are ever ON THE IPAD.<p>Ever since I built it, almost a year ago, it has been working flawlessly. Finally I&#x27;ve gotten control of my computer back.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>kuhsaft</em>:</p>
-<blockquote>Firefox on macOS is Widevine L3 only, so your DRM streams will be low res.<p>Safari supports FairPlay for high res streams on macOS, but HDCP doesn’t work with sidecar. And you can’t use the iPad with HDCP over USB-C.<p>So, yeah I think that’s the only option which sucks.</blockquote>
-<p>↳ reply 2 — <em>lxgr</em>:</p>
-<blockquote>&gt; Apple makes it so that any DRM-protected content shows up as black [...]<p>Wait, are you saying they do this even for content actually rendered on the main screen, not just windows on the extension iPad!?</blockquote>
-<p>↳ reply 3 — <em>matheist</em>:</p>
-<blockquote>Very cool! I was considering going down this route a few years ago when I submitted a bug fix to the Firefox team and it was taking a long time to get through review. The bug was annoying enough that I wanted to try patching it locally but also keep it during auto updates — but it was too difficult to actually take all the way.<p>And then in the end the patch was accepted so I didn&#x27;t need to fix it locally anymore.<p>Congrats on getting it working!</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>LeoPanthera</em>:</p>
-<blockquote>For a while, HDMI &quot;splitters&quot; you could buy from eBay would output decrypted video as a completely unadvertised feature. They were always named in a specific way so that you could find them.<p>I assume these only ever worked on HDCP 1. I wonder if secret HDCP 2 strippers already exist.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>Retr0id</em>:</p>
-<blockquote>It is very easy to find splitters that downgrade HDCP2.2 to HDCP1.4.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>mrandish</em>:</p>
-<blockquote>Yep, I did this because I needed to split the main AVR output which goes to the 4k video projector in our home theater to a smaller 1080 monitor in the theater&#x27;s dedicated restroom. Simple, common sense (and legal) application that stupid DRM tries to prevent. Fortunately, suitable boxes can be found on Ali Express.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>wildzzz</em>:</p>
-<blockquote>A TV in the shitter? That&#x27;s luxury</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>MaXtreeM</em>:</p>
-<blockquote>There are splitters you can easily find on Amazon that advertise to support HDCP 2.3 &#x2F; HDMI 2.1. I have been looking for one to buy, haven&#x27;t done so yet.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>brohee</em>:</p>
-<blockquote>Curious about wether actually using the blacklist feature for compromised keys is actually legal... I don&#x27;t see how e.g. Netflix breaking my TV wouldn&#x27;t expose them legally...</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>lxgr</em>:</p>
-<blockquote>It seems like the list is maintained in HDCP sources, not sinks (which makes sense if you think about it), so Netflix would, if anything, let your Apple TV or Chromecast know that your TV is now no longer allowed to receive copyrighted content, not the TV firmware to ban itself from decoding anything. (I guess they could always do both, i.e. exchange updated revocation lists between devices opportunistically; not sure if that&#x27;s a thing, but I doubt it would make a legal difference.)<p>In any case, the main thing I could imagine Netflix to be exposed to legally is if they actually make it impossible for you to continue using a pre-paid subscription using your existing TV due to no fault of yours.<p>I also highly doubt that they&#x27;d actually dare to ban all Samsung and LG TVs; if they do, the best recourse might actually be via antitrust laws, because I don&#x27;t see what all competing content creators conspiring to exclude a given set of consumers could be called other than a monopoly.</blockquote>
-<p>↳ reply 2 — <em>Simran-B</em>:</p>
-<blockquote>Rules for thee but not for me, the bank always wins.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Bring back netbooks please</title>
-      <link>https://jetgirl.art/bring-back-netbooks-please/</link>
-      <guid isPermaLink="false">hn3-50844197</guid>
-      <pubDate>Thu, 10 Dec 2026 20:48:43 +0000</pubDate>
-      <description>474 points, 453 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://jetgirl.art/bring-back-netbooks-please/"><strong>→ Article</strong></a> <small>(jetgirl.art)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50844197">→ HN comments</a> &nbsp;·&nbsp; 474 points &nbsp;·&nbsp; 453 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>oliwary</em>:</p>
-<blockquote>I got a Samsung NC10 for Christmas when I was around 12 years old. It was the first computer of my own, and I used it for 5 years or so as my main machine. I learnt game development and coding on it. Also heavy multitasking, despite 1gb of RAM and a single-core 1.6ghz CPU! I also programmed on family road trips in the car, as the battery life was excellent.<p>I think netbooks were a wonderful playground for a young tech intersted person. Small enough to bring anywhere (and I do think 10in is much easier to throw in a backpack or use on your lap), Flexible enough to try anything, cheap enough where I could have one of my own. I fear we are ceding this space to phones and tablets, which offer much less of an exploratory ground for inquisitive minds. I hope we bring them back!</blockquote>
-<p><strong>Top #2</strong> — <em>evek</em>:</p>
-<blockquote>Recently traded in a Macbook Air for a Mac Mini, and using iPad Mini with a slim foldable keyboard [1] on the go.<p>For me it works better than a netbook would, as iPad Mini is much better for reading, browsing and media, and the keyboard gets used ocassionaly when I sit down, need remote desktop, or for longer cafe work sessions.<p>For agent driven work, a lot of time voice input is easier so I find myself using keyboard less than before.<p>[1] Similar to <a href="https:&#x2F;&#x2F;www.keychron.com&#x2F;products&#x2F;keychron-b11-pro-ultra-slim-wireless-foldable-keyboard" rel="nofollow">https:&#x2F;&#x2F;www.keychron.com&#x2F;products&#x2F;keychron-b11-pro-ultra-sli...</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>slumberlust</em>:</p>
-<blockquote>These devices are very expensive compared to my mental image of a netbook (cheap, minimalist, used for light browsing&#x2F;doc work).</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>notorandit</em>:</p>
-<blockquote>I cannot agree more.<p>Small actual laptops (10&quot; to 12&quot;) are my personal sweet spot.<p>They are real computers where I can install a choice of OSes (to me only Linux matters), have a real keyboard, a bunch of USB ports, maybe HDMI, maybe ethernet, some GB of actually usable RAM.
-I can run CLI tools to help me and even compilers and linters even while travelling.  And I don&#x27;t need touch UI for my stuff.
-And they fit into small bags.<p>Tablets with keyboards try to mimic laptops but only if you type web-based documents. Maybe you can code but it&#x27;s hard to use common CLI tools.<p>One more thing, laptops can be close to protect both the screen and the keyboard.<p>Of course, all of these considerations are highly subjective.</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
