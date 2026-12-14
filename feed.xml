@@ -4,7 +4,51 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sun, 13 Dec 2026 23:07:12 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:07:35 +0000</lastBuildDate>
+    <item>
+      <title>Rust Needs to Decentralize</title>
+      <link>https://jyn.dev/rust-needs-to-decentralize/</link>
+      <guid isPermaLink="false">hn3-50877748</guid>
+      <pubDate>Sun, 13 Dec 2026 15:46:35 +0000</pubDate>
+      <description>153 points, 92 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://jyn.dev/rust-needs-to-decentralize/"><strong>→ Article</strong></a> <small>(jyn.dev)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50877748">→ HN comments</a> &nbsp;·&nbsp; 153 points &nbsp;·&nbsp; 92 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>Arch485</em>:</p>
+<blockquote>So I won&#x27;t say that Rust couldn&#x27;t improve. It certainly can.<p>But is it really a big deal if it stagnates? It&#x27;s a perfectly functional language. It does what it&#x27;s supposed to. If Rust never gets any new features, it still works just as well. So why is it a big problem if it stagnates? Requiring languages to progress and add new features is how we got C++. We don&#x27;t need another one.<p>I think C is a great example of a language that&#x27;s &quot;done&quot;. Yes, there are very infrequent changes to the spec, but overall it doesn&#x27;t change. Even so, some people stick to e.g. C99 because they don&#x27;t want&#x2F;need any of the new features. Why can&#x27;t Rust be that?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>simonask</em>:</p>
+<blockquote>Rust is pretty polished, but there are a few places where it feels like there are odd holes and pieces missing. Things that feel like they should be possible, but turn out for various reasons to be much more complicated to actually implement.<p>Off the top of my head: Specialization, generators, immovable types (self-referencing), unforgettable (linear) types, arbitrary range integers.<p>Rust is very good for expressing invariants in its type and borrowing system, meaning it’s easy to express things like “use this at most once”, or “use this only from the current thread”, and so on.<p>It would be even more expressive if we could also say things like “use this exactly once”, or “must always stay where it is” (currently only possible with Pin), and so on.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>miki123211</em>:</p>
+<blockquote>Also Swift-style non-monomorphic generics (monomorphization is bad for compile times, target directory sizes and ABI stability).</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>Groxx</em>:</p>
+<blockquote>I feel like C99 is a pretty good argument that even very foundational and largely-considered-&quot;done&quot; languages have significantly valuable changes worth doing for <i>decades</i>.<p>Slowing is fine, if things are in a good enough spot to stay for a long time. But even then, progress is worth chasing, and highly desired by devs.  And I would mostly say that Rust isn&#x27;t quite at a &quot;stable for decades&quot; point - it has a lot of valuable stuff, but also a fair number of corners where stuff <i>should obviously</i> work, but the compiler rejects it because work on proving its safety or implementing it concisely is still ongoing.</blockquote>
+<p>↳ reply 3 — <em>Eridrus</em>:</p>
+<blockquote>IMO the real reason Rust gained critical velocity wasn&#x27;t even the memory safety, it was the package ecosystem, and that ecosystem is really what any fight is over.<p>To that end, forks are terrible for ecosystems because you splinter the work. It&#x27;s why async is so contentious, even if many people (myself included) think it is necessary.<p>To some extent, if you imagine a counterfactual world where C got a real package manager, and had an open source community, it probably would be better if that language migrated towards Rust rather than needing a wholly new language to be constructed and split the community around it. But that is under the assumption that the pull towards memory safety is so strong that it would have fractured the community.<p>Which is to say, I think it&#x27;s fine that Rust is slow, but it shouldn&#x27;t stagnate, it should respond to the changes around it at a pace that is fast enough to preempt the community splintering, but not so quickly that it wins up being a bloated mess that ends up causing its own splintering due to the bloat. But that requires judgement, particularly about what is a one way decision for the language and what is not, not just going faster.<p>But I think AI is going to have us totally rethinking what we want from our tooling. If it&#x27;s trivial to maintain a custom language fork, such that you can reintegrate with main easily at all times and maintain the benefit of the mainline ecosystem, maybe more people will do that. And maybe that will be a way that lets people develop new ecosystems without being fully split the way a fork would.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>dboon</em>:</p>
+<blockquote>Rust&#x27;s monoculture is its greatest strength! I won&#x27;t make any claims about the leadership or stagnation at the top, because I don&#x27;t know enough about it, but the unfortunate truth of what I think the author is proposing (another Rust compiler or ecosystem) is that as soon as this happens, you are no longer a monoculture, and you have lost a lot of what makes Rust special. I don&#x27;t mean to say you should be satisfied with the status quo, or that there isn&#x27;t a problem. Just that either this new compiler is bug-for-bug compatible with rustc, and you end up with the same problems, or it isn&#x27;t, and you end up with some much worse problems.<p>Good post, thanks for sharing!</blockquote>
+<blockquote>
+<p>↳ reply — <em>eterm</em>:</p>
+<blockquote>I also don&#x27;t know rust so well, but I&#x27;m familiar with .NET which has been making great strides since NET5, and under a very centralised structure.<p>Centralisation means some things can get acted upon swiftly, and sometimes difficult decisions taken that actually prevent stagnation.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>dijit</em>:</p>
+<blockquote>Probably not anyones favourite take, but I&#x27;m sharing it anyway.<p>One of the things I like about Rust is how easy it is to have it in a monorepo setup; even when vendoring. Cargo treats it as a (nearly) first class citizen.<p>Compared to Go - a language from the company with the largest monorepo on the planet - which has only ugly hacks to work with vendoring- and that I&#x27;ve never managed to run completely offline: well, it&#x27;s a delight.<p>I bring it up because to many: Go looks more decentralised. But in practice I can actually run Rust without a central repo if I want, but if Github goes away then my Go will likely stop compiling.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>nateglims</em>:</p>
+<blockquote>I don’t think the author is talking about decentralizing infrastructure but decentralizing language feature processes. In that respect go seems even more centralized and resistant to change.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>lioeters</em>:</p>
+<blockquote>In this case I think being centralized and resistant to change has been one of Go&#x27;s biggest strengths. It&#x27;s intentionally not open to the crowd&#x27;s opinion on language design, that&#x27;s reserved for the inner circle of experts. And it&#x27;s worked well for keeping the language focused and simple&#x2F;dumb in a positive way.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>jacobgold</em>:</p>
+<blockquote>Maybe it&#x27;s been a while since you tried?<p><pre><code>  go mod tidy
+  go mod vendor
+  go build -mod=vendor .&#x2F;...</code></pre></blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>First steps on a new server</title>
       <link>https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/</link>
@@ -220,25 +264,35 @@
       <link>https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat</link>
       <guid isPermaLink="false">hn3-50875205</guid>
       <pubDate>Sun, 13 Dec 2026 11:30:43 +0000</pubDate>
-      <description>196 points, 92 comments. See description for top comments.</description>
+      <description>240 points, 114 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat"><strong>→ Article</strong></a> <small>(kaust.edu.sa)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50875205">→ HN comments</a> &nbsp;·&nbsp; 196 points &nbsp;·&nbsp; 92 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50875205">→ HN comments</a> &nbsp;·&nbsp; 240 points &nbsp;·&nbsp; 114 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>deckar01</em>:</p>
-<blockquote>Those thermal images are misleading. This material seems to be highly reflective, so it is not absorbing IR and reflecting the IR of empty sky. But look at the lab coat emitting body heat. A cooling fabric needs to move the heat away from the body. None of these photos test this. In fact in the images of holding the hat from below you can see the “commercial” hat radiates heat where the fingers contact from underneath. The other shows nothing, it could be an insulator or it could be so thermally conductive that heat spreads evenly.</blockquote>
-<p><strong>Top #2</strong> — <em>x3iv130f</em>:</p>
-<blockquote>What you want for the heat is 100% hemp.  Avoid anything blended with cotton as it reduces breathability and cooling. I have a set of hemp clothes from Terlingua Threads that kept me comfortable on a 115F day in Badwater Basin, Death Valley.<p>Avoid polyester clothes. They put it in everything because it costs pennies to buy which increases profit margins. Any performance attributes it has for UV, odor, or cooling relies on temporary coatings that wash out after several wears.<p>Polyester is also much less breathable and temperature regulating than even wool. My Pendleton wool shirts feel cooler and more breathable than my &quot;summer&quot; hiking and running shirts from Patagonia, Arcteryx, and REI.</blockquote>
+<p><strong>Top #1</strong> — <em>roughly</em>:</p>
+<blockquote>It’s interesting to see the convergence between synthetic and natural fibers - this is titularly a synthetic like polyester, but because its structure and feedstock is derived from biomaterials, the performance and properties look much closer to natural fibers than what “synthetic” would historically mean, and the synthesis paths get a lot closer to biosynthesis than historic petrochemical processes. The convergence is fascinating to watch.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>pimeys</em>:</p>
-<blockquote>Silk and linen too are great.</blockquote>
-<p>↳ reply 2 — <em>nuxi</em>:</p>
-<blockquote>How does hemp compare to merino wool wrt. heat regulation?</blockquote>
+<p>↳ reply — <em>cyberax</em>:</p>
+<blockquote>Not really? It&#x27;s going to be greenwashing if the end result is not biodegradable.<p>For example, it&#x27;s trivially easy to use methane from biogas to synthesize polyethylene. There were even suppliers for &quot;green polyethylene&quot; so you can brag that your plastics are &quot;plant-derived&quot;.<p>I would rather have oil-derived biodegradable plastics.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>JumpCrisscross</em>:</p>
+<blockquote>&gt; <i>greenwashing if the end result is not biodegradable</i><p>As you say, these are orthogonal axes. Trees’ lignin wasn’t biodegradable for a few hundred million years—it’s why we have coal. At the same time, we can make synthetic materials that biodegrade better than many natural or naturally-derived ones.</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>tasuki</em>:</p>
-<blockquote>&gt; Differences in color in this thermal image show that the cap made with KAUST’s Anti-B textile (right) is cooler than the commercial cap (left).<p>I don&#x27;t get it. If it cools the skin more, shouldn&#x27;t it emit more heat outwards? I was never good at physics, but how else can it cool?</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>deckar01</em>:</p>
+<blockquote>Those thermal images are misleading. This material seems to be highly reflective, so it is not absorbing IR and reflecting the IR of empty sky. But look at the lab coat emitting body heat. A cooling fabric needs to move the heat away from the body. None of these photos test this. In fact in the images of holding the hat from below you can see the “commercial” hat radiates heat where the fingers contact from underneath. The other shows nothing, it could be an insulator or it could be so thermally conductive that heat spreads evenly.</blockquote>
+<p><strong>Top #3</strong> — <em>alberth</em>:</p>
+<blockquote>Comparison … existing UV shirts advertise up to 15°C<p><a href="https:&#x2F;&#x2F;www.g-heat.eu&#x2F;blogs&#x2F;g-heat-blog&#x2F;cotton-or-cooling-fabric" rel="nofollow">https:&#x2F;&#x2F;www.g-heat.eu&#x2F;blogs&#x2F;g-heat-blog&#x2F;cotton-or-cooling-fa...</a></blockquote>
 <blockquote>
-<p>↳ reply — <em>realityloop</em>:</p>
-<blockquote>Would it be skeptical of me to point out that based on the photo the person holding the could have ice in one hand and not the other?</blockquote>
+<p>↳ reply — <em>0xbadcafebee</em>:</p>
+<blockquote>They don&#x27;t compare bacterial growth rate which is one of the main design points of TFA</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>cinntaile</em>:</p>
+<blockquote>Sweat-induced bacterial growth rate. What do you expect will happen to sweating if you use a fabric that is even cooler than the one in TFA?</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>0xbadcafebee</em>:</p>
+<blockquote>It&#x27;s not so much a sweat&#x2F;temperature thing as a materials thing. Synthetic fabrics shed water but retain oils on your skin. Oil-loving bacteria stay, which happen to be smelly. Competing bacteria that love water don&#x27;t stay. So you end up with more smelly bacteria faster.<p>The effect is made worse in moist non-aerated places (pits, groin). Not all of the oils get washed out of the insides of the fibers with most laundry cycles, so the bacteria get an early buffet of fuel next time.</blockquote>
+</blockquote>
+</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -3959,40 +4013,6 @@ qwen3-asr:<p><pre><code>    uv run https:&#x2F;&#x2F;raw.githubusercontent.com&#
 </blockquote>
 </blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>ShinyHunters' FBI hack hit 100k people, including judges, White House staff</title>
-      <link>https://www.reuters.com/legal/government/shinyhunters-fbi-hack-hit-more-than-100000-people-including-judges-white-house-2026-12-10/</link>
-      <guid isPermaLink="false">hn3-50838714</guid>
-      <pubDate>Thu, 10 Dec 2026 14:31:13 +0000</pubDate>
-      <description>126 points, 33 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.reuters.com/legal/government/shinyhunters-fbi-hack-hit-more-than-100000-people-including-judges-white-house-2026-12-10/"><strong>→ Article</strong></a> <small>(reuters.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50838714">→ HN comments</a> &nbsp;·&nbsp; 126 points &nbsp;·&nbsp; 33 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>fidotron</em>:</p>
-<blockquote>You have to feel for those honest people trying to do the right thing caught up in the fallout of other&#x27;s incompetence.<p>It&#x27;s absolutely insane that data of this kind was apparently kept retrievable on a system connected to the Internet in the first place.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>dhx</em>:</p>
-<blockquote>The attackers claim to have exfiltrated 2-3TB of data. Regardless of Internet connectivity, it&#x27;s also insane that 2-3TB of data could be accessed and moved around without anyone noticing.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>pixl97</em>:</p>
-<blockquote>I see this a bunch but it&#x27;s really a question of how much data is normally moved on a network and how it&#x27;s moved.<p>If it&#x27;s not one big 2TB block of data then it probably doesn&#x27;t really stand out. A busy network with thousands of people on it may be moving 100s of TBs a day and may have a significant amount of variance per day.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>dhx</em>:</p>
-<blockquote>I argue it&#x27;s an application specific problem and not one that network people alone or an uninformed SOC can respond to. Specifically it&#x27;s the lack of an application specifying patterns of usual and abnormal behaviour. And the lack of an application requiring enforcement from network equipment etc of rate limiting to prevent abnormal behaviour occurring. And the lack of an application expecting monitoring from a SOC, giving the SOC the ability to conduct emergency shut down of an application, and regular exercising.<p>Especially with incremental backups in use, what business requirement is ever going to exist for &quot;Give me a full copy of every single security clearance assessment dating back 5 years&quot;. Usual requests would be &quot;Give me a full copy of the security clearance assessment for John Doe. Now do the same for Jane Doe.&quot; Thus it might be normal for a server to transmit 1GB every hour to ~100 workstations in the organisation, but completely abnormal to suddenly see 1GB transferred in 5 minutes to a single workstation.<p>For example with on-premise&#x2F;colocated equipment, a switch that connects a database server to the network could be configured to report via SNMP the value for OID 1.3.6.1.2.1.2.2.1.16 (interface outbound octets) to a SIEM system which has rules setup to count octets transferred in the past 5 minutes across all servers of a cluster, and alert if a threshold of unusual behaviour is met. It&#x27;s often possible to configure rate limits on switch ports too (e.g. does it really need an unrestricted 10Gb&#x2F;s port or would rate limiting to 100Mb&#x2F;s suffice).<p>For example with cloud hosting, one could possibly architect an application with forced connectivity via a firewall&#x2F;API gateway&#x2F;proxy server&#x2F;similar which is used to enforces rate limiting and provide independent telemetry to a SIEM system of current usage patterns, independent of whatever the application itself is able to report.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>oofbey</em>:</p>
-<blockquote>OTOH working with data not connected to the internet, like the defense air gapped systems, is extremely inconvenient. Like it’s hard to state how difficult it is to get things done. Only people with specific qualifications and intrinsic qualities are allowed to even touch computer on those networks, and have to do so in specific locations. It seems like it makes sense in retrospect here. But I also understand the desire not to commit to that.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>testplzignore</em>:</p>
-<blockquote>Would this include the answers applicants gave during security clearance interviews? Sexuality, mental health, extramarital affairs - basically anything that could be used to blackmail someone?</blockquote>
-<blockquote>
-<p>↳ reply — <em>kevin_thibedeau</em>:</p>
-<blockquote>Those were under control of OPM when they were hacked by China a while back.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>ProllyInfamous</em>:</p>
-<blockquote>Among my favorite &quot;playing santa&quot; interactions was helping a wife select a typewriter for her Judge-husband [0].<p>He&#x27;s only forty-something, Your Honor, but is still known for traveling with suitcases <i>full of typed-and-tabbed paperworks</i>.<p>Happy clacking, Judge.<p>[0] two IBM Selectric II &#x27;s (&quot;because one will usually work, then...&quot;)</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
