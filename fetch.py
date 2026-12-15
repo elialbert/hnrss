@@ -55,7 +55,7 @@ TREE_SHAPE = [
 
 # Commenters worth surfacing even when they're not in the top-ranked tree.
 NOTABLE_AUTHORS = [
-    "tptacek", "patio11", "simonw", "tosh",
+    "tptacek", "patio11", "simonw", "tosh", "bcantrill",
     # AI lab people with self-disclosed affiliations (checked 2026-11-13)
     "tedsanders",       # OpenAI
     "karpathy",         # ex-OpenAI, independent

@@ -5,7 +5,7 @@ An RSS feed of Hacker News stories that:
 - crossed a **score threshold** (default `125`),
 - have aged at least **N hours** (default `8`, so top comments have settled), and
 - include a **small tree of top comments** inline (see [Comment tree](#comment-tree)), skipping commenters whose HN accounts are under 3 years old, and
-- thread in any comments by a short list of **notable commenters** (tptacek, patio11, simonw, tosh, plus a few OpenAI/Anthropic people who've disclosed their affiliation on HN — see `fetch.py`) that the top tree missed.
+- thread in any comments by a short list of **notable commenters** (tptacek, patio11, simonw, tosh, bcantrill, plus a few OpenAI/Anthropic people who've disclosed their affiliation on HN — see `fetch.py`) that the top tree missed.
 
 Feed URL: <https://elialbert.com/hnrss/feed.xml> (also `https://elialbert.github.io/hnrss/feed.xml`).
 
