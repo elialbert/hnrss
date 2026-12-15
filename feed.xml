@@ -4,23 +4,26 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 13:07:12 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 14:07:26 +0000</lastBuildDate>
     <item>
       <title>Kill Your Darlings: Your Network Edge Needs to Go</title>
       <link>https://taggart-tech.com/edge/</link>
       <guid isPermaLink="false">hn3-50899866</guid>
       <pubDate>Tue, 15 Dec 2026 01:44:10 +0000</pubDate>
-      <description>132 points, 58 comments. See description for top comments.</description>
+      <description>160 points, 70 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://taggart-tech.com/edge/"><strong>→ Article</strong></a> <small>(taggart-tech.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50899866">→ HN comments</a> &nbsp;·&nbsp; 132 points &nbsp;·&nbsp; 58 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50899866">→ HN comments</a> &nbsp;·&nbsp; 160 points &nbsp;·&nbsp; 70 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>nine_k</em>:</p>
 <blockquote>The text sounds a bit... simplistic? The Zero Trust paper [1] is 12 years old, and it offers much more detail.<p>Yes, your network should be a VPN, and WireGuard looks like the best choice currently. But WireGuard does not <i>natively</i> provide anything OIDC-related, it&#x27;s what e.g. Tailscale offers. (Do you want to depend on Tailscale? Maybe!)<p>No central node that decides what to trust is removing a SPOF, but it also means that all trust is peer-to-peer, and enrolling a new node, and unenrolling a node, is a more involved process, thus more vulnerable to inconsistencies which are potentially exploitable.<p>Defense in depth is not discussed, apparently. What do you do if one of your services has an RCE, so one of your services becomes compromised, with all the trust that other services put in it? How to quickly limit the blast radius? (How to even detect it soon enough?)<p>I mean, yes, this is a good beginning, but it&#x27;s a first step that mostly makes sense together with a number of other steps, not listed.<p>[1]: <a href="https:&#x2F;&#x2F;services.google.com&#x2F;fh&#x2F;files&#x2F;misc&#x2F;gdc_airgapped_zero_trust_strategy_whitepaper.pdf" rel="nofollow">https:&#x2F;&#x2F;services.google.com&#x2F;fh&#x2F;files&#x2F;misc&#x2F;gdc_airgapped_zero...</a></blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>raesene9</em>:</p>
+<p>↳ reply 1 — <em>weinzierl</em>:</p>
+<blockquote>Didn&#x27;t the Zero Trust paper argue
+specifically to drop the privileged corporate network <i>and</i> the VPN?<p>It is not about replacing the privileged corporate with a virtual one but about abolishing the strict there is a well defined perimeter with an inside and an outside thinking.</blockquote>
+<p>↳ reply 2 — <em>raesene9</em>:</p>
 <blockquote>Defence in depth is one of the things I&#x27;d hope gets more attention through all of the current vulns&#x2F;attacks.<p>I saw a talk that phrased it as, &quot;improving your F-Up Tolerance&quot;, which works quite well as an idea. There will always be vulnerabilities and compromises, so what you want to do is try and reduce the impact of them.</blockquote>
-<p>↳ reply 2 — <em>gnfargbl</em>:</p>
-<blockquote>The cyber security industry (the part of it that isn&#x27;t snake oil, at least) has spent the last fifteen years attempting to get people to do extremely simplistic things like <i>reduce external attack surface</i> and <i>patch regularly</i> and <i>use strong MFA everywhere</i>.<p>If you think the text seems simplistic then, well, yes you&#x27;re correct. But most of the problems we are having with AI-facilitated attacks right now are really because it has been nigh on impossible to get organisations to do the basics.</blockquote>
+<p>↳ reply 3 — <em>api</em>:</p>
+<blockquote>Yeah, and this is also pretty confused.<p>The idea is very, very old, and would actually represent trying to go back to the way the Internet was before the late 1990s and commercialization. The old Internet had machines that mostly just had public IPs and could talk to each other.<p>First there was the Jericho Forum and <i>deperimeterization:</i><p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Jericho_Forum" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Jericho_Forum</a><p>Then there was Beyondcorp:<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;BeyondCorp" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;BeyondCorp</a><p>These ideas became &quot;zero trust,&quot; which is IMO a dumb term because you always have to trust something. It really means virtual trust or cryptographic trust. You replace physical network boundaries with virtual cryptographic access controls, tunnels, network virtualization, etc.<p>A number of companies and projects have implemented stuff like this: ZeroTier, Tailscale, Defined Networks, Netbird, etc.<p>You can also roll your own to some degree using stuff like Wireguard. Things like OIDC have a role here too to allow easy SSO across systems.<p>Not a new idea at all.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>goblinux</em>:</p>
 <blockquote>What do we do about the networked industrial edge? There continues to be no budget for upgrades there, and patching is truly not an option given the specialization and age of the hardware frequently down there. This is scarier to me than email or financial infrastructure going down. Power, water, food, medicine are all relying on such brittle systems.<p>This is the part I struggle with as a security professional. It feels like I’m a doctor in the 50s telling people that maybe smoking is bad for you. And every CISO I talk to just tells me “well we haven’t gotten cancer yet”<p>I’m not sure how to quantify resilience for an audience like that</blockquote>
@@ -35,6 +38,10 @@
 <blockquote>
 <p>↳ reply — <em>Yokohiii</em>:</p>
 <blockquote>applying FSL to a vibe coded project is denial and coping too</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>_pdp_</em>:</p>
+<blockquote>Using &quot;vibe coded&quot; as an insult is the real coping my friend. Soon it will just be called coding, and hand written code will be sold as artisanal.</blockquote>
+</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -116,16 +123,48 @@ These people have built nothing</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
+      <title>Verification of the Alpöge–Anonymous–Claude Lean Proofs</title>
+      <link>https://math.mit.edu/~drew/alpoge-anon-claude/index.html</link>
+      <guid isPermaLink="false">hn3-50899093</guid>
+      <pubDate>Tue, 15 Dec 2026 00:05:28 +0000</pubDate>
+      <description>125 points, 109 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://math.mit.edu/~drew/alpoge-anon-claude/index.html"><strong>→ Article</strong></a> <small>(math.mit.edu)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50899093">→ HN comments</a> &nbsp;·&nbsp; 125 points &nbsp;·&nbsp; 109 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>hannofcart</em>:</p>
+<blockquote>As a mathematics know-nothing, could someone in the know pls shed light on whether this is 14 million lines of genuinely complex logic in Lean, or is it the case that the proof is very long because it includes a lot of code that is actually data?<p>Or to put it another way, if I were to randomly sample 10 consecutive lines in the 14M lines of proof would I be much more likely to land on part of some large table &#x2F; dictionary of values? Or would I likely land at genuinely complex logic?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>seanwilson</em>:</p>
+<blockquote>&gt; whether this is 14 million lines of genuinely complex logic in Lean, or is it the case that the proof is very long because it includes a lot of code that is actually data?<p>Think of a typical math proof on paper as being like you presented a computer program in high-level pseudocode, where you skip over the obvious enough small details which aren&#x27;t important to get the idea across to others, and you can reference code from other established published papers instead of having to write it yourself.<p>The equivalent of a proof for a theorem prover would be like having to rewrite this pseudocode as runnable code like in C or assembly,  where every low-level detail must be spelled out with no gaps or mistakes, and any outside code you need has to be coded as well so it can all be machine checked for correctness.<p>This code is going to be several orders of magnitude longer with lots of definitions, plumbing, helper functions&#x2F;libraries, and excessive uninteresting detail. So it&#x27;s not likely to be data, but lots of low-level code.</blockquote>
+<p>↳ reply 2 — <em>viraptor</em>:</p>
+<blockquote>Not sure about this specific proof, but for Riemann we originally got 17.4 million lines which was reduced to 76k. So it looks like we&#x27;re likely to reduce its massively, even automatically.</blockquote>
+<p>↳ reply 3 — <em>v64</em>:</p>
+<blockquote>The original proof formalized a lot of existing math that wasn&#x27;t in a library like mathlib. I believe there&#x27;s a refactored version that is &lt;100k lines.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>ChrisArchitect</em>:</p>
+<blockquote>Earlier: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50897003">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50897003</a></blockquote>
+<p><strong>Top #3</strong> — <em>dinkelberg</em>:</p>
+<blockquote>Does this reveal what his definition of &quot;absolute shtuki&quot; is?</blockquote>
+<blockquote>
+<p>↳ reply — <em>amosj</em>:</p>
+<blockquote>wondering the same</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
       <title>Unauthorized access to the information system of France's Ministry of Finance</title>
       <link>https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/</link>
       <guid isPermaLink="false">hn3-50897197</guid>
       <pubDate>Mon, 14 Dec 2026 21:12:33 +0000</pubDate>
-      <description>233 points, 57 comments. See description for top comments.</description>
+      <description>272 points, 63 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/"><strong>→ Article</strong></a> <small>(presse.economie.gouv.fr)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50897197">→ HN comments</a> &nbsp;·&nbsp; 233 points &nbsp;·&nbsp; 57 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50897197">→ HN comments</a> &nbsp;·&nbsp; 272 points &nbsp;·&nbsp; 63 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>cpa</em>:</p>
 <blockquote>The agency that was hacked is the French Treasury, which advises the government on economic policy and doesn&#x27;t collect taxes. So the theories in other comments about targeting people to stealing their Bitcoin seem fairly unlikely.<p>I know, it could still be used to pivot into other government systems, but there&#x27;s not indication of that at the moment (although we&#x27;ll probably never know).</blockquote>
+<blockquote>
+<p>↳ reply — <em>progval</em>:</p>
+<blockquote>However, the agency that computes and collects taxes was hacked during June and July, including some tax information and the land register: <a href="https:&#x2F;&#x2F;www.impots.gouv.fr&#x2F;actualite&#x2F;vol-de-donnees-suite-des-acces-illegitimes-au-systeme-dinformation-de-la-dgfip" rel="nofollow">https:&#x2F;&#x2F;www.impots.gouv.fr&#x2F;actualite&#x2F;vol-de-donnees-suite-de...</a></blockquote>
+</blockquote>
 <p><strong>Top #2</strong> — <em>baxtr</em>:</p>
 <blockquote>If I had to bet: these people are after crypto bag holders. France has some history of gangs targeting wealthy crypto investors around Paris in violent robberies and kidnappings.<p><a href="https:&#x2F;&#x2F;www.forbes.com&#x2F;sites&#x2F;digital-assets&#x2F;2026&#x2F;02&#x2F;14&#x2F;france-crypto-kidnappings-leaks-and-zero-convictions-fuel-the-crisis&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.forbes.com&#x2F;sites&#x2F;digital-assets&#x2F;2026&#x2F;02&#x2F;14&#x2F;franc...</a></blockquote>
 <blockquote>
@@ -134,8 +173,8 @@ These people have built nothing</blockquote>
 <p>↳ reply 2 — <em>medellin</em>:</p>
 <blockquote>Im glad i never disclose my holdings. Not really anything the government needs to know. Ill pay them taxes when i sell but they can otherwise fuck off.</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>sugarkjube</em>:</p>
-<blockquote>9-10 december -&gt; dotnet IIS RCE issue ?</blockquote>]]></content:encoded>
+<p><strong>Top #3</strong> — <em>fancyfredbot</em>:</p>
+<blockquote>The French government has an explicit policy of reducing its dependency on Microsoft (and all non-European software). It&#x27;s probably helpful for that agenda to name Microsoft as responsible for the vulnerable systems. Although to be honest I strongly suspect the vulnerability will turn out to have been one which was patched recently.</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>MacBooks can feel what you type: read keystrokes from the built-in motion sensor</title>
@@ -3966,65 +4005,6 @@ But ok.
 I think it&#x27;s a pity ClojureNative buys into the lifetime and construction, destruction and exception handling calling.
 But ok.
 Since I&#x27;m still &quot;owning&quot; a large legacy C++ code base, I&#x27;ll give this a try to see if I can write the higher levels in a sane language instead of C++. Sadly I will not be able to contain the whacky C++ semantics into the C++ layer, so I&#x27;m not confident this&#x27;ll end up where I&#x27;d like to keep it. We&#x27;ll see..</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>What insurance claims say about Waymo safety</title>
-      <link>https://www.swissre.com/reinsurance/insights/waymo-safety.html</link>
-      <guid isPermaLink="false">hn3-50857341</guid>
-      <pubDate>Fri, 11 Dec 2026 18:51:46 +0000</pubDate>
-      <description>203 points, 207 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.swissre.com/reinsurance/insights/waymo-safety.html"><strong>→ Article</strong></a> <small>(swissre.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50857341">→ HN comments</a> &nbsp;·&nbsp; 203 points &nbsp;·&nbsp; 207 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>laser</em>:</p>
-<blockquote>The statistical safety of these systems gets a lot of attention, but I’d be curious about any research into second-order effects of having more predictable, order-of-magnitude safer drivers on the road. Specifically, concerning pedestrians but also other drivers.<p>My experience as an extremely active pedestrian in Los Angeles, walking 5+ miles per day around the city, is that when I approach an intersection and see a Waymo approaching, I feel a sense of relief and relaxation as I know my right-of-way will be respected as I cross the intersection. I wonder how much more people in LA would walk if all drivers behaved like Waymos. I wonder how much healthier people would be with the additional exercise, lower transit stress, increased local interaction and opportunity for community, cleaner air, and so forth. It’s an area of technology where the positive benefits are immediately felt today and trend towards a better tomorrow are readily apparent, although there may be some hiccups along the way. [1] No system is perfect, but perfect should not be the enemy of the good.<p>[1] <a href="https:&#x2F;&#x2F;www.latimes.com&#x2F;business&#x2F;story&#x2F;2026-11-17&#x2F;california-dmv-bars-waymo-from-driving-on-freeways" rel="nofollow">https:&#x2F;&#x2F;www.latimes.com&#x2F;business&#x2F;story&#x2F;2026-11-17&#x2F;california...</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>rconti</em>:</p>
-<blockquote>I walk every day in the suburbs. My trust in drivers doesn&#x27;t hurt my walking, it&#x27;s the infra itself. Yes, having to ensure you have eye contact and stay extra alert through all phases of a crosswalk is an additional cognitive burden, but the real burden is the huge scale of car-centric infra. It&#x27;s having to stick to crosswalks (usually) to cross large roads. It&#x27;s big-scale parking lots setting stores back from the street. It&#x27;s the insane design decisions where a given quadrant of an intersection _simply doesn&#x27;t have a crosswalk_, requiring you to burn 4 minutes to cross the street 3 times to achieve what&#x27;s 10 seconds of walking time.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>bluGill</em>:</p>
-<blockquote>Let me add the lack of respect for pedestrian infrastructure.<p>They have closed the sidewalk I use for some project.  I&#x27;m supposed to cross a busy 4 lane divided highway where there is no marked crosswalk or stop for the cars.  At least they bothered to put a sign there, a little farther yesterday they had a machine pulling underground cables blocking the whole thing with no warning at all.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>rconti</em>:</p>
-<blockquote>I almost added that to my rant. &quot;Sidewalk closed&quot; == &quot;get fucked&quot;. No detour, often no advance warning (requiring significant backtracking to legally&#x2F;safely reroute). It&#x27;s pretty eye-opening how non-car-users are treated as second-class citizens in the US, and this is as someone with no mobility issues.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>swatcoder</em>:</p>
-<blockquote>As someone who walks even more than you seem to, in what seems like similar environments, I have the complete opposite feeling.<p>Vulnerable as a pedestrian, I can&#x27;t &quot;know&quot; that any vehicle will respect my right of way because they might not see or recognize me. And that doesn&#x27;t materially change with a Waymo and its sensors. They might be more observant of rules when they recognize the same situation as a human might, but my body is made of bones, not rules, and the ability for a sensor system and its coordinating model to recognizing a situation is still limited.<p>So I rely on eye contact and active acknowledgement from drivers, safe distance that doesn&#x27;t rely on vehicle operators of any kind, deference to vehicle traffic even where I might have formally claim right of way, etc<p>The lack of an &quot;eye contact and active acknowledgment&quot; feature on Waymos is a loss from where we stood as pedestrians 10 years ago. It&#x27;s something that Waymo&#x27;s and other self-operating vehicles could add as a feature, which would be great, but until <i>at least</i> that point, I&#x27;m <i>more</i> cautious around them because I don&#x27;t know what they see.<p>You don&#x27;t have to feel the same way as I do, by any means, but stark the difference between our reactions seems to speak to whether those &quot;second-order effects&quot; would be quite upon us yet. I don&#x27;t think they are.</blockquote>
-<p>↳ reply 3 — <em>throw0101c</em>:</p>
-<blockquote>&gt; <i>My experience as an extremely active pedestrian in Los Angeles, walking 5+ miles per day around the city, is that when I approach an intersection and see a Waymo approaching, I feel a sense of relief and relaxation as I know my right-of-way will be respected as I cross the intersection.</i><p>The problem is primarily &#x27;car-centricism&#x27;, not who&#x2F;what is making the driving decisions:<p>* <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=040ejWnFkj0" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=040ejWnFkj0</a><p>Self-driving cars is just shuffling around the deck chairs of the <i>Titanic</i> when it comes to trying to &#x27;improve&#x27; society when it comes to mobility.<p>(Jason Slaughter, the person behind that channel, studied engineering at University of Waterloo (Canada) before accidentally stumbling into Youtube, so it&#x27;s not like he&#x27;s unfamiliar with technology since that was the field he worked in originally.)</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>Animats</em>:</p>
-<blockquote>This is data from Swiss Re, the re-insurance company that insures Waymo. They pay the bill when a Waymo injures someone or damages non-Waymo property.<p>93.7% fewer property damage claims and 95.2% fewer bodily injury claims, compared to the overall human driving population in the same zip codes where Waymo operates.<p>&quot;A 90%+ advantage against the toughest benchmarks: That reduction remains above 90% even when compared against newer-generation vehicles (model year 2020+) equipped with advanced driver assistance systems (ADAS), the best-performing automaker cohort, and the lowest-risk human driver demographic (ages 35–65).&quot;<p>So finally we have real numbers.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>klaff</em>:</p>
-<blockquote>&gt;the lowest-risk human driver demographic (ages 35–65)
-I would like to know how it compares to human drivers who are not inebriated (alcohol, THC, or other drugs) or distracted (cell phone texting) but I&#x27;m not sure how one would get a ground truth for that.<p>I don&#x27;t drive inebriated and I don&#x27;t text while driving but I am getting older which I suspect slows reaction times. I&#x27;m curious these machines are safer than me.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>thrill</em>:</p>
-<blockquote>The frontier-level robocars, at this point, probably are safer than we are.  We tend to forget events that are so minor that we mentally dismiss them (the dude who doesn&#x27;t wait his turn or rolls through because he&#x27;s an ass at the 4-way stop sign, etc.) could have turned out badly if we were not paying attention at just the right moment - the machines are always paying attention, and are mostly correct, and soon enough will be nearly always correct.  Pushing that &quot;nearly&quot; ever better is one of the challenges.<p>While some people think camera only is sufficient, different sensors are going to give different capabilities, some of which people can&#x27;t do, from detecting black ice, to seeing lane markings under heavy rain or snow, or otherwise invisible deer tensing to leap, etc.  I think we&#x27;ll need more sensors to cover the edge cases, and I hope those pushing the edge will keep working to make them ever cheaper.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>bluGill</em>:</p>
-<blockquote>I suspect you are right, but I still want to know what the data really says.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>notsoprocoder</em>:</p>
-<blockquote>Whilst it’s compelling analysis, the comparison to the human driving population in the same area is not as comparable as it may appear on its face.<p>As I understand it, Waymo is only conducting short journeys. I’d hazard a guess that these are by their nature journeys at a slower speed and therefore result in less injurious collisions. Would be interested to see if longer haul journeys could be excluded to get a more reliable comparison.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>mjamesaustin</em>:</p>
-<blockquote>90% better than even the best demographics of drivers is quite an impressive benchmark. Kudos to Waymo for building a good product.</blockquote>
-<blockquote>
-<p>↳ reply — <em>cestith</em>:</p>
-<blockquote>Do they operate at all hours, in all weather conditions, and all road conditions?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>JumpCrisscross</em>:</p>
-<blockquote>Yes. I’ve taken Waymos late at night, in heavy rain, <i>et cetera</i>.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>CDRdude</em>:</p>
-<blockquote>I feel like snow would be the next level of achievement. A very large number of Americans live in places where it can occasionally snow, and I don’t recall if Waymo is operating in any of those places.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
