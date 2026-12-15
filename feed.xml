@@ -4,34 +4,38 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 17:07:09 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 18:07:12 +0000</lastBuildDate>
     <item>
       <title>Kill Your Darlings: Your Network Edge Needs to Go</title>
       <link>https://taggart-tech.com/edge/</link>
       <guid isPermaLink="false">hn3-50899866</guid>
       <pubDate>Tue, 15 Dec 2026 01:44:10 +0000</pubDate>
-      <description>160 points, 70 comments. See description for top comments.</description>
+      <description>193 points, 99 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://taggart-tech.com/edge/"><strong>→ Article</strong></a> <small>(taggart-tech.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50899866">→ HN comments</a> &nbsp;·&nbsp; 160 points &nbsp;·&nbsp; 70 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50899866">→ HN comments</a> &nbsp;·&nbsp; 193 points &nbsp;·&nbsp; 99 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>nine_k</em>:</p>
 <blockquote>The text sounds a bit... simplistic? The Zero Trust paper [1] is 12 years old, and it offers much more detail.<p>Yes, your network should be a VPN, and WireGuard looks like the best choice currently. But WireGuard does not <i>natively</i> provide anything OIDC-related, it&#x27;s what e.g. Tailscale offers. (Do you want to depend on Tailscale? Maybe!)<p>No central node that decides what to trust is removing a SPOF, but it also means that all trust is peer-to-peer, and enrolling a new node, and unenrolling a node, is a more involved process, thus more vulnerable to inconsistencies which are potentially exploitable.<p>Defense in depth is not discussed, apparently. What do you do if one of your services has an RCE, so one of your services becomes compromised, with all the trust that other services put in it? How to quickly limit the blast radius? (How to even detect it soon enough?)<p>I mean, yes, this is a good beginning, but it&#x27;s a first step that mostly makes sense together with a number of other steps, not listed.<p>[1]: <a href="https:&#x2F;&#x2F;services.google.com&#x2F;fh&#x2F;files&#x2F;misc&#x2F;gdc_airgapped_zero_trust_strategy_whitepaper.pdf" rel="nofollow">https:&#x2F;&#x2F;services.google.com&#x2F;fh&#x2F;files&#x2F;misc&#x2F;gdc_airgapped_zero...</a></blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>weinzierl</em>:</p>
+<p>↳ reply 1 — <em>raesene9</em>:</p>
+<blockquote>Defence in depth is one of the things I&#x27;d hope gets more attention through all of the current vulns&#x2F;attacks.<p>I saw a talk that phrased it as, &quot;improving your F-Up Tolerance&quot;, which works quite well as an idea. There will always be vulnerabilities and compromises, so what you want to do is try and reduce the impact of them.</blockquote>
+<p>↳ reply 2 — <em>weinzierl</em>:</p>
 <blockquote>Didn&#x27;t the Zero Trust paper argue
 specifically to drop the privileged corporate network <i>and</i> the VPN?<p>It is not about replacing the privileged corporate with a virtual one but about abolishing the strict there is a well defined perimeter with an inside and an outside thinking.</blockquote>
-<p>↳ reply 2 — <em>raesene9</em>:</p>
-<blockquote>Defence in depth is one of the things I&#x27;d hope gets more attention through all of the current vulns&#x2F;attacks.<p>I saw a talk that phrased it as, &quot;improving your F-Up Tolerance&quot;, which works quite well as an idea. There will always be vulnerabilities and compromises, so what you want to do is try and reduce the impact of them.</blockquote>
-<p>↳ reply 3 — <em>api</em>:</p>
-<blockquote>Yeah, and this is also pretty confused.<p>The idea is very, very old, and would actually represent trying to go back to the way the Internet was before the late 1990s and commercialization. The old Internet had machines that mostly just had public IPs and could talk to each other.<p>First there was the Jericho Forum and <i>deperimeterization:</i><p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Jericho_Forum" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Jericho_Forum</a><p>Then there was Beyondcorp:<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;BeyondCorp" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;BeyondCorp</a><p>These ideas became &quot;zero trust,&quot; which is IMO a dumb term because you always have to trust something. It really means virtual trust or cryptographic trust. You replace physical network boundaries with virtual cryptographic access controls, tunnels, network virtualization, etc.<p>A number of companies and projects have implemented stuff like this: ZeroTier, Tailscale, Defined Networks, Netbird, etc.<p>You can also roll your own to some degree using stuff like Wireguard. Things like OIDC have a role here too to allow easy SSO across systems.<p>Not a new idea at all.</blockquote>
+<p>↳ reply 3 — <em>azornathogron</em>:</p>
+<blockquote>The document you linked to is dated 2025. Did you mean to link to a different paper?</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>goblinux</em>:</p>
 <blockquote>What do we do about the networked industrial edge? There continues to be no budget for upgrades there, and patching is truly not an option given the specialization and age of the hardware frequently down there. This is scarier to me than email or financial infrastructure going down. Power, water, food, medicine are all relying on such brittle systems.<p>This is the part I struggle with as a security professional. It feels like I’m a doctor in the 50s telling people that maybe smoking is bad for you. And every CISO I talk to just tells me “well we haven’t gotten cancer yet”<p>I’m not sure how to quantify resilience for an audience like that</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>necovek</em>:</p>
 <blockquote>This is where I am conflicted about &quot;properly&quot; encrypted firmware upgrade mechanisms, and why true open source (one you can rebuild and reinstall on your device) is the only long term solution.<p>When done properly using asymmetric encryption (minus software and hardware bugs), you cannot upload anything but vendor-signed firmware images for out-of-support devices. Vendors are frequently not interested in providing any support — or may have gone out of business — and even EU CRA rules only go up to 7 years of mandated support IIRC.<p>Yet in many settings, it is frivolous to replace devices after 7 years — a local company could easily support it, but they&#x27;d need a capability similar to modern laptop&#x27;s implementation of Secure Boot allowing enrollment of their custom keys, thus still maintaining protection.<p>So high time for the right-to-repair rule mandating the above for any digital device along with open source firmware — markets have not demonstrated to be able to provide it simply through demand.</blockquote>
-<p>↳ reply 2 — <em>smolder</em>:</p>
-<blockquote>In a fair world, I&#x27;d say make a better company that does their job better. OH WAIT, competition is basically illegal now, and monopolies are protected. It&#x27;s a shitty future that the secret club of rich sociopaths has built.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>chaz6</em>:</p>
+<blockquote>Could the solution be something as simple as a physical switch to connect a physical circuit to allow new firmware to be loaded?</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>rglover</em>:</p>
+<blockquote>&gt; I’m not sure how to quantify resilience for an audience like that<p>You don&#x27;t. You let them drown and learn the lesson. Harsh, yes, but as you&#x27;re suggesting, we don&#x27;t have a civilization if the people responsible for safeguarding systems are pulling the devil may care card when they&#x27;re not even the ones doing the work.</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>_pdp_</em>:</p>
 <blockquote>&gt; These threats are not advanced; the automated attack frameworks operate at roughly the skill equivalent of a first-year pentester.<p>There is a lot of denial and coping in security right now, which is totally understandable. But just like developers, security teams will learn to embrace these tools, and my suspicion is that by the end of 2027 much of internal security work (both defence and offence) will be run by AI agents. Just like with coding, there will still be a human element.<p>If you want to put these new types of tools to the test, I have two suggestions, both free and developed in the open (I built them).<p><a href="https:&#x2F;&#x2F;github.com&#x2F;pdparchitect&#x2F;noodle&#x2F;tree&#x2F;main&#x2F;Incubator&#x2F;Pion" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;pdparchitect&#x2F;noodle&#x2F;tree&#x2F;main&#x2F;Incubator&#x2F;P...</a><p><a href="https:&#x2F;&#x2F;github.com&#x2F;pdparchitect&#x2F;noodle&#x2F;tree&#x2F;main&#x2F;Incubator&#x2F;Rook" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;pdparchitect&#x2F;noodle&#x2F;tree&#x2F;main&#x2F;Incubator&#x2F;R...</a><p>I guarantee you will be surprised by how much even a non-cyber model can pick up on security gaps.</blockquote>
