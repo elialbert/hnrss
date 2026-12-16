@@ -4,7 +4,7 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 13:07:55 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 14:07:12 +0000</lastBuildDate>
     <item>
       <title>I figured out how to handle cell phones in my classroom</title>
       <link>https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved</link>
@@ -150,9 +150,9 @@ Yet, since it may be improved later.</blockquote>
       <link>https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/</link>
       <guid isPermaLink="false">hn3-50913660</guid>
       <pubDate>Wed, 16 Dec 2026 01:42:12 +0000</pubDate>
-      <description>136 points, 66 comments. See description for top comments.</description>
+      <description>161 points, 82 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/"><strong>→ Article</strong></a> <small>(blog.voyageai.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50913660">→ HN comments</a> &nbsp;·&nbsp; 136 points &nbsp;·&nbsp; 66 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50913660">→ HN comments</a> &nbsp;·&nbsp; 161 points &nbsp;·&nbsp; 82 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>askvictor</em>:</p>
 <blockquote>Lossy compression with LLMs is much more fun. Try asking it to describe a picture (or video) in X words&#x2F;bytes. Then ask another LLM to create a picture (or video) using that description. Then consider for which cases that&#x27;s acceptable. This forms a minor plot point in Vinge&#x27;s &#x27;Fire Upon the Deep&#x27;</blockquote>
@@ -172,28 +172,19 @@ Yet, since it may be improved later.</blockquote>
 <p>↳ reply 3 — <em>dguest</em>:</p>
 <blockquote>Even better if you index a local cache of similar videos or pictures.<p>I can&#x27;t wait for the lowest tier of streaming to be a mashup of the 10k most popular videos, which roughly reproduces the plot you asked for.</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>dooglius</em>:</p>
+<p><strong>Top #2</strong> — <em>RicardoLuis0</em>:</p>
+<blockquote>&gt; Before the model sees the input, ilogs moves text that a simpler method codes more cheaply out of its way: (i) JSON lines are compacted &amp; long repeated JSON values move after the structure, (ii) each long exact repeat (at least 48 tokens, or 128 when close by) becomes a reference to earlier text anywhere in the archive, (iii) timestamps, hex strings, UUIDs, line numbers, number columns &amp; base64 go to side streams coded with LZMA, &amp; (iv) a quick probe decides whether to mix the model’s probabilities with an n-gram model, &amp; any frame that LZMA codes smaller is stored that way.<p>how do the other compression algorithms compare if they go through the same pre-processing pass as the LLM though?</blockquote>
+<blockquote>
+<p>↳ reply — <em>dist-epoch</em>:</p>
+<blockquote>It&#x27;s not unusual.<p>WinRAR detects executables and images and does pre-processing on the data before compressing it.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>dooglius</em>:</p>
 <blockquote>In case it&#x27;s not clear, this is about using an open-weight LLM&#x27;s next-token probability distribution directly, encoding to the text&#x27;s entropy wrt that distribution, as opposed to (just) asking an LLM to write a faster compression algorithm.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>DoctorOetker</em>:</p>
 <blockquote>&gt; open-weight LLM&#x27;s next-token probability distribution directly, encoding to the text&#x27;s entropy wrt that distribution<p>I thought that was the only obvious and logical lossless compression scheme for LLMs, given the interpretation of LLM&#x27;s approximating the token N-gram by its Transformer architecture. Does the paper imply this is a novel compression scheme? The N-gram perspective of a transformer (on input tokens I_1 to I_N with the output embedding vectors O_2 to O_N+1 representing in logits the conditional likelihood of observing some word as the second token if only given the first input token I_1; and O_N+1 corresponding to the conditional token probabilities given the full context window), I thought it was the default introduction to transformers... So how can this be novel? Multiple people myself included described the insight that this can be used as an encoder: a better LLM better predicts the next token, bringing it closer to 1st place so we can jot down a smaller position, instead of a longer one requiring more bits or digits.</blockquote>
-<p>↳ reply 2 — <em>pishpash</em>:</p>
-<blockquote>It says an application is to compress agent logs. It would seem much more efficient for LLM&#x27;s to save their internal states before generation blowup than to re-compress with another LLM&#x27;s prediction.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>unglaublich</em>:</p>
-<blockquote>Fair comparison of compression algorithms must include the whole size of the decoder binary.<p>Nice watch: 3Blue1Brown | Compression is Intelligence, part 3
-<a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=qbsb9DpdZ6s" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=qbsb9DpdZ6s</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>FartyMcFarter</em>:</p>
-<blockquote>For competitions yes. But if you routinely use the same binary to encode&#x2F;decode all kinds of data, you may not care much about the decoder&#x2F;encoder&#x27;s size, as long as it fits reasonably well in your storage and doesn&#x27;t crowd out everything else.<p>For example, I could easily imagine applications that would be perfectly happy with a 10% larger encoder if it meant 5% better compression ratio.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>don_neufeld</em>:</p>
-<blockquote>We are talking about an encoder that is 400,000% bigger.<p>400 MB vs ~0.1 MB (gzip)</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>FartyMcFarter</em>:</p>
-<blockquote>True, and yet I still think most people wouldn&#x27;t care. Have you noticed how some simple mobile apps are tens (sometimes hundreds) of MB and almost no one cares? I find it sad but it&#x27;s the way it is these days.<p>In this case, unlike the bloated apps, at least there&#x27;s a good reason for the larger size.</blockquote>
-</blockquote>
-</blockquote>
+<p>↳ reply 2 — <em>Onavo</em>:</p>
+<blockquote>Isn&#x27;t that the standard &quot;code book&quot; lookup table on most compression algorithms? Unless I am misunderstanding something here.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -389,28 +380,22 @@ I might end up replacing Argon, as GD2 is now pretty competitive, and much faste
       <link>https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/</link>
       <guid isPermaLink="false">hn3-50911359</guid>
       <pubDate>Tue, 15 Dec 2026 21:57:34 +0000</pubDate>
-      <description>258 points, 298 comments. See description for top comments.</description>
+      <description>319 points, 359 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/"><strong>→ Article</strong></a> <small>(thepricer.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50911359">→ HN comments</a> &nbsp;·&nbsp; 258 points &nbsp;·&nbsp; 298 comments &nbsp;·&nbsp; <small>comments as of 13h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50911359">→ HN comments</a> &nbsp;·&nbsp; 319 points &nbsp;·&nbsp; 359 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>kgwgk</em>:</p>
 <blockquote>AI looked cheap when we thought that we could spend $10 and produce something worth $100. It doesn’t look so cheap once we realized that anyone can produce that thing for $5 now so it’s not worth $100 anymore.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>aurareturn</em>:</p>
+<p>↳ reply 1 — <em>Rodmine</em>:</p>
+<blockquote>You can get more work done and pay much less if you just switch to Deepseek 4.1 flash. Available from many providers all around the world.</blockquote>
+<p>↳ reply 2 — <em>EagnaIonat</em>:</p>
+<blockquote>If the apps you were using were subscriptions then you are saving money by building your own.</blockquote>
+<p>↳ reply 3 — <em>aurareturn</em>:</p>
 <blockquote>But you should see it in overall economy productivity gains.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>fodkodrasz</em>:</p>
-<blockquote>I hope you are joking.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>adventured</em>:</p>
-<blockquote>The value isn&#x27;t in the software production. HNers that spin their wheels on thinking that The Big Deal with AI is in cloning software, or open source software by AI, or selling the Nth version of the same software, are in for a real bad time.<p>The value is in building services that have paying customers. Your task is to grind and sell.<p>It&#x27;s not: how much does it cost me to have Claude build&#x2F;clone this software. It&#x27;s: how much does it cost me to acquire and keep customers.<p>Do not open source most of your behind-the-scenes software. Do not share how you do what you do. This is an unpopular premise on HN, who cares. You&#x27;re in it to make money. Contribute to open source on the side if it matters to you, that&#x27;s great.<p>Acquire customers. Treat your customers super well. Charge them fairly. Retain them. They want to pay you for solutions, most of them do not want to build things themselves, most of them do not want the headache of maintenance. Nothing about that will ever change.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>i_is_wet</em>:</p>
-<blockquote>How is this piece&#x27;s crux different from &#x27;Typing on a computer screen was cheap (versus paper) until we couldn&#x27;t work without it&#x27;? A new tool expanded our capability, at a price reflective of the tool&#x27;s sophistication. Without it, we regress to an earlier level of scope&#x2F;output at a lower price.</blockquote>
-<blockquote>
-<p>↳ reply — <em>witx</em>:</p>
-<blockquote>Buddy I&#x27;ve been working for close to 15 years, and programming for way more, without needing a subscription to anything. I&#x27;ve also always used computers -- a one time pay mind you -- that lasted me many many years for all my projects, professional or otherwise</blockquote>
-</blockquote>
+<p><strong>Top #2</strong> — <em>tragiclos</em>:</p>
+<blockquote>&gt;At its Default speed, OpenAI estimates that the $100, $200 and $500 monthly Pro plans provide up to five, ten and twenty-five hours of weekly use, respectively. Those estimates assume the customer dedicates their entire shared allowance to Skydive.<p>&gt;At Fastest speed, available exclusively to Pro 500 subscribers, the estimated weekly allowance falls to 2.7 hours.<p>$185&#x2F;hr is pretty wild when you compare the cost of hiring an actual human. Until&#x2F;unless costs come down this doesn&#x27;t seem practical.</blockquote>
 <p><strong>Top #3</strong> — <em>irjustin</em>:</p>
 <blockquote>Hard disagreed. To me, AI will be &quot;cheap&quot; forever.<p>Like all products, the thing that will keep AI cheap is competition. But the price is fundamental to the underlying compute costs. Right now it&#x27;s being subsidized _heavily_. That will have to come up. Regardless, we can&#x27;t let (and it won&#x27;t happen) one company win.<p>The next thing that keeps AI cheap is that it will be a commodity. Everyone needs it so the TAM is massive and switching cost is extremely low. To me, this is relatively close to how airlines operate.</blockquote>
 <blockquote>
@@ -420,8 +405,8 @@ I might end up replacing Argon, as GD2 is now pretty competitive, and much faste
 <p>↳↳ reply — <em>throwawayffffas</em>:</p>
 <blockquote>The subsidy is in the cost of training.<p>Inference is profitable and is only going to get more profitable as newer models seem to be performing better on existing hardware and newer hardware is coming along.<p>The cost of training is much higher though and the AI labs are nowhere near making profit as far as I can understand, there is a huge amount of investment in the infrastructure that will train the new models and provide the inference for the future. And I believe the numbers don&#x27;t work out with current revenue for most labs. The break even time being far further than investors would want.<p>Disclaimer, this is the impression I have gotten from hearing and reading from talking heads, I have not delved deep into the matter and the numbers.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>rvba</em>:</p>
-<blockquote>what competition?<p>regulatory capture looks very possible<p>so there will only be 4-5 allowed companies with models: OpenAI, Anthropic, Google, Microsoft and maybe X &#x2F; Grok</blockquote>
+<p>↳ reply 2 — <em>leptons</em>:</p>
+<blockquote>&gt;Everyone needs it<p>Not even remotely true. 24% of people have used AI in 2026. And I&#x27;d be that most of them really don&#x27;t <i>need it</i>.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
