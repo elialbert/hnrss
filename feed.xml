@@ -4,7 +4,92 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 18:07:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 19:07:12 +0000</lastBuildDate>
+    <item>
+      <title>10 years after "stop training radiologists", AI fails 81-93% of full CT reports</title>
+      <link>https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/</link>
+      <guid isPermaLink="false">hn3-50917761</guid>
+      <pubDate>Wed, 16 Dec 2026 11:02:32 +0000</pubDate>
+      <description>552 points, 331 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/"><strong>→ Article</strong></a> <small>(radaibench.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50917761">→ HN comments</a> &nbsp;·&nbsp; 552 points &nbsp;·&nbsp; 331 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>aabajian</em>:</p>
+<blockquote>I&#x27;m an interventional radiologist. Five years ago (when I was finishing residency), AI couldn&#x27;t draft a meaningful report for a single radiograph. Today, you can upload a full DICOM to frontier models and get a realistic report.<p>The tests he is doing aren&#x27;t fair, though. Most radiologists have access to prior imaging and, critically, <i>prior reports</i>. It may come as no surprise that a huge number of imaging studies are follow-ups. For every new fracture&#x2F;cancer&#x2F;stroke&#x2F;pneumonia&#x2F;etc., there are 2-10 follow-up imaging studies. And, if a study <i>doesn&#x27;t</i> have a finding that needs follow-up, well then that&#x27;s generally a normal study.<p>If you want a real test:<p>1. Upload a DICOM to Claude and&#x2F;or ChatGPT<p>2. Include prior images including <i>prior reports.</i><p>3. Include the clinical hisory and any EMR history.<p>If OP is here in the chat, I&#x27;d ask: Repeat your same analysis, but include the prior report and images.<p>I guarantee you the report you get back will be better than the fly-by-night rads who are churning out one-paragraph reports for bank.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>jefftk</em>:</p>
+<blockquote>It&#x27;s actually worse than that: their headline result is from having Opus 5.5 compare the AI result to the human one, and marking the AI wrong if it disagreed on major points.  If it found something the human missed that would count as a &quot;fabricated finding&quot;.  This isn&#x27;t how to make a benchmark!  You need to consider that humans make mistakes too, and the standard approach is to construct a &quot;gold standard&quot; benchmark with some kind of multi-annotator + dispute resolution process.<p>If they did this the right way, where you construct a gold standard, and then test both humans and AIs on it (giving them the same inputs) my prediction is both Fable 5.2 and Astra 6.3 outperform the median radiologist.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>airstrike</em>:</p>
+<blockquote>Yeah, at this point, it&#x27;s time to flag the article, hide it, and move on.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>mentalgear</em>:</p>
+<blockquote>Your take doesn&#x27;t sound fair&#x2F;objective either. By providing the LLM prior reports and images (from human radiologists) you are most likely already steering it in the right decisions space, instead of it being able to find the correct diagnosis by itself.<p>If the &quot;No radiologist needed anymore&quot; claim should hold up, then LLMs must be able to make their diagnosis correctly - without any prior human patient data&#x2F;evaluations.</blockquote>
+<p>↳ reply 3 — <em>jmhmd</em>:</p>
+<blockquote>Fellow radiologist. Agree that these tests aren&#x27;t fair, but, what is a fair test here? Prior reports are helpful to be sure, but only occasionally are they <i>required</i> to make a correct or reasonable diagnosis. IMO including priors and EMR history would be counterproductive, and muddy the waters more than help. All of these &quot;benchmarks&quot; are mildly interesting at best, and serve more to show gaps&#x2F;trends than anything useful in practice. I don&#x27;t think our value as rads is in confirming the already heavily clinically suspected appendicitis or fracture, it&#x27;s in finding something unexpected (the fracture is pathologic, or the appendicitis is caused by a small tumor, etc), which are even more difficult things to benchmark.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>vld_chk</em>:</p>
+<blockquote>Correct me if I’m wrong, but typically when we speak about “AI” and “radiology” we mean a specialized non-LLM models which are explicitly trained for this purpose, and IIRC showed good results in the past. I haven’t heard of “let’s ask chatGPT to find a tumor” and not quite sure what this benchmark tells us in this regard.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>haldujai</em>:</p>
+<blockquote>I am both a practicing radiologist and AI researcher.<p>You are recalling incorrectly. There is no radiology AI model that performs comparably to even radiology trainees other than for a specific limited subset of potential findings on a limited set of studies.<p>Yes a model can detect fracture on X-rays probably as good or better than the average radiologist. Most people find this hard to believe but this is not what you train a radiologist for anyway.<p>Non-radiologist + the ability to press and see if it hurts outperforms the best radiologist or AI. The fact that we even read these is largely liability &#x2F; second-reader safety.<p>Take it a step up and consider strokes, another technically easy limited constrained environment with FDA approved systems we’ve been using for at least 10 years now - my group deleted the automated output as it performs worse than a generalist radiologist.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>rscho</em>:</p>
+<blockquote>Or, more simply stated: people don&#x27;t understand what a radiologist really is. I&#x27;m an anesthesiologist and get the same all the time. I&#x27;ve had people on this website telling me and genuinely believing that anesthesia was solved 5y ago and that regulation is the only blocking factor.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>haldujai</em>:</p>
+<blockquote>Most people don’t understand that medicine is designed such that 90% of the job is so easy a monkey can do it - it’s very much like commercial piloting. Hell you don’t even need AI, most of medicine can be replicated by ordersets and deterministic decision trees. Overwhelming class imbalance in medicine (you’re fine, it’s ok, nothing bad is happening is correct 90%+ in acute stuff) also means a system doing nothing is almost always going to be correct.<p>I mostly use conscious sedation. Administering fent&#x2F;versed is super easy (in most patients). I would personally never administer sedation without knowing there is an anesthesiologist accessible if shit hits the fan. We have an overhead page for stat anesthesia maybe once a month or so in rads, and we have anesthesia support for pretty much all of our high risk or complex cases so this is just for routine procedures.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>cmiles74</em>:</p>
+<blockquote>I believe a lot of radiologists feel singled out by the AI labs. Amodei claimed they were some kind of vestigial human and it was an AI success story. I picked this link because it has the quote right at the top.<p><a href="https:&#x2F;&#x2F;www.benwhite.com&#x2F;radiology&#x2F;dario-dreams-of-electric-radiology&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.benwhite.com&#x2F;radiology&#x2F;dario-dreams-of-electric-...</a><p>There have been studies with more traditional ML approaches as well as with LLM models. So far, efficacy hasn&#x27;t been good enough to replace radiologists.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>10xDev</em>:</p>
+<blockquote>&gt; Even for the strongest model we tested (GPT-6.3 Astra), only 13 out of 70 full CT reports came back without a major clinically actionable error<p>&gt; 7 out of 70 for GPT-6.2 Astra<p>So almost double from 6.2 to 6.3 without explicitly training for radiology (possibly, not confirmed). That seems really impressive.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>frigg</em>:</p>
+<blockquote>It&#x27;s on the other end of the spectrum from &quot;really impressive&quot;.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>joenot443</em>:</p>
+<blockquote>You think 6.3 is unimpressive?<p>If I could, what are some products you find impressive?</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>10xDev</em>:</p>
+<blockquote>Nov 17th -&gt; Dec 11th<p>10% -&gt; 18.5%<p>It is not hard to imagine what the results could look like even within a year unless there is diminishing returns.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>Kenji</em>:</p>
+<blockquote>OK now try a doctor. You would be _amazed_ at how badly doctors perform.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Volumetric clouds in WebGL 2, rendered in real time in the browser</title>
+      <link>https://cloud-lab-lovis.vercel.app</link>
+      <guid isPermaLink="false">hn3-50917360</guid>
+      <pubDate>Wed, 16 Dec 2026 10:14:21 +0000</pubDate>
+      <description>386 points, 77 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://cloud-lab-lovis.vercel.app"><strong>→ Article</strong></a> <small>(cloud-lab-lovis.vercel.app)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50917360">→ HN comments</a> &nbsp;·&nbsp; 386 points &nbsp;·&nbsp; 77 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>thymine_dimer</em>:</p>
+<blockquote>As a paraglider pilot I have spent many hours under, around and inside cumulus clouds. 
+It’s a nice try but in this model, the physics of the cumulus are non-existent.<p>The strength of a thermal, the way water condenses at the dew point, the way a cloud decays down wind, the vortices. All the true beauty of a cloud in close proximity is missing.<p>Good bones, now simulate the physics and I’ll have another look :)</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>yzmtf2008</em>:</p>
+<blockquote>You can fly IFR in a paraglider?</blockquote>
+<p>↳ reply 2 — <em>strix_varius</em>:</p>
+<blockquote>What got you into paragliding? Is it the sort of thing you can do somewhat casually (eg, from a field on a weekend) or do you have to plan deeply around it (take specific trips, schedule large blocks of time, reserve space and equipment)?</blockquote>
+<p>↳ reply 3 — <em>ionwake</em>:</p>
+<blockquote>I got somewhat through my PG course but man I dont know man, you feel safe around those clouds?</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>thefourthchime</em>:</p>
+<blockquote>This is so cool. My dad, who recently passed, would always comment on the types of clouds, this made me think of him. He would have loved it.</blockquote>
+<blockquote>
+<p>↳ reply — <em>ecto</em>:</p>
+<blockquote>My last conversation with dad was about if clouds were distinct things or emergent systems. He wrote some of the first multitaskers and calculus libraries for mainframes, and I found his old manual open, studying assembly (I found his bug!). Old man would have loved this too.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>atum47</em>:</p>
+<blockquote>stratocumulus with afterglow seems to have a bluish purplish border around the clouds, like a bad cut out, is that supposed to be like that? In other lights they  look perfect!</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>North Korea behind 83% of global crypto theft in 2026, report says</title>
       <link>https://www.upi.com/Top_News/World-News/2026/12/16/North-Korea-crypto-theft-2026-83-percent-hacking-Binance/8841797409775/</link>
@@ -3953,113 +4038,6 @@ This command is for Linux, you can probably do the same on Windows with AutoHotK
 <blockquote>There is also something called TiddlyWiki in this space. There is nothing wrong in theory with associating a web-page with an OS hotkey. I don&#x27;t think we pay enough attention to the complexities of what we build. There is a whole universe of assumption behind an app vs a PWA, particularly when it comes to &quot;state&quot;. Quine-style HTML encoding of state is a clever hack, but not sustainable. Maybe if File API becomes more common PWAs will become more real. But there&#x27;s a <i>reason</i> PWAs aren&#x27;t popular, and it&#x27;s not just stubborn ignorance.</blockquote>
 <p>↳ reply 2 — <em>Leftium</em>:</p>
 <blockquote>This seems to be a Notational Velocity clone with Linux&#x2F;Windows support: <a href="https:&#x2F;&#x2F;envynote.app" rel="nofollow">https:&#x2F;&#x2F;envynote.app</a> (<a href="https:&#x2F;&#x2F;envynote.app&#x2F;omarchy" rel="nofollow">https:&#x2F;&#x2F;envynote.app&#x2F;omarchy</a>)</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Why JRR Tolkien never goes out of date</title>
-      <link>https://economist.com/culture/2026/12/10/why-jrr-tolkien-never-goes-out-of-date</link>
-      <guid isPermaLink="false">hn3-50870982</guid>
-      <pubDate>Sat, 12 Dec 2026 23:24:58 +0000</pubDate>
-      <description>128 points, 283 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://economist.com/culture/2026/12/10/why-jrr-tolkien-never-goes-out-of-date"><strong>→ Article</strong></a> <small>(economist.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50870982">→ HN comments</a> &nbsp;·&nbsp; 128 points &nbsp;·&nbsp; 283 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>neonate</em>:</p>
-<blockquote><a href="https:&#x2F;&#x2F;wallhop.io&#x2F;https:&#x2F;&#x2F;www.economist.com&#x2F;culture&#x2F;2026&#x2F;12&#x2F;10&#x2F;why-jrr-tolkien-never-goes-out-of-date" rel="nofollow">https:&#x2F;&#x2F;wallhop.io&#x2F;https:&#x2F;&#x2F;www.economist.com&#x2F;culture&#x2F;2026&#x2F;12...</a></blockquote>
-<p><strong>Top #2</strong> — <em>fzeindl</em>:</p>
-<blockquote>I think Tolkien never goes out of date because:<p>a) he was a very good writer with remarkable command of the English language. He was an  professor for English after all. His books are full of poems as well.<p>b) the lord of the rings is fundamentally a story about war, friendship, tradition, family, courage etc. Topics people can relate to. Tolkien was enlisted in the army during the war so I am pretty sure he was able to depict much more realistic battle scenes and the feelings surrounding such situations.<p>c) he was lucky enough to find a true love, which made him able to understand and appreciate love and family and relay that to his readers.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>lwhi</em>:</p>
-<blockquote>I think there&#x27;s something to be said about caring about something deeply.<p>And if we care about something deeply we think about it a lot; and that process of thinking about something a lot means that we should be able to examine and critically understand its flaws.<p>Whether that understanding leads to correction depends on the motivation of the person acting, but it seems to me in a lot of cases it does cause improvement.<p>With some rare individuals, this care, understanding and critical insight, borders on obsession and is relentless. A great deal has been written and said about whether such individuals are a joy or nightmare to work with (much more likely it&#x27;s the latter); however a lot of the narrative based artists that I hold to great regard do share this maniacal obsession.<p>Think of Stanley Kubrick, think of Alfred Hitchcock. And think of Tolkien.<p>Ultimately the suspension of disbelief is only attainable if facts—relating to the internal coherence the work is tied to—stand up to enquiry. If the bones of a work of art are strong and make sense; cultural mores of the time are made far less relevant. Appreciation according to the Zeitgeist then becomes a question of where we view it from rather than what we view.</blockquote>
-<p>↳ reply 2 — <em>kulahan</em>:</p>
-<blockquote>A lot of B and C is also due to the rather overt Christian influence in the stories. Christ and Christianity especially spend a lot of time talking about and reflecting on love. It’s part of why you’ll see so many forms of love in his book, from romantic to familial and everything in between.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>patrickdavey</em>:</p>
-<blockquote>I loved Tolkien as a child, still do, however, reading (the hobbit) to my daughter it&#x27;s pretty stark how there are zero female characters in it.<p>If anyone has decent (child friendly) fantasy to suggest with _balanced_ or preferably lead female characters I&#x27;d love to hear them!</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>graemep</em>:</p>
-<blockquote>Most of the fantasy my children read had female characters. Narnia  has Lucy, Jill and Aravis. Aravis is also brown, and turns up in arms and armour. She also marries into a white royal family and I have always wondered how that went down in the American south when it was published in the 50s.<p>Lots of other authors. Harry Potter, The Dark is rising by Susan Cooper, everything by Dianne Wynne Jones, Edith Nesbit, Andrew Langs&#x27;s collections of fairy stories.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>ErrantX</em>:</p>
-<blockquote>Narnia is certainly very good, especially for it&#x27;s time. Same for the Dark is Rising.<p>I&#x27;m not so convinced by HP; there are quite a few lazy tropes and token characters.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>graemep</em>:</p>
-<blockquote>&gt; I&#x27;m not so convinced by HP; there are quite a few lazy tropes and token characters.<p>Its not as good a book as the others I listed IMO, for just those reasons, but it does have lots of female characters and is easy to read.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>kybernetikos</em>:</p>
-<blockquote>When I read Lord of The Rings to my daughters, they insisted that Merry and Pippin were both girls, and I had to gender swap on the fly as I read.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>OpenAI's proof of the Extended Riemann Hypothesis passes lean checks</title>
-      <link>https://math.mit.edu/~drew/erh/</link>
-      <guid isPermaLink="false">hn3-50870672</guid>
-      <pubDate>Sat, 12 Dec 2026 22:48:46 +0000</pubDate>
-      <description>421 points, 229 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://math.mit.edu/~drew/erh/"><strong>→ Article</strong></a> <small>(math.mit.edu)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50870672">→ HN comments</a> &nbsp;·&nbsp; 421 points &nbsp;·&nbsp; 229 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>nomilk</em>:</p>
-<blockquote>Vibe-mathing might be following a similar path to vibe coding. The latter started out producing code that was often correct but oddly structured or quite misleading to a human reader. Yet within a few years has become polished and very human-readable and easy to digest. Perhaps math will follow a similar curve.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>dataviz1000</em>:</p>
-<blockquote>LLMs are compression.<p>I&#x27;m waiting for reasoning models to be trained specifically on refactoring code. How much could they compress an existing codebase by reasoning about abstractions, identifying common patterns, and consolidating them into shared core libraries? Could they cut a codebase in half while preserving its functionality?<p>If they could learn to refactor we would start to get easy to read formula like below:<p><pre><code>    Euler&#x27;s Formula
-      theorem exp_mul_I (x : ℂ) : 
-          Complex.exp (x * Complex.I) = Complex.cos x + Complex.sin x * Complex.I
-
-    Euler&#x27;s Identity
-      theorem exp_pi_mul_I : 
-          Complex.exp (Real.pi * Complex.I) + 1 = 0
-
-    The Riemann Hypothesis (via the Zeta Function)
-      def RiemannHypothesis : Prop :=
-        ∀ (s : ℂ), riemannZeta s = 0 → 
-          (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 &#x2F; 2
-
-    The Gaussian Integral
-      theorem integral_gaussian : 
-          ∫ x : ℝ, Real.exp (-x ^ 2) = Real.sqrt Real.pi</code></pre></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>tmoertel</em>:</p>
-<blockquote>&gt; How much could they compress an existing codebase by reasoning about abstractions, identifying common patterns, and consolidating them into shared core libraries? Could they cut a codebase in half while preserving its functionality?<p>When it comes to code, I’m not sure that compression is the right goal. I’d argue for simplicity. In other words, the goal ought to be to minimize the cost of reading and maintaining the code, given its intended audience. In other words, minimize the code’s complexity.<p>While introducing <i>some</i> abstractions compresses code in ways that make it easier to understand, introducing others makes it harder. For example, in functional programming, you can compress code by converting it into point-free form, but most people find such code hard to understand.<p>John Ousterhout’s recursive model of complexity in <i>A Philosophy of Software Design</i> is helpful for thinking about the goal of reducing complexity. He models complexity as the sum, over all parts of a system, of each part’s complexity multiplied by the fraction of time programmers spend working on that part.<p>So, if you can move some code into a module you never need to look at, you have effectively removed its complexity from the system. However, the code is still part of the system, and so your compression gains are smaller. That’s why I think we shouldn’t aim for compression but clarity. Compression does not necessarily imply clarity, nor clarity compression.<p>That said, if we aim to minimize complexity, we will often get shorter code as a result. It’s just that once you’ve minimized complexity, you can keep on compressing your code, and then you’re making it harder to understand.<p>And that’s probably not great for the code’s human audience.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>koito17</em>:</p>
-<blockquote>When considering context windows, it makes sense that GP would want LLMs to emit as few tokens as possible while retaining the semantics of something simpler for humans but much more verbose for a language model.<p>With that said, there is merit in having something easily understood by humans. When someone inevitably vibe-codes their way into a second Therac-25 disaster, my biggest fear is that all we&#x27;ll know is, &quot;this gigantic collection of weights happened to produce a specific output that caused the incident&quot;, while being unable to identify (or address) the root cause.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>chewbacha</em>:</p>
-<blockquote>Disagree.<p>It’s no longer non-sensical but it’s not easy to read. It tends to be verbose and descends into madness without rigorous oversight.</blockquote>
-<p>↳ reply 3 — <em>coffeebeqn</em>:</p>
-<blockquote>There’s no better code to look at for training after this in math. The frontier models are now at the frontier of math proofs. Maybe they’ll just get more elegant as they scale</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>verandaguy</em>:</p>
-<blockquote>I do wonder if these proofs of long-unproven theorems hold any value in the sense that previous math proofs did.<p>Previously, any proof of a math theorem led to a few layers of understanding:<p>- At a minimum, the person or team trying to do the proof would learn the problem itself<p>- If they decided to pursue a proof, they&#x27;d first learn the state of the art in trying to prove the thing<p>- If they were particularly persistent, they may find a clever new mechanism to advance the state of the art in proofs for that problem<p>- If they were successful, well, then they and all the collaborators along the way would be that much more familiar with the problem (and its solutions, and how their solution differs, and why it works) for it.<p>In a recent-ish video (from shortly after the hyperscalers published a proof of Navier-Stokes), Hank Green brought up this framework that articulates a problem I&#x27;ve never been able to state quite as plainly. In most industries, like in programming, utility is the end goal (or, at a minimum, tends to be just one step removed from profit, which is usually the <i>actual</i> end goal). Conversely, in much of academia, pursuit of understanding is the end goal, and utility is incidental to many discoveries; the often-unspoken contract is that many of the things coming out of academia will <i>eventually</i> be made into something with utility, that can then be commercialized.<p>This really quantifies a strong ick I&#x27;ve been getting as these hyperscalers just pour money and compute into basically brute-forcing some areas of academia. We have, for thousands of years, cultivated a culture where not just knowing, but <i>understanding</i> things matters; where is that going? What are we doing with that? Can we really claim to understand things when the proofs are millions of lines of Lean code? Even if the newer generations of model produce more refined proofs; do we really care about understanding anymore when we can just extrude a proof in a few wall-time hours for a few hundred thousand dollars, or when dozens of these problems are being solved every week, considerably faster than much of the scientific community can actually <i>build up</i> an understanding?<p>It always felt difficult for me to argue about this when it affected programming, since (a) it&#x27;s my own hobby and work domain, and I&#x27;m <i>very</i> far from being unbiased, and (b) ultimately, it&#x27;s a lot closer to the commercial side of things than the pure-science side of things, but now that it&#x27;s hitting the industry of understanding things <i>itself,</i> it feels a lot more interesting to discuss and interrogate.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>Aurornis</em>:</p>
-<blockquote>One of my favorite uses of AI is to give it a very hard problem that I don’t know is possible, set a &#x2F;goal to keep working until it’s achieved, then walk away for the night. In the morning it may have found a solution.<p>Once I know a solution is possible, I know where to invest my time. I may not use the exact solution it found, but knowing that it’s possible and following the path the AI took accelerates the process enormously.<p>The mistake in your thinking is treating these proofs as the end of the road. Mathematicians will be studying this and evolving around it for years to come. They didn’t all see that the proof was posted and then collectively stop thinking about this problem.<p>The opposite is likely true: This problem now has more mathematicians’ eyes on it than ever before, and countless people are looking at what else can be done within this newly discovered proof.<p>This isn’t the end of the line. It’s the start of a new wave of attention and understanding.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>verandaguy</em>:</p>
-<blockquote>I think that your concrete example contradicts one of my key points: we learn from the dead ends, and we do so in two ways: first, there is simply value in understanding <i>why</i> a certain approach doesn&#x27;t work. It&#x27;s no doubt frustrating to find out that you&#x27;ve hit a dead end, but there&#x27;s a moral (and often practical) argument that you&#x27;re a better academic for understanding why something doesn&#x27;t work for a specific problem (or class of problems).<p>The second avenue of learning is less deterministic, but I&#x27;d wager it comes up more in state-of-the-art research in any given domain: <i>regardless</i> of the outcome of your research, because you&#x27;re working at the very edge of understanding of a thing, you may well find a new mechanism for solving a sub-problem or tangential problem to what you&#x27;re actually researching. In some cases, that can have more applications than the big problem you were originally trying to solve.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>Aurornis</em>:</p>
-<blockquote>You can some times learn from dead ends, but other times it’s just a big waste of time covering ground you already understood.<p>What you’re missing is that there are multiple types of learnings and limited time to learn. I would rather have AI chart the path to get to the successful learning during the limited time I have, rather than spend my limited time getting nowhere but “learning” that those dead ends didn’t work in my situation.<p>It’s kind of like all of the startups that try hard and fail, which happens. The teams learned a lot, but if you ask anyone involved they’re going to tell you that they’d rather have picked the successful path instead of learning the things that didn’t work.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>tmhn2</em>:</p>
-<blockquote>You are correct that these proofs, as they stand, are not as useful as traditional proofs.<p>But it is also true that a lot of &quot;first proofs&quot; of big theorems are messy and get ironed out over time (well, sometimes).  Simplifications are found, new machinery is devised allows one to &quot;refactor&quot; the proofs to be more readily understood, and so on.<p>Hopefully the same will happen here, over time--likely by humans working with AI.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>ks2048</em>:</p>
-<blockquote>Are labs working together to build a single &quot;foundation&quot;? Maybe &quot;mathlib&quot; is part of a foundation, but it seems like all this work could be pulling-from and pushing-to a common knowledge base.<p>I suppose that is against their publicity goals. But, it&#x27;s kind of funny how of the various math accomplishments I&#x27;ve seen - many have merged in my mind to just &quot;AI did it&quot; - not OpenAI or Anthropic in particular.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>zelphirkalt</em>:</p>
-<blockquote>And likely the thought should be:<p>AI did it based on millennia of human ingenuity and knowledge.<p>I think that&#x27;s great. Though for the individual, we still need our governments and lawmakers to either get the AI labs to be treated like a normal individual, in terms of copyright and licenses for content that they ingested, or abolish the concept for everyone.<p>Not given that, if we can&#x27;t have fairness, I would prefer these AIs never existed. Might have been better in the long run for human intelligence. Having these AIs, it is a daily struggle to not give in to temptations of letting them do too much and shutting down ones brain.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>dgellow</em>:</p>
-<blockquote>Agreed on most points. Though I think we should see AI as a (evil, due to negative incentives) technology, at the service of humans. Not this nebulous “thinking machine acting in the world from its own volition”. We should think of it as a lossy comprehension system. Prompts are ways to query, explore that compressed knowledge graph. What we call agentic is automating the prompting (+ tool call dispatch).<p>AI has to exist for humans, like any technology we develop. It’s a new approach to developing software. Something that has to be adapted to what we want and who we are as societies. So the exact opposite of what the current AI industry is pitching: not something supposed to replace humans, not a new entity we are giving birth to, not a new stage of intelligent evolution, not something out of our control that is destined to become. We are in control and decide how to shape it. It is as much a cultural creation as any other human invention.<p>And if it doesn’t, that industry shouldn’t exist outside of narrow research institutes.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>summarity</em>:</p>
-<blockquote>Yes, see <a href="https:&#x2F;&#x2F;taucetiproject.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;taucetiproject.org&#x2F;</a> and others.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
