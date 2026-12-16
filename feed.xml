@@ -4,7 +4,51 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 19:07:12 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 20:07:36 +0000</lastBuildDate>
+    <item>
+      <title>Ubiquiti Introduces UniFi Remote and Hardware KVM</title>
+      <link>https://blog.ui.com/article/introducing-unifi-remote</link>
+      <guid isPermaLink="false">hn3-50918356</guid>
+      <pubDate>Wed, 16 Dec 2026 12:02:30 +0000</pubDate>
+      <description>242 points, 98 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://blog.ui.com/article/introducing-unifi-remote"><strong>→ Article</strong></a> <small>(blog.ui.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50918356">→ HN comments</a> &nbsp;·&nbsp; 242 points &nbsp;·&nbsp; 98 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>microtonal</em>:</p>
+<blockquote>I recently got a JetKVM Mini:<p><a href="https:&#x2F;&#x2F;jetkvm.com&#x2F;jetkvm-mini" rel="nofollow">https:&#x2F;&#x2F;jetkvm.com&#x2F;jetkvm-mini</a><p>Cheap, does the job marvelously, and open source:<p><a href="https:&#x2F;&#x2F;github.com&#x2F;jetkvm&#x2F;mini" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;jetkvm&#x2F;mini</a><p>I can see why a Unifi solution would be nicer due to the integration and central management, but I don&#x27;t think I want to put more of my eggs in their basket. Pricing is also really steep compared to JetKVM.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>mikeocool</em>:</p>
+<blockquote>Yeah, I&#x27;ll be sticking JetKVM thanks to their Tailscale integration too.<p>It&#x27;s a shame Unifi won&#x27;t make Tailscale integration seamless. Obviously they want to use their products -- but Teleport is basically a nice to use classic VPN, where all of your devices phone home to a physical network somewhere, whereas I&#x27;ve come to quite enjoy Tailscale&#x27;s style of all of my devices are on a shared network and I don&#x27;t have to think about a physical network at all.<p>When I do need think about the physical network I use unifi, but for certain workloads where having a simple Tailscale integration makes life a lot easier (this, NAS) I&#x27;ve stopped considering them.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>xoa</em>:</p>
+<blockquote>I think the primary value factor of UniFi&#x2F;Omada etc is for people who do not want remote dependencies. AFAIK, the Tailscale control server is not open source or self-hostable, so while support of a variety of stuff is fine, I think it&#x27;d be more on message and productive if Ubiquiti (or TP-Link, or OPNsense, or someone) put some effort into something built around Headscale or Nebula. Since many people won&#x27;t have access to fixed WAN IPs on their deployed networks nor want to setup a VPS or the like for a Lighthouse, I guess it&#x27;d be reasonable to offer a first party version of that as an option, so long as it&#x27;s identical to what someone could do themselves. But at the same time have to acknowledge that the temptation exists in that case to start trying to edge people more into subscriptions.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>gertrunde</em>:</p>
+<blockquote>It does look from the announcement article&#x2F;video, that the UniFi option also depends on the UniFi cloud service (Site Manager), rather than being entirely self hosted.<p>(It does look like some elements might not require Site Manager, but it&#x27;s not very clear which bits do&#x2F;don&#x27;t).</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>hypercube33</em>:</p>
+<blockquote>4k is the killer feature for me. The integration with the unifi suite and having an OEM provided rack mount and PoE are icing on the cake. The $199 + RAM Tax are what is stopping me dead in my tracks for chasing after this.</blockquote>
+<p>↳ reply 3 — <em>notatoad</em>:</p>
+<blockquote>is there a way to hook the jetkvm mini up to my PC&#x27;s power button?  i see they&#x27;ve got a PCI expansion card, and a DC power control unit that i can use with their bigger version.<p>but my PC&#x27;s power button is just a momentary switch, and the jetkvm mini is an esp32 inside, it feels like it shouldn&#x27;t take much to hook a momentary switch up to an esp32</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>dantillberg</em>:</p>
+<blockquote>Sort of tangential, but... AI has changed me to prefer mikrotik over ubiquiti gear for my home network.<p>While in the past I favored ubiquiti because it was easier to set up, I recently had a fantastic experience using AI to guide me through debugging a network performance issue on a mikrotik switch. I found mikrotik&#x27;s WinBox confusing before (beyond my skill), but AI can both drive&#x2F;configure it really well and help me learn about how it works.<p>(fwiw, AI blamed my bottom-of-barrel SFP+ 10gbe for the performance issue, but also configured the mikrotik to work around it)</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>Melatonic</em>:</p>
+<blockquote>At that point why not run OPNsense ?</blockquote>
+<p>↳ reply 2 — <em>evanjrowley</em>:</p>
+<blockquote>Same here. There&#x27;s a good terraform provider and MCP server for Mikrotik.<p>Recently I had Amazon Ergo migrate the home network from a CSR326 to a CRS418. Using Terranix (Terraform+Nix), it did 100+ tests to handle the cutover like it was a FAANG production network. It controlled the serial console&#x27;s safe mode between each test, so there was always a reliable rollback. Amazing to watch, even though it burned through a lot of tokens.<p>Now I&#x27;m using the MikroTik MCP server with ZeroClaw to perform remote diagnostics of my network over Telegram. Right now it&#x27;s limited to a subset of safe read-only operations. Soon I&#x27;ll extend it with a map of the network build with every Terranix update, more tools, a &quot;daily digest&quot;, and agent memory.<p>The experience has been really good with MikroTik. I probably owe that to Mikrotik &#x27;s decision early -on to publish `llms.txt` on their website: <a href="https:&#x2F;&#x2F;forum.mikrotik.com&#x2F;t&#x2F;steering-ai-to-use-new-manual-mikrotik-com&#x2F;270916" rel="nofollow">https:&#x2F;&#x2F;forum.mikrotik.com&#x2F;t&#x2F;steering-ai-to-use-new-manual-m...</a><p>Maybe I could have achieved something close to this with OpenWRT or pfSense&#x2F;OPNSense, but the terraform providers for MikroTik were much more mature. The MikroTik ones weren&#x27;t as mature as the official Ubiquiti one, but it certainly supports many more features.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>swills</em>:</p>
+<blockquote>Just built ESPKVM (<a href="https:&#x2F;&#x2F;espkvm.io&#x2F;" rel="nofollow">https:&#x2F;&#x2F;espkvm.io&#x2F;</a>) for a lot less...</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>jimmar</em>:</p>
+<blockquote>Unifi targets small&#x2F;medium businesses and prosumers who just want things to work with minimal fuss--probably not the same people drawn to the ESPKVM.</blockquote>
+<p>↳ reply 2 — <em>catchnear4321</em>:</p>
+<blockquote>Most Ubiquiti equipment has alternatives that cost a lot less. Their selling point isn’t price.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>10 years after "stop training radiologists", AI fails 81-93% of full CT reports</title>
       <link>https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/</link>
@@ -178,9 +222,9 @@ If the phone breaks, or even the accusation, it&#x27;s a lot more expensive than
       <link>https://abcnews.com/GMA/News/mackenzie-scott-donates-1b-feeding-america/story?id=138954756</link>
       <guid isPermaLink="false">hn3-50914597</guid>
       <pubDate>Wed, 16 Dec 2026 03:48:44 +0000</pubDate>
-      <description>128 points, 86 comments. See description for top comments.</description>
+      <description>131 points, 90 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://abcnews.com/GMA/News/mackenzie-scott-donates-1b-feeding-america/story?id=138954756"><strong>→ Article</strong></a> <small>(abcnews.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50914597">→ HN comments</a> &nbsp;·&nbsp; 128 points &nbsp;·&nbsp; 86 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50914597">→ HN comments</a> &nbsp;·&nbsp; 131 points &nbsp;·&nbsp; 90 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>codeproject</em>:</p>
 <blockquote>Love this—no strings attached, just doing things the old-fashioned way. Now families in need don&#x27;t have to worry about dinner.</blockquote>
@@ -204,14 +248,26 @@ If the phone breaks, or even the accusation, it&#x27;s a lot more expensive than
       <link>https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026</link>
       <guid isPermaLink="false">hn3-50914594</guid>
       <pubDate>Wed, 16 Dec 2026 03:48:24 +0000</pubDate>
-      <description>205 points, 73 comments. See description for top comments.</description>
+      <description>251 points, 110 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50914594">→ HN comments</a> &nbsp;·&nbsp; 205 points &nbsp;·&nbsp; 73 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50914594">→ HN comments</a> &nbsp;·&nbsp; 251 points &nbsp;·&nbsp; 110 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <p><strong>★ Comments from: tptacek</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>SeanAnderson</em>:</p>
 <blockquote>It&#x27;s absolutely surreal that, every day, I check HackerNews and discover a new, potentially earth-shattering revelation and&#x2F;or software update.<p>It&#x27;s even &#x2F;more&#x2F; surreal that this has occurred so frequently, with such relentless consistency, that my reactions have devolved into, &quot;Damn. That&#x27;s crazy. Guess we&#x27;ll see what happens tomorrow.&quot;<p>2027 is going to be a truly, truly, truly insane year.</blockquote>
-<p><strong>Top #2</strong> — <em>dhx</em>:</p>
+<blockquote>
+<p>↳ reply — <em>qingcharles</em>:</p>
+<blockquote>It&#x27;s 16 Dec 2026. I wonder what we&#x27;ll be discussing here on 16 Dec 2027? The future is getting fuzzy.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>robmccoll</em>:</p>
+<blockquote>I can&#x27;t quite put it into words, but I have some concern that we&#x27;re moving from easily understood well-studied math towards more complex newer math as the basis of our cryptographic primitives because we&#x27;re finding gaps in our current understanding of the simpler math problems. Does that make sense? I can understand modular exponentiation. Discrete log on elliptic curves hurts my head a little more, but I get there. Some of the PQC primitives seem like magic.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>betterunix2</em>:</p>
+<blockquote>LWE is actually very simple, so much so that choosing good parameters is more complicated than implementing the math.  The basic idea is that you have a system of linear equations (i.e. a matrix-vector product), but with random errors added to it (i.e. Mx + e); the problem is to find the vector.  The only complication is that you are working with integers modulo p but you said you are comfortable with that.<p>Isogenies are more complicated, but certainly not beyond human understanding; with enough background in algebraic number theory it is not too hard to figure out.  Studying the theory of elliptic curves and the theory of class groups (both have been used in cryptography) would give you that background.<p>Personally I find that implementing the math (by hand, no AI) helps a lot with understanding everything.</blockquote>
+<p>↳ reply 2 — <em>hansvm</em>:</p>
+<blockquote>The holy grail would be provably secure cryptography rather than &quot;not provably broken yet&quot; algorithms. I&#x27;d be willing to pay a pretty large complexity hit if AI managed to pull that off.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>dhx</em>:</p>
 <blockquote>This paper from Kaiyi Zhang, even though it states it hasn&#x27;t been human reviewed, has been shared by Yu Yu[1] (former PHD supervisor) who is a former IACR editorial board member. Perhaps this lends some credence to an otherwise random-looking AI generated paper.<p>The paper states within &quot;Neither time bound predicts a practical crossover&quot; which indicates a galactic algorithm?<p>[1] <a href="https:&#x2F;&#x2F;xxcancel.com&#x2F;yuyuathk&#x2F;status&#x2F;2132974060690952697" rel="nofollow">https:&#x2F;&#x2F;xxcancel.com&#x2F;yuyuathk&#x2F;status&#x2F;2132974060690952697</a></blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>adgjlsfhk1</em>:</p>
@@ -220,15 +276,13 @@ If the phone breaks, or even the accusation, it&#x27;s a lot more expensive than
 <p>↳↳ reply — <em>dhx</em>:</p>
 <blockquote>Freeman Slaughter (PhD cryptography, usf.edu) advises this result is &quot;Current state of the art: better than Pollard’s rho!&quot;<p>They&#x27;ve been improving the result in recent hours to make it somewhat less galactic.<p>[1] <a href="https:&#x2F;&#x2F;xxcancel.com&#x2F;IsomorphismThm&#x2F;status&#x2F;2133060658166202753" rel="nofollow">https:&#x2F;&#x2F;xxcancel.com&#x2F;IsomorphismThm&#x2F;status&#x2F;21330606581662027...</a></blockquote>
 <blockquote>
-<p>↳↳↳ reply — <em>adastra22</em>:</p>
-<blockquote>For a 16k bit curve.</blockquote>
+<p>↳↳↳ reply — <em>sneurlax</em>:</p>
+<blockquote>I work with Freeman :) these results are primarily from our researcher coworker, Dr. Brandon Goodell, PhD<p>expect clarification from Dr. Slaughter and the results&#x2F;work soon</blockquote>
 </blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>adastra22</em>:</p>
 <blockquote>One of the terms is 2^2000. It&#x27;s galactic.</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>robmccoll</em>:</p>
-<blockquote>I can&#x27;t quite put it into words, but I have some concern that we&#x27;re moving from easily understood well-studied math towards more complex newer math as the basis of our cryptographic primitives because we&#x27;re finding gaps in our current understanding of the simpler math problems. Does that make sense? I can understand modular exponentiation. Discrete log on elliptic curves hurts my head a little more, but I get there. Some of the PQC primitives seem like magic.</blockquote>
 <p><strong>Also</strong> — <strong>★ tptacek</strong>:</p>
 <blockquote>Everyone is taking this paper seriously. Nobody yet knows for sure whether this is The Attack. As written, the bounds of this attack are L[1&#x2F;2, c=sqrt(12)]. L[1&#x2F;2, c] makes the attack subexponential. c is leading digit of the exponent. c=sqrt(12), the bound as written in the released repository, makes the attack infeasible against real curves (the crossover for this attack vs. Rho is past any plausible amount of compute you could apply and also past the strength of the curves we&#x27;re working with.)<p>The issue is that this is apparently a pretty novel path to attacking curves. It&#x27;s not index calculus. It&#x27;s not a typical transport (where you map the target curve to some more tractable group for DLP and solve it there). Instead, it&#x27;s a function that collapses everywhere but the discrete log, and then a lattice-based technique for searching for that value in chunks rather than in one infeasible lump --- a classic pattern in cryptanalytic attacks, though here with drastically more complicated math.<p>Given that, and the fact that the Lean apparently checks out, confidence that c=sqrt(12) is a firm bound is very low. For curves with a j-invariant of 0 --- like secp256k1 --- the bound is apparently c=sqrt(6). Maybe all curves will be sqrt(6). Maybe they&#x27;ll be lower. At c=2, we&#x27;re talking curves only as strong as RSA1k.</blockquote>
 <blockquote>
@@ -268,6 +322,14 @@ Yet, since it may be improved later.</blockquote>
 <blockquote>
 <p>↳↳ reply — <em>schoen</em>:</p>
 <blockquote>I got a model downgrade on Opus 5.5 yesterday asking whether the paper was an improvement on the state of the art. :-( :-(</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>To be fair, I wasn&#x27;t asking &quot;is this going to break P-256&quot;, just &quot;how the fuck does this moon math work&quot;.</blockquote>
+<blockquote>
+<p>↳↳↳↳ reply — <em>schoen</em>:</p>
+<blockquote>My question that incurred the downgrade was literally &quot;Is this algorithm an improvement over the state of the art?&quot;.</blockquote>
+</blockquote>
+</blockquote>
 </blockquote>
 </blockquote>]]></content:encoded>
     </item>
@@ -276,36 +338,36 @@ Yet, since it may be improved later.</blockquote>
       <link>https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</link>
       <guid isPermaLink="false">hn3-50914441</guid>
       <pubDate>Wed, 16 Dec 2026 03:26:39 +0000</pubDate>
-      <description>394 points, 243 comments. See description for top comments.</description>
+      <description>470 points, 271 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/"><strong>→ Article</strong></a> <small>(krebsonsecurity.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50914441">→ HN comments</a> &nbsp;·&nbsp; 394 points &nbsp;·&nbsp; 243 comments &nbsp;·&nbsp; <small>comments as of 13h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50914441">→ HN comments</a> &nbsp;·&nbsp; 470 points &nbsp;·&nbsp; 271 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>dwm</em>:</p>
+<p><strong>Top #1</strong> — <em>achristenson</em>:</p>
+<blockquote>It’s hard to see a long-term solution to these AI tools dramatically expanding the surface area for attacks while keeping the internet open and connected.<p>Is reducing internet exposure the only way to stay secure 5 years from now? Airgap everything sensitive and go on-prem? Stop trusting cloud or third-party solutions? Little to no IoT connected devices?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>safety1st</em>:</p>
+<blockquote>The current situation to me feels similar to the wave of Windows Internet worms in the early 2000&#x27;s. ILOVEYOU, Blaster and so on infecting millions of newly Internet connected PCs. Back then it was normal to connect to the Internet without a firewall. There were similar questions about whether it was just going to be the end of the Internet as we knew it. There was crazy stuff like entire offices of PCs blue screening.<p>It wasn&#x27;t the end, Microsoft got their act together (somewhat) and released XP SP2, which included a wave of hardening mitigations, including enabling the Windows firewall by default. Router manufacturers got their acts together and put firewalls on their consumer devices, and so on.<p>We just changed, connecting stuff became more of a hassle, but the &#x27;net didn&#x27;t go away.<p>In some ways this AI cybersecurity crisis is scarier, like an attacker can hit so many sites so quickly after a disclosure. But in other ways it&#x27;s less scary, because it&#x27;s not our first rodeo. How many people who are getting hit would have been okay if they&#x27;d had a strategy in place for automatic updates and a strictly configured WAF? I think vendors will get burned and learn to leave as little exposed to the Internet as possible. There will be a year or two of a whole lot of hacks before it gets better.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>ChicagoDave</em>:</p>
+<blockquote>Actually it was Vista that encapsulated a huge security footprint change in the Windows kernel that Microsoft poorly coordinated with vendors.<p>Vista was seen as “bad” because it broke a lot of things that were writing directly to low-level OS functions.<p>Eventually vendors caught up and 7 came out and 7 was seen as a great version of…even though it was just timing and vendors catching up on the new security paradigm in Windows.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>gnfargbl</em>:</p>
+<blockquote>The answer is to consciously understand what your organisation is exposing on the internet, why you are exposing it, and to ensure that the exposed surface is regularly monitored and patched.<p>It&#x27;s important to understand that this isn&#x27;t new advice, and it isn&#x27;t exciting advice. But you <i>really do need</i> to follow it now, because &quot;being too boring to bother with&quot; will no longer save you.</blockquote>
+<p>↳ reply 3 — <em>bigmattystyles</em>:</p>
+<blockquote>The Battlestar Galactica approach</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>dwm</em>:</p>
 <blockquote>Ha, used a similar construction to describe this situation myself:
 <a href="https:&#x2F;&#x2F;dwm.me.uk&#x2F;articles&#x2F;2026&#x2F;technical-debt-rate-hike&#x2F;" rel="nofollow">https:&#x2F;&#x2F;dwm.me.uk&#x2F;articles&#x2F;2026&#x2F;technical-debt-rate-hike&#x2F;</a></blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>dpflan</em>:</p>
-<blockquote>Can tech-debt now be better quantified by token-economics? For example, some legacy upgrade needs to be done, how can this measured in tokens to compare against other tech debt?</blockquote>
+<blockquote>Can tech-debt now be better quantified by token-economics? For example, some legacy upgrade needs to be done, how can this be measured in tokens to compare against other tech debt?</blockquote>
 <blockquote>
 <p>↳↳ reply — <em>bagacrap</em>:</p>
 <blockquote>Estimating software timelines (token cost) remains an unsolved problem as far as I&#x27;m aware.</blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>wilkystyle</em>:</p>
 <blockquote>Good post, thanks for sharing. I really like the &quot;rate hike&quot; framing.</blockquote>
-<p>↳ reply 3 — <em>heresie-dabord</em>:</p>
-<blockquote>&gt; you have to service the metaphorical debt you incur<p>You can extend the metaphor: if vendors don&#x27;t design their products to be secure and don&#x27;t support them with security fixes, you have an industry-wide <i>default on the technical debt</i>.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>achristenson</em>:</p>
-<blockquote>It’s hard to see a long-term solution to these AI tools dramatically expanding the surface area for attacks while keeping the internet open and connected.<p>Is reducing internet exposure the only way to stay secure 5 years from now? Airgap everything sensitive and go on-prem? Stop trusting cloud or third-party solutions? Little to no IoT connected devices?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>safety1st</em>:</p>
-<blockquote>The current situation to me feels similar to the wave of Windows Internet worms in the early 2000&#x27;s. ILOVEYOU, Blaster and so on infecting millions of newly Internet connected PCs. Back then it was normal to connect to the Internet without a firewall. There were similar questions about whether it was just going to be the end of the Internet as we knew it. There was crazy stuff like entire offices of PCs blue screening.<p>It wasn&#x27;t the end, Microsoft got their act together (somewhat) and released XP SP2, which included a wave of hardening mitigations, including enabling the Windows firewall by default. Router manufacturers got their acts together and put firewalls on their consumer devices, and so on.<p>We just changed, connecting stuff became more of a hassle, but the &#x27;net didn&#x27;t go away.<p>In some ways this AI cybersecurity crisis is scarier, like an attacker can hit so many sites so quickly after a disclosure. But in other ways it&#x27;s less scary, because it&#x27;s not our first rodeo. How many people who are getting hit would have been okay if they&#x27;d had a strategy in place for automatic updates and a strictly configured WAF? I think vendors will get burned and learn to leave as little exposed to the Internet as possible. There will be a year or two of a whole lot of hacks before it gets better.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>torginus</em>:</p>
-<blockquote>Yeah, the internet is quickly becoming a much more dangerous place. I have a couple of forgotten accounts that were registered with various services years ago for whatever reason.<p>I kept getting &#x27;unauthorized access attempt&#x27; emails, so I spent the weekend cleaning up these loose ends.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>gnfargbl</em>:</p>
-<blockquote>The answer is to consciously understand what your organisation is exposing on the internet, why you are exposing it, and to ensure that the exposed surface is regularly monitored and patched.<p>It&#x27;s important to understand that this isn&#x27;t new advice, and it isn&#x27;t exciting advice. But you <i>really do need</i> to follow it now, because &quot;being too boring to bother with&quot; will no longer save you.</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>ashu1461</em>:</p>
 <blockquote>There is one good point which is highlighted in the article: while AI attack tools or AI attackers have tools which are automated and can think of the next vulnerability on the basis of feedback from the last one, the responses to those tools are still pretty much manual which is causing a lot of chaos.<p>In my org as well, we had to spend a good amount of time firefighting a few such instances.</blockquote>
@@ -3997,48 +4059,6 @@ This is about forcing people to use the new features by disallowing old features
 </blockquote>
 <p><strong>Top #3</strong> — <em>nefarious_ends</em>:</p>
 <blockquote>nuke these comments wtf</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Installing PWA just became way easier</title>
-      <link>https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/</link>
-      <guid isPermaLink="false">hn3-50871407</guid>
-      <pubDate>Sun, 13 Dec 2026 00:21:40 +0000</pubDate>
-      <description>263 points, 137 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/"><strong>→ Article</strong></a> <small>(blogs.windows.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50871407">→ HN comments</a> &nbsp;·&nbsp; 263 points &nbsp;·&nbsp; 137 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>mtomweb</em>:</p>
-<blockquote>Apple doesn&#x27;t look like they will ever implement this. They simply closed the standards position issue <a href="https:&#x2F;&#x2F;github.com&#x2F;WebKit&#x2F;standards-positions&#x2F;issues&#x2F;463" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;WebKit&#x2F;standards-positions&#x2F;issues&#x2F;463</a> and then pointed at <a href="https:&#x2F;&#x2F;github.com&#x2F;WebKit&#x2F;standards-positions&#x2F;issues&#x2F;619" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;WebKit&#x2F;standards-positions&#x2F;issues&#x2F;619</a>.<p>This quote from the post just sums it up: &quot;They can&#x27;t answer that because it&#x27;s actually about app store revenue. We all know it. It&#x27;s the only logical reason for allowing native app promotion while preventing pwa installation promotion.<p>But they could never say that. Maybe they want to. But working for this employer might be too important for them. Hell, they might even have signed an nda.<p>So they closed the install-element issue without any reasonable explanation. They could not say anything more, because it might actually have solve all of their claims, god forbid. So they pretend it has all the same flaws. They pretend that all the hard work of the people who care just didn&#x27;t happen.&quot;</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>rplnt</em>:</p>
-<blockquote>If I use Firefox to &quot;install&quot; a website on Android, the app will be run by Firefox. Or it might be default browser, more likely. On iOS it&#x27;s always the system web view, right?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>tomkarho</em>:</p>
-<blockquote>On iOS every browser is Safari with just the individual browser&#x27;s paint job on top. They still use WebKit so that 100k Tesla you just bought still uses an engine from 15 year old ford fiesta and switching to Ferrari won&#x27;t change that.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>pier25</em>:</p>
-<blockquote>Webkit is way better these days though. It’s not really fair to characterize it as a 15 year old engine.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>p2detar</em>:</p>
-<blockquote>They will eventually allow (meaningful) PWA-installation but not without enclosing them into their paywalled App Store.<p>Two reasons:<p>- The explosion of apps in today’s agentic development already makes the App Store full of clones and impossible to find anything useful without prior smart-linking.<p>- Webapps are the preferred way of distributing easy to consume content made with agents nowadays.<p>I think they’ll add support in the App Store somehow in the next couple of years, like Google did on the Playstore, but of course Apple will be extracting money from devs, i.e. $100&#x2F;year for the dev subscription to publish their PWAs.</blockquote>
-<p>↳ reply 3 — <em>TexanFeller</em>:</p>
-<blockquote>It&#x27;s also about user experience. If OS vendors make it convenient to use PWA then developers driven by their quarterly OKR obsessed management will always cheap out and create them instead of a real native app. As a user I want native apps, not pitiful imitations running in a browser.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>kstrauser</em>:</p>
-<blockquote>This blog post links to an open source project (<a href="https:&#x2F;&#x2F;awesome-app.com&#x2F;" rel="nofollow">https:&#x2F;&#x2F;awesome-app.com&#x2F;</a> redirects to <a href="https:&#x2F;&#x2F;yap.town" rel="nofollow">https:&#x2F;&#x2F;yap.town</a>, source at <a href="https:&#x2F;&#x2F;github.com&#x2F;yaptown&#x2F;yap" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;yaptown&#x2F;yap</a>).<p>1. The linked app doesn&#x27;t actually implement the functionality Microsoft is talking about.<p>2. It looks like it might&#x27;ve at one time, before the authors removed it. The HTML includes:<p><pre><code>  &lt;!-- HTML &lt;install&gt; element origin trial (yap.town, expires 2026-10-05) --&gt;
-</code></pre>
-3. Hey, yaptown@github, you have the opportunity for one of the best pranks ever.</blockquote>
-<p><strong>Top #3</strong> — <em>andai</em>:</p>
-<blockquote>I really like the note taking app Notational Velocity[0]. (The biggest thing I missed when switching away from mac! It has really &quot;seamless&quot; keyboard ergonomics. Might sound trite but it makes a big difference dozens of times per day.)<p>Yesterday I finally made a tiny clone. Specifically, cloning the keyboard and search functionality, because that&#x27;s the muscle memory I actually need (and lack in every &quot;replacement&quot; I tried).<p>It was browser only, which was annoying, so I made a Tauri &quot;native&quot; app. Cause it needs to be globally accessible with a hotkey.<p>Tauri took so long to compile that while it was building, I just made a chrome &quot;app&quot; instead by adding the --app flag. I can even launch &#x2F; bring-to-front it with a global hotkey:<p><pre><code>    sh -c &#x27;wmctrl -a &quot;My Notes&quot; || exec google-chrome --app=file:&#x2F;&#x2F;&#x2F;work&#x2F;nv&#x2F;nv.html&#x27;
-</code></pre>
-This command is for Linux, you can probably do the same on Windows with AutoHotKey or similar.<p>[0] <a href="https:&#x2F;&#x2F;notational.net&#x2F;" rel="nofollow">https:&#x2F;&#x2F;notational.net&#x2F;</a><p>---<p>And if by any chance anyone&#x27;s into NV, and lacking it on other OS, saved you the reverse engineering :) <a href="https:&#x2F;&#x2F;jsbin.com&#x2F;qowaqexedu&#x2F;edit?html,output" rel="nofollow">https:&#x2F;&#x2F;jsbin.com&#x2F;qowaqexedu&#x2F;edit?html,output</a><p>Uses File API, so doesn&#x27;t even need a server. Can just open the HTML file! (Only works in Chrome though, not FF or Brave.)<p>Edit: not a faithful clone by any stretch of the imagination. I just cloned the part I was missing, the unified search and auto-open&#x2F;auto-create. That&#x27;s the real magic imo. If someone&#x27;s got the tokens, I&#x27;d appreciate a proper clone though :)</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>simpaticoder</em>:</p>
-<blockquote>There is also something called TiddlyWiki in this space. There is nothing wrong in theory with associating a web-page with an OS hotkey. I don&#x27;t think we pay enough attention to the complexities of what we build. There is a whole universe of assumption behind an app vs a PWA, particularly when it comes to &quot;state&quot;. Quine-style HTML encoding of state is a clever hack, but not sustainable. Maybe if File API becomes more common PWAs will become more real. But there&#x27;s a <i>reason</i> PWAs aren&#x27;t popular, and it&#x27;s not just stubborn ignorance.</blockquote>
-<p>↳ reply 2 — <em>Leftium</em>:</p>
-<blockquote>This seems to be a Notational Velocity clone with Linux&#x2F;Windows support: <a href="https:&#x2F;&#x2F;envynote.app" rel="nofollow">https:&#x2F;&#x2F;envynote.app</a> (<a href="https:&#x2F;&#x2F;envynote.app&#x2F;omarchy" rel="nofollow">https:&#x2F;&#x2F;envynote.app&#x2F;omarchy</a>)</blockquote>
-</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
