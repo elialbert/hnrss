@@ -4,7 +4,58 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 09:07:32 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 10:08:11 +0000</lastBuildDate>
+    <item>
+      <title>Way faster lossless compression with LLMs</title>
+      <link>https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/</link>
+      <guid isPermaLink="false">hn3-50913660</guid>
+      <pubDate>Wed, 16 Dec 2026 01:42:12 +0000</pubDate>
+      <description>136 points, 66 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/"><strong>→ Article</strong></a> <small>(blog.voyageai.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50913660">→ HN comments</a> &nbsp;·&nbsp; 136 points &nbsp;·&nbsp; 66 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>askvictor</em>:</p>
+<blockquote>Lossy compression with LLMs is much more fun. Try asking it to describe a picture (or video) in X words&#x2F;bytes. Then ask another LLM to create a picture (or video) using that description. Then consider for which cases that&#x27;s acceptable. This forms a minor plot point in Vinge&#x27;s &#x27;Fire Upon the Deep&#x27;</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>whilenot-dev</em>:</p>
+<blockquote>Why would you need LLMs for that? What&#x27;s so special about it, isn&#x27;t it just analog to bad inference?<p>Translation issues have been a topic since language came into usage. James Gleicks <i>The Information</i>[0] has a lot of examples, like the talking drums[1], and every kid probably knows the game chinese whispers[2].<p>&gt; This forms a minor plot point in Vinge&#x27;s &#x27;Fire Upon the Deep&#x27;<p>For anyone not familiar with that novel, can you expand on this?<p>[0]: <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;The_Information:_A_History,_a_Theory,_a_Flood" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;The_Information:_A_History,_a_...</a><p>[1]: <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Talking_drum" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Talking_drum</a><p>[2]: <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Telephone_game" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Telephone_game</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <em>pmontra</em>:</p>
+<blockquote>You need an LLM to automate it. The human equivalent would be describing a scene to a painter and comparing the memories with the painting. How would you do that with a computer without LLMs, or with any other kind of machine? Maybe this <a href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2610.26863" rel="nofollow">https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2610.26863</a><p>In the novel they had video calls between far away starships and when bandwidth dropped below some threesholds the AIs kicked in and started drawing frames based on what they inferred from the bits that went through and the content of the conversation. I don&#x27;t remember what happened to audio.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>whilenot-dev</em>:</p>
+<blockquote>Thanks for the explanation on the novel, I need to read it.<p>As for LLMs as automated lossy compression though, you could automate that long before[0] LLMs were a thing, with as much information lost as your programming skills allowed.<p>LLMs might be interesting there for some, because they are marketed as &quot;they contain all human writing&quot;. I would question any rational mind if that&#x27;s really the case, and would like to hear other motivations as well.<p>[0]: <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Compression_artifact" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Compression_artifact</a></blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>cubefox</em>:</p>
+<blockquote>&gt; Then ask another LLM to create a picture (or video) using that description.<p>Asking the same LLM would theoretically be a better idea. But most LLMs can&#x27;t really create pictures. They call a separate diffusion model instead. So using the same LLM would not improve performance.</blockquote>
+<p>↳ reply 3 — <em>dguest</em>:</p>
+<blockquote>Even better if you index a local cache of similar videos or pictures.<p>I can&#x27;t wait for the lowest tier of streaming to be a mashup of the 10k most popular videos, which roughly reproduces the plot you asked for.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>dooglius</em>:</p>
+<blockquote>In case it&#x27;s not clear, this is about using an open-weight LLM&#x27;s next-token probability distribution directly, encoding to the text&#x27;s entropy wrt that distribution, as opposed to (just) asking an LLM to write a faster compression algorithm.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>DoctorOetker</em>:</p>
+<blockquote>&gt; open-weight LLM&#x27;s next-token probability distribution directly, encoding to the text&#x27;s entropy wrt that distribution<p>I thought that was the only obvious and logical lossless compression scheme for LLMs, given the interpretation of LLM&#x27;s approximating the token N-gram by its Transformer architecture. Does the paper imply this is a novel compression scheme? The N-gram perspective of a transformer (on input tokens I_1 to I_N with the output embedding vectors O_2 to O_N+1 representing in logits the conditional likelihood of observing some word as the second token if only given the first input token I_1; and O_N+1 corresponding to the conditional token probabilities given the full context window), I thought it was the default introduction to transformers... So how can this be novel? Multiple people myself included described the insight that this can be used as an encoder: a better LLM better predicts the next token, bringing it closer to 1st place so we can jot down a smaller position, instead of a longer one requiring more bits or digits.</blockquote>
+<p>↳ reply 2 — <em>pishpash</em>:</p>
+<blockquote>It says an application is to compress agent logs. It would seem much more efficient for LLM&#x27;s to save their internal states before generation blowup than to re-compress with another LLM&#x27;s prediction.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>unglaublich</em>:</p>
+<blockquote>Fair comparison of compression algorithms must include the whole size of the decoder binary.<p>Nice watch: 3Blue1Brown | Compression is Intelligence, part 3
+<a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=qbsb9DpdZ6s" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=qbsb9DpdZ6s</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>FartyMcFarter</em>:</p>
+<blockquote>For competitions yes. But if you routinely use the same binary to encode&#x2F;decode all kinds of data, you may not care much about the decoder&#x2F;encoder&#x27;s size, as long as it fits reasonably well in your storage and doesn&#x27;t crowd out everything else.<p>For example, I could easily imagine applications that would be perfectly happy with a 10% larger encoder if it meant 5% better compression ratio.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>don_neufeld</em>:</p>
+<blockquote>We are talking about an encoder that is 400,000% bigger.<p>400 MB vs ~0.1 MB (gzip)</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>FartyMcFarter</em>:</p>
+<blockquote>True, and yet I still think most people wouldn&#x27;t care. Have you noticed how some simple mobile apps are tens (sometimes hundreds) of MB and almost no one cares? I find it sad but it&#x27;s the way it is these days.<p>In this case, unlike the bloated apps, at least there&#x27;s a good reason for the larger size.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>We call upon Congress to protect open source and open-weight A.I.</title>
       <link>https://openintelligence.foundation/protect-open-models/</link>
@@ -85,13 +136,56 @@
 </blockquote>]]></content:encoded>
     </item>
     <item>
+      <title>Hospital closures cut patient mortality by shifting patients to better hospitals</title>
+      <link>https://www.aeaweb.org/articles?id=10.1257/aer.20231366</link>
+      <guid isPermaLink="false">hn3-50912733</guid>
+      <pubDate>Wed, 16 Dec 2026 00:03:43 +0000</pubDate>
+      <description>126 points, 79 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20231366"><strong>→ Article</strong></a> <small>(aeaweb.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50912733">→ HN comments</a> &nbsp;·&nbsp; 126 points &nbsp;·&nbsp; 79 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>clickety_clack</em>:</p>
+<blockquote>I heard that there was some anxiety around NYC ambulances when it was discovered that people died en route to the hospital in an NYC ambulance at much higher rates than they did elsewhere in the country. It turned out that the reason was everyone lives much closer to an ambulance base in NYC, so if you were on the point of death, the ambulance was much more likely to get you on board before you passed.<p>I wonder if the hospital closures mean that many very ill people now stay home and die there, instead of traveling to a hospital that is far away.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>0xWTF</em>:</p>
+<blockquote>Very, very good point. A similar point comes to mind for US infant mortality - it&#x27;s actually because our NICUs are so good that our obstetricians and neonatologists will count much earlier births as &quot;live births&quot;. A fetus born at 22 weeks in a developing country would be declared a still birth far more frequently, because there&#x27;s 0% chance of getting them to a NICU.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>robbiep</em>:</p>
+<blockquote>Premature births are known to skew stats, and so a method that is often performed is dropping gestation under 24 weeks.<p>When you do this, the US’s rate is still double leading rich world countries, at 4.2 per 1000 live births (from 6.1). Which is double that of for example the Scandinavian countries.<p>The US does fucking appallingly in infant mortality on all measures and this information is easily available for fact checking</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>Merrill</em>:</p>
+<blockquote>The other hazard is that the fast response by New York EMS will get you to the hospital, you will be resuscitated, and you will last several more months in a dreadful state. This happened to an acquaintance of mine.</blockquote>
+<p>↳ reply 3 — <em>mcmcmc</em>:</p>
+<blockquote>That’s exactly what’s happening with rural hospital closures.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>nhod</em>:</p>
+<blockquote>Texas has these freestanding emergency rooms called Ally Medical. They have onsite labs, CT, X-Ray, MRI, incredibly friendly staff, and <i>extremely</i> high ratings. I have personally avoided going to an emergency room when I probably should have just because I knew it would be $20,000USD and a daylong affair, most of which would be waiting.<p>I went to an Ally in Austin on the advice of a friend and I have to say it was one of the most pleasant medical experiences of my life. It&#x27;s such a brilliant idea to have these smaller facilities throughout the city and then if they need to funnel people into the bigger hospitals they can. Cannot recommend highly enough.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>dumbmrblah</em>:</p>
+<blockquote>These freestanding ERs can also be cripplingly expensive if they&#x27;re not in network.  And then if you need to be transferred to another emergency department &#x2F; hospital, that&#x27;s going to be another ER bill plus an ambulance bill to get you to a hospital with the resources.  Better hope those are in network as well (yes I’m aware of no surprises act etc)<p>The whole business premise is cannibalizing urgent care business with ER facility fee prices.<p>Source: MD that runs several ERs<p>For reference: 
+<a href="https:&#x2F;&#x2F;www.annemergmed.com&#x2F;article&#x2F;s0196-0644(16)31522-0&#x2F;fulltext" rel="nofollow">https:&#x2F;&#x2F;www.annemergmed.com&#x2F;article&#x2F;s0196-0644(16)31522-0&#x2F;fu...</a><p>75% overlap in the top-20 diagnoses between freestanding ERs and urgent care, eg same URIs, same strep, same bronchitis, priced at 10x urgent care ($2,199 vs $168 per visit), with the facility fee accounting for 80%+ of the bill.<p>Tl;dr if it’s not life or limb, just go to an urgent care</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>irishcoffee</em>:</p>
+<blockquote>So, the facilities shouldn’t exist? Or perhaps the US shouldn’t artificially restrict the amount of people allowed to enroll in med school, and maybe the salaries for MDs are too high, possibly the way health insurance is structured in the US is absolute garbage.<p>Having more places to seek medical care is only a good thing, that bit isn’t the problem. The rest of the system, top to bottom, is the problem. Are you willing to negotiate much lower costs with insurance companies for the facilities you run? You probably can’t and afford to stay running.<p>People complain about how much we spend on defense, the amount of money we spend on Medicaid is just insane. I know someone whos job it is to audit medical facilities to make sure they meet the standards to keep being allowed to accept Medicaid. Their job is not to ensure people are receiving proper care, but to make sure the money machine keeps going brrrrrrrr. It’s just disgusting.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>dumbmrblah</em>:</p>
+<blockquote>In dense urban areas where you have access to hospital&#x2F;ERs and plentiful urgent cares it’s hard to justify their existence.  Freestanding ERs were originally a response to rural communities not having access to ER or hospitals. They were conceived with the best of intentions. However once people (includes private equity runs about ~25% of them IIRC) realized that you could charge ER prices for urgent care conditions the money naturally flowed to opening these up rather than urgent cares.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>kotaKat</em>:</p>
+<blockquote>Better hope you&#x27;re not a pregnant person that ends up accidentally going to the wrong freestanding ER that has no clue what to do with a high risk pregnancy.<p>The amount of horror stories I hear from freestanding ERs makes me want to avoid them under every cost. They have <i>zero</i> way to transfer you to a higher level of care when shit goes sideways and the local medical staff are a skeleton crew of private equity waiting to half ass it and call it a day.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>throwaway63467</em>:</p>
+<blockquote>Same idea in Germany, they now forbid hospitals to offer procedures which they do not have a track record of doing regularly. It’s good as the chance of something doing wrong is much higher if your team is doing a complex procedure only a couple of times per year vs. a couple of times per day.</blockquote>]]></content:encoded>
+    </item>
+    <item>
       <title>Gemini Decision 2</title>
       <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/</link>
       <guid isPermaLink="false">hn3-50911482</guid>
       <pubDate>Tue, 15 Dec 2026 22:07:20 +0000</pubDate>
-      <description>355 points, 102 comments. See description for top comments.</description>
+      <description>425 points, 122 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"><strong>→ Article</strong></a> <small>(blog.google)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50911482">→ HN comments</a> &nbsp;·&nbsp; 355 points &nbsp;·&nbsp; 102 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50911482">→ HN comments</a> &nbsp;·&nbsp; 425 points &nbsp;·&nbsp; 122 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>spudlyo</em>:</p>
 <blockquote>One of my projects is a Latin language audio book site[0] where I get my Latin tutor to record some of my favorite 19th-century readers, and then enrich the underlying text with a bunch of linguistic metadata.<p>As part of this enrichment, I attempt to determine why a particular word is in a given grammatical case. Like exactly what <i>kind</i> of ablative are we dealing with -- means, manner, accompaniment, agent, separation, comparison, time, etc.<p>I have some benchmarks around this task with an accepted rubric, that I would test various frontier LLMs on, trying to find the sweet spot between price and performance. Ultimately I ended up paying more for performance.<p>I got an idea that decision models could do this much faster and much cheaper, so ever since gemini-decision-1 dropped, I&#x27;ve been keeping score.<p>Results by grammatical case (higher is better)<p><pre><code>  Case          GD2     JEV     GD1    Luna
@@ -114,14 +208,20 @@ I might end up replacing Argon, as GD2 is now pretty competitive, and much faste
   Cost          $7.23     $2.18   $1.17
 </code></pre>
 [0]: fabulae.orbilii.com</blockquote>
+<blockquote>
+<p>↳ reply — <em>rhdunn</em>:</p>
+<blockquote>Have you seen the <a href="https:&#x2F;&#x2F;universaldependencies.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;universaldependencies.org&#x2F;</a> project? They annotate things like part of speech, lemma, morphological features (case, etc.), and semantic dependencies for annotated sentences in a treebank. They have 6 treebanks for Latin.<p>Edit: You can use stanza NLP (<a href="https:&#x2F;&#x2F;github.com&#x2F;stanfordnlp&#x2F;stanza" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;stanfordnlp&#x2F;stanza</a>) with the UD models to predict this data. v1.15 models are trained with UD 2.18 data.</blockquote>
+</blockquote>
 <p><strong>Top #2</strong> — <em>dgacmu</em>:</p>
 <blockquote>Google&#x27;s models remain the only ones that do really well on my personal image extraction &quot;what type &#x2F; year coin is this&quot; thing. This one nailed the coins I checked individually, so I ran it across a larger dataset and it got about 93% accuracy for both year and type. I may have used it a little wrong - I sent a list of 130 possible years and had it assign one. But far better than anything else of comparable cost.<p>The one drawback is that it still cost about 2x what gemini-2.5-flash-lite did, though I could probably get it to be the same if I were smarter about that year list. On the other hand, 188 images cost me all of $0.05, so we&#x27;re not talking insane amounts here.</blockquote>
 <blockquote>
-<p>↳ reply — <em>nostrebored</em>:</p>
+<p>↳ reply 1 — <em>walthamstow</em>:</p>
+<blockquote>I wrote a comment the other day saying just the same about how good and cheap Flash Lite 2.5 was. Really one of the great models of the early AI era</blockquote>
+<p>↳ reply 2 — <em>nostrebored</em>:</p>
 <blockquote>OpenAI models have largely caught up, we’ve switched some image extraction stuff to Terra and have pretty reasonable cost&#x2F;benefit</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>ttul</em>:</p>
-<blockquote>Google has one thing in spades: training data. They&#x27;ve been scraping the web since 1998 and people have been interacting with that data, passively giving Google their grey matter billions of times a day ever since. Nobody comes close to having that quality of training data just lying around.</blockquote>]]></content:encoded>
+<p><strong>Top #3</strong> — <em>babaganoosh89</em>:</p>
+<blockquote>Gemini Decision 2 was marginally more accurate, but Jev was 3.3× faster and 60% cheaper in live testing.<p>Copy pasted from my agent</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>AI was cheap until we couldn't work without it</title>
@@ -283,9 +383,9 @@ All these extra connections start adding up, I guess.</blockquote>
       <link>https://news.ycombinator.com/item?id=50908326</link>
       <guid isPermaLink="false">hn3-50908326</guid>
       <pubDate>Tue, 15 Dec 2026 18:02:09 +0000</pubDate>
-      <description>301 points, 251 comments. See description for top comments.</description>
+      <description>351 points, 284 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=50908326"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=50908326">→ HN comments</a> &nbsp;·&nbsp; 301 points &nbsp;·&nbsp; 251 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50908326">→ HN comments</a> &nbsp;·&nbsp; 351 points &nbsp;·&nbsp; 284 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>bluGill</em>:</p>
 <blockquote>I work on my companies tools team, so part of my job is making reusable tools for everybody. I have 3 types of tools: those I create for myself; those I create for my self, but tell a select few about; and those I create for everybody.<p>A tool for others to use is hard to create.  You have to think about interface, how the tool composes with others even if you won&#x27;t use it that way. You have to think about documentation. You have to think about error conditions. You have to provide a &quot;support line&quot; for when users have problems. Making a tool for others is 3x harder than making a tool for yourself at best.  It can quickly get to many many more times harder when users ask for features you wouldn&#x27;t use yourself.<p>The middle ground limits how much support I need to give to a tool.  I&#x27;ve used it mostly when I did a large refactoring of our entire codebase and the tool I used it offered to anyone with some WIP not in mainline yet.<p>The above is nothing to do with vibe coding.  I&#x27;ve been doing it for the decade I&#x27;ve been on this team.  Vibe code makes it a little easier to create tools, but change nothing else</blockquote>
@@ -296,24 +396,28 @@ All these extra connections start adding up, I guess.</blockquote>
 <p>↳↳ reply — <em>staindk</em>:</p>
 <blockquote>Is there at least some consideration for correctness?<p>My big worry with some of the internally-rolled Jira reporting I&#x27;ve seen is that best case they don&#x27;t use the same logic that Jira itself uses. Worst case they use logic that can &quot;double dip&quot; on reporting e.g. how many story points were done in a sprint.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>jrowen</em>:</p>
-<blockquote>I think it&#x27;s helpful to define what a tool or its scope is in this case (is it touching a lot of other shared systems, is it just for doing work inside the tool that produces a standalone artifact, etc).<p>But, in general, I think &quot;makes it a little easier&quot; completely undersells a revolution that is taking place. Claude can whip up custom web apps in minutes that would have taken a developer far longer. From the designer perspective, so many things are possible that were unthinkable not that long ago. You can basically make a custom CAD tool that has whatever features you need at that moment, and change them on a whim. People should be making their own tools imo, cutting out a lot of the issues you describe.<p>It can still be buggy so for things that touch critical shared infra it probably needs a contract to stick to but that can be in plain english, or a vetted library to use.</blockquote>
-<p>↳ reply 3 — <em>ineptech</em>:</p>
+<p>↳ reply 2 — <em>ineptech</em>:</p>
 <blockquote>Whether to share a tool or keep it to yourself is a trade-off between the cost of coordination and the cost of duplication, and what vibe coding did is make one of those cheaper but not the other one.  Like, at my last job we had three different monitoring tools, so I put the graph I care about most from each of them on one page I kept open.  It was useful and cost ~0 time and money.  Maybe someone else would&#x27;ve also found it useful, but just having a meeting where I show it to them would take 10x longer than them just making it themselves.<p>I&#x27;m not saying there shouldn&#x27;t <i>also</i> be shared tooling.  But I think it&#x27;s fair to say that part of being a SE in this day and age is having your own little private platform that you build and tend to, and part of being a <i>good</i> SE is doing that without racking up huge token fees or introducing security&#x2F;compliance&#x2F;etc headaches.</blockquote>
+<p>↳ reply 3 — <em>jrowen</em>:</p>
+<blockquote>I think it&#x27;s helpful to define what a tool or its scope is in this case (is it touching a lot of other shared systems, is it just for doing work inside the tool that produces a standalone artifact, etc).<p>But, in general, I think &quot;makes it a little easier&quot; completely undersells a revolution that is taking place. Claude can whip up custom web apps in minutes that would have taken a developer far longer. From the designer perspective, so many things are possible that were unthinkable not that long ago. You can basically make a custom CAD tool that has whatever features you need at that moment, and change them on a whim. People should be making their own tools imo, cutting out a lot of the issues you describe.<p>It can still be buggy so for things that touch critical shared infra it probably needs a contract to stick to but that can be in plain english, or a vetted library to use.</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>czhu12</em>:</p>
-<blockquote>Our company built an internal vibe coded deployment tool on top of Kubernetes <a href="https:&#x2F;&#x2F;github.com&#x2F;CanineHQ&#x2F;canine" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;CanineHQ&#x2F;canine</a><p>It basically combines Kubernetes with a default cloudflare warp &#x2F; tailscale network so that vibe coded tools can automatically be put inside a secure corporate vpn.<p>The biggest fear is a random tool someone creates giving an attacker shell access to our whole infrastructure. Probably a better version of this should be constantly scanning &amp; upgrading dependencies.<p><a href="https:&#x2F;&#x2F;canine.sh&#x2F;private-internal-apps" rel="nofollow">https:&#x2F;&#x2F;canine.sh&#x2F;private-internal-apps</a></blockquote>
-<p><strong>Top #3</strong> — <em>atmosx</em>:</p>
-<blockquote>&gt; But something I&#x27;ve noticed is that it seems like everyone is making tools but no one is using anyone else&#x27;s tools<p>I think this primarily because they are too personalized. In the sense that not everyone likes the same tools, or approaches.<p>That’s one of the new things that came to be with LMMs, custom tools and even apps, have become omnipresent.</blockquote>]]></content:encoded>
+<p><strong>Top #2</strong> — <em>hypfer</em>:</p>
+<blockquote>I feel like a lot of people would like to have that feeling of being a valued toolmaker for others. However, they&#x27;re not really interested in the actual needs of those others.<p>Interesting to see that that is an industry-wide issue.<p>Reminds me of 8yo me creating a music mix for my parent&#x27;s birthday party to only after handing it over being told that that&#x27;s nice, however, I never asked what music they actually want to listen to.</blockquote>
+<p><strong>Top #3</strong> — <em>notatoad</em>:</p>
+<blockquote>I’m not even using my own vibe coded tools most of the time.<p>Building a tool that’s generally useful is still hard work.  More effort than most vibecoded tools get.  Unless you’re going to actually put the effort in to find the edge cases and think through it, it’s easier to build a new tool than to try to re-use one.<p>The <i>source code</i> of the old vibecoded tool might still be useful though.  I often find myself pointing Claude at the source code from previous tools as a starting point for a new problem.</blockquote>
+<blockquote>
+<p>↳ reply — <em>dasil003</em>:</p>
+<blockquote>Yea, friction is so low now to creating something new, why wouldn&#x27;t you if it solves your problem faster?  There are tons of short-cuts you can take when there&#x27;s no training, support or maintenance burden.  I used to do this kind of thing all the time even before agentic coding, but just with much more raw CLI and data interfaces. Agents just make it so much easier to make things interactive with basically zero marginal cost, so why not?<p>As soon you cross the threshold to shared tools though, the economics are much the same as they have always been.  It&#x27;s certainly easier to add a feature to an existing tool, but there&#x27;s also reduced demand for more features as general purpose LLM-based tools are more capable for the combination of ambiguity and specialization that most of my colleagues are dealing with.  Certainly there are less technical folks who struggle to get optimal utility out of the LLM based tools and I could vibe code something for them, but typically those solving those inefficiencies are lower impact than the more system problem statements that were already my charter before.<p>In other words, if creating a new shared tool would be helpful, most of the time it already has been.  Over time I expect new shared tool types and form factors, but this will move at the pace of human adoption and application of AI to their respective businesses, including role redefinition, not the speed of the most forward-looking early adopter that is seeing huge gains in their personal workflows&#x2F;factory-building, etc.</blockquote>
+</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Fibmalloc, the new fastest general-purpose memory allocator</title>
       <link>https://github.com/rfgplk/fibmalloc</link>
       <guid isPermaLink="false">hn3-50907779</guid>
       <pubDate>Tue, 15 Dec 2026 17:26:23 +0000</pubDate>
-      <description>162 points, 49 comments. See description for top comments.</description>
+      <description>174 points, 51 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/rfgplk/fibmalloc"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50907779">→ HN comments</a> &nbsp;·&nbsp; 162 points &nbsp;·&nbsp; 49 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50907779">→ HN comments</a> &nbsp;·&nbsp; 174 points &nbsp;·&nbsp; 51 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>gopalv</em>:</p>
 <blockquote>&quot;fast&quot; always comes at the cost of fragmentation, when you split a block you found quickly instead of looking for a better sized block elsewhere.<p>But on the other hand, fragmentation is not an issue for short-lived alloc&#x2F;free cycles, which is where you need a fast alloc.<p>For the author, what would be great would be to publish a wastage % at a block size and run it past a distribution of alloc sizes you&#x27;re optimized to.<p>There&#x27;s a particular shape each allocator does really well in, jemalloc for lots of threads or Hoard for efficiency or talloc for zero-copy copies.<p>In my youth, I spent several weeks adding padding[1] to an allocator to make it faster but worse at utilizing all the memory.<p>[1] - <a href="https:&#x2F;&#x2F;notmysock.org&#x2F;blog&#x2F;php&#x2F;apc-and-40bytes" rel="nofollow">https:&#x2F;&#x2F;notmysock.org&#x2F;blog&#x2F;php&#x2F;apc-and-40bytes</a></blockquote>
@@ -335,8 +439,9 @@ All these extra connections start adding up, I guess.</blockquote>
 <p>↳ reply — <em>jeffbee</em>:</p>
 <blockquote>And this is Ye Olde TCMalloc from gperftools, not even the good one.</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>adzm</em>:</p>
-<blockquote>Was just benchmarking some things with various allocators, and mimalloc kept coming on top, especially for long-running service that needs minimal extra memory overhead. Will be interesting to give this a shot.</blockquote>]]></content:encoded>
+<p><strong>Top #3</strong> — <em>oxxoxoxooo</em>:</p>
+<blockquote>Very nice!
+PS: Perhaps you could also try to compare it against rpmalloc [1].<p>[1] <a href="https:&#x2F;&#x2F;github.com&#x2F;mjansson&#x2F;rpmalloc" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;mjansson&#x2F;rpmalloc</a></blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Sprites 2</title>
@@ -3833,100 +3938,6 @@ settle, that sounds not useful. The Aranet4 sounds much much more useful.<p>As I
 <p>↳ reply 2 — <em>ghosty141</em>:</p>
 <blockquote>I can recommend the Sonoff Airguard CO2 monitor. Uses Thread (Wifi) and has a very good sensor, there is more in depth info online if anybody is interested.</blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>The abc conjecture [pdf]</title>
-      <link>https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf</link>
-      <guid isPermaLink="false">hn3-50867875</guid>
-      <pubDate>Sat, 12 Dec 2026 18:11:14 +0000</pubDate>
-      <description>564 points, 525 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50867875">→ HN comments</a> &nbsp;·&nbsp; 564 points &nbsp;·&nbsp; 525 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>bhouston</em>:</p>
-<blockquote>Why did Levent Alpöge pre announce he had solved this but then never released the results?  That sort of feels sloppy and was just asking for other competing labs to double down on getting the result out first.  Anyone know what is going on with Levent here?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>meowface</em>:</p>
-<blockquote>Maybe he wanted to avoid all of the criticism from the last times by just announcing the proof existence &#x2F; Lean compilation ahead of time so he could work on an at least somewhat polished, shortened Lean proof + written paper?<p>Kind of seems like he can&#x27;t win here, with people hating him for being too hasty or too conservative.<p>I guess he could&#x27;ve instead just tweeted a hash, saying nothing and then later proving he was the first to get to it, but then everyone would spend weeks&#x2F;months lambasting him for vagueposting.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>AlexCoventry</em>:</p>
-<blockquote>Damned for dropping slop if he releases lean proofs without making a human-readable exposition, damned if he just announces instead of dropping the lean proofs...</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>patcon</em>:</p>
-<blockquote>Dropping a bad version allows lots of people to engage in distributed and collaborative work together in cleaning it up. It&#x27;s all positive in my mind, as far as salvaging the collaborative spirit goes... except for perfectionists or impatient people.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>Eridrus</em>:</p>
-<blockquote>I think this is good actually.<p>People were arguing that Levent is doing some sort of magic and that he should be partially credited with these.<p>Putting this in an unauthored dump makes clear that these things are just being solved by the AI systems.</blockquote>
-<p>↳ reply 3 — <em>ajkjk</em>:</p>
-<blockquote>perhaps because he got so much flak for how he released the last ones so he&#x27;s waiting to make the next release higher-quality?<p>perhaps he is so off in his own universe now that he no longer cares how the public reacts at all.<p>perhaps (as implied by his post) the result he has is so remarkable that he wants time with it to himself before sharing it -- or time to do it justice<p>or maybe he woke up one day and just felt like teasing everybody for a while</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>Tiberium</em>:</p>
-<blockquote>The full Lean proof is ~100kloc total, about 27kloc in ABC and 70kloc in Transcendence. This is excluding mathlib.<p><a href="https:&#x2F;&#x2F;github.com&#x2F;openai&#x2F;math&#x2F;blob&#x2F;main&#x2F;lean&#x2F;OAI&#x2F;NumberTheory&#x2F;ABC&#x2F;Main.lean#L63" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;openai&#x2F;math&#x2F;blob&#x2F;main&#x2F;lean&#x2F;OAI&#x2F;NumberTheo...</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>barnacs</em>:</p>
-<blockquote>I&#x27;m not familiar with the topic, but if the whole thing is LLM generated without humans checking it, is it possible that the code passes formal verification but it&#x27;s a false positive? Like, either the problem is misrepresented in the code or there is some &quot;cheat&quot; like the equivalent of &quot;return true&quot; somewhere in there?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>GolDDranks</em>:</p>
-<blockquote>It&#x27;s possible and not _astronomically_ unlikely that the original question &#x2F; conjecture and the Lean translation of that, are not 1:1, in which case the Lean proof answers the wrong question.<p>But with famous conjectures such as ABC, there already exists vetted Lean formulations of the question itself. With the scrutiny these results receive, &quot;is the question posed correctly&quot; is likely not to be an issue.<p>If the question is posed correctly, and the proof checks with all the Lean experts agreeing, it&#x27;s virtually impossible that the result would be wrong, given that there are multiple independent proof-checking implementations.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>wavemode</em>:</p>
-<blockquote>&gt; But with famous conjectures such as ABC, there already exists vetted Lean formulations of the question itself<p>This was true of Riemann but shouldn&#x27;t always be assumed to be the case.<p>I don&#x27;t know of an existing mathlib formalization of the abc conjecture (though maybe there is one and I just can&#x27;t find it).</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>Cameri</em>:</p>
-<blockquote>If you can&#x27;t explain something simply, do you really understand it?</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>hkmaxpro</em>:</p>
-<blockquote>Euclidean geometry of tensors plays a role in many recent breakthroughs: <a href="https:&#x2F;&#x2F;github.com&#x2F;openai&#x2F;math&#x2F;blob&#x2F;main&#x2F;history.md#december-12-2026" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;openai&#x2F;math&#x2F;blob&#x2F;main&#x2F;history.md#december...</a><p>- abc conjecture<p>- Vojta’s conjecture<p>- Schanuel’s conjecture<p>- extended Riemann hypothesis<p>And previously:<p>- matrix multiplication exponent<p>- integer multiplication<p>- finite Fourier transforms<p>- VP ≠ VNP<p>- Erdős–Rado sunflower conjecture<p>See <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50670088">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50670088</a> for discussion on the OpenAI paper on this topic, and <a href="https:&#x2F;&#x2F;mathoverflow.net&#x2F;questions&#x2F;518206&#x2F;what-is-the-main-new-idea-in-euclidean-geometry-in-the-asymptotic-spectrum-of-t&#x2F;518225#518225" rel="nofollow">https:&#x2F;&#x2F;mathoverflow.net&#x2F;questions&#x2F;518206&#x2F;what-is-the-main-n...</a> for an explainer<p>Update: As pointed out by suddenlybananas below, OpenAI’s Euclidean geometry of tensors overlaps with David Bryant and Paul Tupper work on “Diversity Theory” without proper attribution. See David Bryant’s talk <a href="https:&#x2F;&#x2F;nzmathsoc.org.nz&#x2F;wp-content&#x2F;uploads&#x2F;2026&#x2F;12&#x2F;abstract_book-1.pdf" rel="nofollow">https:&#x2F;&#x2F;nzmathsoc.org.nz&#x2F;wp-content&#x2F;uploads&#x2F;2026&#x2F;12&#x2F;abstract...</a> and <a href="https:&#x2F;&#x2F;x.com&#x2F;jdlichtman&#x2F;status&#x2F;2128003442237214851" rel="nofollow">https:&#x2F;&#x2F;x.com&#x2F;jdlichtman&#x2F;status&#x2F;2128003442237214851</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>QuesnayJr</em>:</p>
-<blockquote>Somehow the fact that Vojta&#x2F;Schanuel&#x2F;ERH is related to the matrix multiplication exponent is more surprising than that they&#x27;re related to each other (which by itself is very surprising).</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>daxfohl</em>:</p>
-<blockquote>It&#x27;s interesting that matrix multipliers are good at proving things related to matrix multiplication, even though they don&#x27;t use the multipliers directly.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>gizmodo59</em>:</p>
-<blockquote>From the description and the paper it looks like this ERH paper takes a genuinely different route from Alp with roughly 1% the size of the 17.4M lines in Alp’s original release</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>QEMU is wasting your time</title>
-      <link>https://fzakaria.com/2026/12/11/qemu-is-wasting-your-time</link>
-      <guid isPermaLink="false">hn3-50867684</guid>
-      <pubDate>Sat, 12 Dec 2026 17:52:08 +0000</pubDate>
-      <description>171 points, 68 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://fzakaria.com/2026/12/11/qemu-is-wasting-your-time"><strong>→ Article</strong></a> <small>(fzakaria.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50867684">→ HN comments</a> &nbsp;·&nbsp; 171 points &nbsp;·&nbsp; 68 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>edoceo</em>:</p>
-<blockquote>This isn&#x27;t about QEMU wasting so much as it&#x27;s about a tool called Rewind which is a VM with a virtual clock that makes the guest think time moves faster or slower than real.<p>Title should be: Rewind has magic time features to improve test reproduction</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>usr1106</em>:</p>
-<blockquote>Yeah misleading title. Using Qemu for this kind of work is wasting your time. Qemu is for one job, there are better tools for other jobs. It&#x27;s the user&#x27;s fault, not Qemu&#x27;s.</blockquote>
-<p>↳ reply 2 — <em>throwawayffffas</em>:</p>
-<blockquote>Why are you even waiting in your tests. You can typically set up your own clock and move it arbitrarily through your test harness.</blockquote>
-<p>↳ reply 3 — <em>nasso_dev</em>:</p>
-<blockquote>thank you, im glad i sometimes check comments before the article, lol</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>reactordev</em>:</p>
-<blockquote>Everytime I read about something Nix, it’s always the entire chain. You need NixOS for nixpkgs, with Nix configurations and Nix…<p>No, I need the thing I am working on to work correctly, not to pivot to an entirely different ecosystem.<p>I get the appeal of Nix, it’s just something you decide very early on whether you’re going that route.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>ibizaman</em>:</p>
-<blockquote>I think it’s just because it works so great that you just realize using it everywhere gives you the best experience. At least that’s my story.<p>But it’s totally doable to use nix just for your dev shell. What’s doable with that is less impressive though so you might not read much blog posts about that.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>dapperdrake</em>:</p>
-<blockquote>Honestly asking:  How did you manage to &quot;use it everywhere&quot; (?)</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>cjbgkagh</em>:</p>
-<blockquote>I use it for my normal desktop and my entire dev toolchain. Got rid of docker, gitlab pipelines, msbuild, nuget, vcpkg, an asset caching system, build runners and maybe a few things I’ve forgotten. I no longer use IDEs either and agents have a much easier time managing the nix environment. I’m making a nix aware agent harness for sandboxing so agents can extend their environment within their sandbox safely and easily for dev work. I’ve said goodbye to a lot of tooling I’ll be happy to never have to deal with again and stuff just works.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>larusso</em>:</p>
-<blockquote>I use nixpkgs and flakes for my development shells just fine. I even use it in combination with brew on macOS because most non free tools UI tools are better installed via casks.<p>I slowly switched parts of my shell setup to home manager (3rd time now) but I don’t see the need to install nix Darwin.<p>I ran a nix home-manager setup also fine on Arch but nixos ist just a different level and better integrated of course. But the biggest pain, which is now lessened with ai agents, is the nix language. It’s somewhat horrible.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>hakfoo</em>:</p>
-<blockquote>I&#x27;m sort of surprised more environments don&#x27;t have an abstracted system clock.  Being able to say &quot;set_time(&#x27;2026-12-12T19:00:00Z&#x27;)&quot;, &quot;freeze_time()&quot; or &quot;reset_to_actual_time()&quot; at critical parts of test suites would eliminate entire classes of tail chasing.<p>Every few weeks, I submit a CI job early in the evening local time, which crosses over 00:00 UTC and we get a blown test that started on Day N ends up logging in Day N+1.  A resubmission outside of the crossover period fixes it, but there&#x27;s also situations we don&#x27;t instrument as completely as possible because we can&#x27;t guarantee time-related fields.</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
