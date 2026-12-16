@@ -4,7 +4,39 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 21:07:49 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 22:07:20 +0000</lastBuildDate>
+    <item>
+      <title>Decoupling the Unix Dynamic Linker from the C Library</title>
+      <link>https://arxiv.org/abs/2612.23815</link>
+      <guid isPermaLink="false">hn3-50919789</guid>
+      <pubDate>Wed, 16 Dec 2026 14:01:47 +0000</pubDate>
+      <description>196 points, 70 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://arxiv.org/abs/2612.23815"><strong>→ Article</strong></a> <small>(arxiv.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50919789">→ HN comments</a> &nbsp;·&nbsp; 196 points &nbsp;·&nbsp; 70 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>JdeBP</em>:</p>
+<blockquote>My immediate thought, which persisted all of the way through reading the paper, is that one cannot really write a paper like this and not acknowledge NTDLL as prior work in the field.  Yet this paper only goes back to 1999 in its timeline.<p>The way that Win32 layers over the Rtl and Ldr functions in the Native API is directly analogous, and one can see the same concerns about low coupling and dividing up the ownership so that cohesion is raised, in play.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>p_l</em>:</p>
+<blockquote>The bigger and more important difference is that Windows, both &quot;Classic&quot; and NT, were designed to have language agnostic APIs.<p>Meanwhile Unix has evolved mainly along source compatibility for C and C only because you <i>had</i> to have a C compiler to build most variants (honourable mention of AIX v1 being exception)</blockquote>
+<p>↳ reply 2 — <em>wang_li</em>:</p>
+<blockquote>While NT shipped it first, the ELF standard specified it in 1986, 7-8 years prior to NT.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>ahartmetz</em>:</p>
+<blockquote>Innovations in the loader? Let me just dump an idea here that I&#x27;m too lazy to implement myself...<p>Finding a symbol in a shared library is highly optimized already with gnu_hash and surprisingly fast. Finding a symbol in all shared libraries is much slower because it requires linear scanning of all loaded shared libraries. My modest proposal is to encode the library index with each required symbol to avoid that linear scan. Every required library already has a natural index because all required libraries must be listed. In case of LD_PRELOAD and runtime-loaded (dlopen()ed) libraries, priority (LD_PRELOAD) or fallback linear scans can solve any problems. This would involve several parts of the ecosystem and so it&#x27;s pretty annoying to implement. But maybe somebody wants to do it...</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>rui314</em>:</p>
+<blockquote>You might want to take a look at my other paper on speeding up program loading: <a href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2612.23814" rel="nofollow">https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2612.23814</a><p>I think the main point of this paper is to make it easy for people to experiment with the loader, whether they&#x27;re interested in performance or something else. Right now it&#x27;s really hard to try out new ideas in the loader, and I don&#x27;t think that&#x27;s a good thing. At least, I&#x27;d like to be able to do that myself.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>neerajsi</em>:</p>
+<blockquote>Very cool work! I used to work on the Windows Ldr and we did some of this stuff in there.<p>Scoped imports&#x2F;exports are a major difference between the windows model and the unix model. We wound up building a system called apiset to give us more flexibility to refactor system modules. I assume on unix this flexibility happens naturally since there&#x27;s no scoping for needed symbols.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>eschaton</em>:</p>
+<blockquote>Mach-O calls this “two-level namespaces,” all linked images record both the external symbol and its originating image.<p>This also doubles as a security feature, as the dynamic loader can ensure symbols coming from system images are not overridden.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>zX41ZdbW</em>:</p>
+<blockquote>This is a good idea, and it relates to this work <a href="https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;ClickHouse&#x2F;pull&#x2F;110125" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ClickHouse&#x2F;ClickHouse&#x2F;pull&#x2F;110125</a> to support dlopen from statically built binaries.<p>However, the only goal for now is to open the CUDA library to work with GPU - not proven to work yet.</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Lutnick Demanded a 15% Stake in Samsung Before Last Year's U.S.-S.Korea Summit</title>
       <link>https://www.ft.com/content/7113f4f7-7e41-493f-be6a-20a53878bc6b</link>
@@ -181,9 +213,9 @@ It’s a nice try but in this model, the physics of the cumulus are non-existent
       <link>https://www.upi.com/Top_News/World-News/2026/12/16/North-Korea-crypto-theft-2026-83-percent-hacking-Binance/8841797409775/</link>
       <guid isPermaLink="false">hn3-50916849</guid>
       <pubDate>Wed, 16 Dec 2026 09:09:48 +0000</pubDate>
-      <description>292 points, 190 comments. See description for top comments.</description>
+      <description>317 points, 212 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.upi.com/Top_News/World-News/2026/12/16/North-Korea-crypto-theft-2026-83-percent-hacking-Binance/8841797409775/"><strong>→ Article</strong></a> <small>(upi.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50916849">→ HN comments</a> &nbsp;·&nbsp; 292 points &nbsp;·&nbsp; 190 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50916849">→ HN comments</a> &nbsp;·&nbsp; 317 points &nbsp;·&nbsp; 212 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>AnonHP</em>:</p>
 <blockquote>The article says that North Korea uses this stolen cryptocurrency to advance its nuclear and ballistic missile development. Does this mean all or most of this is going to China and China in turn converts it to fiat and&#x2F;or manages to launder it? Or does it send to other sanctioned countries as well and they launder it?</blockquote>
@@ -202,16 +234,10 @@ It’s a nice try but in this model, the physics of the cumulus are non-existent
 <p><strong>Top #2</strong> — <em>BoppreH</em>:</p>
 <blockquote>Misleading headline to use a percentage, a year, and &quot;global&quot; when the vast majority of the theft was a single event (Binance hack).</blockquote>
 <blockquote>
-<p>↳ reply — <em>creamynebula</em>:</p>
+<p>↳ reply 1 — <em>nobody9999</em>:</p>
+<blockquote>&gt;Misleading headline to use a percentage, a year, and &quot;global&quot; when the vast majority of the theft was a single event (Binance hack).<p>That&#x27;s as may be, but North Korea has been involved in all manner of activities to bring hard currency into the country -- for decades[0][1][2][3].<p>Since <i>you</i> said the headline was &quot;misleading,&quot; does that make the story false?<p>From FTA:<p>&quot;SEOUL, Dec. 16 (UPI) -- North Korean hackers stole a record $7.4 billion in cryptocurrency this year, more than quadrupling their haul from 2025 and accounting for 83% of digital assets stolen in hacks worldwide, according to a new report.<p>Blockchain analytics firm TRM Labs said in a report released this week that hackers stole nearly $9 billion in cryptocurrency globally through Dec. 7, up 210% from all of last year.<p>The surge was driven largely by the theft of $6.36 billion from cryptocurrency exchange Binance in October. The FBI attributed the heist, the largest in cryptocurrency history, to North Korean state-sponsored hackers.&quot;<p>[0] <a href="https:&#x2F;&#x2F;www.upi.com&#x2F;Top_News&#x2F;World-News&#x2F;2017&#x2F;01&#x2F;13&#x2F;Ex-North-Korea-diplomat-Pyongyang-makes-a-fortune-in-insurance-fraud&#x2F;5721484323375&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.upi.com&#x2F;Top_News&#x2F;World-News&#x2F;2017&#x2F;01&#x2F;13&#x2F;Ex-North-...</a><p>[1] <a href="https:&#x2F;&#x2F;www.state.gov&#x2F;releases&#x2F;office-of-the-spokesperson&#x2F;2026&#x2F;07&#x2F;alert-to-countries-companies-and-other-entities-regarding-north-korean-it-workers" rel="nofollow">https:&#x2F;&#x2F;www.state.gov&#x2F;releases&#x2F;office-of-the-spokesperson&#x2F;20...</a><p>[2] <a href="https:&#x2F;&#x2F;www.reuters.com&#x2F;article&#x2F;world&#x2F;north-korea-uses-cash-couriers-false-names-to-outwit-sanctions-idUSBRE91F00L&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.reuters.com&#x2F;article&#x2F;world&#x2F;north-korea-uses-cash-...</a><p>[3] <a href="https:&#x2F;&#x2F;www.nknews.org&#x2F;category&#x2F;north-korea-news-podcast&#x2F;latest&#x2F;ambassador-recall-remote-work-scams-and-the-lives-of-north-koreas-elites&#x2F;975710&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.nknews.org&#x2F;category&#x2F;north-korea-news-podcast&#x2F;lat...</a></blockquote>
+<p>↳ reply 2 — <em>creamynebula</em>:</p>
 <blockquote>It&#x27;s just typical western propaganda against all places where a revolution happened, and thus are outside their sphere of dominance. I used to believe the propaganda, but now I find the idea that the 25 million people in the country are all starving and brainwashed straight up childish.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>sirtaj</em>:</p>
-<blockquote>Take a browse through Barbara Demick&#x27;s book Nothing to Envy.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>pasquinelli</em>:</p>
-<blockquote>i mean, can you imagine how this response must sound to someone who just described the stories they&#x27;ve heard about north korea as childish propaganda? it&#x27;s really no different than arguing with an atheist about the existence of god and quoting the bible at them.</blockquote>
-</blockquote>
-</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>pbrum</em>:</p>
 <blockquote>The actual source cited in the news article is this report by TRM Labs: <a href="https:&#x2F;&#x2F;www.trmlabs.com&#x2F;resources&#x2F;blog&#x2F;a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen" rel="nofollow">https:&#x2F;&#x2F;www.trmlabs.com&#x2F;resources&#x2F;blog&#x2F;a-record-year-for-cry...</a></blockquote>]]></content:encoded>
@@ -4031,46 +4057,6 @@ This is about forcing people to use the new features by disallowing old features
 <p>↳ reply 2 — <em>itopaloglu83</em>:</p>
 <blockquote>And continues to ignore it.<p>This is frequently my experience as well. The agent just takes off and does whatever it wants to do, and then becomes passive-aggressive if you provide any kind of feedback.</blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Seagate has sold out all of next years HDD supply, raising prices to test demand</title>
-      <link>https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage</link>
-      <guid isPermaLink="false">hn3-50871734</guid>
-      <pubDate>Sun, 13 Dec 2026 01:05:38 +0000</pubDate>
-      <description>239 points, 190 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage"><strong>→ Article</strong></a> <small>(tomshardware.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50871734">→ HN comments</a> &nbsp;·&nbsp; 239 points &nbsp;·&nbsp; 190 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>iamnothere</em>:</p>
-<blockquote>What percentage of these are sales to retailers and distributors who plan on reselling, versus direct enterprise sales? The story changes quite a bit if resellers are stocking up in anticipation of demand versus (for example) data centers continuing to buy.<p>SSDs are still inflated but they just came down a little bit and many data center projects seem to be stalling.</blockquote>
-<blockquote>
-<p>↳ reply — <em>downrightmike</em>:</p>
-<blockquote>I&#x27;m just going out not-on-a-limb, that these are circular sales.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>warkdarrior</em>:</p>
-<blockquote>So Seagate buys them back?</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>iamnothere</em>:</p>
-<blockquote>Circular sales are like NVIDIA&#x2F;Coreweave, where someone buys from the vendor and the vendor invests a nearly equal amount in the buyer, with possible additional intermediary steps. It makes it look like economic activity is happening for both parties (which could generate outside investment) but the math means that there’s not a real profit. Companies do this to artificially inflate their sales figures.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>benlivengood</em>:</p>
-<blockquote>I just bought a bunch of refurbished SAS drives for a price&#x2F;terabyte I would have been happy to pay about 5 years ago.  At least the enterprise drives are designed to run for a very long time.</blockquote>
-<blockquote>
-<p>↳ reply — <em>SoftTalker</em>:</p>
-<blockquote>How does one &quot;refurbish&quot; a hard drive?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>toast0</em>:</p>
-<blockquote>For third party refurbishers, buy disks from retired servers, run some tests, wipe the smart data, put it in a new box?<p>For OEM refurbishment, sky&#x27;s the limit, could replace platters or motors or heads, I guess. Not sure it&#x27;s actually  worth that much for the OEM, other than repacking returns and warranty claims that test good.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>DocTomoe</em>:</p>
-<blockquote>&gt;  wipe the smart data,<p>Isn&#x27;t that like &#x27;refurbishing&#x27; a car by resetting the mileage counter to zero?</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>dv_dt</em>:</p>
-<blockquote>Are there actually commitments to exercise purchases of the full capacity? If not isn&#x27;t this just paying to keep inventory out of the hands of other buyers? Playing financial games just makes it harder to keep on the growth line in the future</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
