@@ -4,7 +4,193 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 22:07:29 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 23:07:57 +0000</lastBuildDate>
+    <item>
+      <title>Goodbye Electron: Native desktop and web on Rune</title>
+      <link>https://opencode.ai/changelog/v2.6.0</link>
+      <guid isPermaLink="false">hn3-50936753</guid>
+      <pubDate>Thu, 17 Dec 2026 15:01:06 +0000</pubDate>
+      <description>745 points, 424 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://opencode.ai/changelog/v2.6.0"><strong>→ Article</strong></a> <small>(opencode.ai)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50936753">→ HN comments</a> &nbsp;·&nbsp; 745 points &nbsp;·&nbsp; 424 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>slashtom</em>:</p>
+<blockquote>One great thing of this AI boom and causing memory to increase in price significantly is a resurgence of developers caring about memory usage.  RAM has become so cheap that I think the tradeoffs of including a full browser engine in your desktop application was worth it for the convenience.<p>There is absolutely no reason why these harnesses needed to be built with electron, I could understand Discord but the move to memomery safe and memory efficient languages has been awesome.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>natnatenathan</em>:</p>
+<blockquote>I moved my little app from electron to Tauri (rust + system web renderer) and it has been shockingly un-eventful. I also love the blazing fast downloads when updating, and the low memory footprint. This is what software used to feel like back in the early naughts.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>yboris</em>:</p>
+<blockquote>I moved my 130mb Electron app to a 3mb <i>Tauri</i> app (without AI -- took only a few days; really love working with <i>Tauri</i> now, better dev experience than Electron)<p>The PR that does the whole change: <a href="https:&#x2F;&#x2F;github.com&#x2F;whyboris&#x2F;Simplest-File-Renamer&#x2F;pull&#x2F;89" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;whyboris&#x2F;Simplest-File-Renamer&#x2F;pull&#x2F;89</a></blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>written-beyond</em>:</p>
+<blockquote>How was the experience? I&#x27;m interested in that, a write up would be very appreciated.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>rco8786</em>:</p>
+<blockquote>I think it had way way more to do with an abundance of engineers who know JavaScript and web technology and did not know Rust.</blockquote>
+<p>↳ reply 3 — <em>kombine</em>:</p>
+<blockquote>I don&#x27;t understand why they used JavaScript in the first place.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>jarjoura</em>:</p>
+<blockquote>Ahhh, I was wondering why the menus all shifted.<p>As much as I love the idea of throwing away Electron, this is the wrong direction. This is a huge accessibility downgrade.<p>What I don&#x27;t get is, if you&#x27;re asking an LLM to write native software, why not just write native software? Use SwiftUI on mac, and whatever Windows equivalent there is so that you get actual native software that works with all the bells and whistles that come with it actually being native.<p>All this Rune&#x2F;Rust rewrite is doing is re-inventing Electron by creating a whole new GUI from the ground up. It&#x27;s light and fast right now because it&#x27;s missing a decade worth of tiny little one-off details that matter for a small percentage of users.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>ttul</em>:</p>
+<blockquote>This is a solid point. Mac apps have totally different ergonomics than Linux apps. Same goes for mobile (iOS vs. Android). Given how well agents do at moving a &quot;thing&quot; from one environment to another, be it a language or an operating system or a framework, moving to Swift for macOS and gtk-rs for Linux (or whatever) makes a whole lot of sense to me.</blockquote>
+<p>↳ reply 2 — <em>byte_0</em>:</p>
+<blockquote>Now that you mention it: does anyone have knowledge what the native UI toolkit would be on Windows nowadays?</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>seizethecheese</em>:</p>
+<blockquote>I went looking for the evidence of 100x speedup. The best I could find is a data on first paint and input ready between Electron and Rust:<p><pre><code>   Windows warm startup    Electron    Rune       Speedup
+   First paint&#x2F;frame       556 ms      38.1 ms    14.6x
+   Editable&#x2F;input ready    597 ms      40.0 ms    14.9x
+</code></pre>
+Source PRs<p><pre><code>   Electron: https:&#x2F;&#x2F;github.com&#x2F;anomalyco&#x2F;opencode&#x2F;pull&#x2F;50327 
+   Rust: https:&#x2F;&#x2F;github.com&#x2F;anomalyco&#x2F;opencode-rune&#x2F;pull&#x2F;905
+
+</code></pre>
+It seems reasonable that some metrics actually do speed up 100x, though I can&#x27;t find the actual evidence in github.<p>To test whether ~500ms on Electron is a reasonable baseline, I just tested the timing for Agent Duel, which is a similar Electron app, except we run two agents in a blind battle (<a href="https:&#x2F;&#x2F;github.com&#x2F;bottomless&#x2F;agent-duel" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;bottomless&#x2F;agent-duel</a>). The timing is actually abysmal! 1237ms for first paint and 1563ms for accepting first edit. Perhaps we need to rewrite in Rust, too. FWIW, the UX was forked off of Paseo.<p>Edit: I timed Paseo itself, first paint is 1195ms, composer accepting input is 1441ms, so we aren&#x27;t dramatically slowing it down, and the opencode electron baseline looks good in comparison.</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Bill C-22 creates the data target Ottawa's own threat assessment warns about</title>
+      <link>https://www.michaelgeist.ca/2026/12/lawful-access-vs-cyber-security-how-bill-c-22-creates-the-data-target-the-governments-own-threat-assessment-warns-about/</link>
+      <guid isPermaLink="false">hn3-50936494</guid>
+      <pubDate>Thu, 17 Dec 2026 14:45:10 +0000</pubDate>
+      <description>190 points, 1 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.michaelgeist.ca/2026/12/lawful-access-vs-cyber-security-how-bill-c-22-creates-the-data-target-the-governments-own-threat-assessment-warns-about/"><strong>→ Article</strong></a> <small>(michaelgeist.ca)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50936494">→ HN comments</a> &nbsp;·&nbsp; 190 points &nbsp;·&nbsp; 1 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>dang</em>:</p>
+<blockquote>Since the comments here were about C-22 in general rather than the specifics of the article, we&#x27;ve moved them to <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50936183">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50936183</a>, which is currently high on the frontpage.<p>We&#x27;ll put a link to this article in the toptext there as well.</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Bill C-22's passage is a generational mistake</title>
+      <link>https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake</link>
+      <guid isPermaLink="false">hn3-50936183</guid>
+      <pubDate>Thu, 17 Dec 2026 14:24:52 +0000</pubDate>
+      <description>1150 points, 322 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake"><strong>→ Article</strong></a> <small>(openmedia.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50936183">→ HN comments</a> &nbsp;·&nbsp; 1150 points &nbsp;·&nbsp; 322 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>dannyobrien</em>:</p>
+<blockquote>If you&#x27;re reading this and feeling frustrated or despondent that a bill like this passed, I want to provide a small word of consolation and encouragement.<p>In my experience, legislative overreach like this often provokes the strongest incentive to organize, coordinate and fight back. It was the passing of the Communications Decency Act in the US that started the growth of original digital rights movement, including EFF. The wave of organizing in Europe in the mid-2000s came from the passing by the EU of the Data Retention Directive. Both laws were seen as inevitable and permanent: both were ultimately defeated by the groups that grew to fight back after they passed.<p>I&#x27;ve been involved in both of those waves, and (much to my own surprise tbh), I found myself starting another  digital rights org in November (<a href="https:&#x2F;&#x2F;terminalvalues.org" rel="nofollow">https:&#x2F;&#x2F;terminalvalues.org</a> ) because I felt that we were about to face another wave of repressive laws <i>and</i> that the mood of shock and resignation felt like it was beginning to shift again. Maybe it&#x27;s because I&#x27;ve been paying more attention, but since then I&#x27;ve seen an notable rise in activity online to organize and oppose those trends. A lot of it has been centered on the US bills proposing restrictions on open weight models -- both <a href="https:&#x2F;&#x2F;osaidefense.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;osaidefense.org&#x2F;</a> and <a href="https:&#x2F;&#x2F;projectctrl.org&#x2F;why-were-launching-project-ctrl&#x2F;" rel="nofollow">https:&#x2F;&#x2F;projectctrl.org&#x2F;why-were-launching-project-ctrl&#x2F;</a> sprang up more-or-less in the last week. I suspect that Bill C-32, and even the shutdown of Anna&#x27;s Archive may well signal similar spikes in organizing. Companies, and existing civil liberties groups are all stepping up their own commitments in response to this.<p>So, if you&#x27;ve felt isolated because you&#x27;ve been worried about all of this, but haven&#x27;t seen any one else feeling the same way, I&#x27;d recommend checking out what&#x27;s happening now. I think the fastest way to find more people is to step up: they really are out there, and they&#x27;re out looking for each other as I write.<p>(This isn&#x27;t a Show HN, so I apologise for the plug, but I will try and keep you informed of this new activity if you sign up at <a href="https:&#x2F;&#x2F;terminalvalues.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;terminalvalues.org&#x2F;</a> or <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;@Terminal-Values" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;@Terminal-Values</a> ). Here&#x27;s my bona fides: <a href="https:&#x2F;&#x2F;libertyh.com&#x2F;bio.html" rel="nofollow">https:&#x2F;&#x2F;libertyh.com&#x2F;bio.html</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>shakna</em>:</p>
+<blockquote>C-22 was very closely modeled off Australia&#x27;s &quot;Telecommunications and Other Legislation Amendment (Assistance and Access) Bill&quot; of 2018.<p>Which has had outcry at the time, has been used against journalists rather than the advertised terrorism target, and has never had any movement towards sensibility from the government.<p>Australia being the testbed for most of these new laws... I am not exactly hopeful to see any actual success in the fights.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>_jackdk_</em>:</p>
+<blockquote>The Assistance and Access Bill also looked like the template for the TCN provisions in the UK&#x27;s Online Safety Act too.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>jahnu</em>:</p>
+<blockquote>Oh wow! Off topic but thanks for NTK. Those were the days. Waiting impatiently for it to land in my mailbox.</blockquote>
+<p>↳ reply 3 — <em>trinsic2</em>:</p>
+<blockquote>Thanks for the words of encouragement.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>AlanYx</em>:</p>
+<blockquote>There is still time to oppose C-34, which has attracted less attention but will have a significant impact on online privacy and AI. For example, it imposes certain safety reporting and retention requirements that may result in making &quot;zero data retention&quot; AI models unavailable in Canada.<p>Of particular note, the definition of &quot;chatbot service&quot; in C-34 extends basically to any AI system, even if deployed internally by a business, because of how it&#x27;s drafted (&quot;chatbot service means an artificial intelligence system that (a) communicates over the Internet; (b) is made available on a website...&quot;). There&#x27;s also language that brings in AI systems made available through a publicly available application, presumably to cover phone apps downloaded via publicly available app stores.<p>C-34 also regulates a potentially broad swath of online services, defined as &quot;a website or application, other than a social media service or a chatbot service, that is accessible in Canada over the Internet and that allows users of the website or application to interact with the website or application&quot; with various ambiguous duties, such as a legal duty to &quot;act responsibly&quot;. If you&#x27;ve seen similar Australian legislation, they seem to have followed Canada&#x27;s approach on this, just with slightly different verbiage. But Australian media seems to have been much more vocal in criticizing it.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>seidoger</em>:</p>
+<blockquote>&gt;  But Australian media seems to have been much more vocal in criticizing it.<p>With other awful omnibus bills like C-39 that was also going on (which just got royal assent), the media and everyone only has so much bandwidth (which is all by design..)</blockquote>
+<p>↳ reply 2 — <em>tensor</em>:</p>
+<blockquote>My MP didn&#x27;t even bother to respond with a form letter the several times I&#x27;ve contacted them and their predecessor about C22. I don&#x27;t see why C34 would be any different. Seems pointless sending letters into a vacuum.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>segmondy</em>:</p>
+<blockquote>Developers need to build more apps that are outside of wall gardens. 
+We need to build more decentralized apps that allow direct connection between individuals.
+We need to build more apps with encryption.  Wall gardens&#x2F;Middle men are the problem.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>TulliusCicero</em>:</p>
+<blockquote>The issue is that apps that aren&#x27;t vertically integrated walled gardens usually have some combination of worse UX and fewer useful features.<p>Just look at Discord vs IRC. Yes, IRC is cool in a lot of ways, but with Discord I can easily spin up a voice channel that anyone can join and then stream what they&#x27;re doing on their computer for anyone in the server, it&#x27;s so easy to do that basically even your grandma could probably figure it out, and anyone on Discord can do it (no issue of different clients having different capabilities).<p>I used IRC before Discord existed, it&#x27;s good, but Discord just has so many features and incredibly better UX for the average user.<p>Unfortunately, part of the issue is that many people in the FOSS community are UX-blind. They either can&#x27;t see the problems, or they both don&#x27;t care about the problems themselves <i>and</i> see no reason why anyone else would care. This is an extremely common issue to see in certain spaces (like HN comment sections).</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>LadyCailin</em>:</p>
+<blockquote>A lot of open source stuff suffers from the hosting problem too. It’s easy to write an app, it’s an entirely different problem to have to host a server to run the thing for other people. So while I fully agree with you that a lot of FOSS is UX-blind, simply adding video streaming to IRC for example, isnt only (or even primarily) due to UX blind devs.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>somewhatjustin</em>:</p>
+<blockquote>This is the idea behind FUTO (my employer).</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ask HN: Google disabled my company's billing mail out of the blue</title>
+      <link>https://news.ycombinator.com/item?id=50936177</link>
+      <guid isPermaLink="false">hn3-50936177</guid>
+      <pubDate>Thu, 17 Dec 2026 14:24:41 +0000</pubDate>
+      <description>588 points, 229 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=50936177"><strong>→ Article</strong></a></p>
+<p><a href="https://news.ycombinator.com/item?id=50936177">→ HN comments</a> &nbsp;·&nbsp; 588 points &nbsp;·&nbsp; 229 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>macrolime</em>:</p>
+<blockquote>This should be illegal.<p>It just shows though that nobody who actually uses a gmail address for anything even remotely important, should ever consider signing up for any of Google&#x27;s AI products. It is highly dangerous to do so and the risk can never be justified.<p>Now I saw a few days ago even proton mails do this kind of shenanigans <a href="https:&#x2F;&#x2F;www.reddit.com&#x2F;r&#x2F;ProtonMail&#x2F;comments&#x2F;1ybjbfs&#x2F;just_saw_this_on_x_today&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.reddit.com&#x2F;r&#x2F;ProtonMail&#x2F;comments&#x2F;1ybjbfs&#x2F;just_sa...</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>sigmoid10</em>:</p>
+<blockquote>&gt;This should be illegal.<p>In the EU you could at least force them to hand over your data they keep hostage. But few will chose to go up against Google lawyers who are no strangers to anticompetitive (or straight up illegal) practices and have deep pockets for regulatory fines.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>jeroenhd</em>:</p>
+<blockquote>Note that companies can still refuse to hand over your data by just paying the fine. Microsoft will rather pay the maximum fine than hand over data from a banned account for some reason.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>dotancohen</em>:</p>
+<blockquote>I happily send and receive email in Gmail using a custom domain. I access it via Thunderbird. Any problems, I can update the MX records and be on another IMAP server in a TTL hour.</blockquote>
+<p>↳ reply 3 — <em>IG_Semmelweiss</em>:</p>
+<blockquote>Question.<p>If you use a custom (personal) email domain that you choose to host with email services like Fastmail, Proton, or Google (don&#x27;t know whether to call this Workspace, or something else) ...<p>Is that considered &quot;safe&quot; ?</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>Animats</em>:</p>
+<blockquote>As of January 1, 2027, all large businesses in California must provide live human customer service by phone.<p><i>22627. (a) During at least a large private business’s regular business hours, a large private business shall provide customers who require customer assistance with goods or services offered by or provided from the large private business with a simple customer service feature on all platforms through which the large private business provides customer service, including online chatbot customer service and telephonic customer service platforms, that allows customers to request to connect to a customer service agent. A large private business satisfies this subdivision if its customer service platform enables a customer to request a customer service agent through commonly understood commands, prompts, menu selections, or verbal requests during the customer interaction.</i><p><i>(b) (1) A large private business shall make a good faith effort to provide a customer who requests to connect to a customer service agent through the feature described in subdivision (a) with one of the following:</i><p><i>(A) Connection to a customer service agent within 15 minutes of the request.</i><p><i>(B) A specific appointment time within one business day of the request at which a customer service agent will call or connect with the customer.</i><p><i>(2) A large private business subject to Section 1707.2 of Title 16 of the California Code of Regulations may satisfy the requirements in paragraph (1) by returning a phone call within one business hour.</i><p><i>(c) A large private business shall make a good faith effort to ensure a customer is not placed on hold or made to wait for more than 15 minutes at any time after connection with a customer service agent, and that cumulative hold or wait times or escalation queues do not exceed more than one hour total.</i><p><i>(d) Large private businesses who provide goods and services to customers in California through online platforms and who have a telephonic customer service platform shall post their telephonic customer service telephone number clearly and conspicuously on their internet website.</i><p><i>(e) This section does not require a large private business to do any of the following:</i><p><i>(1) To connect or respond within 15 minutes if the request or connection is made via electronic mail, web-based contact form, or voicemail message.</i><p><i>(2) To offer customer service through a communication platform that the business has not otherwise made available to customers as of January 1, 2027.</i><p>It&#x27;s going to be interesting to see what happens with this.<p>[1] <a href="https:&#x2F;&#x2F;leginfo.legislature.ca.gov&#x2F;faces&#x2F;billNavClient.xhtml?bill_id=202520260AB1609" rel="nofollow">https:&#x2F;&#x2F;leginfo.legislature.ca.gov&#x2F;faces&#x2F;billNavClient.xhtml...</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>qingcharles</em>:</p>
+<blockquote>I&#x27;m hoping after being stuck in a similar situation to OP for the last four years I might finally be able to reaccess my Google account. I&#x27;m calling at midnight on the 1st.</blockquote>
+<p>↳ reply 2 — <em>fencepost</em>:</p>
+<blockquote>Holy smokes that sounds amazing, I wonder what kind of limitations will end up being applied as this goes live (e.g. can companies limit access to only calls coming from within California, can they limit it to only accounts owned by Californians, etc.). How are companies likely to try to work around this?<p>Edit: D&#x27;oh, idiot commenter here who was thinking Canada not California.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>rexreed</em>:</p>
+<blockquote>This is why I completely avoid Google &#x2F; Gemini models no matter how good people they say they are. The blast radius on any problems is just too huge and impactful and Google does not adequately separate AI usage and bans from general account usage &#x2F; bans.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>BoxOfRain</em>:</p>
+<blockquote>Yeah I de-googled in general once I realised what an enormous single point of failure Google represented to me. If some automated system can lock me out of my life with no recourse to a human, then I&#x27;m not interested in giving it the keys to my life in the first place as far as possible.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>rexreed</em>:</p>
+<blockquote>What phone do you use? Out of curiosity. I&#x27;d love to 100% de-google, but that&#x27;s my current barrier.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>BoxOfRain</em>:</p>
+<blockquote>A Bigme Hibreak Pro black and white e-ink phone of all things, its running its own network monitoring and has the Google packages removed along with the other bloatware.<p>Highly recommend the Bigme, most of the problems I&#x27;ve had with it are to do with removing google packages rather than it being e-ink, and the screen is brilliant to read on (far nicer than an LCD) while being rubbish at all the addictive video-based stuff. Honestly I know I bang on about this on HN like a broken record, but having a black and white phone with a lousy screen update time is life-improving. For a good while after getting it, everything looked intense and colourful in real life after I wasn&#x27;t staring at intentionally oversaturated graphics all day for example.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>onemoresoop</em>:</p>
+<blockquote>Yeah, paranoid about this too. As a result I stay away from anything google to keep my gmail and youtube. I don&#x27;t even sign into youtube for that reason.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection</title>
+      <link>https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp</link>
+      <guid isPermaLink="false">hn3-50936130</guid>
+      <pubDate>Thu, 17 Dec 2026 14:22:02 +0000</pubDate>
+      <description>212 points, 81 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"><strong>→ Article</strong></a> <small>(github.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50936130">→ HN comments</a> &nbsp;·&nbsp; 212 points &nbsp;·&nbsp; 81 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>numpad0</em>:</p>
+<blockquote>In case anyone&#x27;s wondering who the h have non-UTF8 system locale in 2026 especially if they use CJK languages: anyone and anything running non-UTF8 CJK binaries.<p>If there was or were an existing pre-UTF8-API app or apps that directly manipulate CJK strings(desktop Java included!!!), and you supplied it UTF-8 outside of ASCII&#x2F;Latin-1, the app will mangle them and&#x2F;or crash.<p>This is why Microsoft couldn&#x27;t push through UTF-8 as system default(beta) for Windows 10&#x2F;11.<p>Systems and runtimes built with UTF-8 as default and&#x2F;or abstract string manipulation in API are fine too, e.g. Android.</blockquote>
+<p><strong>Top #2</strong> — <em>jacquesm</em>:</p>
+<blockquote>Ah, it&#x27;s Thursday.<p>Question:who among you has also decided to sit this one out and reduce their online footprint as much as possible? I still have two static websites up and the rest will have to wait until I don&#x27;t have to work as full time sysadmin.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>tomxor</em>:</p>
+<blockquote>I&#x27;m the SRE&#x2F;sysadmin for 20+ servers as only a part of my day job.. I threw in the manual upgrades towel over a month ago, unattended upgrades + needsrestart every hour + needsreboot every night for kernel upgrades. It&#x27;s been going really smoothly (how smoothly is highly dependent on distro and your choices on top of that). Now I finally feel like I&#x27;m _not_ a full time sysadmin again.<p>I also discovered it&#x27;s necessary to switch to official Debian mirrors as VPS mirrors are often slow and unpredictable to distribute, sometimes taking multiple hours to reflect official mirrors.<p>As this type of news emerges my work is now reduced to checking if the patch has been packaged yet, and whether it&#x27;s necessary to take a service offline if there&#x27;s a disclosure-patch gap (mostly no). Also in the past few weeks it seems embargoes and coordination is finally happening more properly again.<p>I&#x27;m not trying to pretend this makes everything fine... the security landscape overall is still a distracting mess, but automating upgrades at least makes this part far less time consuming and anxiety inducing.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>somat</em>:</p>
+<blockquote>Right, the good old &quot;will an update break the code&quot;(feature change) &#x2F; &quot;will not updating break the server&quot;(unpatched security vulnerability) automated update dance. Good luck.<p>Got to agree with you however, it is probably better to break the app than get an intrusion. Especially in the current environment.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>tomxor</em>:</p>
+<blockquote>&gt; it is probably better to break the app than get an intrusion. Especially in the current environment.<p>Yes that is the cost we have to pay. But I think people&#x27;s expectations are already shifting away from 99.99999999% uptime, that kind of target is no longer safe, and depending on the stack could imply insecure management.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>hcaz</em>:</p>
+<blockquote>I am glad the vast majority of my sites are static these days, as they require basically no upkeep.<p>That said, these CVE&#x27;s dont look like they will affect me in any way form the features within PHP I use, so I am not too bothered. And the nixpkg will be updated already I bet so updates are a dream. Id hate to be running old copies of wordpress on a ubuntu snap server which has to wait hours for an update though.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>knuckleheads</em>:</p>
+<blockquote>I was curious who found this&#x2F;got credit for it, and it looks like there were 7 different reporters on this one bug alone. A bit of digging and they look like random security people from around the world, unrelated to each other. If I had to hazard a guess, some model somewhere got smart enough recently and they were the ones who happened to point at PHP in the right way.</blockquote>
+<blockquote>
+<p>↳ reply — <em>MrCheeze</em>:</p>
+<blockquote>Something to keep in mind when those with access to unreleased models announce mathematical discoveries.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>UK House of Lords to be replaced with elected Senate</title>
       <link>https://www.bbc.co.uk/news/live/c6n4e8gd77yrt</link>
@@ -93,9 +279,9 @@ Cons: would remove one of the last useful checks on Government overreach.  Some 
       <link>https://news.ycombinator.com/item?id=50933620</link>
       <guid isPermaLink="false">hn3-50933620</guid>
       <pubDate>Thu, 17 Dec 2026 10:19:50 +0000</pubDate>
-      <description>182 points, 237 comments. See description for top comments.</description>
+      <description>198 points, 252 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=50933620"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=50933620">→ HN comments</a> &nbsp;·&nbsp; 182 points &nbsp;·&nbsp; 237 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50933620">→ HN comments</a> &nbsp;·&nbsp; 198 points &nbsp;·&nbsp; 252 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>speckx</em>:</p>
 <blockquote>I was just reading <a href="https:&#x2F;&#x2F;x.com&#x2F;Killa_RunaX&#x2F;status&#x2F;2133087228637397410" rel="nofollow">https:&#x2F;&#x2F;x.com&#x2F;Killa_RunaX&#x2F;status&#x2F;2133087228637397410</a> and it&#x27;s depressing.<p>The last bit:<p>You cannot contain a three hour autonomous intrusion using default cloud settings that take ninety minutes to expire tokens and ten hours to provision visibility.</blockquote>
@@ -118,9 +304,54 @@ Cons: would remove one of the last useful checks on Government overreach.  Some 
 <blockquote>Seems sensible. Every university in Germany I have been to already had a lot of applications behind a vpn, so it makes sense to put everything behind them just in case.</blockquote>
 </blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>Findecanor</em>:</p>
-<blockquote>It is already a major problem. Only in my small country of Sweden, 
-<i>publicly reported</i> intrusions with thefts of user data have <i>averaged 16 per day</i> this month so far. The old normal was that <i>one</i> was reason for a news headline.</blockquote>]]></content:encoded>
+<p><strong>Top #3</strong> — <em>chippy</em>:</p>
+<blockquote>See: The Power of Nightmares <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;The_Power_of_Nightmares" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;The_Power_of_Nightmares</a><p>About an attempt to unite and inspire people through fear.<p>&quot;In an age when all the grand ideas have lost credibility, fear ... is all the politicians have left to maintain their power.&quot;</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>swed420</em>:</p>
+<blockquote>Adam Curtis is great. Here&#x27;s much of his stuff for free:<p><a href="https:&#x2F;&#x2F;thoughtmaybe.com&#x2F;by&#x2F;adam-curtis&#x2F;" rel="nofollow">https:&#x2F;&#x2F;thoughtmaybe.com&#x2F;by&#x2F;adam-curtis&#x2F;</a></blockquote>
+<p>↳ reply 2 — <em>Kuyawa</em>:</p>
+<blockquote>...and violence</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sergey Brin's remaking of Google</title>
+      <link>https://www.ft.com/content/7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0</link>
+      <guid isPermaLink="false">hn3-50933214</guid>
+      <pubDate>Thu, 17 Dec 2026 09:30:01 +0000</pubDate>
+      <description>126 points, 77 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.ft.com/content/7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0"><strong>→ Article</strong></a> <small>(ft.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50933214">→ HN comments</a> &nbsp;·&nbsp; 126 points &nbsp;·&nbsp; 77 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>dekhn</em>:</p>
+<blockquote>Prediction: Brin will replace Pichai as head of Google next year.<p>One of my biggest issues when I worked on TPUs (about 6 years ago) was that they were growing the TPU fleet far too slowly.  The CFO would push back on the capital expenditures and there were constant monkey knife fights.  For a company with that much cash, sitting on it instead of 10X the capacity is just crazy.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>andriy_koval</em>:</p>
+<blockquote>They likely couldnt predict ai demand at that time</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>dekhn</em>:</p>
+<blockquote>We could.  The demand was there, the supply was not.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>pier25</em>:</p>
+<blockquote>The demand was there 6 years ago? For what? Machine learning?</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>killjoywashere</em>:</p>
+<blockquote>The current McKinsey crowd at the helm will suffocate any attempt by leadership to change the course of their cash cow. They read Valuation (1) and have shares of Berkshire Hathaway and they intend to implement that religion, no matter what.<p><a href="https:&#x2F;&#x2F;www.thriftbooks.com&#x2F;w&#x2F;valuation-measuring-and-managing-the-value-of-companies-wiley-finance_mckinsey--company-inc&#x2F;54044745&#x2F;item&#x2F;73722103&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.thriftbooks.com&#x2F;w&#x2F;valuation-measuring-and-managi...</a></blockquote>
+<p>↳ reply 3 — <em>ur-whale</em>:</p>
+<blockquote>&gt; Prediction: Brin will replace Pichai as head of Google next year.<p>Counter-prediction: nominally, he probably wont.<p>Rationale: Pichai is basically a ceremonial head of state.<p>He is, and has always been the perfect milquetoast puppet to - for example - brandish in front of DC politicians: no taste, no odor, never in his whole life raised his voice or ever had any kind of opinion on anything, and more than anything else, has never made any kind of decision since taking over as Google&#x27;s CEO.<p>These type of glorified ribbon-cutter have ofen found their use in very many large organizations, and he&#x27;s probably going to be kept around cutting ribbons and regaling everyone who needs a Google exec to come talk to them with platitudes until a scapegoat needs sacrificing on the NASDAQ&#x27;s altar if something ever goes very wrong.<p>But in terms of who wields the actual power, yes, I believe you&#x27;re correct, Brin will likely, if that is not already the case, be in charge.<p>Worse, I think it&#x27;d be a distraction for Brin if he ever became CEO.<p>I think Google is much better off letting him do what he&#x27;s currently doing: if there ever was a department at Google that needed the cattle prod treatment, it&#x27;s the AI team.<p>They had <i>everything</i> to win that race starting 2014: data, TPUs, best compute infra in the world, all the best AI and infra folks on the planet.<p>They pissed it all away.<p>Time to fix them. Go Sergei.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>fidotron</em>:</p>
+<blockquote>&gt; Brin believes that whoever first masters recursive self-improvement — a technique that allows AI systems to improve with little or no human input — will dominate the technology and lead to an “artificial general intelligence” or a technology whose capabilities broadly exceed human intellect.<p>&gt; He has warned that it is an “existential threat” to Google and winning this race justifies any drastic measure or cost.<p>Brin is fundamentally right about this, and I suspect Hassabis agrees even if he wants nothing to do with the commercial side directly. It&#x27;s also good to see both him and Google as a whole getting some of their mojo back.<p>Let&#x27;s hope Brin has learned from his more notorious escapades, but any way to snap out of the yawn inducing Sundar era seems welcome.</blockquote>
+<blockquote>
+<p>↳ reply — <em>titzer</em>:</p>
+<blockquote>I find the term &quot;existential threat&quot; to be hilarious when applied to trillion dollar corporations. As if their existence is such an important thing that it needs to be protected at all costs. In reality, the entire head, neck and shoulders of Google, hundreds of billions of dollars of wealthy people, will be absolutely fine no matter what happens. Those people could lose 99% of their wealth and still be billionaires and still be absolutely fine. The idea that any of them are actually scared for their existence is ludicrous. It&#x27;s a kind of extractive alarmism aimed at making all the workers pull harder at the oars of this very, very expensive yacht they&#x27;re riding in.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>brokencode</em>:</p>
+<blockquote>The sailors and waiters went down with the Titanic just like the captain and luxury passengers.<p>Nobody wants to lose their job because their company goes under.<p>Not to mention the compensation at tech companies is highly stock-based.<p>It’s actually worse than the Titanic, since the rich owners will still be rich but many of the employees would be seriously hurt financially.<p>Well, figuratively. It’d obviously be worse to be in an actual shipwreck than losing your job.</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>boramalper</em>:</p>
+<blockquote><a href="https:&#x2F;&#x2F;unwall.app&#x2F;www.ft.com&#x2F;content&#x2F;7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0" rel="nofollow">https:&#x2F;&#x2F;unwall.app&#x2F;www.ft.com&#x2F;content&#x2F;7ec715e0-e1f3-42d4-89d...</a></blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Opus5.5 safeguards trigger when asking about Huawei GPU and local models</title>
@@ -3827,236 +4058,6 @@ The lesson is that there is seldom a concise definition of &quot;meaning&quot;.<
 <blockquote>Artists put some thought and consideration into those intro&#x2F;outro portions of their songs. I hate when they get clipped.<p>It&#x27;s like this choice and some others is mashing everything into the bland &amp; boring middle of the gaussian distribution. The exciting and fun things are at the edge!</blockquote>
 <p>↳ reply 2 — <em>mihaaly</em>:</p>
 <blockquote>The constant self promotion through banners of &#x27;suggestions&#x27; and this kind of forcing things they want on you, making you chase for an off button repeatedly is a prime disgust for me about how software is formed nowadays. With the unavoidable crowd booing those dare to mention this offensive and obstructing practice, &#x27;this is the trend, everyone does it, this is industry, get over it, this is what you have to like!&#x27;.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>I cut GTA Online loading times by 70% (2021)</title>
-      <link>https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/</link>
-      <guid isPermaLink="false">hn3-50893962</guid>
-      <pubDate>Mon, 14 Dec 2026 18:00:33 +0000</pubDate>
-      <description>355 points, 144 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/"><strong>→ Article</strong></a> <small>(nee.lv)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50893962">→ HN comments</a> &nbsp;·&nbsp; 355 points &nbsp;·&nbsp; 144 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>laserDinosaur</em>:</p>
-<blockquote>Guilty Gear Strive has a similar issue - on launch day people noticed that the game took FOREVER to boot and connect to the server. Around 3 minutes just to get to the main menu (which was made worse due to the frequent game crashes due to the lobby system). It was such a long wait I remember people saying there HAS to be a day 1 patch on the way. Well someone figured out they were making around 127 sequential HTTP requests [1] to connect to their servers. So someone just wrote their own utility[2] to batch up all the requests with a keep alive header, booting the game in seconds. It took over a YEAR later for the developers to implement this fix (which must have been a few minutes in an afternoon for a dev).<p>How it shipped like this, and stayed like this for over a year, boggles the mind.<p>[1]<a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=27711972">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=27711972</a><p>[2]<a href="https:&#x2F;&#x2F;github.com&#x2F;optix2000&#x2F;totsugeki" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;optix2000&#x2F;totsugeki</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>chii</em>:</p>
-<blockquote>perhaps the devs tested the game locally, which on their network has ultra-low latency. Thus the sequential requests didnt seem that bad, and they never tested it in a real&#x2F;deployment environment (customer&#x27;s network&#x2F;machine).</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>wolfi1</em>:</p>
-<blockquote>eat your own dog food, test it with ultra low bandwidth</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>eBombzor</em>:</p>
-<blockquote>Melancholy for the pre AI times where random geniuses would post fun stuff like this.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>JamesSwift</em>:</p>
-<blockquote>Sure this was incredible, but also post AI this would be a slam dunk one-shot fix.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>bigstrat2003</em>:</p>
-<blockquote>And it would not be nearly as interesting or impressive.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>Gud</em>:</p>
-<blockquote>Who cares?
-I just want to play my game…</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>freecodeio</em>:</p>
-<blockquote>the hn thread is also so pleasant to read, as compared to today when everyone injects llms into the conversation</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>karim79</em>:</p>
-<blockquote>I remember this as well. incredible work and worthy of recognition.<p>It reminds me of when I was a budding software engineer decades ago and I was using PHP&#x27;s serialize function, which was extremely slow for what I needed it to do. So I basically created an alternative which was to get PHP to write #include files with exported variables and read those in instead. Happy days.</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>US cybersecurity firm Kryptos Logic provided code which powered Predator spyware</title>
-      <link>https://www.lighthousereports.com/investigation/hidden-exploits/</link>
-      <guid isPermaLink="false">hn3-50893491</guid>
-      <pubDate>Mon, 14 Dec 2026 17:30:31 +0000</pubDate>
-      <description>256 points, 29 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.lighthousereports.com/investigation/hidden-exploits/"><strong>→ Article</strong></a> <small>(lighthousereports.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50893491">→ HN comments</a> &nbsp;·&nbsp; 256 points &nbsp;·&nbsp; 29 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<p><strong>★ Comments from: tptacek</strong></p>
-<hr>
-<p><strong>Top #1</strong> — <em>joe_the_user</em>:</p>
-<blockquote>The overall situation seems to be that there&#x27;s been a common interest between companies that liked cheap software development where companies have no liability for damage to customers and intelligence agencies liking a world where the &quot;smartest people&quot; can break into any system. IE, a world where zero-days always exist and always come to the agencies in a trickle.<p>However many people have denounced the situation but only the rise of AI has made the consequences significant.</blockquote>
-<blockquote>
-<p>↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>The market for zero day vulnerabilities is concentrated on vulnerabilities with the vendors that spend --- by two or more orders of magnitude --- the most on software security.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>hashstring</em>:</p>
-<blockquote>Wasn’t Marcus Hutchins working for Kryptos until 2024?</blockquote>
-<blockquote>
-<p>↳ reply — <em>aa_is_op</em>:</p>
-<blockquote>yes</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>DonnchaOC</em>:</p>
-<blockquote>Amnesty International has published a technical report analyzing many of the exploits supplied by Kryptos Logic to Intellexa <a href="https:&#x2F;&#x2F;securitylab.amnesty.org&#x2F;latest&#x2F;2026&#x2F;12&#x2F;the-spyware-supply-chain-behind-intellexas-zero-day-arsenal&#x2F;" rel="nofollow">https:&#x2F;&#x2F;securitylab.amnesty.org&#x2F;latest&#x2F;2026&#x2F;12&#x2F;the-spyware-s...</a></blockquote>
-<p><strong>Also</strong> — <em>simonreiff</em>:</p>
-<blockquote>I have a question; I&#x27;m more familiar with anti-money laundering (AML) compliance and less familiar with export regulations on trafficking in zero-day cyber-vulnerabilities. Can someone explain what the legal restrictions currently are in the US on selling nonpublic software applications exploiting vulnerabilities in widely used software? Does the US government enforce these restrictions with lots of well-funded investigative offices, or is this like some one-dude-who-stopped-working-after-COVID office that covers the whole enforcement arm of the export control office? I just don&#x27;t know much about this area legally though I am an attorney, so would appreciate if anyone is familiar with enforcement&#x2F;regulation in this area. This seems like a significant gap. Interesting article.</blockquote>
-<blockquote>
-<p>↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>It&#x27;s effectively not regulated. The legal risks you run into in this line of work are mostly about who you end up selling to, in that selling a vulnerability to an entity that uses it criminally opens you up to accessory liability if prosecutors decide to press the case that you knew what your buyer was going to do with it.<p>The thing I wish everybody understood better about this field is that it&#x27;s actually quite mainstream. Companies that sell exploits or CNE enablement tend not to shout it from the rooftops, but my working assumption would be that any software security firm with a demonstrated capability to build full-chain exploits is selling vulnerabilities to IC&#x2F;LEO&#x2F;NATO buyers.</blockquote>
-<blockquote>
-<p>↳↳ reply 1 — <em>giancarlostoro</em>:</p>
-<blockquote>&gt; The thing I wish everybody understood better about this field is that it&#x27;s actually quite mainstream.<p>Digital forensics thrives on it extremely well.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>bflesch</em>:</p>
-<blockquote>Can you elaborate? Do you mean needing 0days to extract data from locked devices?</blockquote>
-<blockquote>
-<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>Yep, unlocking locked iPhones.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳↳ reply 2 — <em>ianhawes</em>:</p>
-<blockquote>My understanding is that the &quot;good guy&quot; buyers (IC and Federal LE) have since dried up (circa ~2020) and that the most lucrative sales are going to middlemen that are effectively representing &quot;the bad guys&quot;.<p>I&#x27;ve also heard that the &quot;good guys&quot; were never actually buying, that NSA has never trusted or bought externally developed 0days (risk: attribution and clearance) and the only buyers have always been Governments with poor human rights records.</blockquote>
-<blockquote>
-<p>↳↳↳ reply 1 — <strong>★ tptacek</strong>:</p>
-<blockquote>Normally I&#x27;d hedge a response like this and say &quot;it is not my understanding that this is true&quot; but here I&#x27;m much more confident and will say, straight out: no, not true.<p>It&#x27;s the case that at the more transactional, less-relationshippy end of market, most sales are through brokers. But the brokers are affiliated with institutional buyers.<p>In 2024 we recorded an episode with Mark Dowd about this stuff, it goes into a lot more detail, including a lot of clarity about what makes the &quot;good guy&quot; market so lucrative.<p><a href="https:&#x2F;&#x2F;securitycryptographywhatever.com&#x2F;2024&#x2F;06&#x2F;24&#x2F;mdowd&#x2F;" rel="nofollow">https:&#x2F;&#x2F;securitycryptographywhatever.com&#x2F;2024&#x2F;06&#x2F;24&#x2F;mdowd&#x2F;</a></blockquote>
-<p>↳↳↳ reply 2 — <em>bigfatkitten</em>:</p>
-<blockquote>That’s not true at all. Companies like L3Harris maintain very lucrative businesses selling to five eyes governments.<p>In fact, an L3Harris employee, Peter Williams was sentenced earlier this year for selling exploits to the Russians. He was charged and convicted under trade secret laws.<p><a href="https:&#x2F;&#x2F;www.theregister.com&#x2F;security&#x2F;2026&#x2F;02&#x2F;25&#x2F;l3harris-exec-jailed-7-years-for-selling-exploits-to-russia&#x2F;4823290" rel="nofollow">https:&#x2F;&#x2F;www.theregister.com&#x2F;security&#x2F;2026&#x2F;02&#x2F;25&#x2F;l3harris-exe...</a></blockquote>
-<blockquote>
-<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>There&#x27;s a whole long backstory to this, but my understanding is that his liability stemmed from stealing those exploits from L3Harris.<p>(L3Harris acquired Azimuth, Mark Dowd&#x27;s vulnerability lab, along with Linchpin Labs, several years back. Mark is long gone from there.)</blockquote>
-</blockquote>
-</blockquote>
-<p>↳↳ reply 3 — <em>halJordan</em>:</p>
-<blockquote>I was under the impression that it was heavily regulated . That&#x27;s why companies like LockMart and Raytheon who do have very developed &quot;Vulnerability Research&quot; teams dont sell abroad.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>Those are norms, not laws. Again, though, if you sell a vuln to a crime syndicate, prosecutors can claim you knew you were acting as an accessory. They might not win at trial (though it&#x27;s happened), but you while you can beat the rap, you can&#x27;t beat the ride.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Also</strong> — <em>sailfast</em>:</p>
-<blockquote>Unfortunately it sure seems like the last paragraph about “small cadre of people able to do this” might be getting less true as more security models hit the streets. Script kiddies with bazookas as a norm. Going to be interesting!</blockquote>
-<blockquote>
-<p>↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>The &quot;cadre&quot; has always been small relative to the whole software industry, but much, much larger than people assume it is.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Show HN: Grad – open-source post-training stack for developers</title>
-      <link>https://github.com/gradiated/grad</link>
-      <guid isPermaLink="false">hn3-50893397</guid>
-      <pubDate>Mon, 14 Dec 2026 17:25:06 +0000</pubDate>
-      <description>193 points, 21 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://github.com/gradiated/grad"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50893397">→ HN comments</a> &nbsp;·&nbsp; 193 points &nbsp;·&nbsp; 21 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>k11kirky</em>:</p>
-<blockquote>How many traces do I need for this to be useful?</blockquote>
-<blockquote>
-<p>↳ reply — <em>joshsny</em>:</p>
-<blockquote>about 500-1000 is the minimum to get something useful for a model router, and a few thousand for a decision model.<p>below that you end up just totally overfitting to a small number of examples (or not moving the performance relative to the base model if your learning rate is low)</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>alec2435</em>:</p>
-<blockquote>what kind of infra is this meant for training on? given the models are so small could you train this on a local gpu then roll out to runpod&#x2F;vertex&#x2F;neocloud?</blockquote>
-<blockquote>
-<p>↳ reply — <em>joshsny</em>:</p>
-<blockquote>we&#x27;re doing most of our training on H100&#x2F;200s - you can also use smaller cards, or if you&#x27;ve got them B200&#x2F;300s<p>since the models are usually small (500m-27B params or so), they don&#x27;t take much time to train on a single GPU</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>nitishr</em>:</p>
-<blockquote>I&#x27;m going to try this for our next run - so timely, thanks!</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Gemini Agent</title>
-      <link>https://gemini.google/overview/agent/</link>
-      <guid isPermaLink="false">hn3-50893169</guid>
-      <pubDate>Mon, 14 Dec 2026 17:12:31 +0000</pubDate>
-      <description>535 points, 261 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://gemini.google/overview/agent/"><strong>→ Article</strong></a> <small>(gemini.google)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50893169">→ HN comments</a> &nbsp;·&nbsp; 535 points &nbsp;·&nbsp; 261 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>tfsh</em>:</p>
-<blockquote>The agent is really cool and scarily good at knowing what I care about. Perhaps it&#x27;s a meagre form of some of these self hosted agents people are talking about (OpenClaw, Hermes, etc), but this works for the masses.<p>Every now and then it&#x27;ll send me a message in the agent chat about things which are relevant to me, and I had just forgotten about. E.g:<p>- Telling me about new shops opening nearby selling a certain type of produce, I had complained a few months ago I couldn&#x27;t find locally<p>- letting me know a delivery which had been delayed<p>- surfacing new trailers for a show it knows I&#x27;m heavily invested in, and other trailers from gamescon, etc.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>WaltPurvis</em>:</p>
-<blockquote>&gt; Every now and then it&#x27;ll send me a message in the agent chat<p>How long have you had access to this?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>tfsh</em>:</p>
-<blockquote>through early access, a good few weeks</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>Quarrel</em>:</p>
-<blockquote>OpenAI’s Dot has been like this for me. Increasingly useful in small ways, without being in the way.</blockquote>
-<p>↳ reply 3 — <em>dominotw</em>:</p>
-<blockquote>&gt; but this works for the masses.<p>masses have no use for agents.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>AnonC</em>:</p>
-<blockquote>You’ll see a generic Google Gemini page on this link if you’re not in the launch countries list (emphasis mine):<p>&gt; Where is the Gemini agent available?<p>&gt; The new Gemini agent is rolling out free of charge for users 18 and older with personal Google accounts in the <i>United States, Canada, Australia, and South Korea</i> across mobile, web, and desktop.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>nurgasemetey</em>:</p>
-<blockquote>Indeed, can we change title to add that detail if it is possible of course?</blockquote>
-<p>↳ reply 2 — <em>ValentineC</em>:</p>
-<blockquote>It&#x27;s the same (utterly stupid) playbook if one links to a Pixel device unavailable in a different country.<p>Makes me wonder what kind of risk-averse culture in Google caused this to happen to their product marketing pages.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>tomrod</em>:</p>
-<blockquote>It is so weird to me that they are (1) doing this for consumer accounts first instead of workspace; (2) doesn&#x27;t speak to any 3rd party integrations or MCPs.<p>&gt;&gt; Where is the new Gemini agent available?<p>&gt;The new Gemini agent is rolling out free of charge for users 18 and older with personal Google accounts in the United States, Canada, Australia, and South Korea across mobile, web, and desktop. Learn more about availability here.<p>&gt;&gt; How do I find it, and are my regular chats going away?<p>&gt; Select Agent at the top of the left menu in Gemini to start one continuous conversation with your personal AI assistant. Nothing you already use in Gemini is going away—you can still start or open individual, focused chats and Notebooks anytime.<p>&gt;&gt; What apps can Gemini agent work with?<p>&gt; It can connect natively with the Google apps you already use, including Gmail, Google Calendar, and Drive—no third-party setup required. In the U.S., Canada, and Australia, it can also call local businesses, and in the U.S. you can check out with Google Pay.<p>&gt;&gt; Does gemini agent complete actions without asking?<p>&gt; No. Even when running tasks in the background, Gemini works under your direction—not indiscriminately. You can follow live progress anytime, and Gemini always asks for your confirmation before sending messages, editing your calendar, booking, or paying.<p>&gt;&gt; How much does it cost?<p>&gt; Gemini agent is available at no cost.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>browningstreet</em>:</p>
-<blockquote>Workspace is always behind for these kind of things.<p>Including Gemini Subscriptions, same staggered release.</blockquote>
-<p>↳ reply 2 — <em>jackfreeman</em>:</p>
-<blockquote>Not supporting 3p MCPs is one of the main things missing from Google&#x27;s AI offerings. I think they are the only frontier lab that doesn&#x27;t support it (you can connect MCPs in antigravity but not directly to Gemini in the cloud)</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets</title>
-      <link>https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/</link>
-      <guid isPermaLink="false">hn3-50892628</guid>
-      <pubDate>Mon, 14 Dec 2026 16:45:03 +0000</pubDate>
-      <description>125 points, 103 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/"><strong>→ Article</strong></a> <small>(news.med.miami.edu)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50892628">→ HN comments</a> &nbsp;·&nbsp; 125 points &nbsp;·&nbsp; 103 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>tehjoker</em>:</p>
-<blockquote>If you visit the War Remnants Museum in Ho Chi Minh City, they have pictures of what Agent Orange did to the Vietnamese people. It is a horror show beyond words.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>fosco</em>:</p>
-<blockquote>Well described, much of it cannot be unseen but I’m glad for going it was painfully eye opening.</blockquote>
-<p>↳ reply 2 — <em>p_j_w</em>:</p>
-<blockquote>When I went they had art from some of the victims of Agent Orange as well as some victims there playing music. That whole place fucked me up, I&#x27;m glad I went.</blockquote>
-<p>↳ reply 3 — <em>dataviz1000</em>:</p>
-<blockquote>I was in Vietnam for 6 weeks.<p>After all this, I am amazed, as an American, at how well and how nice I was treated by the people there. The government had some well deserved passive aggressive messaging. I thought I would be treated with hatred and contempt but that was not the case. Meanwhile, the American allies in Japan treated me like trash if I stepped outside the designated tourist areas in Tokyo or Kyoto.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>teekert</em>:</p>
-<blockquote>In Vietnam there are places for children with birth defect caused by agent orange. It&#x27;s heartbreaking to see. How can we do this to each other.</blockquote>
-<p><strong>Top #3</strong> — <em>999900000999</em>:</p>
-<blockquote>R.A. The Rugged Man Uncommon Valor.<p>Before doing this song live he explains the government knew good and well what Agent Orange was.<p><a href="https:&#x2F;&#x2F;youtu.be&#x2F;YV2Guv8l2FY?is=8vZVNgn9OEqKi-jt" rel="nofollow">https:&#x2F;&#x2F;youtu.be&#x2F;YV2Guv8l2FY?is=8vZVNgn9OEqKi-jt</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>NIH director says "Havana syndrome" research was manipulated, unethical</title>
-      <link>https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/</link>
-      <guid isPermaLink="false">hn3-50892557</guid>
-      <pubDate>Mon, 14 Dec 2026 16:41:25 +0000</pubDate>
-      <description>182 points, 130 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/"><strong>→ Article</strong></a> <small>(arstechnica.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50892557">→ HN comments</a> &nbsp;·&nbsp; 182 points &nbsp;·&nbsp; 130 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>amai</em>:</p>
-<blockquote>The Havanna syndrom can be explained by a weapon like the discombulator.<p><a href="https:&#x2F;&#x2F;www.aljazeera.com&#x2F;amp&#x2F;features&#x2F;2026&#x2F;1&#x2F;26&#x2F;the-discombobulator-did-us-use-secret-weapon-in-maduro-abduction" rel="nofollow">https:&#x2F;&#x2F;www.aljazeera.com&#x2F;amp&#x2F;features&#x2F;2026&#x2F;1&#x2F;26&#x2F;the-discomb...</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>lioeters</em>:</p>
-<blockquote>Discombobulator. No idea where I&#x27;ve heard the word before, but apparently I know the word.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>JKCalhoun</em>:</p>
-<blockquote>It goes back to the 70&#x27;s, I can attest. Likely not as old as thingamabob, but not far behind.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>buildbot</em>:</p>
-<blockquote>High power pulsed RF vs sonic seems more likely if electronic equipment was also affected?</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>mtharrison</em>:</p>
-<blockquote>I thought the US had already bought the weapon used on the black market in 2024?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>bryan0</em>:</p>
-<blockquote>yes, here was the story on that purchase and testing: <a href="https:&#x2F;&#x2F;www.cbsnews.com&#x2F;news&#x2F;us-military-tested-device-that-may-be-tied-to-havana-syndrome-60-minutes-transcript&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.cbsnews.com&#x2F;news&#x2F;us-military-tested-device-that-...</a></blockquote>
-<p>↳ reply 2 — <em>maxbond</em>:</p>
-<blockquote>It&#x27;s been crickets since January. My guess is that what they bought was a different piece of electronic warfare equipment. If you&#x27;re going to build a directed energy weapon the target is almost certainly a drone and not a person. But it&#x27;s possible they&#x27;ll announce findings from the backpack device any day, who knows.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>amai</em>:</p>
-<blockquote>See also <a href="https:&#x2F;&#x2F;www.thecipherbrief.com&#x2F;inside-the-cia-havana-syndrome-was-put-to-rest-it-shouldnt-have-been" rel="nofollow">https:&#x2F;&#x2F;www.thecipherbrief.com&#x2F;inside-the-cia-havana-syndrom...</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>dang</em>:</p>
-<blockquote>We&#x27;ll add that link above. Thanks!</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
