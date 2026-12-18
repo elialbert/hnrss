@@ -4,7 +4,100 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Fri, 18 Dec 2026 04:07:10 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 05:07:35 +0000</lastBuildDate>
+    <item>
+      <title>Keycloak authentication bypass/account takeover vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/cve-2026-127227</link>
+      <guid isPermaLink="false">hn3-50942394</guid>
+      <pubDate>Thu, 17 Dec 2026 20:44:55 +0000</pubDate>
+      <description>318 points, 92 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227"><strong>→ Article</strong></a> <small>(nvd.nist.gov)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50942394">→ HN comments</a> &nbsp;·&nbsp; 318 points &nbsp;·&nbsp; 92 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>unscaled</em>:</p>
+<blockquote>That sounds like a very basic bug that resulted from obsession with mutability in classic OOP design.<p>The session object is mutable, and it has a map of free form string called authNotes. When an external IdP gets back with a successful response, Keycloak sets an authNote[1]:<p><pre><code>  String authStateNoteKey = PostBrokerLoginConstants.PBL_AUTH_STATE_PREFIX + identityProviderAlias;
+  authSession.setAuthNote(authStateNoteKey, &quot;true&quot;);
+</code></pre>
+Besides the typical Enterprise Java lack of type-safety (i.e., making everything to a string only makes more strongly-typed than Tcl and Bash) and the typical Enterprise Java gratuitous verbosity, this is not insecure by itself.<p>The problem is that the User ID inside the session can also be changed without regenerating the new session! This is a very big failure for an important project like Keycloak. I would expect all session data (or at least the authentiation-related parts of the session) to be immutable, with the session ID regenerated on every important change.<p>OWASP is already aware of the dangers of mutable sessions, and are it suggests recreating the session and regenerating the session ID on every user change or privilege change[2].<p>[1] <a href="https:&#x2F;&#x2F;github.com&#x2F;keycloak&#x2F;keycloak&#x2F;blob&#x2F;main&#x2F;services&#x2F;src&#x2F;main&#x2F;java&#x2F;org&#x2F;keycloak&#x2F;services&#x2F;resources&#x2F;LoginActionsService.java#L977C72-L977C93" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;keycloak&#x2F;keycloak&#x2F;blob&#x2F;main&#x2F;services&#x2F;src&#x2F;...</a><p>[2] <a href="https:&#x2F;&#x2F;cheatsheetseries.owasp.org&#x2F;cheatsheets&#x2F;Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change" rel="nofollow">https:&#x2F;&#x2F;cheatsheetseries.owasp.org&#x2F;cheatsheets&#x2F;Session_Manag...</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>otterley</em>:</p>
+<blockquote>&gt; That sounds like a very basic bug that resulted from obsession with mutability in classic OOP design.<p>That&#x27;s interesting. I thought classic OO design relied on getters and setters vs. direct mutability of properties. There&#x27;s no requirement to make setters public or protected, though. Or is the issue really that the thing you passed while initializing the object could be a reference, and you could still mutate the referent from outside? If the latter, that doesn&#x27;t feel like an OOP issue as much as a general issue with calling by reference.<p>I admit I&#x27;m not super strong in OOP design, so correct me if I&#x27;m mistaken, or if you mean something else.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>cube00</em>:</p>
+<blockquote>&gt; I thought classic OO design relied on getters and setters vs. direct mutability of properties.<p>There&#x27;s been a recent push that if you&#x27;re just going to put in getters and setters with no logic in them you might as well just make the property public.</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>bogantech</em>:</p>
+<blockquote>If you&#x27;re going from quite an old version to the latest you might hit an issue I had, EVENT_ENTITY table was quite large and it was trying to add an index which would probably have taken hours (and locked the DB So keycloak was not usable)<p>Truncate that table if you don&#x27;t really need the events and set a sensible expiration before upgrading</blockquote>
+<p><strong>Top #3</strong> — <em>K0IN</em>:</p>
+<blockquote>i really like keycloak (so much so, that i build it as the primary selfhosted provider for my own product) but the latest security issues (this is not the first one) makes it hard(er) to sell.
+Also i must admit, Keycloak has an enormous feature set, and with that comes a lot of complexity and potential attack surface (its a very complex software), i understand to never role your own auth, but is it better to onboard a software with 1000 features you will never need?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>elevation</em>:</p>
+<blockquote>&gt; i understand to never role your own auth, but is it better to onboard a software with 1000 features you will never need?<p>In the age of LLMs, &quot;roll you own&quot; can mean &quot;derived from the 50 best examples.&quot;<p>I recently bought a commercial product just for the hardware -- I threw away their embedded linux firmware (with double digit megaSLoC of features I don&#x27;t need) and built and tested my own.  The replacement software uses a few thoroughly tested state machines for its basic operations, which robustly meet my exact use case and requirements.  Claude was helpful here, but so was the fact that I knew my requirements well and understood the solution I needed.<p>In the age of LLMs, &quot;1000 extra features&quot; means your infrastructure is walking dead -- if your infra isn&#x27;t simple, it isn&#x27;t secure, period.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>Lord_Zero</em>:</p>
+<blockquote>What was the hardware?</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>elevation</em>:</p>
+<blockquote>QNAP Network storage hardware.<p>Also, currently doing this with a stack of linux-based routers with far-too-infrequent security updates.<p>Next, we&#x27;re planning to simplify the firmware of stack of rack-mount PDUs with buggy SNMP implementations we don&#x27;t use.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>lutoma</em>:</p>
+<blockquote>I find Authentik much more pleasant to use and have migrated a number of services to it. But I&#x27;m also just generally not fond of enterprise-y Java.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Magnolia, a free post-quantum CA operated in Europe</title>
+      <link>https://blog.magnolia-ca.eu/hello/</link>
+      <guid isPermaLink="false">hn3-50942178</guid>
+      <pubDate>Thu, 17 Dec 2026 20:30:57 +0000</pubDate>
+      <description>222 points, 33 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://blog.magnolia-ca.eu/hello/"><strong>→ Article</strong></a> <small>(blog.magnolia-ca.eu)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50942178">→ HN comments</a> &nbsp;·&nbsp; 222 points &nbsp;·&nbsp; 33 comments</p>
+<p><strong>★ Comments from: tptacek</strong></p>
+<hr>
+<p><strong>Top #1</strong> — <em>schoen</em>:</p>
+<blockquote>Wow, quite a team!<p>I have worked with a few of these folks and read writing by or used software by most of the rest of them, and they&#x27;re all extremely talented and knowledgeable people.</blockquote>
+<p><strong>Top #2</strong> — <em>dbrgn</em>:</p>
+<blockquote>For those not yet familiar with Merkle Tree Certificates (MTCs): Here&#x27;s an excellent intro <a href="https:&#x2F;&#x2F;youtube.com&#x2F;watch?v=xcEw9otFUVY" rel="nofollow">https:&#x2F;&#x2F;youtube.com&#x2F;watch?v=xcEw9otFUVY</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>sbstp</em>:</p>
+<blockquote>How does revocation work? Do you have to get rid of the certificate and rebuild the tree? Or just mark it as deleted&#x2F;tombstone?</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>mcpherrinm</em>:</p>
+<blockquote>Revocation works the same as today, CRLs.</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>aragilar</em>:</p>
+<blockquote>Two questions:
+1. Doesn&#x27;t this depend on new client and server support (of both the CA itself, as well as Merkle Tree Certificates), along with widespead root store inclusion? It seems unlikely that a new CA will be widely adopted faster than an existing CA (e.g. Lets Encrypt) can adopt Merkle Tree Certificates?
+2. Doesn&#x27;t this compete for resources&#x2F;funding with Lets Encrypt, putting both CAs at greater risk than having a single CA?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>mcpherrinm</em>:</p>
+<blockquote>At Let&#x27;s Encrypt, we&#x27;re working on launching Merkle Tree Certificates too.<p>An early testing implementation is online now in our staging environment, and we&#x27;ll have something more feature-complete to launch in the next month or two. If you&#x27;re interested in testing, see <a href="https:&#x2F;&#x2F;community.letsencrypt.org&#x2F;t&#x2F;merkle-tree-certificates-in-staging&#x2F;254759" rel="nofollow">https:&#x2F;&#x2F;community.letsencrypt.org&#x2F;t&#x2F;merkle-tree-certificates...</a> though note it&#x27;s incomplete in a few ways.<p>I don&#x27;t think of competing for resources with Magnolia, and we&#x27;re co-operating in many ways. I hope having two free, open, compatible ACME CAs will make it easier for website operators to keep getting certificates even if one of us has some temporary downtime or issues.<p>With the transition to post-quantum cryptography on the web, there will be a long period where not all clients have updated. To support those older clients while also having PQC, webservers will likely need two certificates, and you might want to get those from two different CAs. Maybe you&#x27;re using some other CA for your certificates right now that doesn&#x27;t support MTCs.</blockquote>
+<p>↳ reply 2 — <em>eric_trackjs</em>:</p>
+<blockquote>I too am curious about root store inclusion.  I have not seen any concrete plans for &quot;fast-tracking&quot; root store inclusion.  Microsoft has added a few ML-DSA 87 &quot;pilot roots&quot; to it&#x27;s Certificate Trust List, but none for production. There&#x27;s some chatter I found that says root &quot;replacement&quot; certs can be included much faster than new root certificates, so maybe that&#x27;s the angle?<p>They can always cross-sign a new PQC root to a trusted classical root, but that would very much defeat the purpose. But maybe for bootstrapping or testing they&#x27;ll do that?</blockquote>
+</blockquote>
+<p><strong>Also</strong> — <em>DoctorOetker</em>:</p>
+<blockquote>If I correctly (by proof) claim some number is irrational, that fact will never change (unless some dramatic inconsistency is discovered in the axioms of mathematics).<p>If an entity claims some cryptography is post-quantum, one would expect it to be proven that a quantum computer provides no advantage, but that is <i>emphatially not the case</i>.<p>It just means nobody has publically disclosed a classical or quantum attack.<p>Thats how recently a post-quantum <i>candidate</i> fell  during a NIST competition: what was <i>considered</i> to be post-quantum cryptography turned out not to be, the status changed from post-quantum to trivially broken even on a classical computer. Observe no inconsistency of mathematical axioms is discovered. Hence &quot;post-quantum&quot; label is not a mathematical property!<p>One shouldn&#x27;t name understudied problems &quot;post-quantum&quot;, they should be named &quot;potentially under-studied number theoretic&quot; cryptography. Lets call it &quot;pUS-nt&quot;.<p>If RSA and ECC are considered fallen cryptography, we need to urgently investigate alternatives.<p>Suppose someone discovered (on their own or through LLMs) a fundamental bridge between classical and quantum mechanics, and concludes and verifies that in fact quantum algorithms can be executed just as fast on classical computers, then the distinction &quot;post-quantum&quot; becomes moot. There is only more or less difficult number theoretic problems.<p>Observe the following: if you tonight decide while drunk to design your own cryptography system, and if you succeed in proving say decryption of encryption is identity etc. then as long as your system does not trivially correspond to an already broken form of encryption, then your drunk cryptography is <i>BY DEFAULT &quot;POST-QUANTUM&quot;</i> simply because neither you or anyone else has worked out how to break it on a classical or quantum computer. If you don&#x27;t believe that ask your closest cryptographer, pay attention to shifting &#x2F; double definition for Post-Quantum: sometimes the fact no public quantum nor classical attack is known at other times a member of the set of cryptosystems where access to a quantum computer doesn&#x27;t provide a significant speedup.<p>Not post-quantum, but pUS-NT.</blockquote>
+<blockquote>
+<p>↳ reply — <em>sigmar</em>:</p>
+<blockquote>All public key cryptography is &quot;understudied&quot; by this definition. None of it is proven to be secure. Adding &quot;US&quot; to everything doesn&#x27;t contribute any new information, as all of it will have that tag.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>DoctorOetker</em>:</p>
+<blockquote>UnderStudied is about credible attempts at breaking.<p>I.e. no one claims RSA or ECC was understudied in that sense.<p>There is a strong material difference between a well studied (but possibly breakable) form of cryptography, and an unstudied (but also possibly breakable) form of cryptography, and we shouldn&#x27;t trivialize away the fact that a lot of <i>random, novel</i> cryptography proposals would break down with a reasonable amount of study. And yet such cryptosystems get the &quot;post-quantum&quot; label for free.<p>At some point we are abusing the term &quot;post-quantum&quot; to represent &quot;unbreakable unless proven otherwise&quot; with very little evidence of any decent amount of mathematician-years of attempts to break a scheme.<p>We really should call them &quot;potentially UnderStudied Number Theory&quot; cryptography, or you can propose a better term or adjective, because these schemes have nothing provably connected to any implied schasm between classical and quantum mechanics, certainly not in a similarily strong sense that sqrt(2) is irrational.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>This is just false. When people talk about PQC, 99% of the time they&#x27;re talking about lattice cryptography, and lattices are approximately as old and well-studied in the literature as curves are. Lattices were nearly the successor to RSA; it came down to patents.<p>It&#x27;s an awfully strange time to be talking about curves as adequately well-studied.</blockquote>
+<blockquote>
+<p>↳↳↳↳ reply — <em>DoctorOetker</em>:</p>
+<blockquote>I agree that lattice cryptography is better studied than a random PQC scheme, but not as well studied as RSA and ECC because those were in actual widespread use.<p>For linguists the meaning of a word or acronym is determined by its co-occurence statistics.<p>In formal systems and scientific disciplines we seek out exact definitions, we don&#x27;t go &quot;When people talk about PQC, 99% of the time they&#x27;re talking about lattice cryptography&quot;.<p>Say what you mean and mean what you say.<p>If team lattice believes they deserve to define the next recommended cryptography schemes, they should come out and own it, don&#x27;t call it Post Quantum Cryptography, but <i>lattice cryptography</i>.<p>And if team hashbased crypto has other ideas they too shouldn&#x27;t call themselves PQC, but <i>hashbased cryptography</i>.<p>&gt; It&#x27;s an awfully strange time to be talking about curves as adequately well-studied.<p>I am not at all claiming RSA and ECC are safe (to the contrary I know them not to be, but more than just them). I am saying from the perspective that as long as cryptographic primitives fall, we can assume them all mortal. But the number of arrows incurred before it eventually fell <i>does strongly correlate</i> with how strong the scheme was. We should set minimum counts of arrows a scheme has survived, before suggesting it to the public for use. How should we measure the number of arrows? perhaps the number of steps used in derivations that led nowhere, including the knowledge levels of the human or machine attempting such derivation?<p>Those would be useful.<p>Terming some scheme &quot;Post Quantum&quot; communicates nothing of value, just say what you mean <i>lattice cryptography</i>.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Mistral 5 Nano and Flash</title>
       <link>https://mistral.ai/news/mistral-5/</link>
@@ -210,9 +303,9 @@
       <link>https://www.anthropic.com/conjectures</link>
       <guid isPermaLink="false">hn3-50938868</guid>
       <pubDate>Thu, 17 Dec 2026 17:05:34 +0000</pubDate>
-      <description>475 points, 279 comments. See description for top comments.</description>
+      <description>540 points, 317 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.anthropic.com/conjectures"><strong>→ Article</strong></a> <small>(anthropic.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50938868">→ HN comments</a> &nbsp;·&nbsp; 475 points &nbsp;·&nbsp; 279 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50938868">→ HN comments</a> &nbsp;·&nbsp; 540 points &nbsp;·&nbsp; 317 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>skybrian</em>:</p>
 <blockquote>This sounds like interesting scientific work, but it also demonstrates the limits of “geniuses in a data center.” Data centers don’t do biology experiments. They need to be hooked up with other organizations (or perhaps automated biology laboratories?) that do the work. There will be bottlenecks outside data centers.<p>That’s also true of many another technical advances that people talk about like robotics. Even with advanced AI, you don’t get a robot factory by building more data centers. It will require investment in other kinds of infrastructure.<p>2026 was the year when computer programming, cybersecurity, and theoretical math changed. It doesn’t seem like a coincidence that these fields require no infrastructure other than the data centers themselves.</blockquote>
@@ -223,14 +316,14 @@
 <p>↳↳ reply — <em>ben_w</em>:</p>
 <blockquote>&gt; Data centers can control fully automated robotic bio-labs to run experiments<p>yes <i>but</i> my go to example here is that the Tesla fleet is around a trillion miles of real world experience, and yet their AI is described in reviews as like someone who only just got their licence, and while the cab has finally passed the minimum bar of &quot;good enough to not need a steering wheel&quot;, it is heavily geofenced.<p>The need for so many examples is also why LLMs get trained on broadly the whole internet and everything else the companies can find, not the typical actual reading&#x2F;watching&#x2F;listening list of a human aged 0-24 (to reach PhD level).<p>Silicon can run fast, and many machines can run in parallel; but there&#x27;s still limits given how we actually train these models.<p>(Of course, machine learning is a field of maths, and LLMs are good at maths now, so who knows how long such limits will remain the case).</blockquote>
 <blockquote>
-<p>↳↳↳ reply — <em>nextaccountic</em>:</p>
-<blockquote>Tesla was never on the path to AGI though</blockquote>
+<p>↳↳↳ reply — <em>XorNot</em>:</p>
+<blockquote>Tesla&#x27;s have to run the entire model on the vehicle.<p>There&#x27;s essentially no limit to how many computers can watch a robotic science experiment.</blockquote>
 </blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>nostrebored</em>:</p>
 <blockquote>Anthropic has a human staffed wet lab in the bay area. I think access to _more_ places, people, equipment is helpful, but the idea that it&#x27;s just people talking with Claude is incorrect.</blockquote>
-<p>↳ reply 3 — <em>edouard-harris</em>:</p>
-<blockquote>&gt; it also demonstrates the limits of “geniuses in a data center.”<p>It demonstrates the limits of <i>today&#x27;s</i> “geniuses in a data center.” It may be that AIs a year (or even six months) from now will be able to make accurately confident assertions based on the same data as today&#x27;s AIs can only conjecture from. I&#x27;m not saying this will definitely happen, but I&#x27;m not confident we can say with any certainty what tomorrow&#x27;s AIs won&#x27;t be able to do based only on what we observe today.</blockquote>
+<p>↳ reply 3 — <em>fileyfood500</em>:</p>
+<blockquote>The VIA-align structural alignment method published as part of this result dramatically outperforms the state of the art published 2 months ago in Nature Methods, based on figure S3 in the anthropic pdf report. The work from 2 months ago showed an improvement of ~20% accuracy over previous work, and anthropic here claims an additional ~50% improvement. If there are other results of this caliber and they are validated, this is a groundbreaking result in computational biology.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>6thbit</em>:</p>
 <blockquote>While the grant terms seem quite generous, it&#x27;s always good to look at the wolf under the sheep&#x27;s coat and look at the incentives.<p>Ant is spending 100M on academics that can experimentally validate (not as in test but as in legitimizing) that their models are capable of generating actionable novel ideas in a bio lab.<p>You can see how that can become an academic-laundered showroom for Big Pharma, in a way that doesn&#x27;t upset the scientific community because they are truly funding open science results in the process. That&#x27;s a nice carrot.<p>So I don&#x27;t think it is a charitable endeavor but a win-win for both science and anthropic&#x27;s bottom line I guess.<p>In that paper they also mention filing patent applications for what they are researching themselves, which at least signals Anthropic will pursue potential commercial interests if others don&#x27;t, adding pressure to big Pharma. That&#x27;s a reasonable stick.</blockquote>
@@ -257,8 +350,8 @@
 <blockquote>The irony of indirect costs is that they are actually typically less at R2 etc. R1 with far more resources and income streams and potentially a large endowment and donor base is the one with more rake.</blockquote>
 </blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>mchusma</em>:</p>
-<blockquote>I think this may be kind of the point? That they have a big list of conjectures BUT most cant be proven without someone else putting skin in the game. Which means they really only pay out the $120k after someone else is on board. Which seems like a good thing! My guess is this program will have a significantly higher success rate with that in mind.</blockquote>
+<p>↳ reply 2 — <em>kccqzy</em>:</p>
+<blockquote>They are probably thinking that their grant isn’t the only grant available. Perhaps the person is also seeking NSF grants.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -266,9 +359,9 @@
       <link>https://canarics.com/blog/google-suspended-our-gcp-project</link>
       <guid isPermaLink="false">hn3-50938539</guid>
       <pubDate>Thu, 17 Dec 2026 16:45:43 +0000</pubDate>
-      <description>392 points, 184 comments. See description for top comments.</description>
+      <description>421 points, 188 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://canarics.com/blog/google-suspended-our-gcp-project"><strong>→ Article</strong></a> <small>(canarics.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50938539">→ HN comments</a> &nbsp;·&nbsp; 392 points &nbsp;·&nbsp; 184 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50938539">→ HN comments</a> &nbsp;·&nbsp; 421 points &nbsp;·&nbsp; 188 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>bilater</em>:</p>
 <blockquote>This scares me so much. I wanted to use the new Gemini Decisions 2 model for a moderation endpoint but ended up going through OpenRouter rather than using my own Gemini project because I genuinely don&#x27;t know if Google would flag my account if an external user sent a particularly egregious request to the very model I&#x27;m using to moderate such requests. :(</blockquote>
@@ -326,9 +419,9 @@
       <link>https://www.bbc.com/news/articles/cq4gnn299rddo</link>
       <guid isPermaLink="false">hn3-50938286</guid>
       <pubDate>Thu, 17 Dec 2026 16:29:24 +0000</pubDate>
-      <description>143 points, 168 comments. See description for top comments.</description>
+      <description>152 points, 170 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.bbc.com/news/articles/cq4gnn299rddo"><strong>→ Article</strong></a> <small>(bbc.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50938286">→ HN comments</a> &nbsp;·&nbsp; 143 points &nbsp;·&nbsp; 168 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50938286">→ HN comments</a> &nbsp;·&nbsp; 152 points &nbsp;·&nbsp; 170 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>ryandrake</em>:</p>
 <blockquote>So many family friends (legally here from other countries) have returned to their home countries or are planning to soon. They simply don&#x27;t feel welcome here in the USA, and it now feels risky to stay when you can be black bagged by masked agents on the street and disappeared without a trace. Economic conditions back home are also improving for a lot of these countries. The calculus doesn&#x27;t make sense to stay anymore.</blockquote>
@@ -679,42 +772,30 @@ It seems reasonable that some metrics actually do speed up 100x, though I can&#x
       <link>https://www.bbc.co.uk/news/live/c6n4e8gd77yrt</link>
       <guid isPermaLink="false">hn3-50934614</guid>
       <pubDate>Thu, 17 Dec 2026 12:12:01 +0000</pubDate>
-      <description>262 points, 266 comments. See description for top comments.</description>
+      <description>317 points, 331 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.bbc.co.uk/news/live/c6n4e8gd77yrt"><strong>→ Article</strong></a> <small>(bbc.co.uk)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50934614">→ HN comments</a> &nbsp;·&nbsp; 262 points &nbsp;·&nbsp; 266 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50934614">→ HN comments</a> &nbsp;·&nbsp; 317 points &nbsp;·&nbsp; 331 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>codeduck</em>:</p>
 <blockquote>Pros: would stop outgoing PMs from stuffing Lords with toadies.
 Cons: would remove one of the last useful checks on Government overreach.  Some Lords are numpties, but many of them are actually very intelligent, highly-qualified specialists in their fields who take their roles seriously.<p>Replacing this with another round of popularity-contest candidates seems like a bad idea, personally.<p>If you want to reform Lords, cap the chamber, let mortality and attrition bring it back down to a reasonable number, and then use some sort of cross-party non-partisan process to fill seats as they become vacant.<p>If nothing else, it would prevent people like <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Michelle_Mone" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Michelle_Mone</a> and <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Charlotte_Owen,_Baroness_Owen_of_Alderley_Edge" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Charlotte_Owen,_Baroness_Owen_...</a> from being awarded life peerages.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>londons_explore</em>:</p>
-<blockquote>If I were reforming it, I would make the only way to get a seat in the house of lords to win a lottery.<p>All 18 year old&#x27;s are entered into the lottery, and there is one winner each year.<p>That person will be offered a lifetime house of lords seat, and generous pay to go with it.    They can resign their position, but cannot rejoin.<p>The houses main purpose shall be to make sure the house of commons acts in the interests of the nation, not the party currently in power.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>nixonpjoshua</em>:</p>
-<blockquote>Is sortition in use anywhere in a modern government today? I&#x27;m not aware of any instance.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>tialaramex</em>:</p>
-<blockquote>I don&#x27;t think it is used in any other modern government, but I also can&#x27;t see any reason &quot;Nobody does that&quot; would be a reason to reject an idea that might work. The UK is one of two countries which decided religious leaders get a mandatory place in its legislature and the other one is Iran. So apparently &quot;That&#x27;s crazy, nobody else does that&quot; wasn&#x27;t enough reason for us to not to do <i>that</i> why would it be a valid objection to sortition ?<p>Replacing the elected lower chamber with sortition is, definitely, a sudden lurch that maybe we&#x27;d regret, but the part century or two of changes to the upper chamber didn&#x27;t cause a big problem so it&#x27;s probably worth experimenting.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>gertrunde</em>:</p>
+<p>↳ reply 1 — <em>gertrunde</em>:</p>
 <blockquote>I&#x27;ve always considered it useful that the two houses have different viewpoints on things, I think it helps to get better product out the other end of that particular sausage machine.<p>Have two groups of people selected in the same way I think will work against that. It both groups are fundamentally the same, why have two groups at all?</blockquote>
-<p>↳ reply 3 — <em>LarsDu88</em>:</p>
-<blockquote>Sounds like the correct option would be to replace the &quot;House of Lords&quot; with the &quot;House of Scholars&quot; or the &quot;House of Experts&quot;, not keep it around.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>czam</em>:</p>
-<blockquote>Seems like a missed chance to replace it by randomly selected citizen assemblies. Elections are well understood since more than 2000 years to favor anyone with resources, see Reybrouck&#x27;s &quot;Against elections&quot;.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>katabasis</em>:</p>
-<blockquote>I recently served on a US jury for a serious criminal case. It was a fascinating (if at times very frustrating) experience. A randomly selected group of ordinary citizens is capable of quite a lot under the right circumstances. I think that the jury of peers is one of the most democratic institutions we have, and it would be interesting to see if a similar system could be used for legislative purposes.</blockquote>
+<p>↳↳ reply — <em>ahknight</em>:</p>
+<blockquote>USA chiming in: This. Exactly this.<p>&quot;We elected two groups in slightly different ways. That should be enough.&quot;</blockquote>
 <blockquote>
-<p>↳↳ reply — <em>rgblambda</em>:</p>
-<blockquote>I came to a similar conclusion after serving jury duty, though I think the best implementation would be to replace elections with just the randomly selected citizens voting. Have them attend town hall style debates over the course of a few weeks where they can ask questions of the candidates and then vote for one.</blockquote>
+<p>↳↳↳ reply — <em>tracerbulletx</em>:</p>
+<blockquote>The senate was originally appointed by state legislatures until the 17th amendment and 6 year terms, the limited size, and state equality is more than enough to create system dynamics that cause the different groups to behave in different ways.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>AuthorizedCust</em>:</p>
-<blockquote>Freakonomics had a fascinating podcast about this last month: <a href="https:&#x2F;&#x2F;freakonomics.com&#x2F;podcast&#x2F;does-democracy-really-need-elections&#x2F;" rel="nofollow">https:&#x2F;&#x2F;freakonomics.com&#x2F;podcast&#x2F;does-democracy-really-need-...</a></blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>mrob</em>:</p>
+<p>↳ reply 2 — <em>londons_explore</em>:</p>
+<blockquote>If I were reforming it, I would make the only way to get a seat in the house of lords to win a lottery.<p>All 18 year old&#x27;s are entered into the lottery, and there is one winner each year.<p>That person will be offered a lifetime house of lords seat, and generous pay to go with it.    They can resign their position, but cannot rejoin.<p>The houses main purpose shall be to make sure the house of commons acts in the interests of the nation, not the party currently in power.</blockquote>
+<p>↳ reply 3 — <em>beloch</em>:</p>
+<blockquote>Having a second body to provide &quot;sober second thought&quot; and checks on the House of Commons seems like a good thing in a parliamentary democracy.  It&#x27;s hard to achieve something that works well, but the House of Lords falls shorter of the mark than similar bodies.  Hell, you can be appointed a peer simply for donating enough money to politicians[1]!<p>In Canada, we have the Senate, whose members are appointed by the Prime Minister.  Historically, this has meant that the Senate has been stuffed with partisans, but at least they&#x27;re mostly people with <i>some</i> ability.  They&#x27;re also required to retire at 75 now.  (There was a scandal some time ago when aged senators who were drawing salaries were actually living in Mexico.)  Senate seats are tied to regions, so we have one body (Parliament) that roughly represents population and another that represents regions.  In practice, the Senate does amend bills and send them back to Parliament for fixing on a regular basis, but they almost never oppose Parliament directly or forcefully.  If they don&#x27;t like legislation, they&#x27;ll vote to pass it while giving speeches about how sorry they are for doing so.<p>The Canadian Senate is more useful than the House of Lords, but there are things about it that should probably not be copied.  Get appointments out of political hands if you can.  An elected senate is not without controversy in Canada, but some want it. At the very least, an independent appointment body would be an improvement over PM appointments.  Regional representation is good, since regions with low population often get steamrolled in a parliamentary democracy.  This also means there are a predetermined number of seats.  You really want to bust up partisan politics and build a body that concentrates on debugging legislation rather than taking sides with parties in the House of Commons.  You also want it to have the balls to stand up to bad legislation.  The Canadian senate mostly lacks this.  British politicians will probably resist the idea of a Senate with teeth, so brits will have to insist on it if they want it.<p>Axing the House of Lords gives the UK a chance to shop around, see what works and what doesn&#x27;t for other countries, and form a new body for sober second thought on legislation.<p>____________________________<p>[1]<a href="https:&#x2F;&#x2F;www.thenational.scot&#x2F;news&#x2F;23714092.tories-labour-stuffing-lords-political-donors&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.thenational.scot&#x2F;news&#x2F;23714092.tories-labour-stu...</a></blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>mrob</em>:</p>
 <blockquote>While I oppose the House of Lords in principle, they&#x27;re a necessary workaround to the most serious problem with British government: the lack of a true constitution (in the ordinary meaning of the word as used by every other country, i.e. a set of laws with more permanence than ordinary laws, not just a vague set of ill-defined traditions). Removing the House of Lords should wait until after we&#x27;ve adopted a true constitution.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>mrkeen</em>:</p>
@@ -729,6 +810,18 @@ Cons: would remove one of the last useful checks on Government overreach.  Some 
 </blockquote>
 <p>↳ reply 2 — <em>physicsguy</em>:</p>
 <blockquote>&gt; after we&#x27;ve adopted a true constitution<p>Never then? I mean, practically, it&#x27;s just not going to happen, there&#x27;s no organised desire for one and even if there was, it&#x27;s difficult to see how we could formulate one.<p>Possibly one good thing about the Lords is how flexible it is. The Law Lords went out with a whimper, as did hereditary peers.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>czam</em>:</p>
+<blockquote>Seems like a missed chance to replace it by randomly selected citizen assemblies. Elections are well understood since more than 2000 years to favor anyone with resources, see Reybrouck&#x27;s &quot;Against elections&quot;.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>katabasis</em>:</p>
+<blockquote>I recently served on a US jury for a serious criminal case. It was a fascinating (if at times very frustrating) experience. A randomly selected group of ordinary citizens is capable of quite a lot under the right circumstances. I think that the jury of peers is one of the most democratic institutions we have, and it would be interesting to see if a similar system could be used for legislative purposes.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>rgblambda</em>:</p>
+<blockquote>I came to a similar conclusion after serving jury duty, though I think the best implementation would be to replace elections with just the randomly selected citizens voting. Have them attend town hall style debates over the course of a few weeks where they can ask questions of the candidates and then vote for one.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>AuthorizedCust</em>:</p>
+<blockquote>Freakonomics had a fascinating podcast about this last month: <a href="https:&#x2F;&#x2F;freakonomics.com&#x2F;podcast&#x2F;does-democracy-really-need-elections&#x2F;" rel="nofollow">https:&#x2F;&#x2F;freakonomics.com&#x2F;podcast&#x2F;does-democracy-really-need-...</a></blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -912,6 +1005,36 @@ Cons: would remove one of the last useful checks on Government overreach.  Some 
 <blockquote>
 <p>↳ reply — <em>causal</em>:</p>
 <blockquote>I mean, we should probably assume that for every successful bumbitious person, there are ten thousand who you will never hear about.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Gmail "Send as" for third-party accounts is staying</title>
+      <link>https://support.google.com/mail/answer/17101213?hl=en</link>
+      <guid isPermaLink="false">hn3-50931799</guid>
+      <pubDate>Thu, 17 Dec 2026 06:42:36 +0000</pubDate>
+      <description>156 points, 71 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://support.google.com/mail/answer/17101213?hl=en"><strong>→ Article</strong></a> <small>(support.google.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50931799">→ HN comments</a> &nbsp;·&nbsp; 156 points &nbsp;·&nbsp; 71 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>redsymbol</em>:</p>
+<blockquote>If anyone on the Gmail team is reading this:<p>Thank you!<p>I&#x27;ve been relying on this feature for years, and was not looking forward to the significant work to migrate away from using Gmail as a client. Thank you for listening to customer feedback and choosing to keep this feature going.</blockquote>
+<p><strong>Top #2</strong> — <em>rconti</em>:</p>
+<blockquote>For some reason, they&#x27;ve never allowed me to do this and I can&#x27;t remember why. I had my own domain with a mailbox I forwarded to GMail. Maybe that&#x27;s why? Maybe it has to be a &quot;real&quot; account?<p>After 18 years with GMail I finally gave in and bought Workspace, and now I&#x27;m (still) constantly out of space and don&#x27;t want to pay them double, so I&#x27;m off to fastmail-or-similar.</blockquote>
+<blockquote>
+<p>↳ reply — <em>judge2020</em>:</p>
+<blockquote>Just need SMTP out via another service, and an email service handling the forwarding for your emails to your gmail address. SES, Cloudflare, Sendgrid are all valid senders and you generally won&#x27;t have deliverability issues if you have a proper DMARC setup.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>andirk</em>:</p>
+<blockquote>Does this mean my Gmail setting &quot;Check mail from other accounts&quot; that uses &quot;POP Sever&quot; on Port 995 will stop grabbing the external inbox emails starting in January 2027?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>odo1242</em>:</p>
+<blockquote>Yes. Although this one was probably better served by email forwarding to begin with.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>tempestn</em>:</p>
+<blockquote>Yeah. Forwarding used to suck largely because it would break spam detection resulting in a bunch of false positives, but with ARC now that&#x27;s less of an issue. And it&#x27;s much faster than the gmail pop lookup ever was.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>cwillu</em>:</p>
+<blockquote>Correct.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -3894,147 +4017,6 @@ It worked surprisingly well for a while.<p>[0] <a href="https:&#x2F;&#x2F;en.wik
 </blockquote>
 <p><strong>Top #3</strong> — <em>FabHK</em>:</p>
 <blockquote>Why the truncated title? It&#x27;s not too long...<p>Actual title: The rich world’s sexual recession is getting worse</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Principles of Loop Engineering</title>
-      <link>https://jonathannen.com/principles-of-loop-engineering/</link>
-      <guid isPermaLink="false">hn3-50903585</guid>
-      <pubDate>Tue, 15 Dec 2026 11:35:41 +0000</pubDate>
-      <description>544 points, 356 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://jonathannen.com/principles-of-loop-engineering/"><strong>→ Article</strong></a> <small>(jonathannen.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50903585">→ HN comments</a> &nbsp;·&nbsp; 544 points &nbsp;·&nbsp; 356 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>whazor</em>:</p>
-<blockquote>When software doesn&#x27;t have mistakes in the first place, then there is no need an agentic loop to fix them.<p>Having said that, we are looking to loops for implementing integrations automatically. When we know how a good integration looks like, then it should be able to be automated until it reaches a design limitation. Like how else can we maintain 9000 integrations with a small team?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>cultofmetatron</em>:</p>
-<blockquote>we&#x27;ve been use agentic loops since before agents were a thing. extreme programming, TDD? basically setting a set of constrains and then you as the engineer messing about with deliberate intention till all tests pass.<p>we can certainly make good architecture part of the loop.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>skydhash</em>:</p>
-<blockquote>&gt; we&#x27;ve been use agentic loops since before agents were a thing. extreme programming, TDD? basically setting a set of constrains and then you as the engineer messing about with deliberate intention till all tests pass.<p>That is very...inefficient. What I&#x27;ve heard about TDD is that you write the test for the next feature, which will obviously fail, then write the feature itself. If the test is still red, that means you&#x27;ve make a mistake somewhere. But I don&#x27;t see where that mistake would be intentional.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>eek04_</em>:</p>
-<blockquote>I think you should read &quot;messing about with deliberate intention&quot; to mean &quot;implementing reasonable code that should pass the test, to the best your ability&quot;.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>mattwad</em>:</p>
-<blockquote>Hey! I am working on a similar problem (navigating portals at scale) in medical billing. I&#x27;d love to share notes if you want to send me a DM on LinkedIn: <a href="https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;mbcasey&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;mbcasey&#x2F;</a></blockquote>
-<p>↳ reply 3 — <em>nijave</em>:</p>
-<blockquote>OSS like Nango or Airbyte depending on use case</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>daemonk</em>:</p>
-<blockquote>Building with AI is a lesson in how much to trust it. You can over-engineer a software factory where each task is decomposed into small parts and given to various agents. You&#x27;ve effectively just recreated a very sophisticated decision tree and you lose all the expressiveness of LLMs. I find that strategy to be a waste of tokens for minimal speed gain and maybe more mental assurance. Finding the correct granularity that takes advantage of the LLM&#x27;s abilities and your mental context is the key. And I feel like all the frontier AI harness&#x27; are trying to do this exact thing.</blockquote>
-<p><strong>Top #3</strong> — <em>ttul</em>:</p>
-<blockquote>I&#x27;ve been building a software &quot;factory&quot; for my company - a mature infrastructure SaaS - since early October. We wanted to quickly code up over 100 external integrations for our service and I was finding that effort got quickly out of hand when it was managed from a desktop meta-harness like T3 Code.<p>My main goal was to empower our developers to provide decent instructions to the system in the form of a &quot;ticket&quot; (as we would with Linear or Jira) and then have the system carry out the design and implementation all the way to landing a set of pull requests against whichever number of repositories were required to implement the ticket&#x27;s intentions. Along the way, there would be security reviews, code quality reviews, and verification in realistic integration environments.<p>The reality was that I spend most of my time battling a billion edge cases that kept stopping production along the way. It turns out that one of the key things developers do all day is deal with tiny edge cases, one iteration at a time. It could be a misunderstanding about the shape of an external API or service or the lack of a certain authentication key. Or maybe the agent just needs to know whether we want flavour A, B, or C. Regardless, even controlling for bugs (and there were many), the system was extremely frustrating to use for a very long time before it gradually began to take shape as something distinctly not unpleasant to interact with.<p>And then the frontier model providers began to complain about how we were using our tokens. It turns out that terms of service for the subsidized developer plans aren&#x27;t intended to be used in a &quot;factory&quot;. Indeed, many labs outright ban that kind of use. If the crackdowns continue, software factories may become the purview of the labs only, locking out third parties that can&#x27;t possibly afford the API token pricing (my software factory would cost &gt;$100,000&#x2F;mo on API pricing).<p>I&#x27;m still working on this thing because I&#x27;m committed to making it work. But it is by no means easy to get this right.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>svilen_dobrev</em>:</p>
-<blockquote>&gt; It turns out that one of the key things developers do all day is deal with tiny edge cases,<p>Someone said here, 10+ years ago, &quot;software is made of decisions&quot;. That stuck with me as best description of what software making is, matching my (then ~30yearish) experience. From how to move the cursor to var-names to path-alternatives to languages-to-use to what-to-build to timing.. everything is decisions. Then some colleagues printed it on a python.org T-shirt and gave it to me as farewell at some job.. Thinking it&#x27;s my own thought..<p>yeah. Now.. i would say that not just software but Life is made of decisions. Which is kind-a Obvious no?<p>have fun</blockquote>
-<p>↳ reply 2 — <em>cjonas</em>:</p>
-<blockquote>I witnessed a software factory &quot;gone wrong&quot;. They tried to replace the entire process end to end and it was a disaster.  Triage agents would misdiagnose a problem or create a horrible &quot;solution&quot; and then it would get passed down and implemented like gospel. developers were &quot;reviewing&quot; but no one could understand the tickets or have time to actually look at the pr.  They shiped 1000s of PR with almost no substance and the app slowly crumbled. They were spending close to 6 figured on tokens a week.  At the end of the day, having a single developer pair with an coding agent is so much more effective and productive.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Beal's Conjecture Solved [pdf]</title>
-      <link>https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf</link>
-      <guid isPermaLink="false">hn3-50902382</guid>
-      <pubDate>Tue, 15 Dec 2026 08:37:12 +0000</pubDate>
-      <description>160 points, 135 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50902382">→ HN comments</a> &nbsp;·&nbsp; 160 points &nbsp;·&nbsp; 135 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>JoshTriplett</em>:</p>
-<blockquote>People have said for years that surely there must be a simpler proof of Fermat&#x27;s Last Theorem than the one we have. We now appear to have one. It&#x27;s a third the length, and proves a more general conjecture of which Fermat&#x27;s Last Theorem is a special case.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>steinwinde</em>:</p>
-<blockquote>&gt; It&#x27;s a third the length<p>I very much doubt you can compare the simplicity of a proof that simply.<p>The 129 pages of the original (corrected) proof (Wiles&#x2F;Taylor) are not self contained: There are many references to other papers that are absolutely essential for it to hold.<p>And this new proof references several proofs by OpenAI from the last few days that are much longer than Wiles&#x27;. Some of them seem to be essential to make the proof hold, e.g. footnote 31 &quot;Absolute spectral height inequalities...&quot; (more than 200 pages), which itself rests on several very recent proofs by OpenAI.<p>Only a mathematician with a broad understanding of both proofs will be able to make a judgement regarding the simplicity of these proofs.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>QuesnayJr</em>:</p>
-<blockquote>It&#x27;s hard to say for sure, but at the moment the OpenAI proof looks simpler.  There are probably 200 pages of prerequisites before you can even start learning the basics of the theory of modular forms.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>mi_lk</em>:</p>
-<blockquote>If only the proof length equals its complexity. Maybe we don’t jump to conclusions just yet</blockquote>
-<p>↳ reply 3 — <em>d--b</em>:</p>
-<blockquote>This won&#x27;t prevent people from saying there must be a simpler proof though.<p>Fermat thought he had a short proof of it, and since we don&#x27;t have it, we can&#x27;t be sure he made a mistake.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>integricho</em>:</p>
-<blockquote>By proofs landing for all these math problems day after day, are these going to have a tangible impact on our science,as in, are we unlocking stuff we simply couldn&#x27;t do without them?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>zurfer</em>:</p>
-<blockquote>Short term probably only some in the form of better algorithms. Eg. Understanding theoretical boundaries on matrix multiplication allows us to continue searching or stop searching for a way to speed up a given transformer architecture, which them translates into better ai systems.<p>Long term, who knows. Cryptography is based on math concepts that were invented&#x2F;discovered more than 100 years before.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>learningstud</em>:</p>
-<blockquote>A constructive proof for Schanuel&#x27;s conjecture might inspire better treatment of computable subfields of the real numbers in computer algebraic systems.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>igsomething</em>:</p>
-<blockquote>The proofs? No. The tools, workflows and methodology used to get the proofs? Hopefully yes.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>fmap</em>:</p>
-<blockquote>This is yet another long-standing open problem in number theory that&#x27;s solved using a suitable notion of an approximate &quot;derivative on integers&quot;.<p>Alpöge&#x27;s recent definitions drop included something very similar with the notion of a &quot;disc height&quot;. I tried this application back then and it could bound counterexamples to Beal&#x27;s conjecture up to a tower of 2s, which is impractical for brute force search, but crucially it also proved that there could only be finitely many counterexamples.<p>It looks like all of these papers are slowly unveiling some fundamental bit of structure on the integers that was somehow overlooked. Exciting times to live in, that&#x27;s for sure.</blockquote>
-<blockquote>
-<p>↳ reply — <em>math_dandy</em>:</p>
-<blockquote>Could you describe what the suitable notion of &quot;derivative on integers&quot; these OpenAI proofs exploit?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>cubefox</em>:</p>
-<blockquote>A &quot;derivative on integers&quot; is an old hat, it&#x27;s called a finite difference: <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Finite_difference" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Finite_difference</a><p>I highly doubt that it has anything to do with recent proofs.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>math_dandy</em>:</p>
-<blockquote>This is very much not an old hat. This is an active field of research. There are several notions of &quot;derivative on integers&quot; that have nontrivial arithmetic content like Lagarias&#x27;s arithmetic derivatives (<a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Arithmetic_derivative" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Arithmetic_derivative</a>), Buium&#x27;s p-derivations (<a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;P-derivation" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;P-derivation</a>), and more recent theories developed by Buium and Borger and by Bhatt and Scholze. I&#x27;m wondering if these notions are related to those the grandparent comment had in mind.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Why scientists can't recreate the sound of Stradivarius violins</title>
-      <link>https://www.openculture.com/2026/12/why-scientists-cant-recreate-the-sound-of-stradivarius-violins-the-mystery-of-their-inimitable-sound.html</link>
-      <guid isPermaLink="false">hn3-50901760</guid>
-      <pubDate>Tue, 15 Dec 2026 06:54:54 +0000</pubDate>
-      <description>125 points, 207 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.openculture.com/2026/12/why-scientists-cant-recreate-the-sound-of-stradivarius-violins-the-mystery-of-their-inimitable-sound.html"><strong>→ Article</strong></a> <small>(openculture.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50901760">→ HN comments</a> &nbsp;·&nbsp; 125 points &nbsp;·&nbsp; 207 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>tsm</em>:</p>
-<blockquote>I&#x27;m a semi-professional violinist who got to spend about a month with a Strad.<p>Missing from most comparisons of antique and modern violins is that making a <i>specific</i> high-end violin sound good is an acquired skill, and Strads in particular are notorious for playing hard to get.<p>When I first played &#x27;my&#x27; Strad, it sounded pretty bad, and I would&#x27;ve been just as glad playing the $3,000 Chinese-made violin I got when I was 13. Over the course of the month I got better and better at playing it and started to really see what the fuss was about. And then it was time to give it back :(<p>According to my mentor, this is the expected experience and it takes about a year to get past the surface level of the instrument (and a lifetime to find every tone color and subtlety).<p>There&#x27;s a reason Hillary Hahn plays a not-a-Strad that she can afford to own outright: her logic is that she&#x27;ll sound better on a slightly lesser violin that she can get to know over the course of decades than a Strad (or del Gesu) she might not get to keep. Just about every professional who is playing a Strad&#x2F;del Gesu has it on loan, and some loan programs are notorious for yoinking the violin out from under someone after a year or two.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>roughly</em>:</p>
-<blockquote>I think this is common among masters and their equipment - until the capability gap gets extremely high, you’re likely to get better results out of a supposedly lesser-quality tool or instrument that you’re highly familiar with than a higher-quality one you’re operating for the first time. The instrument is static, the hands that are playing it are not.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>timr</em>:</p>
-<blockquote>It’s definitely true in saxophones. People pay out the nose for a Selmer tenor with a certain serial number range, or vintage hard rubber mouthpieces, but honestly, pretty much all skilled players can make modern equipment sound great. Technique &gt;&gt;&gt; equipment.<p>Even a “student horn”, in the hands of a pro, will sound better than a “pro” instrument in the hands of a lesser player. There’s a price point at which the quality improvement is clearly noticeable, but beyond that, the differences rapidly become subjective, or mostly about history or looks.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>bigstrat2003</em>:</p>
-<blockquote>Also true of guitars. There&#x27;s a price point where a guitar is so crappy that nobody can make it sound good (I&#x27;ve seen guitars which can&#x27;t even hold tuning for a few minutes), but almost any guitar will sound good in the hands of a good player. I&#x27;ve played guitars which were super nice and made me sound a bit better than I normally would, but ultimately it&#x27;s about skill far more than the instrument.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>hilsdev</em>:</p>
-<blockquote>&gt;$3,000 Chinese-made violin 
-As a casual guitarist, this sounds unusual to me, can someone help me understand?<p>A US made Taylor or Martin will be about that price range, $2k+.  A high-end US made one will maybe be twice as much, though there&#x27;s no real ceiling to how much you can spend.  A guitar is obviously much larger, taking up more material, requiring larger consistent pieces of wood (limiting the supply of high enough quality material), and increasing logistics costs.<p>An Asian factory mass produced instrument vs a Western traditional shop, I can understand, not from an ethnic or racial or other viewpoint, just let&#x27;s say institutional knowledge, unwritten rules passed from master craftsman to apprentice, etc.  But how does a student instrument, especially an imported one from a country with lower wages,cost so much more?  I learned on guitars that cost $300-$600 for many years, from Indonesia and Korea.  Again, the material costs should be much higher, as well as the costs of shipping and storing them.<p>What is it about violins that would make them so much more expensive than guitars?</blockquote>
-<p>↳ reply 3 — <em>eru</em>:</p>
-<blockquote>Thanks for sharing your experience!<p>Now I wonder whether we could do run this as a placebo-controlled randomised experiment: tell people they get to play with a famous instrument for a month, but randomise whether it&#x27;s actually famous.  Just to see whether you&#x27;d have the same experience with a run-off-the-mill instrument that you put in as much effort.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>irthomasthomas</em>:</p>
-<blockquote>My dad once found an old violin with the Stradivari name in an estate sale. 99% certain it was a knock-off, he bought it anyway for a few pennies. On closer inspection this &quot;copy&quot; had something strange about it. We called a luther on the phone and he chuckled &quot;it&#x27;s a copy. They&#x27;re always copies&quot;. But wait, this one IS different, it&#x27;s been repaired! He asked for photos and after seeing those he asked us to bring it in. Excited, we took a long trip to Liverpool to meet this luther. He put a camera inside, and sure enough, this violin had definitely been well repaired by someone. But who pays a luther to repair a cheap mass produced violin when the repair probably cost more than the instrument? We started spending our millions. We were instantly let down when the mystery was solved, but there was some compensation. This was not a Stradivarius, but it was an unusually high quality copy, well made and with a good sound. Worth about a grand. Much more than the usual copies go for.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>analog31</em>:</p>
-<blockquote>There was period of decades when every European factory violin had a Stradivarius label. Some said &quot;copy of Stradivarius,&quot; some duplicated the label outright. Others said things like &quot;Stradivarius, made in Germany.&quot;<p>It is kind of a long running inside joke in the music world. In fact, the same label was put inside double basses, and Strad never made a bass.</blockquote>
-<p>↳ reply 2 — <em>raister</em>:</p>
-<blockquote>without wanting to a be &#x27;wise mouth&#x27; or a &#x27;smart ass&#x27;, it&#x27;s a &quot;luthier&quot;, not a &quot;luther&quot;.<p>Cheers,</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>soyyo</em>:</p>
-<blockquote>I once saw a video that claimed that in blind tests, professional players couldn&#x27;t tell a Stradivarius from other high-end, modern-built violins.<p>So it may be true that the exact wood or fabrication method may not be possible to replicate, but it doesn&#x27;t seem to be true about the sound.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>bayindirh</em>:</p>
-<blockquote>It&#x27;s present in other instruments as well.<p>Today I have watched a video where the presenter live-changed Ibanez Tube Screamer clones and there was no discernable difference in sound. It&#x27;d completely disappear in a mix.<p>SpectreSoundStudios in YouTube conducts blind tests between guitars, with sometimes with a price difference of 10x or more. Cheapest guitar sometimes even wins these contexts and the votes are generally a tie.<p>Many guitarists play &quot;captures&quot; or models of very expensive amps, and both players and listeners love it the same.<p>When sound is mixed down, its discernibility drops a great deal. You can bury some errors in a live orchestra performance if they are so egregious and you&#x27;re looking for them intently as well (even if you&#x27;re watching it live).</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>jeremyjh</em>:</p>
-<blockquote>Brian Wampler has this great video where he shows how all the bunk people have written about different tubescreamer versions is totally drowned by the variation in electrical components, the tolerances just in the potentiometers have more variation than different circuit designs.<p><a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=3c5Ar-iaWRE" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=3c5Ar-iaWRE</a></blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>ericd</em>:</p>
-<blockquote>I guess we mostly just like having talismans that make us feel like we have something special on our side, helping us out. These are some of our modern versions of bits of stuff blessed by shamans.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>tossaway0</em>:</p>
-<blockquote>Were they playing them or just listening to them?<p>I can imagine a situation where the player finds a nuance in how it sounds when they play versus other instruments that isn’t clearly different in the sound itself; that it feels better to find the same sound.<p>Are there any comparisons of pure waveform recordings of the same player blindly playing a strad and others that compare? Do those show any noticeable differences?</blockquote>
-</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
