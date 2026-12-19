@@ -4,7 +4,53 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sat, 19 Dec 2026 07:07:25 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:07:52 +0000</lastBuildDate>
+    <item>
+      <title>Three bugs in Anthropic's verified Rattle parser</title>
+      <link>https://modulovalue.com/blog/bugs-in-a-verified-parser/</link>
+      <guid isPermaLink="false">hn3-50958822</guid>
+      <pubDate>Fri, 18 Dec 2026 23:17:24 +0000</pubDate>
+      <description>445 points, 104 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/"><strong>→ Article</strong></a> <small>(modulovalue.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50958822">→ HN comments</a> &nbsp;·&nbsp; 445 points &nbsp;·&nbsp; 104 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>tgma</em>:</p>
+<blockquote>The trend to generate a specification based <i>from</i> the code or prompt itself and then verify against it is not <i>verification</i>. Don&#x27;t get me wrong it can still be useful. It is a form of <i>validation</i>, and effectively helps with catching bugs by redundancy, and also can reduce drift over time.<p>But if your specs are just as stochastically generated as your actual code is nothing guarantees the intent is formalized correctly.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>jpgvm</em>:</p>
+<blockquote>It&#x27;s definitely lower value but it does provide a much smaller review surface.<p>Of course ideally you create your formal spec with care before writing code or from some other spec, i.e recently I did a formally verified PCIe controller by first translating the PCI SIG spec and producing traces useful for full verification.<p>I am working on something very similar to Rattle but for formally verified RTL&#x2F;hardware so I am a bit biased in thinking there is legs to this approach.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>tgma</em>:</p>
+<blockquote>Sure if you are assuming in these contexts the spec is written to get reviewed [and that it is more readable or concise than the code itself, which isn&#x27;t necessarily true.]  I do not assume that will happen long term from these kinds of effort. I absolutely take the under.<p>In fact, if that were the goal, I&#x27;d argue the best path forward is to design higher level descriptions that systemically and deterministically generate correct-by-construction code, not writing in lower level primitives and then pad them with specs.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>pastel8739</em>:</p>
+<blockquote>I agree with you, but who is proposing generating specifications from code&#x2F;who is this in response to? I don’t think this was a proposition of Rattle.</blockquote>
+<p>↳ reply 3 — <em>fwlr</em>:</p>
+<blockquote>Exactly. You have your idea A made of thoughts, you write a text description t(A) of it, the AI interprets t(A).<p>Best case, it has a representation B made of vectors, and it writes a text description t(B), a code implementation c(B), and a valid proof p(B). B is now all verified, but you still have no guarantee that B is A.<p>(Worst case you get t(B), c(D), and p(Z), ie the AI describes one thing, implements a second thing, and proves a third thing, with no guarantee of those three things being the same.)</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>pastel8739</em>:</p>
+<blockquote>From the Rattle README:<p>&gt; Because the surface language does not currently have defined semantics, the frontend&#x27;s compilation of Rattle source to MIR is trusted.<p>So in fact they do acknowledge that the frontend of their compiler (which generally includes the parser) may be incorrect. They even have a “Known bugs in the front end” section in the threat model README: <a href="https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;rattle&#x2F;blob&#x2F;main&#x2F;rattle&#x2F;docs&#x2F;THREAT_MODEL.md#known-bugs-in-the-front-end" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;rattle&#x2F;blob&#x2F;main&#x2F;rattle&#x2F;docs&#x2F;T...</a><p>This is explicitly stating that their parser is _not_ verified. I don’t know why they chose to not formalize the syntax, perhaps just because it wasn’t the purpose of their demo, but I don’t think this is quite the gotcha that the title claims.</blockquote>
+<blockquote>
+<p>↳ reply — <em>mbrubeck</em>:</p>
+<blockquote>While they didn&#x27;t formalize the entire front-end, they <i>did</i> formalize the parser (which is just one part of the front-end), as you can see here:<p><a href="https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;rattle&#x2F;tree&#x2F;main&#x2F;rattle&#x2F;compiler&#x2F;syntax" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;rattle&#x2F;tree&#x2F;main&#x2F;rattle&#x2F;compil...</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <em>pastel8739</em>:</p>
+<blockquote>Ah, missed that</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>Havoc</em>:</p>
+<blockquote>The trajectory here seems clear.<p>Initially everyone did python because that was the LLM training data.<p>The rust because it was the logical conclusion for agents (if it compiles its probably right).<p>Then the math lean thing happened but there wasn&#x27;t really a clean programming equivalent.<p>Then rattle.<p>Then people realized you&#x27;re sorta just moving the question mark up to a higher level - this post - did the specs you&#x27;re &quot;lean&#x27;ing&quot; against truly capture 100% of possible situations.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>kccqzy</em>:</p>
+<blockquote>Lean <i>is</i> a programming language. It’s even faster than other comparable functional languages due to FBIP. Rattle is clearly both syntactically and semantically similar to Lean.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>cosmic_quanta</em>:</p>
+<blockquote>Had to look it up : FBIP = functional but in-place</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>ece</em>:</p>
+<blockquote>I am for whatever helps with robots that can actually help around the house.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Immich v4.0</title>
       <link>https://immich.app/blog/v4.0.0-release</link>
@@ -332,28 +378,34 @@ subject to certain conditions.
       <link>https://bongo.cat/</link>
       <guid isPermaLink="false">hn3-50956647</guid>
       <pubDate>Fri, 18 Dec 2026 20:06:49 +0000</pubDate>
-      <description>190 points, 28 comments. See description for top comments.</description>
+      <description>260 points, 41 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://bongo.cat/"><strong>→ Article</strong></a> <small>(bongo.cat)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50956647">→ HN comments</a> &nbsp;·&nbsp; 190 points &nbsp;·&nbsp; 28 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50956647">→ HN comments</a> &nbsp;·&nbsp; 260 points &nbsp;·&nbsp; 41 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>looperhl</em>:</p>
 <blockquote>fun fact, if you are wondering why the website has a Catalan version, it&#x27;s because of a requirement of the .cat TLD.<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;.cat" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;.cat</a></blockquote>
 <blockquote>
-<p>↳ reply — <em>nosrepa</em>:</p>
+<p>↳ reply 1 — <em>nosrepa</em>:</p>
 <blockquote>And a fun fact about Catalan:  they like to put little statues in their gardens of people shitting to promote fertility.<p>Here&#x27;s one of Spock (sorry, the website is horrible on mobile):<p><a href="https:&#x2F;&#x2F;caganer.com&#x2F;en&#x2F;654-caganer-spock-star-trek" rel="nofollow">https:&#x2F;&#x2F;caganer.com&#x2F;en&#x2F;654-caganer-spock-star-trek</a><p>One of my favorites that they sell on this site is of the t-800 shitting a nut.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>kelnos</em>:</p>
+<blockquote>TIL in some cultures, shitting promotes... fertility?</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>serf</em>:</p>
+<blockquote>soil&#x2F;ground fertility.<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Caganer" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Caganer</a></blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>syntaxing</em>:</p>
-<blockquote>Wait, hasn’t this been a thing for over 10 years+? Did the original site stop working?</blockquote>
-<blockquote>
-<p>↳ reply — <em>eclipticplane</em>:</p>
-<blockquote>It&#x27;s sad seeing classics die.<p>Zombo.com still exists, but was re-registered and the new owner refuses to use the old Flash content and replaced it with... something new... that doesn&#x27;t quite hit the same. <a href="https:&#x2F;&#x2F;zombo.com&#x2F;" rel="nofollow">https:&#x2F;&#x2F;zombo.com&#x2F;</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>cheschire</em>:</p>
-<blockquote>The message on the site says otherwise. They just don’t have the rights?</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>gregsadetsky</em>:</p>
-<blockquote>we have <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=-3Xxy0tU65Y" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=-3Xxy0tU65Y</a> at least<p>ahhh... nice, someone is running the original swf via ruffle, the rust flash emulator!<p><a href="https:&#x2F;&#x2F;welcometozombo.com&#x2F;" rel="nofollow">https:&#x2F;&#x2F;welcometozombo.com&#x2F;</a><p>it&#x27;s so great</blockquote>
 </blockquote>
+<p>↳ reply 2 — <em>4U6U57</em>:</p>
+<blockquote>Double checked on <a href="https:&#x2F;&#x2F;http.cat" rel="nofollow">https:&#x2F;&#x2F;http.cat</a>, and wow, never knew</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>hbcondo714</em>:</p>
+<blockquote>Nice, Bongo Cat is my youngest&#x27;s favorite on Spotify[1] but I think your domain would be perfect for them.<p><a href="https:&#x2F;&#x2F;open.spotify.com&#x2F;artist&#x2F;3bmRm2yFq3nkqBsV1Aq3Lc" rel="nofollow">https:&#x2F;&#x2F;open.spotify.com&#x2F;artist&#x2F;3bmRm2yFq3nkqBsV1Aq3Lc</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>zanchey</em>:</p>
+<blockquote>I had to ban it from the car stereo</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>conductr</em>:</p>
+<blockquote>Same. The meow version of APT get stuck in my head for days</blockquote>
 </blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>Magi604</em>:</p>
@@ -364,21 +416,25 @@ subject to certain conditions.
       <link>https://github.com/V3sr/chonk.cpp</link>
       <guid isPermaLink="false">hn3-50956530</guid>
       <pubDate>Fri, 18 Dec 2026 19:57:18 +0000</pubDate>
-      <description>237 points, 78 comments. See description for top comments.</description>
+      <description>289 points, 86 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/V3sr/chonk.cpp"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50956530">→ HN comments</a> &nbsp;·&nbsp; 237 points &nbsp;·&nbsp; 78 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50956530">→ HN comments</a> &nbsp;·&nbsp; 289 points &nbsp;·&nbsp; 86 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>kouunji</em>:</p>
 <blockquote>This model has made the Strix halo suddenly shine - massive context, 2k prefill and 70-140 generation…it’s an actually useful and usable option. Token speed drops like crazy with multiple slots, but if you’re not doing much parallel it’s quite good.</blockquote>
 <p><strong>Top #2</strong> — <em>matsz</em>:</p>
 <blockquote>I wonder if this would work on Linux as well. Great achievement though.<p>UPDATE: Got it to run on my 4090, getting 70 tokens&#x2F;sec; need to tweak it more probably.</blockquote>
+<blockquote>
+<p>↳ reply — <em>jacquesm</em>:</p>
+<blockquote>On the 4090 ninfer-4090 with Qwen is the combination to beat.</blockquote>
+</blockquote>
 <p><strong>Top #3</strong> — <em>xrd</em>:</p>
 <blockquote>I&#x27;ve been using Qwen3.8 and Inkling-2-Mini(Q4) and feeling like they offer good coding experience within my 24GB VRAM budget.<p>But, they definitely get far fewer tg&#x2F;s than this!<p>Is Mistral 5 Nano worth trying?<p>According to benchmarks it offers vision multimedia projection support and offloading MoE to system RAM, so this looks really interesting, but I wonder what real world experience is like?</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>pyrale</em>:</p>
 <blockquote>&gt; I&#x27;ve been using Qwen3.8 and Inkling-2-Mini(Q4) and feeling like they offer good coding experience within my 24GB VRAM budget.<p>Assuming your 3.8 was 27B, I went from 30-20 tg&#x2F;s to 140ish tg&#x2F;s moving from Qwen3.8 27B to Qwen4 35B on a 7900 xtx. I also run longer context windows, and I lose way less token generation when the window fills. I think this performance gives a better comparison point with what OP got off M5 nano.<p>MoEs benefit a lot from recent offloading techniques.<p>That being said, M5 nano is definitely on my experiments list.</blockquote>
-<p>↳ reply 2 — <em>Saris</em>:</p>
-<blockquote>I&#x27;m getting around 140 tg&#x2F;s through a long session (262k context) on Qwen4 35b on a 12GB VRAM 4070, using PolyStrata. Could be worth trying out.</blockquote>
+<p>↳ reply 2 — <em>ozgrakkurt</em>:</p>
+<blockquote>You can try Qwen4 MOE model, I am getting 160tokens&#x2F;second from it on rx 7900xtx (also 24GB). For comparison I was getting ~66tokens&#x2F;second from Qwen3.8 27B.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -677,9 +733,10 @@ How does the above significantly differ from concepts DbC[0] reified 40 years ag
       <link>https://openai.com/index/introducing-gpt-live-1-2/</link>
       <guid isPermaLink="false">hn3-50953208</guid>
       <pubDate>Fri, 18 Dec 2026 16:04:39 +0000</pubDate>
-      <description>417 points, 188 comments. See description for top comments.</description>
+      <description>435 points, 198 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://openai.com/index/introducing-gpt-live-1-2/"><strong>→ Article</strong></a> <small>(openai.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50953208">→ HN comments</a> &nbsp;·&nbsp; 417 points &nbsp;·&nbsp; 188 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50953208">→ HN comments</a> &nbsp;·&nbsp; 435 points &nbsp;·&nbsp; 198 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
+<p><strong>★ Comments from: simonw</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>mpeg</em>:</p>
 <blockquote>This is so cool, I have a ps5 mcp I built so when I&#x27;m gaming I can already ask my agent to check up stuff like &quot;where do I go now&quot; without getting the laptop out, but it worked via extracting frames from screen recordings etc and using decision models for fast heuristics, then LLMs when needed<p>I&#x27;ve just hooked up GPT Live 1.2 to my mcp and now it&#x27;s a proper gaming companion, it gets the full h264 video stream and I can summon it anytime, it can also take control (through a rpi zero acting as a usb controller, or remote play) so I can put it on autopilot to do repetitive stuff like farm for an item, or navigate my character back to town<p>We truly are living in the future.</blockquote>
@@ -723,7 +780,9 @@ This model is probably fantastic, but I have no idea who its for and what kind o
 </blockquote>
 <p>↳ reply 2 — <em>rubicon33</em>:</p>
 <blockquote>Feels like another API offering.  Many companies could benefit from having their AV content analyzed by AI with great detail.  The question is always going to be what the cost relative to benefit is...</blockquote>
-</blockquote>]]></content:encoded>
+</blockquote>
+<p><strong>Also</strong> — <strong>★ simonw</strong>:</p>
+<blockquote>I just used this to help setup a new 3D printer and it was fantastic. When I turned it on the touch screen was set to Chinese, and ChatGPT was easily able to navigate me through the screens and tell me what to press to switch it to English.</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Run Gemma 4 faster on desktop with new LiteRT accelerators</title>
@@ -3866,54 +3925,6 @@ technology is built, it could threaten all life on earth.</blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>__MatrixMan__</em>:</p>
 <blockquote>I cancelled mine as well.<p>I felt like I could do some good by going back to school in a computational biology direction.  I&#x27;ve been doing that for several years now.  I thought I was aligned with Anthropic on this... that we both saw an opportunity there and would both be happy to have others working in that direction also.<p>Lately I feel like Anthropic wants it all to themself.  Their models will help me build something one day and then the next day refuse to fix a bug in that same code.  I didn&#x27;t have any malicious intent before, but their inconsistent approach to guardrails has left me with this needlessly adversarial mindset where I feel like I have to trick their models into working with me.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Ask HN: Why is there such glee for AI subsuming humanity?</title>
-      <link>https://news.ycombinator.com/item?id=50922488</link>
-      <guid isPermaLink="false">hn3-50922488</guid>
-      <pubDate>Wed, 16 Dec 2026 17:10:35 +0000</pubDate>
-      <description>152 points, 246 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=50922488"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=50922488">→ HN comments</a> &nbsp;·&nbsp; 152 points &nbsp;·&nbsp; 246 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>notJim</em>:</p>
-<blockquote>I am sad for people who lose careers due to ai, such as software engineers (myself) and compositors and animators. Ultimately, I don&#x27;t believed in restricting technological change to save jobs.<p>I don&#x27;t believe that AI really threatens artists. In order to make art, you have to have human experiences to make art about. I do think AI art will eventually become another medium. If you read through the history of photography, you will see many of the same concerns. For a long time, photography was a cheap imitation for people who couldn&#x27;t afford to hire a painter. Eventually it came into its own as an art form.<p>Right now the problem is that very few people are creating good art with AI. I believe that will change.<p>Ultimately, I think art is created for oneself and if you&#x27;re lucky, for your audience. AI art doesn&#x27;t threaten your ability to create art in any way.<p>&gt; AI companies training on stolen art to replace the animators<p>Every artist trains themselves by looking at others works, first imitating them, and then, if they&#x27;re good, exceeding them, although not all can do that. I see AI training as analogous.<p>&gt; What is so great about an AI being able to do an animation in the style of some famous animator? If you feel glee for this- why?<p>Because anyone can do it. Sure, in theory, you could commission someone, but basically no one did. Instead most people just did without. It&#x27;s not high art to have AI take a crack at something, but it&#x27;s fun. Why should it be gate-kept by having to pay someone?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>fcarraldo</em>:</p>
-<blockquote>&gt; I don&#x27;t believe that AI really threatens artists<p>AI absolutely threatens commercial artists - branding, marketing, packaging, logos, etc. Suno&#x27;s entire business model is disrupting the commercial &quot;sync licensing&quot; industry which exists to connect musicians with advertisers, and license their music for ad spots. Why pay $40k for a licensing deal when you can pay Suno $5 to generate a track?<p>These industries will not completely eliminate the use of human-created art and the employment of human artists, but a huge percentage of these jobs will be lost.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>BeetleB</em>:</p>
-<blockquote>&gt; Suno&#x27;s entire business model is disrupting the commercial &quot;sync licensing&quot; industry which exists to connect musicians with advertisers, and license their music for ad spots. Why pay $40k for a licensing deal when you can pay Suno $5 to generate a track?<p>I know someone who made a full length animated movie, and then got sued because she included a song whose copyright had expired. She didn&#x27;t realize that the syncing part had its own set of rules.<p>She was forced to release the whole movie to the public domain and made little money out of it because of that lawsuit.<p>I&#x27;m not at all sympathetic to that industry being disrupted. What she had to go through was ridiculous.<p>Edit: Slight tangent: While I&#x27;m criticized for this take, see the current top story and how its commenters celebrate the existence of something that <i>definitely</i> threatened the livelihood of many writers.<p><a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50924202">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50924202</a></blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>tavavex</em>:</p>
-<blockquote>&#x27;Companies having an indefinite stranglehold on IP to use a thousands abusive or confusing schemes of extracting value from them&#x27; and &#x27;no protections for either megacorporations or individuals whose work will be immediately subsumed by a huge company the moment they dare publish something new&#x27; are not the only two possible outcomes.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>mcntsh</em>:</p>
-<blockquote>I disagree with your comparison of AI art to the photograph.<p>A photograph is not trying to be a painting, it doesn’t try to mimic an existing way humans create or express.<p>EDIT: clarity</blockquote>
-<p>↳ reply 3 — <em>Seattle3503</em>:</p>
-<blockquote>&gt; I don&#x27;t believe that AI really threatens artists.<p>There is so much slop, it is harder for real artists to rise above the noise.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>lacker</em>:</p>
-<blockquote>I am excited about AI because there are so many cool projects that I dreamed about doing in the past, but then realized they were way too ambitious to be possible. I can&#x27;t like, hire a team of experts just to make one cool side project or build one neat minor feature at work. There are so many things that I think it would be cool to build, but I don&#x27;t actually have all the expertise myself, and I&#x27;ll never be able to learn everything myself.<p>And now this whole world is possible, because I have access to an animator, a javascript expert, a radio astronomer, a mathematician, a hardware guy, a 3d modeler, a mapping expert, all of these things.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>saulpw</em>:</p>
-<blockquote>What made my projects feel cool is that other people would want to use them, and I would feel special because I could make something that someone else thought was cool and would want to use.  So in this age of AI, when anyone can make these same things, are these projects still cool anymore?</blockquote>
-<p>↳ reply 2 — <em>ObnoxiousProxy</em>:</p>
-<blockquote>I resonate strongly with this, so much that used to just be filed away as an odd idea could now be pursued or explored. I wonder if much of the tension on AI progress also comes from the tension between generalists vs specialists, where many specialists are seeing greater displacement by AI and a more drastic shift of their labour value vs generalists who might see leveraging AI as more liberating for the depth at which they can now pursue a much broader range of activities and topics.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>daze42</em>:</p>
-<blockquote>Computers can now do something they couldn&#x27;t do before. That&#x27;s exciting! That&#x27;s progress! Can these new abilities cause problems for us humans? Yes. This is the case with all technological advancements.<p>I think the early adopters are excited about the new possibilities.<p>The luddites are worried about the problems.<p>Both have valid takes on the situation but they&#x27;re focusing on different parts of the elephant.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>jopsen</em>:</p>
-<blockquote>&gt; The luddites are worried about the problems.<p>What does this help?<p>The genie is out of the bottle.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>mcphage</em>:</p>
-<blockquote>&gt; What does this help?<p>Given the number of technical advances that exploded outwards and then were reined in by regulation and societal attitudes—probably a lot.  Remember when people smoked indoors, and most buildings smelled like cigarette smoke all the time?</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>skydhash</em>:</p>
-<blockquote>&gt; Computers can now do something they couldn&#x27;t do before. That&#x27;s exciting! That&#x27;s progress!<p>What? Compute stuff? Or is there something I&#x27;m not seeing?<p>In &quot;Linux and the Unix Philosophy&quot;, it says that all programs are filters. So you got most of the internet and who knows how many scanned books,etc..., you process it into a neural network weights. Then you&#x27;re surprised that it can take those weights and generate words? That&#x27;s like being surprised that you can press a key on the keyboard and generate sound with a synth program.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
