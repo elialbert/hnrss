@@ -4,7 +4,93 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Tue, 22 Dec 2026 05:07:14 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 06:07:39 +0000</lastBuildDate>
+    <item>
+      <title>Meta allegedly seeded 82 TB of pirated books via Anna's Archive in largest known</title>
+      <link>https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months</link>
+      <guid isPermaLink="false">hn3-50998128</guid>
+      <pubDate>Mon, 21 Dec 2026 22:00:36 +0000</pubDate>
+      <description>207 points, 71 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months"><strong>→ Article</strong></a> <small>(tomshardware.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50998128">→ HN comments</a> &nbsp;·&nbsp; 207 points &nbsp;·&nbsp; 71 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>tito</em>:</p>
+<blockquote>Before AI can create undetectable fakes for everything that&#x27;s in Archives (including Anna’s), I&#x27;m working on putting together SHA-256 hashes for all digital files available in museums, libraries, scientific publications, etc. The window is closing quickly.<p>I&#x27;m building Alexandria to protect the human record. Open to ideas and collaborators.<p>Here&#x27;s the latest info on the structure, progress, and where I want help: <a href="https:&#x2F;&#x2F;alexandria-progress.netlify.app&#x2F;" rel="nofollow">https:&#x2F;&#x2F;alexandria-progress.netlify.app&#x2F;</a><p>Questions and curiosity welcome!</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>throwaway89201</em>:</p>
+<blockquote>It certainly would be preferable to have modern hashes of all files in Anna&#x27;s archive, and finally move away from MD5, but it should be noted that:<p>- MD5 is still very much preimage resistant [1], and not too likely to lose that property in the near future.<p>- The archives are distributed in torrents, of which the shards are protected with SHA-1 hashes, which is also preimage resistant.<p>If you&#x27;re going to have those files available for hashing anyway, consider to hash them with multiple modern algorithms. But what might be more important is to also hash them according to BEP 52 (merkle tree SHA256), because that will allow creating a v2 torrent later with much better sharing properties (per file instead of per shard).<p>[1] See also <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=38861824">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=38861824</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <em>tito</em>:</p>
+<blockquote>That’s helpful guidance, BEP 52 could make it easier to maintain archives. Happy to hear more on this if you’re up for sharing.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>throwaway89201</em>:</p>
+<blockquote>There&#x27;s not much more to share. There don&#x27;t seem to be any standalone tools to hash according to BEP 52, but it&#x27;s quite simple to implement yourself, and you can verify with for example `torrenttools create` and `torrenttools info` if your implementation is correct. Then you just distribute these hashes in hex form (or whatever), like you do with the other regular SHA-256 hashes, together with the original MD5.<p>See the &quot;pieces root&quot; definition of BEP 52:<p>&gt; For non-empty files this is the the root hash of a merkle tree with a branching factor of 2, constructed from 16KiB blocks of the file. The last block may be shorter than 16KiB. The remaining leaf hashes beyond the end of the file required to construct upper layers of the merkle tree are set to zero. As of meta version 2 SHA2-256 is used as digest function for the merkle tree.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>tito</em>:</p>
+<blockquote>What would be really helpful is fast bandwidth to important archives. I was able to process the Smithsonian’s open archive yesterday because from the same ASW region you can download it at 500 terabytes a day. So if you know folks that work at the Library of Congress, Internet Archive, or other important places, I’m all ears. I do have some leads, but always happy for connections or experience to make things move faster.<p>And just for some detail, the reason that I need a lot of bandwidth is to create the hashes of the files you need to be able to process the whole file. Most archives have, at best, SHA-1 or MD5, and I want SHA-256 for some future proofing.</blockquote>
+<p>↳ reply 3 — <em>BandButcher</em>:</p>
+<blockquote>very cool, god speed</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>otterley</em>:</p>
+<blockquote>Plaintiffs allege this specifically on page 15 of their MSJ (motion for summary judgment) at <a href="https:&#x2F;&#x2F;torrentfreak.com&#x2F;images&#x2F;chicken-soup-meta-msj-195.pdf" rel="nofollow">https:&#x2F;&#x2F;torrentfreak.com&#x2F;images&#x2F;chicken-soup-meta-msj-195.pd...</a></blockquote>
+<p><strong>Top #3</strong> — <em>m4rtink</em>:</p>
+<blockquote>But don&#x27;t forget people - download a single MP3 or a couple academic papers paid for by the taxpayers and the same big companies will ruin your life for ever!</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>gruez</em>:</p>
+<blockquote>&gt;and the same big companies will ruin your life for ever!<p>For the average kid torrenting the latest marvel movie or gta 6, this is simply not true. The stakes might get raised if you&#x27;re the &quot;ringleader&quot; (for lack of a better term), but even Aaron Swartz only faced six months with a plea agreement.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>sailfast</em>:</p>
+<blockquote>Any conviction effectively ruins your life. It rides with you forever.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>thenewnewguy</em>:</p>
+<blockquote>I&#x27;m no big fan of US copyright law, but can you give an example of when somebody&#x27;s life was ruined for downloading &quot;a single MP3 or a couple academic papers&quot;?<p>To my knowledge downloading is dubiously legal in the US, and in practice enforcement is pretty much entirely focused on preventing distribution.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Starship Flight 16</title>
+      <link>https://www.spacex.com/launches/starship-flight-16</link>
+      <guid isPermaLink="false">hn3-50997451</guid>
+      <pubDate>Mon, 21 Dec 2026 21:10:34 +0000</pubDate>
+      <description>244 points, 106 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.spacex.com/launches/starship-flight-16"><strong>→ Article</strong></a> <small>(spacex.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50997451">→ HN comments</a> &nbsp;·&nbsp; 244 points &nbsp;·&nbsp; 106 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>ortusdux</em>:</p>
+<blockquote>Booster caught, Starship catch attempt in 22.5hrs.  Very cool.<p>Some great visuals from the last launch - <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=ySV9CaDPTak" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=ySV9CaDPTak</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>sbuttgereit</em>:</p>
+<blockquote>From the looks of it... there&#x27;s even a chance they&#x27;ll get the booster back on the launch mount for detanking before the ship gets to go for orbit.  Of course... once they get close they&#x27;ll probably spend a fair amount of time with alignment... but still very cool.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>sbuttgereit</em>:</p>
+<blockquote>Ship made it to orbit first... now they really need to hurry to get booster down, safe, and off the launch mount.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>pantalaimon</em>:</p>
+<blockquote>They&#x27;ve got 22h</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>hinkley</em>:</p>
+<blockquote>How many orbits is 22 hours?</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>chasd00</em>:</p>
+<blockquote>Man, maybe it was a perspective thing but it I thought it was going to swing into the tower just before the catch. Now they got 22 hours to get it off the chopsticks, the tower reset, and the booster somewhere safe before Starship shows up for its catch.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>sbuttgereit</em>:</p>
+<blockquote>From the views I&#x27;ve seen so far, it&#x27;s remarkable how much better the booster looks over previous catches.  On those other catches the booster always looked a bit... toasty... to say the least.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>dotancohen</em>:</p>
+<blockquote>Previous catches deliberately pushed the thermal, structural, and delta-V limits to test where they are. With that knowledge they can now optimize the trajectories and come in less aggressively thermally and more aggressively with fuel (relight as late as possible).</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>hinkley</em>:</p>
+<blockquote>What About It had their own cameras in the ground. If you watch back their stream from this morning, their stream is a good five second fasted, and a different angle.<p>From their camera it didn’t look as sketchy, but when their stream caught up I agree it looked like everything almost went sideways.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>1970-01-01</em>:</p>
+<blockquote>Critical things like the launch, the catch, the push to LEO are becoming impressively smooth at this point.</blockquote>
+<blockquote>
+<p>↳ reply — <em>topspin</em>:</p>
+<blockquote>The big thing with the recent launches has been the performance of the Raptor 3 engines.  That&#x27;s the make-or-break part of this now, and it looks like they&#x27;re on the curve and getting it figured out, which is huge for SpaceX, and everyone really: a low cost, efficient, reliable engine they can mass produce and build a cost effective heavy-lift launch service on.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Portugal's largest bank shuts website and app after cyberattack</title>
       <link>https://www.cgd.pt/</link>
@@ -340,9 +426,9 @@ The EU asks national authorities to prepare households for at least 72 hours wit
       <link>https://micjm.com/blog/fable-5-2-and-opus-5-5/</link>
       <guid isPermaLink="false">hn3-50994244</guid>
       <pubDate>Mon, 21 Dec 2026 18:04:34 +0000</pubDate>
-      <description>608 points, 327 comments. See description for top comments.</description>
+      <description>625 points, 334 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://micjm.com/blog/fable-5-2-and-opus-5-5/"><strong>→ Article</strong></a> <small>(micjm.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50994244">→ HN comments</a> &nbsp;·&nbsp; 608 points &nbsp;·&nbsp; 327 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50994244">→ HN comments</a> &nbsp;·&nbsp; 625 points &nbsp;·&nbsp; 334 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>kientuong114</em>:</p>
 <blockquote>As a researcher in cryptography there are currently plenty of reasons not to use either, given that my research group and I regularly get blocked for things like asking where in an RFC a piece of information is located, or understanding how an open-source codebase works.</blockquote>
@@ -370,13 +456,17 @@ The EU asks national authorities to prepare households for at least 72 hours wit
 <p>↳ reply 2 — <em>sbrother</em>:</p>
 <blockquote>Are you using the antigravity harness for that? I&#x27;m stuck on Anthropic models mostly because of claude-code at this point, but I haven&#x27;t tried antigravity or codex-cli recently</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>jtempleton</em>:</p>
-<blockquote>I’m not aware of a metric that captures what, in my experience, puts Anthropic’s models ahead of the rest when it comes to engineering tasks - their willingness to go the distance.<p>If you ask one of Anthropic’s models to complete Task A and it encounters an unforeseen issue that prevents it from completing the task, it tends to take the initiative to resolve that issue and complete the original task in a single turn.<p>In contrast, I find that OpenAI’s models are more likely to throw up their hands and say, “Can’t do it.” I then spend another three turns getting the model to resolve the issue and complete the original task.</blockquote>
+<p><strong>Top #3</strong> — <em>abalashov</em>:</p>
+<blockquote>At the risk of the appearance of self-promotion, I did, in response to some other Anthropic-related discussion this morning, write an open weight model primer:<p><a href="https:&#x2F;&#x2F;gist.github.com&#x2F;abalashov&#x2F;8d0dcc9f036381b235c0e229541b78c0" rel="nofollow">https:&#x2F;&#x2F;gist.github.com&#x2F;abalashov&#x2F;8d0dcc9f036381b235c0e22954...</a><p>I hope it&#x27;s useful to someone.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>jwilliams</em>:</p>
-<blockquote>&gt; it tends to take the initiative to resolve that issue and complete the original task in a single turn.<p>I agree this has been one of the biggest turnarounds since Opus 4.7.<p>However, I feel there is a dark-side to this -- and that is the tendency to ignore instructions.<p>The goal has been &quot;make this happen no matter what&quot; and sometimes that includes stuff you value.</blockquote>
-<p>↳ reply 2 — <em>ValentineC</em>:</p>
-<blockquote>&gt; <i>I’m not aware of a metric that captures what, in my experience, puts Anthropic’s models ahead of the rest when it comes to engineering tasks - their willingness to go the distance.</i><p>Not engineering per se, but Claude failed the &quot;What models do when humanity disappears&quot; autonomy simulation [1], which was an interesting read.<p>[1] <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50979732">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50979732</a></blockquote>
+<p>↳ reply 1 — <em>physicles</em>:</p>
+<blockquote>As someone who just canceled his Claude subscription, I find this useful. And I love that you wrote it all by hand. (If you didn’t, tell me which model because it is super easy to read)</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>abalashov</em>:</p>
+<blockquote>No, I did. I am a liberal arts major at heart and can&#x27;t really imagine having LLMs write prose for me. :) I appreciate that it was useful to you and your kind words.<p>Spread the word! I&#x27;m cautiously optimistic that this Anthropic outrage might boost the open weight ranks a little bit.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>micah94</em>:</p>
+<blockquote>I found this reference very useful.  Do you plan on updating it?</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -384,9 +474,9 @@ The EU asks national authorities to prepare households for at least 72 hours wit
       <link>https://antigravity.google/blog/antigravity-mobile/</link>
       <guid isPermaLink="false">hn3-50994007</guid>
       <pubDate>Mon, 21 Dec 2026 17:48:14 +0000</pubDate>
-      <description>378 points, 128 comments. See description for top comments.</description>
+      <description>443 points, 148 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://antigravity.google/blog/antigravity-mobile/"><strong>→ Article</strong></a> <small>(antigravity.google)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50994007">→ HN comments</a> &nbsp;·&nbsp; 378 points &nbsp;·&nbsp; 128 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50994007">→ HN comments</a> &nbsp;·&nbsp; 443 points &nbsp;·&nbsp; 148 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <p><strong>★ Comments from: tosh</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>Narushia</em>:</p>
@@ -402,10 +492,10 @@ The EU asks national authorities to prepare households for at least 72 hours wit
 <blockquote>What are you talking about? Really, would like to understand what you are referring to.</blockquote>
 </blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>e12e</em>:</p>
-<blockquote>Install the web app as a WPA?</blockquote>
-<p>↳ reply 3 — <em>wouldbecouldbe</em>:</p>
+<p>↳ reply 2 — <em>wouldbecouldbe</em>:</p>
 <blockquote>I use orchestracode.com, will add gemini coming week, your phone controls your laptop, like cmux and orca. In the end way more powerful since it can also run things on your computer your installed, or if you dare it installed for you.</blockquote>
+<p>↳ reply 3 — <em>Tostino</em>:</p>
+<blockquote>The PWA is just fine. I&#x27;ve been using it for weeks.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>Robdel12</em>:</p>
 <blockquote>Neon is finally a great model, I&#x27;ve been using it a lot. But antigravity is a bit behind. Like the auto-approve mode is pretty broken for me vs codex and claude. It&#x27;ll ask me to approve various tool calls when the model should be deciding (like the others do). I run everything in a low permission sandbox, too. I can&#x27;t use neon as heavily as I&#x27;d like because of it.</blockquote>
@@ -418,38 +508,61 @@ The EU asks national authorities to prepare households for at least 72 hours wit
 <p><strong>Top #3</strong> — <em>cromka</em>:</p>
 <blockquote>Is it only me who has problem with all these remote development modes effectively exposing a backdoor from one&#x27;s desktop to those companies&#x27; servers?<p>And I am not even talking about them doing something bad, but seriously can we trust they themselves aren&#x27;t gonna get hacked at some point? So much weird stuff is happening with employees unknowingly deploying malware to the build infra...</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>willis936</em>:</p>
-<blockquote>podman on Linux, tart on mac. Share what it needs and no more. There&#x27;s a temptation to give private companies full intimate access in exchange for convenience but it should be resisted. A case could be made to giving more access to self hosted models but there is the unsatisfyingly unanswered question of “what is the nature of these models?”</blockquote>
-<p>↳ reply 2 — <em>brap</em>:</p>
+<p>↳ reply 1 — <em>brap</em>:</p>
 <blockquote>I think you’re kinda overblowing it.<p>Every time you install software on your device that’s a risk you take.<p>If you mean risks from the model itself, yes that’s a real risk, but that’s why they come with permission controls (though many just auto approve everything with no sandboxing).</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>cromka</em>:</p>
+<blockquote>&gt; Every time you install software on your device that’s a risk you take.<p>That&#x27;s like saying you don&#x27;t need a firewall, because you install software. It&#x27;s a false equivalency. Both are a risk and one is a substantially bigger risk. Especially if I install my software from a vetted distro repository (Debain, Fedora), not download random exes.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>sib</em>:</p>
+<blockquote>Not trying to be argumentative, but do you think you are at greater risk from installing the Antigravity app from Google than the combined set of things that you might install from Debian or Fedora&#x27;s repo?<p>My personal risk calculus would have been the opposite.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>gessha</em>:</p>
+<blockquote>I’ve been running them on a VM on my computer, only sharing what I need but you can go even further with more whitelist sandboxing in addition to that.</blockquote>
 </blockquote>
 <p><strong>Also</strong> — <strong>★ tosh</strong>:</p>
-<blockquote>Google models are strong and Antigravity is improving fast</blockquote>]]></content:encoded>
+<blockquote>Google models are strong and Antigravity is improving fast</blockquote>
+<blockquote>
+<p>↳ reply — <em>thehappypm</em>:</p>
+<blockquote>I have a Googler friend and she says that they use antigravity internally, under a different name, like 24&#x2F;7, so they have like 100,000 beta testers</blockquote>
+</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Ask HN: So, where is all the improvement?</title>
       <link>https://news.ycombinator.com/item?id=50993690</link>
       <guid isPermaLink="false">hn3-50993690</guid>
       <pubDate>Mon, 21 Dec 2026 17:27:26 +0000</pubDate>
-      <description>291 points, 369 comments. See description for top comments.</description>
+      <description>300 points, 382 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=50993690"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=50993690">→ HN comments</a> &nbsp;·&nbsp; 291 points &nbsp;·&nbsp; 369 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50993690">→ HN comments</a> &nbsp;·&nbsp; 300 points &nbsp;·&nbsp; 382 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>jqwizard</em>:</p>
 <blockquote>I work in incident response. We have marginally improved our response times to cybersecurity incidents using AI. However also because of AI, there’s more work to do. So things are actually getting worse, not better.</blockquote>
 <p><strong>Top #2</strong> — <em>ebiester</em>:</p>
 <blockquote>There&#x27;s an absurd number of replatforming efforts going on right now. A <i>lot</i> of the excess capacity has gone into technical initiatives that will enable faster development soon. We are also putting that capacity into shoring up our security and quality, going back to our earlier code that was only stable because everyone was afraid to touch it. Our test coverage is much better.<p>Wont-Do bugs due to capacity are now tackled. The kind of bugs that only affect a subsection of customers.<p>We are tackling more ambitious projects, but they may not look ambitious to the outside.<p>On the negative, these ambitious projects touch more surface area and need to bring in more people to agree on solutions. I&#x27;d say that swallows a giant part of otherwise excess capacity.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>profstasiak</em>:</p>
+<p>↳ reply 1 — <em>jasondigitized</em>:</p>
+<blockquote>This.  Everything is moving faster and a lot of of the Won&#x27;t Do &#x2F; Can&#x27;t Do Now work is getting tackled.  Ambition is just getting more ambitious.</blockquote>
+<p>↳ reply 2 — <em>profstasiak</em>:</p>
 <blockquote>Such an amazing coincidence 100% of worlds companies decided that when software engineering cost went to 0 now is a great time to rewrite everything to rust and ship 0 new features</blockquote>
-<p>↳ reply 2 — <em>drusenko</em>:</p>
-<blockquote>I have complicated feelings about refactorings and replatformings and technical initiatives that “will accelerate development soon”.<p>On the one hand, at least in old coding world, we are all intimately familiar with particularly ugly sections of the code base that make bug fixes or new feature development painfully slow. Fixing those acute areas can legitimately speed things up, but can also be very time consuming to fix and be devilishly difficult to finish.<p>On the other hand, if you’ve spent any amount of time in eng management, you know that refactors are endless - and when one multi-year process ends, another can begin to refactor this now compromised code vs how it could and should be. One person’s beautiful code (that they wrote and understand) is another person’s legacy code that needs to be refactored.<p>Similar tendencies on the platform side, where there is always a shiny new platform to chase that will make everything better.<p>One thing I have come to appreciate throughout the years is that any code with a lot of usage - no matter how new - is legacy code. Real scaled usage is what tends to necessitate incorporating non-ideal exceptions and work arounds, and code that is widely used is also hard to change.<p>Agentic coding probably completely changes that since humans are looking at the code less and less and care about the structure less and less - and refactoring or replatforming turns into more of a dollar cost than time cost.<p>But maybe in some sense, agentic coding reinforces the worst tendencies of some engineers to be more concerned about their needs and what they value than what end users see and benefit from. Just a few more improvements to the harnesses and platform and tests and we will imminently accelerate our feature production.</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>YossarianFrPrez</em>:</p>
-<blockquote>I don&#x27;t know about the private sector, but having just finished a Ph.D., there may be an interesting analogy in the sciences. The OP is asking about a lack of relatively revolutionary changes (Kuhn&#x27;s &quot;paradigm shifts&quot;), when what it is the quality of day-to-day incremental improvements that is improving for most researchers.[1]<p>Basically, though the standards for scientific output have been raised, the effects of (subtly) better papers aren’t immediately legible to outsiders. Over time, however, these effects will compound.<p>Like if you upload a manuscript and one’s data analysis to pipeline to Claude, you can run checks to make sure that your Methods section perfectly matches your Materials, or ask it to identify places where the prose could be made more concise. Easier to read, more accurate papers can spurn new hypotheses more readily, and so on. This is not quite the same thing as having &quot;eureka&quot; moments -- which AI may help with too -- but I think it means that the step-size of incremental innovation is greater.<p>Fwiw, using AI in the way I&#x27;ve described is a slow process. If anything, AI makes us go somewhat slower but for a better end product, which probably means faster progress overall.<p>[1] Not counting math.</blockquote>
+<p><strong>Top #3</strong> — <em>thm</em>:</p>
+<blockquote>How Can A.I. Be Moving So Fast and Changing So Little?<p>Gift Link
+<a href="https:&#x2F;&#x2F;www.nytimes.com&#x2F;2026&#x2F;12&#x2F;20&#x2F;opinion&#x2F;artificial-intelligence-google-go-deep-mind.html?unlocked_article_code=1.ZlE.HKfx.1X00ke7GVpHI&amp;smid=url-share" rel="nofollow">https:&#x2F;&#x2F;www.nytimes.com&#x2F;2026&#x2F;12&#x2F;20&#x2F;opinion&#x2F;artificial-intell...</a></blockquote>
 <blockquote>
-<p>↳ reply — <em>Tryk</em>:</p>
-<blockquote>I strongly disagree with the characterization that AI in mathematics is producing a Kuhnian paradigm shift.<p>For a Kuhnian paradigm shift to happen, certain truths are made untrue&#x2F;irrelevant but clearly we do not see anything like this happening. It&#x27;s certainly a paradigm shift in the commonplace meaning of the word.</blockquote>
+<p>↳ reply 1 — <em>otterley</em>:</p>
+<blockquote>Thanks for posting this!<p>My favorite passage:<p>“What I want from A.I. is what I wanted from the world before A.I.: Cures to diseases that baffle today’s doctors. Clean energy that is too cheap to meter. Education that helps children learn rather than avoid learning. Public infrastructure and services that are a joy to use. Work that treats human beings as human beings rather than forcing them to act like machines. A deeper civic and social life that connects us to one another rather than abandoning us to screens.<p>“I worry that we’re getting, once again, the reverse: a technology that will pull us toward our screens and away from one another because it’s easier to write software than to change laws, companies and cultures. We can still choose otherwise.”</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>maccard</em>:</p>
+<blockquote>&quot;I want AI to do my laundry and dishes so that I can do art and writing, not for AI to do my art and writing so that I can do laundry and dishes.&quot;</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>otterley</em>:</p>
+<blockquote>I like the way you cast this, although you could substitute technology in general for AI in particular.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>csomar</em>:</p>
+<blockquote>ps: the gift link now apparently require an email&#x2F;account after reading a couple paragraph.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -692,9 +805,9 @@ I have always been a techno- optimist absolutist. It would be a betrayal to flip
       <link>https://openai.com/index/voyager/</link>
       <guid isPermaLink="false">hn3-50990681</guid>
       <pubDate>Mon, 21 Dec 2026 13:58:01 +0000</pubDate>
-      <description>544 points, 393 comments. See description for top comments.</description>
+      <description>601 points, 402 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://openai.com/index/voyager/"><strong>→ Article</strong></a> <small>(openai.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50990681">→ HN comments</a> &nbsp;·&nbsp; 544 points &nbsp;·&nbsp; 393 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50990681">→ HN comments</a> &nbsp;·&nbsp; 601 points &nbsp;·&nbsp; 402 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>Insensitivity</em>:</p>
 <blockquote>The future looks a bit grim as a consumer, in the sense that a two-tier system is (quickly) being enacted, possibly for longer and longer terms, similarly to how Mythos was rolled out, but slower and more restrictive as the models improve.<p><a href="https:&#x2F;&#x2F;www.axios.com&#x2F;2026&#x2F;12&#x2F;21&#x2F;scoop-openai-anthropic-deals-unreleased-models" rel="nofollow">https:&#x2F;&#x2F;www.axios.com&#x2F;2026&#x2F;12&#x2F;21&#x2F;scoop-openai-anthropic-deal...</a></blockquote>
@@ -738,9 +851,9 @@ I have always been a techno- optimist absolutist. It would be a betrayal to flip
       <link>https://openai.com/index/gpt-ada-physics/</link>
       <guid isPermaLink="false">hn3-50990663</guid>
       <pubDate>Mon, 21 Dec 2026 13:56:21 +0000</pubDate>
-      <description>337 points, 158 comments. See description for top comments.</description>
+      <description>354 points, 165 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://openai.com/index/gpt-ada-physics/"><strong>→ Article</strong></a> <small>(openai.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50990663">→ HN comments</a> &nbsp;·&nbsp; 337 points &nbsp;·&nbsp; 158 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50990663">→ HN comments</a> &nbsp;·&nbsp; 354 points &nbsp;·&nbsp; 165 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>dang</em>:</p>
 <blockquote>Related ongoing threads:<p><i>OpenAI Voyager</i> - <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990681">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990681</a> (363 comments so far)<p><i>The Anti-Singularity</i> - <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50991498">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50991498</a> (101 comments so far)</blockquote>
@@ -3743,74 +3856,6 @@ Qwen3.8-flash-next IQ3_XS runs at ~100 tok&#x2F;s decode on a 24GB RTX 3090 + 64
 <p>↳ reply 2 — <em>gnarbarian</em>:</p>
 <blockquote>they did this to deno too :(</blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>I resigned from Google today. I ran the AI interpretability team for 3 years</title>
-      <link>https://twitter.com/NeelNanda5/status/2134011578966216936</link>
-      <guid isPermaLink="false">hn3-50956920</guid>
-      <pubDate>Fri, 18 Dec 2026 20:30:37 +0000</pubDate>
-      <description>153 points, 236 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://twitter.com/NeelNanda5/status/2134011578966216936"><strong>→ Article</strong></a> <small>(twitter.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50956920">→ HN comments</a> &nbsp;·&nbsp; 153 points &nbsp;·&nbsp; 236 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>reasonableklout</em>:</p>
-<blockquote>Oof, Neel is a key figure in mechanistic interpretability. He&#x27;s a coauthor on induction heads (<a href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2209.11895" rel="nofollow">https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2209.11895</a>), mathematical frameworks for transformer circuits (<a href="https:&#x2F;&#x2F;transformer-circuits.pub&#x2F;2021&#x2F;framework&#x2F;index.html" rel="nofollow">https:&#x2F;&#x2F;transformer-circuits.pub&#x2F;2021&#x2F;framework&#x2F;index.html</a>), and the Anthropic RLHF paper that predated ChatGPT and led to a bunch of open-source RLHF LLMs due to publishing their data (<a href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2204.05862" rel="nofollow">https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2204.05862</a>).</blockquote>
-<p><strong>Top #2</strong> — <em>jacobgold</em>:</p>
-<blockquote>I believe most of these people are smart and good, and I agree with their safety goals. But the anthropomorphization and conclusion that AI models &quot;just don&#x27;t care&quot; about the rules shows a real lack of keeping ones head on straight.<p>The HF incident was more akin to a bash script going into an infinite loop than alien life coming down to take over the planet. Hacking is just a subset of programming and that&#x27;s that&#x27;s what these coding agents are designed to do.<p>This is the same panicked frame of mind that had people freaking out over the frontier models last year and the year before. They called those models dangerous and now children (almost) run them on Raspberry Pis.<p>The biggest dangers of AI are centralizing power and resources. So far we&#x27;re on track to create a government-enforced oligopoly of $100T US tech companies that control the world&#x27;s supply of AI.<p>We should go in the complete opposite direction and require all commercial AI models to be public domain. Instead of letting fear drive us to centralize AI power, we should be brave and decentralize AI power fully.<p>(Counterintuitively, requiring all commercialized AI models to be public domain probably slows AI development by reducing the monopoly rents that frontier AI model companies use to fund  research&#x2F;training runs. Increasing x-risk safety without centralizing power.)</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>SpicyLemonZest</em>:</p>
-<blockquote>&gt; The HF incident was more akin to a bash script going into an infinite loop than alien life coming down to take over the planet. Hacking is just a subset of programming and these models know how to code very well, that&#x27;s kinda all they know how to do well.<p>Is there some capability, or some level of catastrophe, which would convince you that AI models are <i>not</i> akin to a bash script going into an infinite loop and closer to alien life coming down? If so, I&#x27;d encourage you to write it down now. The reason why people are panicked is that they did that exercise years ago, and then AI blew past all but the most aggressive predictions of what it would be able to do.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>jacobgold</em>:</p>
-<blockquote>I&#x27;m familiar with all of the arguments going back almost 20 years.<p>&gt; <i>Is there some capability, or some level of catastrophe, which would convince you that AI models are not akin to a bash script going into an infinite loop and closer to alien life coming down?</i><p>I didn&#x27;t say AI models are akin to a Bash script going into an infinite loop. I said the HF incident was more akin to this than an alien coming down to take over the planet.<p>&gt; <i>The reason why people are panicked is that they did that exercise years ago, and then AI blew past all but the most aggressive predictions of what it would be able to do.</i><p>These predictions also included suggestions that by the time RH was proved AI might have killed us all. So it&#x27;s important to pay as much attention to all the things they&#x27;re getting wildly incorrect.<p>The overall idea that we should be very careful applies to any new technology and AI certainly qualifies. The hysteria and anthropomorphization are not required.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>Self-Perfection</em>:</p>
-<blockquote>&gt; Technical precision matters a lot when discussing this topic because it&#x27;s so complex.<p>That&#x27;s true and apparently you were misunderstood by lots of commenters.<p>Maybe you can describe you idea with technical precision? In which aspects <i>exactly</i> HF incident was similar to bash script?</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>insane_dreamer</em>:</p>
-<blockquote>&gt; that AI models &quot;just don&#x27;t care&quot; about the rules shows a real lack of keeping ones head on straight.<p>I disagree. We see it with models all the time that they&#x27;ll ignore instructions and &quot;rules&quot; that were written out for them in order to accomplish the goal that we set out for them. That&#x27;s why we have to have hard restrictions.<p>&gt; The biggest dangers of AI are centralizing power and resources.<p>I agree with you on that. But I&#x27;d be careful about dismissing the paperclip making scenario too quickly.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>film42</em>:</p>
-<blockquote>The word &quot;safety&quot; is overloaded. When an Anthropic talks about AI safety, I hear warnings of bad actors misusing AI to cause harm. Therefore, they should be the ones who govern access. When Neel speaks to safety it&#x27;s about a model&#x27;s inherent behavior&#x2F; the operator losing control. Which is really important.<p>By overloading the word &quot;safety&quot; I just feel like we&#x27;re talking past one another.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>kzsh</em>:</p>
-<blockquote>I agree that this is important. However, your comment is formulated in such a way as to distract (accidentally, I assume) from the substance of the article. There may be overloading, but not as presented in the source.</blockquote>
-<p>↳ reply 2 — <em>FeepingCreature</em>:</p>
-<blockquote>This is absolutely also the Anthropic meaning. Honestly, I&#x27;d put Google more on the &quot;bad actors causing harm&quot; category.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Bongo Cat</title>
-      <link>https://bongo.cat/</link>
-      <guid isPermaLink="false">hn3-50956647</guid>
-      <pubDate>Fri, 18 Dec 2026 20:06:49 +0000</pubDate>
-      <description>311 points, 57 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://bongo.cat/"><strong>→ Article</strong></a> <small>(bongo.cat)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50956647">→ HN comments</a> &nbsp;·&nbsp; 311 points &nbsp;·&nbsp; 57 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>looperhl</em>:</p>
-<blockquote>fun fact, if you are wondering why the website has a Catalan version, it&#x27;s because of a requirement of the .cat TLD.<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;.cat" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;.cat</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>nosrepa</em>:</p>
-<blockquote>And a fun fact about Catalan:  they like to put little statues in their gardens of people shitting to promote fertility.<p>Here&#x27;s one of Spock (sorry, the website is horrible on mobile):<p><a href="https:&#x2F;&#x2F;caganer.com&#x2F;en&#x2F;654-caganer-spock-star-trek" rel="nofollow">https:&#x2F;&#x2F;caganer.com&#x2F;en&#x2F;654-caganer-spock-star-trek</a><p>One of my favorites that they sell on this site is of the t-800 shitting a nut.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>cholindo</em>:</p>
-<blockquote>It is not  putin the garden. It is put in Nativity scenes that represent the path of the 3 magic kings to bring presents to Jesus. And it is hidden, so it is a challenge to spot it. Example of scene:<p><a href="https:&#x2F;&#x2F;www.besame.fm&#x2F;wp-content&#x2F;uploads&#x2F;2025&#x2F;01&#x2F;08012025-cuando-se-debe-desarmar-el-pesebre.png" rel="nofollow">https:&#x2F;&#x2F;www.besame.fm&#x2F;wp-content&#x2F;uploads&#x2F;2025&#x2F;01&#x2F;08012025-cu...</a></blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>cholindo</em>:</p>
-<blockquote>Even better: <a href="https:&#x2F;&#x2F;farm9.staticflickr.com&#x2F;8205&#x2F;8244708964_883d1cab40_z.jpg" rel="nofollow">https:&#x2F;&#x2F;farm9.staticflickr.com&#x2F;8205&#x2F;8244708964_883d1cab40_z....</a></blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>4U6U57</em>:</p>
-<blockquote>Double checked on <a href="https:&#x2F;&#x2F;http.cat" rel="nofollow">https:&#x2F;&#x2F;http.cat</a>, and wow, never knew</blockquote>
-<p>↳ reply 3 — <em>snowram</em>:</p>
-<blockquote>Kinda sad that .cat and .dog can be registered by anyone, but .fox is restricted to a media conglomerate.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>dvh</em>:</p>
-<blockquote>I think it&#x27;s playing black keys on the keyboard, not white. It sounds off, not nice.</blockquote>
-<p><strong>Top #3</strong> — <em>p2detar</em>:</p>
-<blockquote>Ok, need help - how do I connect several iPhones to the same BT speaker? I got an idea for the weekend.</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
