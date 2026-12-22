@@ -4,7 +4,7 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Tue, 22 Dec 2026 06:07:39 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 07:07:56 +0000</lastBuildDate>
     <item>
       <title>Meta allegedly seeded 82 TB of pirated books via Anna's Archive in largest known</title>
       <link>https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months</link>
@@ -314,9 +314,9 @@ The EU asks national authorities to prepare households for at least 72 hours wit
       <link>https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235</link>
       <guid isPermaLink="false">hn3-50994725</guid>
       <pubDate>Mon, 21 Dec 2026 18:40:23 +0000</pubDate>
-      <description>397 points, 89 comments. See description for top comments.</description>
+      <description>401 points, 89 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235"><strong>→ Article</strong></a> <small>(nitter.ip6arpa.uk)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50994725">→ HN comments</a> &nbsp;·&nbsp; 397 points &nbsp;·&nbsp; 89 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50994725">→ HN comments</a> &nbsp;·&nbsp; 401 points &nbsp;·&nbsp; 89 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>the_duke</em>:</p>
 <blockquote>For what it&#x27;s worth, I noticed Anthropic models starting to do weird nonsense in code that is related to AI systems, including harnesses.<p>Way lower quality and bug-ridden output in a way that did not happen previously.<p>But with an auditor of eg Astra 6.3 Opus output stays pretty good.<p>Did Opus get &quot;optimized&quot; (nerfed) to lower resource consumption? Maybe.<p>Did they implement a transparent model downgrade for AI work, which ends up feeling like sabotage?   Quite possible.<p>Intentional sabotage instructions&#x2F;fine tuning would seem the least likely option to me, that would be a big scandal. But you never know. I have a feeling Anthropic feels like they are beyond reproach.</blockquote>
@@ -348,31 +348,40 @@ The EU asks national authorities to prepare households for at least 72 hours wit
       <link>https://blog.github.com/open-source/git/highlights-from-git-2-98/</link>
       <guid isPermaLink="false">hn3-50994523</guid>
       <pubDate>Mon, 21 Dec 2026 18:24:44 +0000</pubDate>
-      <description>134 points, 45 comments. See description for top comments.</description>
+      <description>192 points, 60 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://blog.github.com/open-source/git/highlights-from-git-2-98/"><strong>→ Article</strong></a> <small>(blog.github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50994523">→ HN comments</a> &nbsp;·&nbsp; 134 points &nbsp;·&nbsp; 45 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50994523">→ HN comments</a> &nbsp;·&nbsp; 192 points &nbsp;·&nbsp; 60 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>asveikau</em>:</p>
 <blockquote>I&#x27;ve been hearing about this upcoming sha256 change for git 3.0.<p>I just googled and apparently to migrate an old repo, you need to re-do the entire tree history, which you can do with `git fast-export`. Seems like a big deal. I wonder how many projects will do that, or just stay with sha-1.<p>If your history references commit hashes in things like commit messages that seems like it could also be perilous.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>akerl_</em>:</p>
-<blockquote>Right now in Github it seems like the preview support requires making a new repo. I&#x27;m hoping that once it&#x27;s out of preview they&#x27;ll offer a way to update a repo in-place, at which point I&#x27;ll carve out an hour and bulk-swap my repos like years back when I swapped in `main` as the default branch.</blockquote>
-<p>↳ reply 2 — <em>xorcist</em>:</p>
+<p>↳ reply 1 — <em>xorcist</em>:</p>
 <blockquote>That&#x27;s probably not a good idea to do just yet because commit-ids will change and all signatures will break. There are also likely to be commit-ids both in git scripts (if nothing else then the hard coded empty commit) and external systems like any ticket system.<p>Using both hashes in parallel seemed to be considered (described in the end of <a href="https:&#x2F;&#x2F;git-scm.com&#x2F;docs&#x2F;hash-function-transition" rel="nofollow">https:&#x2F;&#x2F;git-scm.com&#x2F;docs&#x2F;hash-function-transition</a>) but in the end a look-up table was chosen instead which seems like a lesser solution. I hope the more ambitious path can be considered in the future which could guarantee a much smoother transition.</blockquote>
-<p>↳ reply 3 — <em>sunshowers</em>:</p>
+<blockquote>
+<p>↳↳ reply — <em>okanat</em>:</p>
+<blockquote>It is not a good idea to do it ever. It breaks GPG signatures permanently. It breaks the traceability and the reason we do version tracking using commit hashes. We need an alternative format that retains compatibility with both sha-1 and sha-256 hashes in the history. It is okay to have some magic commit or marker to say &quot;it is sha-256&quot; from now on. But that&#x27;s not what Git 3.0 is doing. It is dead on arrival.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>sunshowers</em>:</p>
 <blockquote>It is quite obviously an absurd thing to do, and folks should not do it.</blockquote>
+<p>↳ reply 3 — <em>akerl_</em>:</p>
+<blockquote>Right now in Github it seems like the preview support requires making a new repo. I&#x27;m hoping that once it&#x27;s out of preview they&#x27;ll offer a way to update a repo in-place, at which point I&#x27;ll carve out an hour and bulk-swap my repos like years back when I swapped in `main` as the default branch.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>srik</em>:</p>
 <blockquote>If anyone else was wondering<p>&gt; Why 2.98?<p>&gt; Jumping from 2.56.1 to 2.98.0 is intended to be a signal that Git 3.0 is approaching. The major version number bump to 3.0 will include a number of significant changes that may require action or awareness from users.</blockquote>
 <blockquote>
-<p>↳ reply — <em>happytoexplain</em>:</p>
+<p>↳ reply 1 — <em>filcuk</em>:</p>
+<blockquote>That seems like a strange decision, but maybe I&#x27;m missing something... surely a v3 major release would be the best way to signal, why the &#x27;attempt to prep&#x2F;warn&#x27;?  
+A large jump in minor release would signal to me ive either missed a bunch of changes or git have made a huge amount of changes already without publishing those individually...</blockquote>
+<p>↳ reply 2 — <em>happytoexplain</em>:</p>
 <blockquote>I&#x27;m shocked that Git maintainers, of all people, would treat dot-delineated version parts as decimal fractions.</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>aitva</em>:</p>
-<blockquote>I just went through the new git tutorial and it is really good!</blockquote>
+<p><strong>Top #3</strong> — <em>neves</em>:</p>
+<blockquote>Ok i must confess that I still make branches with checkout -b. What&#x27;s the new features of git from the last years that are worth using?</blockquote>
 <blockquote>
-<p>↳ reply — <em>neves</em>:</p>
-<blockquote>The tutorial is by Julia Evans<p>I&#x27;m a big fan. Her tutorial zines are great<p>You must get to know her work <a href="https:&#x2F;&#x2F;jvns.ca&#x2F;" rel="nofollow">https:&#x2F;&#x2F;jvns.ca&#x2F;</a></blockquote>
+<p>↳ reply 1 — <em>akerl_</em>:</p>
+<blockquote>Is there a different way to make a new branch and switch to it?</blockquote>
+<p>↳ reply 2 — <em>cerved</em>:</p>
+<blockquote>git commit --fixup=amend:sha</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -380,9 +389,10 @@ The EU asks national authorities to prepare households for at least 72 hours wit
       <link>https://www.theguardian.com/books/2026/dec/10/lost-john-le-carre-novella-featuring-george-smiley-at-his-most-subtle-discovered-in-oxford</link>
       <guid isPermaLink="false">hn3-50994499</guid>
       <pubDate>Mon, 21 Dec 2026 18:23:27 +0000</pubDate>
-      <description>127 points, 47 comments. See description for top comments.</description>
+      <description>137 points, 50 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.theguardian.com/books/2026/dec/10/lost-john-le-carre-novella-featuring-george-smiley-at-his-most-subtle-discovered-in-oxford"><strong>→ Article</strong></a> <small>(theguardian.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50994499">→ HN comments</a> &nbsp;·&nbsp; 127 points &nbsp;·&nbsp; 47 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=50994499">→ HN comments</a> &nbsp;·&nbsp; 137 points &nbsp;·&nbsp; 50 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><strong>★ Comments from: tptacek</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>buredoranna</em>:</p>
 <blockquote>If we&#x27;re going to talk about George Smiley, then we must talk about Sir Alec Guinness&#x27; portrayal of him in &quot;Tinker Tailor Soldier Spy&quot; [1], and my favorite &quot;Simley&#x27;s People&quot;. [2]<p>An absolute joy to watch.<p>[1] <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Tinker_Tailor_Soldier_Spy_(TV_series)" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Tinker_Tailor_Soldier_Spy_(TV_...</a><p>[2] <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Smiley%27s_People_(TV_series)" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Smiley%27s_People_(TV_series)</a><p>[edit: formatting]</blockquote>
@@ -397,10 +407,18 @@ The EU asks national authorities to prepare households for at least 72 hours wit
 <blockquote>&gt; What made, and still makes, Le Carré&#x27;s Smiley stories stand out was that they are hugely enjoyable even though they were only about the &quot;realistic&quot; form of espionage,<p>I cracked open Tinker Tailor for the first time in a long time last year, in the hope that it would help put me to sleep. I remembered it being labyrinthine and difficult going, despite how much I respect the prose.<p>Well to my chagrin it ended up being bizarrely page-turnery, and did not help me get to sleep at all. I still don&#x27;t understand why. It&#x27;s very impressive. I finished the book over a few very long nights.<p>On a sentence level I often find his writing near-impenetrable, but taken as a whole, like Shakespeare, it becomes very compelling.</blockquote>
 </blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>makmanalp</em>:</p>
-<blockquote>My dad loved reading le carre and also loved the ttsp tv series. I didn&#x27;t even know there was a smiley&#x27;s people one - I think I&#x27;ll watch it over the holidays in his memory, thank you!</blockquote>
-<p>↳ reply 3 — <em>reitzensteinm</em>:</p>
+<p>↳ reply 2 — <em>reitzensteinm</em>:</p>
 <blockquote>I watched the movie with Gary Oldman and the miniseries with Alec Guinness back to back, having read the books. The original novels and both adaptations are excellent, which is quite rare.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>jjgreen</em>:</p>
+<blockquote>I&#x27;d loved the Alec Guinness version so was a bit dubious about the remake, but it was <i>fatastic</i>, I particularly liked Kathy Burke out-Beryl Reiding Beryl Reid.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>Yeah, except Toby Jones should have been Smiley, not Alleline.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 3 — <em>makmanalp</em>:</p>
+<blockquote>My dad loved reading le carre and also loved the ttsp tv series. I didn&#x27;t even know there was a smiley&#x27;s people one - I think I&#x27;ll watch it over the holidays in his memory, thank you!</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>e12e</em>:</p>
 <blockquote>This is the sort of headlines one would expect to explode with the dawn of AI; that is: attempted fraud by &quot;finding&quot; a lost manuscript and auctioning it off.<p>Happy to be served up the real deal instead - altho there&#x27;s a bit of a wait:<p>&gt; Penguin Random House will publish it in the UK and US on 19 October 2027, which would have been Le Carré’s 96th birthday.</blockquote>
@@ -665,29 +683,29 @@ So, I&#x27;m hoping that apps using Earendil&#x27;s infra get much more consiste
       <link>https://www.math.columbia.edu/~woit/wordpress/?p=16057</link>
       <guid isPermaLink="false">hn3-50991498</guid>
       <pubDate>Mon, 21 Dec 2026 14:56:45 +0000</pubDate>
-      <description>220 points, 104 comments. See description for top comments.</description>
+      <description>222 points, 105 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.math.columbia.edu/~woit/wordpress/?p=16057"><strong>→ Article</strong></a> <small>(math.columbia.edu)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50991498">→ HN comments</a> &nbsp;·&nbsp; 220 points &nbsp;·&nbsp; 104 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50991498">→ HN comments</a> &nbsp;·&nbsp; 222 points &nbsp;·&nbsp; 105 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>hyperpape</em>:</p>
 <blockquote>I have no competence to evaluate whether the author&#x27;s criticisms of string theory are well-founded or not, and my point doesn&#x27;t depend on it.<p>Even if you think that this first paper is completely worthless, it would be silly to assume that this is the _only_ thing AI can do for modern physics.</blockquote>
-<p><strong>Top #2</strong> — <em>dang</em>:</p>
-<blockquote>Related ongoing threads:<p><i>GPT‑Ada helps physicists make progress on decades-old problems</i> - <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990663">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990663</a> (142 comments so far)<p><i>OpenAI Voyager</i> - <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990681">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990681</a> (363 comments so far)</blockquote>
-<p><strong>Top #3</strong> — <em>daxfohl</em>:</p>
+<p><strong>Top #2</strong> — <em>daxfohl</em>:</p>
 <blockquote>Agreed, I recently (a couple days ago) shifted from math to physics exploration, and, while AI says its discoveries are fascinating, they all seem like whimsical nonsense to me.<p>That said, it&#x27;s entirely possible that the universe&#x27;s foundation is whimsical nonsense, so.</blockquote>
 <blockquote>
 <p>↳ reply — <em>moffkalast</em>:</p>
 <blockquote>It takes one look at quantum behaviour to conclude that the universe&#x27;s foundation is a slice of lemon wrapped around a large gold brick.</blockquote>
-</blockquote>]]></content:encoded>
+</blockquote>
+<p><strong>Top #3</strong> — <em>dang</em>:</p>
+<blockquote>Related ongoing threads:<p><i>GPT‑Ada helps physicists make progress on decades-old problems</i> - <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990663">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990663</a> (142 comments so far)<p><i>OpenAI Voyager</i> - <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990681">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50990681</a> (363 comments so far)</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>I hope Anthropic don’t bring an end to our luck</title>
       <link>https://simmsreeve.com/blog/lucky/</link>
       <guid isPermaLink="false">hn3-50991352</guid>
       <pubDate>Mon, 21 Dec 2026 14:47:45 +0000</pubDate>
-      <description>868 points, 455 comments. See description for top comments.</description>
+      <description>882 points, 459 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://simmsreeve.com/blog/lucky/"><strong>→ Article</strong></a> <small>(simmsreeve.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50991352">→ HN comments</a> &nbsp;·&nbsp; 868 points &nbsp;·&nbsp; 455 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50991352">→ HN comments</a> &nbsp;·&nbsp; 882 points &nbsp;·&nbsp; 459 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>areoform</em>:</p>
 <blockquote>It&#x27;s deeper than this. I&#x27;ve been thinking about this a lot lately, especially as I write my thesis on why the CBN weapons panic is overblown (supposed to get done today!)... But I think we were lucky that a lot of these pioneering technologies were led by people like Licklider, Engelbart, and Kay.<p>Can you imagine what our world would be like if Joe Licklider had written memos to &quot;pause&quot; and &quot;pace&quot; the &quot;dangerous&quot; technology of computing instead of asking people to become &quot;Members and Affiliates of the Intergalactic Computer Network?&quot; <a href="https:&#x2F;&#x2F;worrydream.com&#x2F;refs&#x2F;Licklider_1963_-_Members_and_Affiliates_of_the_Intergalactic_Computer_Network.pdf" rel="nofollow">https:&#x2F;&#x2F;worrydream.com&#x2F;refs&#x2F;Licklider_1963_-_Members_and_Aff...</a><p>Because computing was a dangerous technology. Its #1 use case at the time was calculations for the bomb, codebreaking, and artillery calculations. And then that became guidance systems for missiles.<p>It would have been easy to be pessimistic, but Licklider dreamed of Man-Computer Symbiosis instead, <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Man%E2%80%93Computer_Symbiosis" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Man%E2%80%93Computer_Symbiosis</a><p>I think we&#x27;re lucky that the OG pioneers had lived through the Great Depression and WW2. They&#x27;d experienced a lot of suffering and pain either first or second hand.<p>They earnestly believed that while they could make weapons; they could also make the world a better place. A more peaceful place.<p>And for the most part, their dreams have come true. I am fairly certain that I wouldn&#x27;t exist without people like Licklider, Salk, and Borlaug. Odds are neither would you.<p>We live in peace and we are slowly building machines that we can achieve symbiosis with... We are closer than we have ever been.<p>I am saddened that the doomers are the loudest voices <i>inside</i> the technology industry.</blockquote>
@@ -735,9 +753,9 @@ So, I&#x27;m hoping that apps using Earendil&#x27;s infra get much more consiste
       <link>https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/</link>
       <guid isPermaLink="false">hn3-50991112</guid>
       <pubDate>Mon, 21 Dec 2026 14:31:34 +0000</pubDate>
-      <description>218 points, 139 comments. See description for top comments.</description>
+      <description>227 points, 153 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/"><strong>→ Article</strong></a> <small>(quantamagazine.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50991112">→ HN comments</a> &nbsp;·&nbsp; 218 points &nbsp;·&nbsp; 139 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50991112">→ HN comments</a> &nbsp;·&nbsp; 227 points &nbsp;·&nbsp; 153 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>zodwick</em>:</p>
 <blockquote>From <a href="https:&#x2F;&#x2F;atilloy.com&#x2F;2026&#x2F;11&#x2F;16&#x2F;the-short-age-of-dragon-riders&#x2F;" rel="nofollow">https:&#x2F;&#x2F;atilloy.com&#x2F;2026&#x2F;11&#x2F;16&#x2F;the-short-age-of-dragon-rider...</a><p>&quot;&quot;
@@ -751,9 +769,7 @@ I have always been a techno- optimist absolutist. It would be a betrayal to flip
 <blockquote>You might also enjoy <a href="https:&#x2F;&#x2F;docs.google.com&#x2F;document&#x2F;u&#x2F;0&#x2F;d&#x2F;1OhhuBRXUetyVDWU5fYT3yHeuWKuBnba8g14ay2xTRmg&#x2F;mobilebasic" rel="nofollow">https:&#x2F;&#x2F;docs.google.com&#x2F;document&#x2F;u&#x2F;0&#x2F;d&#x2F;1OhhuBRXUetyVDWU5fYT3...</a><p>It&#x27;s from a deepseek kernel engineer titled &quot;I have to bury my talent in yesterday&quot;<p>I might have a thing for dramatic almost poetic essays.</blockquote>
 </blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>marcus_holmes</em>:</p>
-<blockquote>&gt; &quot;The journey was what mattered, and now it’s all about the destination, right?&quot;<p>I read this and immediately thought &quot;no, but we&#x27;re just taking bigger steps, right?&quot;. Like the journey is still the same journey, but on the next level up.</blockquote>
-<p><strong>Top #3</strong> — <em>cameldrv</em>:</p>
+<p><strong>Top #2</strong> — <em>cameldrv</em>:</p>
 <blockquote>One question I’ve had had is how much of biology you can figure out without doing any experiments but can apply a massive amount of intelligence.<p>I remember when the human genome project was going and there was this idea that when we had the sequence, we would make massive breakthroughs in biology.  That didn’t really happen because just knowing the sequence does not give you the behavior.<p>Maybe though, if you can fold proteins and predict their interactions, and you have the genome, you can actually understand the whole thing if you have a country of geniuses in a datacenter.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>dsign</em>:</p>
@@ -764,6 +780,12 @@ I have always been a techno- optimist absolutist. It would be a betrayal to flip
 </blockquote>
 <p>↳ reply 2 — <em>youngprogrammer</em>:</p>
 <blockquote>The problem in biology is that there is so much we don&#x27;t understand and know and lack experimental data for. For example, we have structures of many proteins but many proteins interact in large complexes with many other proteins in living cells. Alphafold can&#x27;t model these well because the training data has few examples of these large assemblies and the model crops to a smaller region.    Experimental structures for these large complexes are very difficult to get but advances in cryo-em are unlocking more of these.<p>AI only has as much experimental data as we do. AI can&#x27;t simulate a lot of this data yet but maybe it could create better MD models to do this. Or AI needs to do its own autonomous lab experiments.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>marcus_holmes</em>:</p>
+<blockquote>&gt; &quot;The journey was what mattered, and now it’s all about the destination, right?&quot;<p>I read this and immediately thought &quot;no, but we&#x27;re just taking bigger steps, right?&quot;. Like the journey is still the same journey, but on the next level up.</blockquote>
+<blockquote>
+<p>↳ reply — <em>shostack</em>:</p>
+<blockquote>Do you know that the most important step one can take is? The next one.<p>Focusing on the destination now is fine, as long as it was after the journey. Journey before destination.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -771,9 +793,9 @@ I have always been a techno- optimist absolutist. It would be a betrayal to flip
       <link>https://www.darktable.org/2026/12/darktable-5.8.0-released/</link>
       <guid isPermaLink="false">hn3-50991037</guid>
       <pubDate>Mon, 21 Dec 2026 14:25:54 +0000</pubDate>
-      <description>278 points, 69 comments. See description for top comments.</description>
+      <description>305 points, 73 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.darktable.org/2026/12/darktable-5.8.0-released/"><strong>→ Article</strong></a> <small>(darktable.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50991037">→ HN comments</a> &nbsp;·&nbsp; 278 points &nbsp;·&nbsp; 69 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=50991037">→ HN comments</a> &nbsp;·&nbsp; 305 points &nbsp;·&nbsp; 73 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>KnightHawk3</em>:</p>
 <blockquote>I have excitedly been waiting for this, Wayland colour management, Spektrafilm and HDR are all massive highlights.<p>If you haven&#x27;t played with Spektrafilm before, I highly recommend it. There&#x27;s simple webapps that implement the same processing roo, if installing DT is a bit too much work. It&#x27;s magical to play with.</blockquote>
