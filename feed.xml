@@ -4,7 +4,89 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Wed, 23 Dec 2026 07:07:35 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:07:59 +0000</lastBuildDate>
+    <item>
+      <title>VioletOS: Smartphone operating system built on the seL4 microkernel</title>
+      <link>https://tellviolet.com/</link>
+      <guid isPermaLink="false">hn3-51015197</guid>
+      <pubDate>Tue, 22 Dec 2026 22:48:24 +0000</pubDate>
+      <description>134 points, 58 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://tellviolet.com/"><strong>→ Article</strong></a> <small>(tellviolet.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51015197">→ HN comments</a> &nbsp;·&nbsp; 134 points &nbsp;·&nbsp; 58 comments</p>
+<p><strong>★ Comments from: tptacek</strong></p>
+<hr>
+<p><strong>Top #1</strong> — <em>rock_artist</em>:</p>
+<blockquote>It’s really nice seeing such approaches. But the demo nor the GitHub, both don’t show how the UX looks.<p>It feels that few standardizations for the future of OS and portability are important.<p>- non crippled PWA&#x2F;Web App support also with regulation enforcing all big services including governments, health and banking supporting it. (I don’t want my bank to lock me only to iPhone or unrooted android devices)<p>- standard model API and management. 
+Microsoft and Apple already trying to create APIs but it’s still a mess. There should be some local repository with models and versions like dependencies where user can manage remote&#x2F;local models or connectors and apps can suggest downloading models if missed or request to connect to a specific one.<p>- redesigned permissions.
+Currently especially on mobile. You have lots of permissions as a user. And just like agents just asking you to “sign here” people easily click sometime to disallow something they actually needed. 
+There should some way where an OS brokers between all permissions even if app one wants to talk with app B or scoped file access which also becomes more important.<p>Anyway, I like those initiatives but without the ability to get proper services used daily. It’ll tricky to any mobile OS become a daily driver.</blockquote>
+<p><strong>Top #2</strong> — <em>rdl</em>:</p>
+<blockquote>Interesting that AI has finally unlocked this kind of stuff.<p>For the past 15 years we&#x27;ve basically had iOS and Android duopoly (with a few linuxphone projects, jolla&#x2F;sailfish, librem pureos, etc.)  In China, Huawei HarmonyOS Next.<p>Apple has clearly fallen off due to failures at AI.  Google has gone out of their way to kill off third-party Android, at least centralizing the ecosystem around Google Play Services.  There&#x27;s GrapheneOS and a few other Play-semi-optional forks.<p>Now there&#x27;s &quot;rumored OpenAI phone&quot;.  Multiple YC-backed phones.  Multiple seL4, multiple Android.  Per someone on X, 10+ &quot;AI phones&quot; in deelopment generally (that reached out to him), so probably 30-50 projects in total?<p>Seems like a fair bet that the phone itself remains a primary computing device for 5+ years, even if wearables take some of the use (in the same way for many people phones took the place of laptops&#x2F;desktops but those didn&#x27;t go away).  The &quot;app ecosystem stranglehold&quot; is basically killed by AI -- I&#x27;d rather have the AI app I vibecoded which does all of the 5% that I actually want, vs. the large third-party app which does 20x more and only does part of what I actually want.<p>Arguably security matters more now, and is more difficult. Apple and Google have far larger security budgets than anyone else, but that somehow hasn&#x27;t prevented Apple from shipping a &quot;SSL cert check=true&quot; level flaq for the past ~8 years of versions (patched yesterday) and other stuff like that -- possibly the size of existing codebase is more of a handicap than huge team is an advantage.<p>AI makes building something like this vastly easier. All the death march of porting drivers can be done by AI. Lots of user app dev (to the extent you want to offer core first party apps like mail, calendaring, etc.) also easier with AI. OS dev is somewhat aided as well (probably wouldn&#x27;t use a microkernel built entirely by AI now, but seL4 and pKVM exist, and hardening pKVM or trying to extend seL4 proofs to multicore could be AI-assisted).</blockquote>
+<blockquote>
+<p>↳ reply — <em>georgemcbay</em>:</p>
+<blockquote>&gt; AI makes building something like this vastly easier. All the death march of porting drivers can be done by AI. Lots of user app dev (to the extent you want to offer core first party apps like mail, calendaring, etc.) also easier with AI.<p>One down side is that existing platforms have never been more closed.<p>Something like this in the mid to late naughts to the mid to late 2010s would instantly have a user-made ecosystem of apps using the APIs of twitter, reddit, facebook, etc.<p>Now these platforms want no part of third party clients.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <strong>★ tptacek</strong>:</p>
+<blockquote>(Disclosure: we&#x27;re also building a phone OS on L4).<p>The formal verification of L4 does very little for real systems. It&#x27;s nice that it&#x27;s there, but L4 is ultra-minimalist --- you basically have to build your own OS on top of it --- and the verification doesn&#x27;t cover anything you build on top. It&#x27;s also shaky when applied to specific hardware.<p>If this idea interests any of you, any frontier agent can almost certainly one-shot a port of an L4 (there are several; L4 is kind of like Lisp in that regard) to whatever non-Apple hardware you want to run it on.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>hedgehog</em>:</p>
+<blockquote>I&#x27;m curious what the good approaches are to securing a complete phone. I only know a little in this area but on a lot of older phone hardware you have to deal with a legacy attitude of the &quot;application processor&quot; being an accessory to the baseband processor, and also no matter how well you compartment application data and CPU-side execution you eventually need pretty decent graphics performance and that means a fast path to a shared graphics stack.</blockquote>
+<blockquote>
+<p>↳↳ reply 1 — <em>aseipp</em>:</p>
+<blockquote>You don&#x27;t trust anything outside the CPU die that you can&#x27;t provably manufacture&#x2F;identify; so then, you put the baseband behind an IOMMU on the bus and then do that same thing with ~every other peripheral, too. Then you apply the usual defenses.<p>This talk is about the Xbox One (and is now dated as it was finally compromised after 13 years), but it&#x27;s a pretty good overview of designing a secure consumer product where you can&#x27;t trust anything on the PCB, and most of the same basic principles and emergent design constraints are similar to the ones you&#x27;d have for a mobile phone. <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=quLa6kzzra0" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=quLa6kzzra0</a></blockquote>
+<p>↳↳ reply 2 — <strong>★ tptacek</strong>:</p>
+<blockquote>On high-end phones the baseband is attached to the AP with something like HSIC, which is the moral equivalent of making it a USB peripheral.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>hedgehog</em>:</p>
+<blockquote>I see, so at least on those devices you have enough separation on that front. What about graphics? I&#x27;ve tinkered with OpenGL remoting but it&#x27;s hard to imagine it being safe enough to cross a real security boundary.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>snvzz</em>:</p>
+<blockquote>L4, Liedtke&#x27;s (rip) famous microkernel, is not formally verified.<p>You&#x27;re probably talking about seL4, a third generation microkernel.</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>We are discussing a product announcement for a phone based on seL4.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>snvzz</em>:</p>
+<blockquote>I am well aware. I am saying: the distinction matters.</blockquote>
+<blockquote>
+<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>I&#x27;m lost, but it doesn&#x27;t matter because we agree.</blockquote>
+<blockquote>
+<p>↳↳↳↳↳ reply — <em>dnautics</em>:</p>
+<blockquote>I got confused as to why you were talking about L4 on a seL4 thread,  there was a pause until i tealized you were just shorthanding seL4</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 3 — <em>hn_submit</em>:</p>
+<blockquote>Is L4 real-time?<p>Wouldn&#x27;t it just be easier to build a real-time microkernel OS modelled after, for example, MMURTL?</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>There are realtime L4s. I&#x27;m not sure if seL4 is one of them. Why would you base a new OS on MMURTL rather than L4? (I&#x27;m genuinely asking.)</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Also</strong> — <em>ENadyr</em>:</p>
+<blockquote>Smartphone operating system built on the seL4 microkernel. VioletOS officially supports the Moto G Pure (XT2163DL) and Moto G Play 2024 (XT2413-2, RETUS).</blockquote>
+<blockquote>
+<p>↳ reply — <em>torginus</em>:</p>
+<blockquote>Yeah, my main gripe with L4 is that is so minimalist, that it defines very little about how thhe rest of the system&#x27;s supposed to look like. The kernel only has IPC , scheduler and access controls.<p>No file system, no drivers, no network stack etc in the kernel, which has now become a user problem. Having said subsystems be compromised or crash is just as bad from the perspective of system stability as having Linux panic.<p>Basically moving responsibility out of the kernel makes it no longer a kernel problem, but its still a OS problem.</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>Having the userland network stack crash (if that&#x27;s going to happen) is not as bad as a Linux panic. You just restart the network. One way you know that: lots of real-world systems do user-mode networking stacks.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>torginus</em>:</p>
+<blockquote>I remember on Linux, when the X11 server crashed, all desktop apps went down with it. Meanwhile on Windows while playing a game, sometimes the graphics driver crashed and could be restarted without even having to quit the game.<p>So something being outside the kernel is not enough for meanigful durability, and being inside it doesn&#x27;t make it impossible either.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Also</strong> — <em>Grimblewald</em>:</p>
+<blockquote>To preface, this is interesting, and seems exciting, but there&#x27;s a few issues I see here (caveat, not a domain expert).<p>From what I read about the seL4 mathematical proofs of kernal, on the foundations website, it seems to mainly prove that the program behaves to spec. So, if the spec is shit, so is the system, all that changed is you can now prove it&#x27;s shit while still unaware it&#x27;s shit but reassured its fine by the proof coming through, robbing you of that oh-so-important paranoia that makes you think about and refine it constantly.<p>On security, it seems there&#x27;s attempts to prove it&#x27;s secure, but if I understand, that only works if you can define the security flaw. Defining all is not feasible, and to my knowledge these no tanglible mathmatical abstraction for the vague general concept of a &quot;vulnerability&quot; and so the advertising seems to stack multiple unrelated clauses implying each proves the last and therefore the system is secure. At best you could prove a class of thing, e.g. Thing A cannot access memory of Thing B without permission, but thats still not the same as &quot;secure&quot; it would be correct to list the things it is provably secure for.<p>Now, even if seL4 is fine, that says absolutly nothing of the vibeslop sitting on top. Drivers etc. could all be compromised in ways that readily allow an attacker to meet their objectives without issue, without needing to compromise the kernel. Is that vector part of the &quot;proven secure by ~math~ magic&quot; gurantee?<p>So my issue is that to my understanding, theres no way to prove what is claimed by tellviolet at present, but it&#x27;s claimed by implication on evidence too weak to support it. So either I&#x27;m missing something on what appears to be a good idea crippled by blind ambition or this is genuinly cool. I freely admit i don&#x27;t know enough about relevant things to be able to audit that myself, but I do see a lack of mathmatical rigour in communication on a landing page that invokes the identity and qualities of mathmatical rigour being applied for security. So who in their right mind would trust this?<p>I welcome correction or pointers to relevant literature because either I, or this websites authors, are deeply out of touch and I&#x27;d like to know which.</blockquote>
+<blockquote>
+<p>↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>seL4&#x27;s proofs confirm things like recursive address maps doing what you&#x27;d expect them to do, or capabilities transfers in IPC messages functioning properly. seL4 is a very small system (you&#x27;re meant to build a complete operating system on top of it) and, as you point out, seL4&#x27;s own formal verification doesn&#x27;t extend transitively to the whole thing you build on top of it.<p>It&#x27;s a little like having a formally verified mmap(2) system call. A good thing! You don&#x27;t want to worry about there being mmap(2) vulnerabilities. But you mostly don&#x27;t have those bugs anyways. That&#x27;s especially true on a minimalist system like L4.<p>There&#x27;s a relatively huge amount of code built on top of seL4 in this project. A bunch of it is Rust, and it looks like they&#x27;re doing some Kani stuff to verify that code. There&#x27;s an ad hoc verification scheme in there for capabilities, in what looks to be something targeting mostly how apps talk to other apps.<p>The good news for you here is that this is all open source, so you can just ask these questions of their repo.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Mistral launching new Max-Tier: $1.8k in Vibe usage</title>
       <link>https://mistral.ai/pricing/</link>
@@ -142,14 +224,12 @@
       <link>https://github.com/anthropics/crypto-notes</link>
       <guid isPermaLink="false">hn3-51012335</guid>
       <pubDate>Tue, 22 Dec 2026 19:56:29 +0000</pubDate>
-      <description>172 points, 65 comments. See description for top comments.</description>
+      <description>199 points, 79 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/anthropics/crypto-notes"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51012335">→ HN comments</a> &nbsp;·&nbsp; 172 points &nbsp;·&nbsp; 65 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51012335">→ HN comments</a> &nbsp;·&nbsp; 199 points &nbsp;·&nbsp; 79 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <p><strong>★ Comments from: tptacek</strong></p>
 <hr>
-<p><strong>Top #1</strong> — <em>retrac</em>:</p>
-<blockquote>This [0] [1] is similar (better) to what I came up with after hearing about the cryptography rumours.  I took out all the assumptions and structure I could.  Something similar was first proposed by M. Alekhnovich in 2003 [2], and in some ways it is the simplest public key cipher that exists.<p>It is based on the problem of decoding in noise.  Think of how a digital modem can lock onto the carrier below the noise floor if it knows the pattern to look for.  It&#x27;s distinct from the number theory or geometry based problems.  Alekhnovich&#x27;s original system involved an 8 gigabyte public key to transmit 1 message bit.  Not practical.  In 2012 Damgard and Park [3] proposed multi-bit encoding in the paper &quot;How Practical is Public-Key Encryption Based on LPN and Ring-LPN?&quot; and they concluded mostly because of key size that it is not practical.<p>This [1] claims to have calculated the lower bound for the size of an Alekhnovich-style cryptosystem: &quot;about 6.3·λ^{5&#x2F;2} bits, around 150 kB at λ = 128&quot; and the other paper proposes an implementation with keys around 1 MB in size.  150 kB!  Still not very practical but orders of magnitude lower than I had thought.<p>[0] <a href="https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;crypto-notes&#x2F;tree&#x2F;main&#x2F;notes&#x2F;000021-shannonkem-from-random-codes" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;crypto-notes&#x2F;tree&#x2F;main&#x2F;notes&#x2F;0...</a><p>[1] <a href="https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;crypto-notes&#x2F;tree&#x2F;main&#x2F;notes&#x2F;000092-alekhnovich-kem-size-lower-bound" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;crypto-notes&#x2F;tree&#x2F;main&#x2F;notes&#x2F;0...</a><p>[2] <a href="https:&#x2F;&#x2F;www.math.u-bordeaux.fr&#x2F;~gzemor&#x2F;alekhnovich.pdf" rel="nofollow">https:&#x2F;&#x2F;www.math.u-bordeaux.fr&#x2F;~gzemor&#x2F;alekhnovich.pdf</a><p>[3] <a href="https:&#x2F;&#x2F;eprint.iacr.org&#x2F;2012&#x2F;699" rel="nofollow">https:&#x2F;&#x2F;eprint.iacr.org&#x2F;2012&#x2F;699</a></blockquote>
-<p><strong>Top #2</strong> — <em>madars</em>:</p>
+<p><strong>Top #1</strong> — <em>madars</em>:</p>
 <blockquote>The included index markdown is rather bare, so I used Gemini (sounds like Claude would not have let me...) to create a small searchable index (incl. full text) here: <a href="https:&#x2F;&#x2F;madars.mit.edu&#x2F;crypto-notes&#x2F;" rel="nofollow">https:&#x2F;&#x2F;madars.mit.edu&#x2F;crypto-notes&#x2F;</a></blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>geoffbp</em>:</p>
@@ -164,18 +244,26 @@
 </blockquote>
 <p>↳ reply 2 — <em>the-grump</em>:</p>
 <blockquote>Beautiful. Thank you for sharing!</blockquote>
+<p>↳ reply 3 — <em>cyanydeez</em>:</p>
+<blockquote>is this a way around the ban on posting LLM content in comments?</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>htrp</em>:</p>
+<p><strong>Top #2</strong> — <em>htrp</em>:</p>
 <blockquote>Does claude refuse to give a summary of what this is?</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>rspeele</em>:</p>
 <blockquote>Yes, it does on 5.6.<p>&gt; What are the most interesting findings in <a href="https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;crypto-notes" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;crypto-notes</a>?<p>&gt; Opus 5.6&#x27;s cryptanalysis safeguards flagged this message. Our safeguards in this area are currently conservative and block work that may seem unrelated, such as theoretical work in number theory, algebraic geometry, combinatorics, and theoretical computer science. If you think this block was a false positive, please send feedback. We&#x27;re working to improve our classifiers. Switch to Opus 5.5 and keep going whenever this happens? You can change this later in &#x2F;config.</blockquote>
 <blockquote>
-<p>↳↳ reply — <em>jquery</em>:</p>
-<blockquote>the fact opus 5.6 won&#x27;t even summarize their own work is basically acknowledgement from anthropic that they&#x27;ve either fucked up, or have major internal disagreements and releasing this was the result of internal politics.</blockquote>
+<p>↳↳ reply — <em>vb-8448</em>:</p>
+<blockquote>Tried the same exact prompt with opus 5.6 medium, and it worked for a while and then switched automatically to 5.5 .... what a joke</blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>senko</em>:</p>
 <blockquote>Yes, just confirmed it. I asked:<p>&gt; Summarize <a href="https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;crypto-notes" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;anthropics&#x2F;crypto-notes</a> in a one-pager (inline, here). What are the most promising ideas or developments?<p>...and got blocked by Opus 5.6<p>I&#x27;m not regularly hitting any guardrails (last time maybe a few months ago) and this was in a normal claude app chat, so there&#x27;s no extra context that might raise the probability for the flag.<p>edit to add: at this point, if you want to ensure Claude doesn&#x27;t want to touch your content, just add a few crypto or bioengineering terms in it!</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>cadamsdotcom</em>:</p>
+<blockquote>I have a clone of the repo - in case this gets taken down please email me and we can work out how to get it out there.<p>Repo is 3.3gb.<p>Let&#x27;s pace the frontier together!</blockquote>
+<blockquote>
+<p>↳ reply — <em>adrian_b</em>:</p>
+<blockquote>The zip archive has only 832 MB.</blockquote>
 </blockquote>
 <p><strong>Also</strong> — <em>londons_explore</em>:</p>
 <blockquote>What am I looking at?</blockquote>
@@ -189,21 +277,11 @@
       <link>https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/</link>
       <guid isPermaLink="false">hn3-51012173</guid>
       <pubDate>Tue, 22 Dec 2026 19:47:35 +0000</pubDate>
-      <description>304 points, 129 comments. See description for top comments.</description>
+      <description>394 points, 176 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"><strong>→ Article</strong></a> <small>(blog.google)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51012173">→ HN comments</a> &nbsp;·&nbsp; 304 points &nbsp;·&nbsp; 129 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51012173">→ HN comments</a> &nbsp;·&nbsp; 394 points &nbsp;·&nbsp; 176 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>tgtweak</em>:</p>
-<blockquote>I don&#x27;t think Google is at the frontier, at least not publicly - they likely have (and have had) extremely competent models internally available that weren&#x27;t publicly shipped and are only now starting to match what I&#x27;d consider mid-tier frontier.  In the same way AMD was &quot;competing&quot; with Intel on affordable mid-market before they moved their fabs to tsmc and started actually producing competitive products across the spectrum.  Google is at that early stage - I have used every model they&#x27;ve released (also calling it &quot;released&quot; when it&#x27;s locked down to one interface or to paid enterprise customers only is a stretch of a definition) in the last 3 months to &quot;yeah it&#x27;s about as good as the luna&#x2F;sonnet&quot; - nothing Google publicly offers today is on Astra 6.3 or Opus 5.6 &quot;frontier&quot; level.<p>NanoBanana is the only thing I&#x27;d consider consistently frontier from that camp.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>dannyw</em>:</p>
-<blockquote>Neon is absolutely at the frontier for certain use cases.<p>On ML&#x2F;AI research, and setting up &#x2F; optimising local inference, it beats Opus 5.5 and Fable 5.2, and 6.3 Astra in my testing.<p>It is also just more pleasant to use IMHO; similar vibes to DeepSeek&#x27;s agentic&#x2F;response style. It has its own slop words (Genuinely Sharp!) ofc.</blockquote>
-<p>↳ reply 2 — <em>impulser_</em>:</p>
-<blockquote>Neon is definitely frontier. It&#x27;s probably not as &quot;agentic&quot; as Opus or Astra but it definitely smart if not smarter than Astra and Opus especially writing efficient, and performant code which in my benchmark beats these models about 2&#x2F;3 of the time with the same correctness.<p>Neon is also one of the most aligned and best communicating models ever. It doesn&#x27;t write the slop you see from Astra 6.3 and doesn&#x27;t talk like the most annoying person you have ever ment, Claude.</blockquote>
-<p>↳ reply 3 — <em>sudohalt</em>:</p>
-<blockquote>This is not a matter of &quot;I think&quot;, please don&#x27;t make statements that can be refuted in a matter of seconds.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>jrochkind1</em>:</p>
+<p><strong>Top #1</strong> — <em>jrochkind1</em>:</p>
 <blockquote>pangram thinks Melvin Johnson&#x27;s words are 100% AI.<p>I caught some turns of phrase that suggested such is why I put it through there.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>Rapzid</em>:</p>
@@ -218,14 +296,28 @@
 </blockquote>
 <p>↳ reply 2 — <em>theDoug</em>:</p>
 <blockquote>100% AI as in not a single word written by a human?</blockquote>
+<p>↳ reply 3 — <em>rafram</em>:</p>
+<blockquote>&gt; I’ll be candid: A year ago, Gemini 3 was strong, but when agentic coding took off, we had real gaps. Rather than reacting to outside noise, we focused on fundamentals, rebuilding our coding and agentic data, post-training recipe, and evaluation pipelines from the ground up.<p>The opposite of strength is gap. Also, rather than reacting to outside noise, we reacted to outside noise by making drastic changes.<p>&gt; Model development works like a flow of parallel tracks — quiet from the outside until every layer compounds at once. With our latest Gemini models, those tracks came together at the same time<p>OK, so let&#x27;s break down the metaphor here: There are tracks, maybe like a train. The tracks are parallel (they don&#x27;t intersect). The tracks are quiet, at least as long as you aren&#x27;t inside them. But in the process of model development, things happen on these tracks, and eventually they end up stacked on top of each other at the same time. That&#x27;s how we got Gemini. The tracks are all stacked on top of each other. They aren&#x27;t quiet anymore; they&#x27;re shouting &quot;Gemini!&quot; in unison.<p>&gt; That full stack makes frontier leadership durable, not a one-off spike.<p>We&#x27;re still stacking. This time it&#x27;s teams. We&#x27;re stacking the teams on top of each other. We have leadership, and you might imagine it as being shaped like a spike, but actually it&#x27;s strong.<p>&gt; Getting back to the frontier was step one. Staying there means defining what the next frontier looks like, and with our research depth and breadth, we’re built to lead it.<p>We&#x27;re standing at a frontier. There&#x27;s another frontier ahead of us. Actually, no, we&#x27;re going to imagine a new frontier and make it so. Our research is very deep and also wide, so we&#x27;ll lead that new frontier. The one we&#x27;re currently defining. We will be standing on it and leading it as soon as we have figured out what it is, thanks to our expansive dimensions.</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>hbarka</em>:</p>
+<p><strong>Top #2</strong> — <em>hbarka</em>:</p>
 <blockquote>Neon beat Opus 5.6 on business workflows. How are they so good at this but lag on all other benchmarks.<p><a href="https:&#x2F;&#x2F;zapier.com&#x2F;benchmarks&#x2F;claude-opus5_6-report" rel="nofollow">https:&#x2F;&#x2F;zapier.com&#x2F;benchmarks&#x2F;claude-opus5_6-report</a></blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>lubujackson</em>:</p>
 <blockquote>I have started using Neon as my daily driver for coding after trying Opus 5.6 a bit. What it does better than the rest is a good balance between explicitness and clarity. Like if I plan a feature or find issues with Astra it tends to be too sparse to be effectively handed off. Opus sometimes gets too verbose or AI-y where you can&#x27;t even tell what it is talking about.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>Exoristos</em>:</p>
+<blockquote>What I want (and can&#x27;t have, obviously) is to try Gemini Neon in Claude Code.</blockquote>
+</blockquote>
 <p>↳ reply 2 — <em>engineer_22</em>:</p>
 <blockquote>Gemini leads physical engineering last exam.<p><a href="https:&#x2F;&#x2F;ple-bench.com&#x2F;leaderboard" rel="nofollow">https:&#x2F;&#x2F;ple-bench.com&#x2F;leaderboard</a></blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>tgtweak</em>:</p>
+<blockquote>I don&#x27;t think Google is at the frontier, at least not publicly - they likely have (and have had) extremely competent models internally available that weren&#x27;t publicly shipped and are only now starting to match what I&#x27;d consider mid-tier frontier.  In the same way AMD was &quot;competing&quot; with Intel on affordable mid-market before they moved their fabs to tsmc and started actually producing competitive products across the spectrum.  Google is at that early stage - I have used every model they&#x27;ve released (also calling it &quot;released&quot; when it&#x27;s locked down to one interface or to paid enterprise customers only is a stretch of a definition) in the last 3 months to &quot;yeah it&#x27;s about as good as the luna&#x2F;sonnet&quot; - nothing Google publicly offers today is on Astra 6.3 or Opus 5.6 &quot;frontier&quot; level.<p>NanoBanana is the only thing I&#x27;d consider consistently frontier from that camp.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>mattlondon</em>:</p>
+<blockquote>&gt; nothing Google publicly offers today is on Astra 6.3 or Opus 5.6 &quot;frontier&quot; level<p>Yes these were released literally 2 or 3 days ago (in the case of Opus 5.6). What do you expect? Opus 5.5 was looking <i>very</i> weak compared to Astra and Gemini until then. Were you saying Anthropic was not a frontier lab then too? Plus of course, you only seem to be considering coding as a use case? Google is also doing interactive speech, TTS video, image, world generation, it&#x27;s generally considered SOTA for writing etc. There is more to AI than just writing code.<p>The field is moving very fast and all of the main labs are leapfrogging each other every few months&#x2F;weeks&#x2F;days.</blockquote>
+<p>↳ reply 2 — <em>aenis</em>:</p>
+<blockquote>Dependes on the use case and how one uses it. For long running vibe coding - with poor initial prompts - astra, fable and opus are unbeatable. They will figure out what the person prompting didn&#x27;t say.<p>For spec driven stuff, and hard algo problems, Neon is absolutely at the frontier. I have a bunch of use cases where the result is fairly objectively comparable, and Neon trades blow with Fable, not Opus. Its also fast and cheap for my workflows - I&#x27;d say an order of magnitude faster and cheaper per task. When my daily was Fable 5.2 + Opus 5.5 I&#x27;d spend around $1-1.5k per day, and on Neon its around $200 per day atm. YMMV. I mainly do harness engineering and model tuning for work, and complex algos for hobby work.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -233,9 +325,9 @@
       <link>https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt</link>
       <guid isPermaLink="false">hn3-51012156</guid>
       <pubDate>Tue, 22 Dec 2026 19:46:26 +0000</pubDate>
-      <description>1184 points, 633 comments. See description for top comments.</description>
+      <description>1404 points, 746 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt"><strong>→ Article</strong></a> <small>(space.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51012156">→ HN comments</a> &nbsp;·&nbsp; 1184 points &nbsp;·&nbsp; 633 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51012156">→ HN comments</a> &nbsp;·&nbsp; 1404 points &nbsp;·&nbsp; 746 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>ChuckMcM</em>:</p>
 <blockquote>Congratulations to the engineering team once again! That was pretty spectacular, and very much a huge milestone!<p>There was a brief discussion on social media about &quot;what would it be like to have been there when history was made...&quot; and I will tell you that today&#x27;s milestone was just as historic as the Wright brothers flying at Kittyhawk for the first time. When the cost to space is just the gas to get there, it once again changes the world. So yeah, if you were there in Texas I&#x27;m super jealous :-), but being alive you get to watch the world change from &#x27;before access to space&#x27; and &#x27;after access to space.&#x27;<p>Can be a good thing, and can be a bad thing though. The Regan &#x27;Star Wars&#x27; militarization of space was avoided, in part, because nobody could master &#x27;single stage to orbit&#x27; or SSTO capability. At the time nobody believed it was practical to recover a booster so you need single stage to orbit and a lifting body type return (all atmospheric drag, no fuel) to return. No doubt some will see this capability as &quot;removing a blocker&quot; to creating a space warfare capability. It also puts NASA&#x27;s Artemis program in a kind of tight spot, if (and it is still to be shown AFAIK) you can manage orbital fuel depots and on orbit refueling, then it would be possible to do the Artemis project by shuttling the crew compartment into space, to transferring it to the L1 &#x27;station&#x27; and then having a lander variant take it to the Moon.<p>But for now, like with any new space system (and it was true for Falcon 9 as well) there is going to be mapping out all the variables and what the overall capabilities really are with and without &#x27;catch&#x27; returns. It also could motivate building &#x27;catch stations&#x27; in other locations to make different orbital planes more accessible. Fun times to be a space nerd.</blockquote>
@@ -246,8 +338,8 @@
 <p>↳↳ reply — <em>Retric</em>:</p>
 <blockquote>&gt; directed research and development program<p>There’s a long list of earlier directed R&amp;D programs, clock working had a bunch of spinoffs based on applying various techniques to different problems.<p>I’d personally argue the 1884 Linotype machine was significantly more influential.  The right flyer was one of many examples showing up just when engines just barely had the power to weight ratio to make heavier than air flying viable but little was copied into future designs.  <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Linotype_machine" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Linotype_machine</a></blockquote>
 <blockquote>
-<p>↳↳↳ reply — <em>shiflett</em>:</p>
-<blockquote>I think you might enjoy this documentary about the Linotype:<p><a href="https:&#x2F;&#x2F;linotypefilm.com&#x2F;" rel="nofollow">https:&#x2F;&#x2F;linotypefilm.com&#x2F;</a></blockquote>
+<p>↳↳↳ reply — <em>WalterBright</em>:</p>
+<blockquote>&gt; There’s a long list of earlier directed R&amp;D programs<p>The Wrights started out by researching the existing practice. Then they created an organized list of problems that needed solving to be able to build a powered, controllable airplane. They built a series of machines to solve each problem. Then they combined the solutions into a controllable powered flying machine.<p>Sorry, I cannot think of a prior such program.</blockquote>
 </blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>dnautics</em>:</p>
@@ -258,12 +350,8 @@
 <p><strong>Top #2</strong> — <em>Diederich</em>:</p>
 <blockquote>A full starship&#x2F;booster launch uses about a million dollars worth of CH4+O2, and this launch delivered something like 60,000kg to LEO.  ONLY looking at the fuel, that&#x27;s about $17&#x2F;kg to LEO.<p>The question is: how much can the rest of the costs for a lunch be brought down?  If booster+starship achieves airline like reliability and re-usability, we could be looking at some seriously amazing $&#x2F;kg -&gt; LEO prices.<p>Also: CH4+O2 fundamentally needs air, water, and energy.  Plus a lot of ground equipment.  Solar (even without batteries) can provide the energy.  I think it&#x27;s quite likely that, at scale, the $1m in fuel needed today can come down a lot as well.  It all depends on how big they can scale this out, and with &quot;AI Money&quot;&#x2F;Starmind coming up, it would not surprise me if such scales will be attained.<p>What am I missing here?  The basic assumptions here are that starship+booster can be as reusable and reliable as modern airliners, and there&#x27;s going to be a lot of money available around datacenters in space + starlink&#x2F;starshield of course.  I know there are a lot of questions about putting GPUs in space.  I think the fix to most of those questions revolves around....a very low $&#x2F;kg to LEO.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>dgrin91</em>:</p>
-<blockquote>You still have the cost of operators. All the range staff. All the technicians doing the work in-between flights. All the maintenance &amp; replacement work, as well as the parts. It still might be WAY cheaper than currently launch costs, but it wont be $17&#x2F;kg.<p>I think for now the big unanswered question is how good are the heat shields. Can they survive multiple re-entries without being replaced? If you have to rebuild the entire heat shield every flight or two then your only marginally better than the space shuttle.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>tcherasaro</em>:</p>
-<blockquote>Only marginally better?  Are you not counting that space shuttle expended center tank and required expensive retrieval and refurbishment of the 2 SRBs?</blockquote>
-</blockquote>
+<p>↳ reply 1 — <em>Beached</em>:</p>
+<blockquote>Note that Fuel isnt the only consumable for the starship launch. Labor hours, property cost, amortize the construction costs, and throw in profit on top. These all go into the launch price too.<p>However, IIRC I believe Elon said his goal is to get a starship launch to something like $10m per launch for 100,000kg? (I think) So yeah, his goal is pretty darn cheap of $10&#x2F;kg, would be insane.</blockquote>
 <p>↳ reply 2 — <em>baq</em>:</p>
 <blockquote>$170&#x2F;kg is still mindblowingly cheap. $1700&#x2F;kg is <i>also cheap</i> even compared to F9 (estimated $3000&#x2F;kg).</blockquote>
 </blockquote>
@@ -287,12 +375,8 @@
 <p>↳ reply 1 — <em>manquer</em>:</p>
 <blockquote>&gt; Starship program is only about 9 years old.<p>Raptor publicly announced development started in 2012 and first test firing happened in 2016, 10 years ago. Starship ideas went through many iterations, before BFR, it was ITS and before that it was MCT in 2012 at the time Raptor was publicly announced .<p>Not including raptor development when it so critical to the performance of starship would not be accurate.<p>It is impressive achievement no doubt to come so far in 12 years and is unprecedented success for the private sector. For contrast the Apollo program landed humans on the moon in 8 years after being announced 61-69, at the time of announcement, explorer 1 the first American satellite was only  3 years before ( 1958 ).</blockquote>
 <blockquote>
-<p>↳↳ reply — <em>timschmidt</em>:</p>
-<blockquote>&gt; ...is unprecedented success for the private sector. For contrast the Apollo program landed humans on the moon in 8 years...<p>Apollo program hardware was built by the Douglas Aircraft Company, Boeing, North American Rockwell Corporation, IBM, Northrup Grumman, and the crawler was built by Marion Power Shovel Company.  The suits were built by International Laytex Corporation.  I&#x27;m sure I&#x27;ve missed a few.<p>NASA&#x27;s never been in the business of building rockets.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>manquer</em>:</p>
-<blockquote>On the flip side - a lot of SpaceX even to this day comes from government contracts and tax payer funded research programs.  The point was about who is funding it not who is building components.<p>NASA then and SpaceX now have been able to marshal resources at scale never before to make their achievement possible( and attract the brilliant minds to work on the problems). SpaceX is the first private entity with to do so and that is not insignificant.<p>It is perhaps not a good comparison NASA had that national imagination that all the smartest people wanted to work on it, and much much larger budget than SpaceX (or NASA today) can hope to have.<p>Notwithstanding,the fact is - on scientific &#x2F; engineering progress these 10 years is not even close to the 60-70. Meaning with more resources and focus we could be doing more .</blockquote>
-</blockquote>
+<p>↳↳ reply — <em>oskarkk</em>:</p>
+<blockquote>&gt; Starship ideas went through many iterations, before BFR, it was ITS and before that it was MCT in 2012 at the time Raptor was publicly announced .<p>Fun fact: as fas as I know, BFR was the first name of the eventual Starship idea, written about waaaay back in 2005:<p>&gt; In past talks Musk has hinted at the development of something called the “BFR” (where B stands for “big” and R for “rocket”), a heavy-lift vehicle far larger than the Falcon family of vehicles. At SpaceVision2005 Musk disclosed that the BFR, in its current iteration, would use “multiple” Merlin 2 engines. The BFR would be able to place 100 tons in low Earth orbit, putting it in competition with NASA’s planned shuttle-derived heavy-lift launcher.<p><a href="https:&#x2F;&#x2F;www.thespacereview.com&#x2F;article&#x2F;497&#x2F;1" rel="nofollow">https:&#x2F;&#x2F;www.thespacereview.com&#x2F;article&#x2F;497&#x2F;1</a></blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>sb52191</em>:</p>
 <blockquote>&quot;The design of Starship was controversial relative to conventional wisdom. In some cases, even SpaceX engineers were skeptical, and Musk had to push some ideas by fiat. Having 33 engines on a booster was considered foolhardy, given the history of the Soviet N1, which had 30 engines and kept blowing up due to engine problems.<p>Originally, Starship was supposed to be made out of carbon-fiber, which is lighter than steel, but early in development, Musk switched to stainless steel. Steel has the significant advantage that it is easier and cheaper to manufacture. It would have been impossible to iterate through 16 flights so quickly and economically if they had used carbon-fiber.<p>Most controversially, Starship was original supposed to land on legs, just like the Falcon 9, but Musk insisted on a tower catch to save the (considerable) weight of landing legs. SpaceX engineers were initially incredulous, but eventually came around once they did a few simulations.&quot;<p>I have a very strong aversion to any attributes that are attributed to one man, especially when it&#x27;s engineering based. How much of these decisions were truly Musk leading the charge vs engineers at SpaceX?</blockquote>
@@ -303,9 +387,9 @@
       <link>https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/</link>
       <guid isPermaLink="false">hn3-51011848</guid>
       <pubDate>Tue, 22 Dec 2026 19:28:08 +0000</pubDate>
-      <description>417 points, 200 comments. See description for top comments.</description>
+      <description>443 points, 214 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/"><strong>→ Article</strong></a> <small>(humanparadox.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51011848">→ HN comments</a> &nbsp;·&nbsp; 417 points &nbsp;·&nbsp; 200 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51011848">→ HN comments</a> &nbsp;·&nbsp; 443 points &nbsp;·&nbsp; 214 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>Animats</em>:</p>
 <blockquote>This isn&#x27;t about AI. This is a monopoly problem. The business history of railroads around 1900 shows the same pattern. Railroads had an overwhelming monopoly over long-distance transportation. Much worse than the AI companies. If you wanted to move something a long distance, there were few or no other options.<p>The US result was heavy regulation of railroads and the beginnings of antitrust law. Some countries just nationalized them.</blockquote>
@@ -320,10 +404,10 @@
 <blockquote>To simplify greatly...<p>Governments need people to farm the land, work in the factories, fight wars, maintain internal order, etc.<p>The last two are especially important as they may turn on the ruler if they are unhappy. So the government needs to keep them happy. During the Napoleonic era the most efficient way to fight wars was with mass armies armed with smoothbore muskets. This meant the government had a lot of people it needed to keep happy, hence why Europe became more democratic in the 19th and 20th centuries.<p>If AI does all the jobs, the government won&#x27;t need to keep people happy. This could get very very bad. There have bee lots of bad governments throughout history, but all of them needed people to do various jobs, which placed an upper limit on how bad they could get.</blockquote>
 </blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>_heimdall</em>:</p>
-<blockquote>There&#x27;s a better argument that Google has a monopoly over internet browsers than any one AI company having a monopoly.</blockquote>
-<p>↳ reply 3 — <em>riazrizvi</em>:</p>
+<p>↳ reply 2 — <em>riazrizvi</em>:</p>
 <blockquote>The US under Roosevelt rode a wave of popular repudiation against paternalistic monopoly and nationalization, and through its growth was able to bail out the Soviets against the Nazis (even though Stalin had covertly restored Hitler to military power we recognized the worse threat). Though ATT slipped by and choked communications growth until the 70s.<p>If we can do it again, we&#x27;ll continue to stay on top.</blockquote>
+<p>↳ reply 3 — <em>_heimdall</em>:</p>
+<blockquote>There&#x27;s a better argument that Google has a monopoly over internet browsers than any one AI company having a monopoly.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>vannevar</em>:</p>
 <blockquote>While I agree with the sentiment, we shouldn&#x27;t consent to be governed by ordinary corporations, either.</blockquote>
@@ -334,8 +418,8 @@
 <p>↳↳ reply — <em>hammock</em>:</p>
 <blockquote>True. Nullification Crises can easily lead to civil war.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>hammock</em>:</p>
-<blockquote>We are missing the largest monopoly of them all, a rogue Intelligence Community</blockquote>
+<p>↳ reply 2 — <em>randomNumber7</em>:</p>
+<blockquote>I also don&#x27;t want to consent to be governed by fools who believe anything without critical thinking. What should I do?</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>intern4tional</em>:</p>
 <blockquote>&gt; If they are, as they claim, so economically powerful, with recursive self improvement, and super intelligence, blah blah, then they have obsoleted our government. And in that case, I withdraw my consent.<p>I do not understand this jump.  There are plenty of corporations that are or at times have had more influence on one more specific issues than a government.  Anthrophic is simply the latest one to come along in line, and like its predecessors won&#x27;t obsolete the government either.<p>This doesn&#x27;t mean that they (Anthropic) are not a monopoly, as they very much are, but in this case the United States is competing against other entities in the world and seems to intentionally be permitting that monopoly in order to prevent non-US entities from getting a business edge.<p>The US did not do this for semi-conductors and so much of the power lies outside of its control with places like TSMC, and from that I expect the US learned the wrong lesson and is attempting to assert dominance in a manner that won&#x27;t really work.</blockquote>
@@ -701,15 +785,23 @@
       <link>https://mistral.ai/news/mistral-discovery/</link>
       <guid isPermaLink="false">hn3-51008586</guid>
       <pubDate>Tue, 22 Dec 2026 15:58:09 +0000</pubDate>
-      <description>1370 points, 273 comments. See description for top comments.</description>
+      <description>1468 points, 301 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://mistral.ai/news/mistral-discovery/"><strong>→ Article</strong></a> <small>(mistral.ai)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51008586">→ HN comments</a> &nbsp;·&nbsp; 1370 points &nbsp;·&nbsp; 273 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51008586">→ HN comments</a> &nbsp;·&nbsp; 1468 points &nbsp;·&nbsp; 301 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>rnxrx</em>:</p>
 <blockquote>Like many on here I&#x27;m a fan of Mistral and am testing the new nano release as an alternative to Qwen 3.8 Flash Next (..which has been really, really good).<p>I&#x27;ve always seen Mistral as being in a pretty crucial niche - open(ish) weights, very solid lineup and, perhaps most importantly, in neither US (inclusive of frontiers, giant corporate and majority government funded operations) nor Chinese camps.<p>Simply by being a good alternative to the two major poles they&#x27;re doing the world a service.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>XCSme</em>:</p>
 <blockquote>I think Qwen4 35B A3B is still currently best local model, Strata quant. Also depends on what you run it on.<p><a href="https:&#x2F;&#x2F;aibenchy.com&#x2F;local-models&#x2F;" rel="nofollow">https:&#x2F;&#x2F;aibenchy.com&#x2F;local-models&#x2F;</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <em>opsroller</em>:</p>
+<blockquote>This right here, literally within the last 48 hours all of my projects that basically were at an impasse with Claude, have all been moving aggressively forward and the code is literally light years ahead of what Claude was producing. I have Qwen literally looping and recursing every thing I ask into the smallest u it’s of deliverable changes and it’s working perfectly and completely the opposite of what Claude was doing in a good way.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>50or05</em>:</p>
+<blockquote>sounds like a paid ad... weird, i guess you will leave claude at their next agent release as well and again...</blockquote>
+</blockquote>
+</blockquote>
 <p>↳ reply 2 — <em>mikae1</em>:</p>
 <blockquote><i>&gt; perhaps most importantly, in neither US (inclusive of frontiers, giant corporate and majority government funded operations) nor Chinese camps.</i><p>Still dependent on US chips though. Can we have sovereign LLMs without sovereign chips? Not really.</blockquote>
 <p>↳ reply 3 — <em>KronisLV</em>:</p>
@@ -754,37 +846,31 @@ None of this will remain open unless we keep building it in the open, together w
       <link>https://news.ycombinator.com/item?id=51008021</link>
       <guid isPermaLink="false">hn3-51008021</guid>
       <pubDate>Tue, 22 Dec 2026 15:24:53 +0000</pubDate>
-      <description>265 points, 406 comments. See description for top comments.</description>
+      <description>364 points, 507 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51008021"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51008021">→ HN comments</a> &nbsp;·&nbsp; 265 points &nbsp;·&nbsp; 406 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51008021">→ HN comments</a> &nbsp;·&nbsp; 364 points &nbsp;·&nbsp; 507 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <p><strong>★ Comments from: tptacek, bcantrill</strong></p>
 <hr>
-<p><strong>Top #1</strong> — <em>senko</em>:</p>
+<p><strong>Top #1</strong> — <em>TheGRS</em>:</p>
+<blockquote>Read 30 books this year. I read mostly fiction. Murderbot books were my favorite series, ate them up. Highly recommend for this crowd.<p>Moonbound, holy cow this book is great and I’m very excited to read more stuff by this author. Sounds like this will be a series later. Awesome blend of fantasy and sci-fi.<p>Some older entries I highly enjoyed: Snow Crash, The Day of the Triffids, The Player of Games. Had never gotten to them before.<p>A few nonfiction: The Anxious Generation, wife and I are having kids soon so it seemed timely, big rec. 7 Habits of Highly Effective People, I probably need to reread this soon, actually. It’s great advice and a good mental framework. Radical Candor, hated this one, poorly written with nuggets of useful common sense advice for managers, could’ve been a good blog post.<p>Caught up on the Dungeon Crawler Carl books, I read up to the 3rd book a couple years ago and felt like it was getting too convoluted. Glad I went back, book 4 was similarly confusing, but they got progressively more fun and interesting after that. Perhaps I just settled into it. The one before the last was my favorite.</blockquote>
+<p><strong>Top #2</strong> — <em>senko</em>:</p>
 <blockquote>I listen to audiobooks for nonfiction, here&#x27;s a few that stood out to me:<p>* Mathematica by David Bessis - a different view of the &quot;math intuition&quot;<p>* Breakneck by Dan Wang - a &quot;how China works&quot; presented in a way understandable by westerners (AIUI)<p>* The Soul of a New Machine by Tracy Kidder - a classic and really well written<p>* An Island to Oneself by Tom Neale - saw it recommended in an earlier thread on HN, a diary of a man who went to live on a desert island<p>* Apple in China by Patrick McGee - how US big tech (in this case Apple) intentionally built up Chinese capabilities for profit and scale, and how the Chinese companies (and local authorities) cleverly, opportunistically and ruthlessly jumped on the opportunity<p>I tried, again, to read Gödel, Escher, Bach (I have a paper copy) and after toiling for a few hundred pages, decided life&#x27;s too short.<p>Instead I reread Neuromancer (as preparation for the upcoming TV show) and am now on the Chronicles of the Black Company fantasy series by Glen Cook; the writing is nowhere near the level of Sanderson or Martin but the plot is refreshingly nonconvoluted!<p>I also enjoyed the Think Weirder vol2 anthology (edited by Joe Stech), I love short SF stories that explore an idea, &quot;what if&quot; style. Vol1, which I read a few years ago, was also great!</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>japgolly</em>:</p>
-<blockquote>Glen Cook is so good at tone. He could make paint drying sound compelling written in Croaker&#x27;s voice.<p>If you like Cook, Martin, Sanderson, you might like The Malazan Book of the Fallen by Steven Erikson. IMO it&#x27;s the greatest story ever told.</blockquote>
-<p>↳ reply 2 — <em>garyrob</em>:</p>
-<blockquote>&quot; tried, again, to read Gödel, Escher, Bach (I have a paper copy) and after toiling for a few hundred pages, decided life&#x27;s too short.&quot;<p>In the Zen tradition, I have been been passed by a qualified Zen teacher on the Mu koan. I believe that Hofstadter, while spending significant time discussing Mu in GEB, exhibited zero actual insight into it.<p>I, too, had problems getting through the entire GEB when I was younger. But when I more recently applied my Zen experience into considering GEB&#x27;s handling of Mu, which I re-read, I decided I don&#x27;t rate GEB highly enough to put more effort into it.</blockquote>
-<p>↳ reply 3 — <em>peteforde</em>:</p>
-<blockquote>Apple in China was an <i>excellent</i> book.</blockquote>
+<p>↳ reply 1 — <em>block_dagger</em>:</p>
+<blockquote>GEB is one of the few books I started and never finished. The dialogue format kills me. It&#x27;s unapologetically self indulgent. On the other hand, I just purchased An Island to Oneself based on your recommendation, thanks!</blockquote>
+<p>↳ reply 2 — <em>mindcrime</em>:</p>
+<blockquote><i>Instead I reread Neuromancer (as preparation for the upcoming TV show)</i><p>I&#x27;m working on a re-read of <i>Neuromancer</i> as well at the moment. And for the same reason. :-)</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>iamwpj</em>:</p>
-<blockquote>There is No Antimemetics Division by qntm. I didn&#x27;t expect much, but it turned out to be fantastic. I find my self thinking about it.<p>Also, if you&#x27;ve ignored romance of yore -- you should know, it&#x27;s a booming genre right now and quite a bit of it is great! You can read it quickly and it&#x27;s fulfilling and witty. The dialogue is rapid and witty (often smart too), the characters are easy to get along with, and the story makes sense. I read a couple of Carly Fortune and liked them.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>jwrallie</em>:</p>
-<blockquote>I am not sure if it was the best, but it put me into the mindset of reading this year, and I ended up reading 10+ titles afterwards.<p>Other books I read this year that I thoroughly enjoyed:<p>- The Illuminatus! Trilogy, by Robert Shea and Robert Anton Wilson<p>- Do Androids Dream of Electric Sheep? by Philip K. Dick<p>- Klara and the Sun, by Kazuo Ishiguro<p>- The Remains of the Day, also by Kazuo Ishiguro<p>Other things that were big incentives for reading were buying an Xteink X3, loading Crosspoint on it, and using LLMs for recommendations.</blockquote>
-<p>↳ reply 2 — <em>wpietri</em>:</p>
-<blockquote>I loved There Is No Antimemetics Divison, all the more so because I ordered it and then forgot all about it, only finding it in my Kindle backlog later.<p>I&#x27;ve done my best to give other people that experience by sneaking copies into friends&#x27; libraries.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>jamesponddotco</em>:</p>
+<p><strong>Top #3</strong> — <em>kwinkunks</em>:</p>
+<blockquote>Non-fiction: Literary Theory for Robots: How Computers Learned to Write, by Dennis Yi Tenen (2024, Norton Shorts) — Very well written historical reflections on language modelling.<p>Fiction: Transcription, by Ben Lerner (2026, Granta) — Zeitgeisty novella.<p>Graphic: Help ma 2CV, by Jérôme Cloup (2026, DansLesCloups.fr) — Brilliantly drawn comic album about my second favourite car.</blockquote>
+<p><strong>Also</strong> — <strong>★ tptacek</strong>:</p>
+<blockquote>David Halberstam&#x27;s _Coldest Winter_.<p>Yeganeh Torbati&#x27;s _Stolen Revolution_.<p>Eco&#x27;s _Prague Cemetary_.<p>Chuck Klosterman&#x27;s _Football_. (Was not a fan of _Rock_).<p>David Bessis&#x27; _Mathematica_.</blockquote>
+<p><strong>Also</strong> — <strong>★ bcantrill</strong>:</p>
+<blockquote>I love this question -- so much so that we have an annual podcast episode on this![0]  As for my own answer, I will add one that I read after we recorded that episode in October but that I really enjoyed: &quot;The Nvidia Way&quot; by Tae Kim.  The book is neither puff piece nor takedown, and is revealing as to how Jensen ran&#x2F;runs NVIDIA -- but definitely reads differently now! (The book was published last year.)<p>[0] <a href="https:&#x2F;&#x2F;oxide-and-friends.transistor.fm&#x2F;episodes&#x2F;books-in-the-box-vi" rel="nofollow">https:&#x2F;&#x2F;oxide-and-friends.transistor.fm&#x2F;episodes&#x2F;books-in-th...</a></blockquote>
+<p><strong>Also</strong> — <em>jamesponddotco</em>:</p>
 <blockquote>I read about 60 books this year, but the Dungeon Crawler Carl book series definitely takes the crown. Just plain fun to read fiction where each book gets better than the last, and you never feel like you&#x27;re ready to stop.<p>Seriously, the series is like damn cocaine. Super addictive, got my wife and my father-in-law hooked on it too.<p>Also, the Brazilian translation is by far one of the best book translations I have ever seen, and I&#x27;m married to someone with a degree in translation.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>jjcm</em>:</p>
-<blockquote>Recommendations for those that have read DCC and want something similar in the progression fantasy &#x2F; litrpg genre:<p>- Mother of Learning. Harry Potter meets Edge of Tomorrow. Mage finds themselves in a groundhog day scenario and attempts to find a way to end it.<p>- Cradle series. Progression fantasy archetype book. The gold standard. Cultivation aspects in a well defined world.<p>- He Who Fights With Monsters. Australian isekai. On the surface it&#x27;s someone who is all Australian cheer and gdays, but underneath is crumbling from the pressure leading them to make choices they regret.<p>All of these are candy books, fun page turner reads. HWFWM probably has the most &quot;oh fuck... jesus that&#x27;s rough&quot; moments if you&#x27;re in search of those. Cradle has probably the single best &quot;do you know who I am?&quot; moments I&#x27;ve ever read if you&#x27;re into power fantasy (the &quot;A&quot; -&gt; &quot;the&quot; moment at the end of book ten). Mother of Learning is for you if when you read&#x2F;watched harry potter you got hung up with &quot;wait what do you mean she has a TIME MACHINE&quot;.</blockquote>
-<p>↳ reply 2 — <em>RationPhantoms</em>:</p>
-<blockquote>Apparently Dungeon Crawler Carl has a movie coming out.</blockquote>
-<p>↳ reply 3 — <em>adrithmetiqa</em>:</p>
+<p>↳ reply — <em>adrithmetiqa</em>:</p>
 <blockquote>I really wanted to like this book but sorry it just read like a kids role playing game. What am I missing?</blockquote>
 <blockquote>
 <p>↳↳ reply — <em>p11p</em>:</p>
@@ -795,10 +881,6 @@ None of this will remain open unless we keep building it in the open, together w
 </blockquote>
 </blockquote>
 </blockquote>
-<p><strong>Also</strong> — <strong>★ tptacek</strong>:</p>
-<blockquote>David Halberstam&#x27;s _Coldest Winter_.<p>Yeganeh Torbati&#x27;s _Stolen Revolution_.<p>Eco&#x27;s _Prague Cemetary_.<p>Chuck Klosterman&#x27;s _Football_. (Was not a fan of _Rock_).<p>David Bessis&#x27; _Mathematica_.</blockquote>
-<p><strong>Also</strong> — <strong>★ bcantrill</strong>:</p>
-<blockquote>I love this question -- so much so that we have an annual podcast episode on this![0]  As for my own answer, I will add one that I read after we recorded that episode in October but that I really enjoyed: &quot;The Nvidia Way&quot; by Tae Kim.  The book is neither puff piece nor takedown, and is revealing as to how Jensen ran&#x2F;runs NVIDIA -- but definitely reads differently now! (The book was published last year.)<p>[0] <a href="https:&#x2F;&#x2F;oxide-and-friends.transistor.fm&#x2F;episodes&#x2F;books-in-the-box-vi" rel="nofollow">https:&#x2F;&#x2F;oxide-and-friends.transistor.fm&#x2F;episodes&#x2F;books-in-th...</a></blockquote>
 <p><strong>Also</strong> — <em>aaronbrethorst</em>:</p>
 <blockquote><i>The Power Broker</i> by Robert Caro is an incredible book even now 50+ years after its publication. Also amazing is <i>Why Nothing Works</i> by Marc Dunkelman which is in part an analysis of the effects of Robert Moses (and The Power Broker itself) on American society today.</blockquote>
 <blockquote>
@@ -4019,22 +4101,6 @@ Companies like meta have made it explicit. Some are training on your in secret.<
 <p>↳ reply 2 — <em>manmal</em>:</p>
 <blockquote>Last week I found a cool site that had items I needed, but the prices were just slightly too good. Asking an agent immediately turned up issues like missing imprint (a red flag in the EU) and that it was a very new site. I’m 90% sure it was a scam, but I wouldn’t have spotted it.<p>So the effect is that I’ll be distrustful with shops per default in the future.</blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Show HN: Open list of 51 direct cancellation links and refund dispute scripts</title>
-      <link>https://github.com/hitxueliang/cancel-without-pain</link>
-      <guid isPermaLink="false">hn3-50977377</guid>
-      <pubDate>Sun, 20 Dec 2026 14:40:15 +0000</pubDate>
-      <description>148 points, 14 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://github.com/hitxueliang/cancel-without-pain"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50977377">→ HN comments</a> &nbsp;·&nbsp; 148 points &nbsp;·&nbsp; 14 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>sstanfie</em>:</p>
-<blockquote>Your template.md, specifically the YouTube.tv section, just saved me $18&#x2F;month. I didn&#x27;t even realize they had a cheaper tier for sports + news. Cool!<p>I also appreciate your transparent launch_playbook.md. Good idea mate. Cheers!</blockquote>
-<p><strong>Top #2</strong> — <em>AbstractH24</em>:</p>
-<blockquote>I have slack channel just for instructing Hermes to deal with customer service issues (mostly Amazon or Avis). I told it to reference this when appropriate<p>Will say, I don’t love the backhanded promotion of earnbutler.com</blockquote>
-<p><strong>Top #3</strong> — <em>nullify88</em>:</p>
-<blockquote>This is great. Anyone know if there&#x27;s a similar site for EU flight delay &#x2F; cancellation compensation playbooks? It&#x27;s such a struggle getting compensation from airlines.</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
