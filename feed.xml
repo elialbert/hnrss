@@ -4,7 +4,71 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Thu, 24 Dec 2026 00:07:34 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:07:19 +0000</lastBuildDate>
+    <item>
+      <title>Beating optimized CUDA with ordinary Rust</title>
+      <link>https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/</link>
+      <guid isPermaLink="false">hn3-51025260</guid>
+      <pubDate>Wed, 23 Dec 2026 16:29:20 +0000</pubDate>
+      <description>290 points, 120 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"><strong>→ Article</strong></a> <small>(vectorware.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51025260">→ HN comments</a> &nbsp;·&nbsp; 290 points &nbsp;·&nbsp; 120 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>shermantanktop</em>:</p>
+<blockquote>&gt;The advice for making a program fast on a modern CPU is well known:<p>&gt; Use as many threads as possible. A modern CPU has dozens of cores. A program with fewer threads than cores leaves the rest idle. Fast programs split their work into enough independent pieces to keep every core busy.<p>In my experience there&#x27;s a huge difference between having enough threads and &quot;as many threads as possible.&quot;  Too many and you get context switch thrash.<p>Newbies often add threads at the slightest hint of any bottleneck, ending up with 100s or even 1000s of threads on a 4 core box. The first step is to cut those down and see what is actually happening.<p>Does Rust change that behavior?  Is tokio somehow more efficient?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>saghm</em>:</p>
+<blockquote>&gt; Does Rust change that behavior? Is tokio somehow more efficient<p>Mostly no. Tokio does change things by decoupling the number of concurrent things you can easily run from the number of CPU cores, since they&#x27;re multiplexed onto system threads, but that doesn&#x27;t magically give you more throughout in cases where you&#x27;re truly CPU bound rather than I&#x2F;O bound. The tradeoff is that you&#x27;re spending a bit of CPU overhead for the userspace scheduling, so if you&#x27;re only doing CPU work and not ever blocking on I&#x2F;O, if anything you&#x27;ll lose a little throughput from that usually.<p>Don&#x27;t get me wrong, Tokio is crazy efficient for what it does, and in my experience you can basically throw as many tasks as you want at it without it significantly increasing the scheduling overhead, which is very impressive. It&#x27;s just not a general solution to the problem &quot;my CPU work with no I&#x2F;O needs more throughput&quot;, because that&#x27;s never what it was supposed to be solving in the first place. There&#x27;s a reason that a name ending with &quot;io&quot; was picked, after all.</blockquote>
+<p>↳ reply 2 — <em>dwattttt</em>:</p>
+<blockquote>Tokio is an async runtime; you don&#x27;t directly create threads (but I&#x27;m sure you can tell its thread pool to get bigger). You can create tons of tasks, but you&#x27;ll only occur a much cheaper userspace context switch, instead of a full thread.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>JonChesterfield</em>:</p>
+<blockquote>Main thing here is that they&#x27;re one of the few people to have noticed that a GPU warp _is_ a CPU vector unit, at which point all the programming makes way more sense than with the cuda &#x27;thread is a simt lane&#x27; model.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>14113</em>:</p>
+<blockquote>That&#x27;s just straight up not correct. It&#x27;s vector-like, yes, but there are huge differences in memory access patterns, programming patterns, etc that means that treating them as identical will not result in good code.<p>What is really happening here, is that Rust&#x27;s SIMD parallelisation is actually a vectorisation transformation, and it&#x27;s trivial to take that an turn it into GPU code - compilers have been doing that for years. If anything, it&#x27;s the other way around to what you&#x27;ve said: Programmers have started writing SIMD code <i>as if they were writing for GPUs</i>, and the resulting programs can then be ported to a GPU relatively straightforwardly.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>imtringued</em>:</p>
+<blockquote>Distrust the LLVM developer who works on GPU offloading, trust this random guy whose name is a five digit number instead.<p>I&#x27;ll be honest, I can&#x27;t really comprehend how someone doesn&#x27;t understand that loading data in blocks is the same across CPUs and GPUs. Like what is the alternative? Have 32 parallel read and write ports each accepting a different register index or memory address?<p>Ok fine memory address coalescing (which I personally think is a horrible misnomer) does technically simulate that by dividing your loads into as few block loads as possible so they are technically different, but if you&#x27;re already starting with SIMD loads you&#x27;re always loading whole blocks so that point does not matter at all.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>sunnyps</em>:</p>
+<blockquote>You don&#x27;t have to trust or distrust anyone but the facts and your own understanding. An appeal to authority, really?<p>Are you simplifying the entire CUDA programming model to just SIMD data loads and stores? What about the actual computation that happens in between? Forgot about that?<p>And what about performance? Sure you can simulate all of CUDA with SIMD units coupled with CPU threads and control flow, but you&#x27;ll give away all the performance (latency hiding) benefits of a hardware warp aware scheduler like zero-cycle warp switching which is exactly where all the wins come from.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>sunnyps</em>:</p>
+<blockquote>That&#x27;s a simplistic view that doesn&#x27;t take into account all the other differences like the shared memory and the resulting memory hierarchy differences, sub-warp operations, warp scheduling, register bank partitioning between warps, etc.<p>It also misses some of the macro stuff like collectives,  transferring data across backend fabrics (between GPUs on different hosts) from within warps, etc.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>npalli</em>:</p>
+<blockquote>From Claude, tried to see where C++ is<p>---<p>I ported it to standard C++26 std::simd and ran both versions. They gave the same checksum (66468411924) and about the same speed: 5.0–5.2 s for C++ and 5.2–5.8 s for Rust.<p>On SIMD, C++ is ahead on standardization. The Rust version needs #![feature(portable_simd)], so it&#x27;s nightly-only, while std::simd is in the C++26 standard.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>kibwen</em>:</p>
+<blockquote>Rust&#x27;s portable_simd feature is unstable, but SIMD intrinsics have been stable since 2018, which are used by libraries like fearless_simd: <a href="https:&#x2F;&#x2F;crates.io&#x2F;crates&#x2F;fearless_simd" rel="nofollow">https:&#x2F;&#x2F;crates.io&#x2F;crates&#x2F;fearless_simd</a></blockquote>
+<p>↳ reply 2 — <em>afdbcreid</em>:</p>
+<blockquote>Are you talking about the CPU or GPU variant?</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Tell HN: Anthropic doesn't need you forever</title>
+      <link>https://news.ycombinator.com/item?id=51025030</link>
+      <guid isPermaLink="false">hn3-51025030</guid>
+      <pubDate>Wed, 23 Dec 2026 16:13:27 +0000</pubDate>
+      <description>241 points, 319 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51025030"><strong>→ Article</strong></a></p>
+<p><a href="https://news.ycombinator.com/item?id=51025030">→ HN comments</a> &nbsp;·&nbsp; 241 points &nbsp;·&nbsp; 319 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>bilater</em>:</p>
+<blockquote>Yes. I said this after the McCandlish tweet:<p>I think the key takeaway here is that, if Anthropic had its way, nobody outside Anthropic would have access to its models. They have to right now because they need the money, but they&#x27;re actively trying to cut off anyone doing anything remotely interesting in the one domain that really matters to them: training better models.<p>I suspect this isn&#x27;t where they&#x27;ll draw the line either. As soon as they&#x27;re able to monetize their intelligence indirectly, whether through building software, launching products or making scientific discoveries using internal models that are well ahead of what the public has access to, they&#x27;ll gradually start turning off the spigot on direct access to their models. Or just never externally release a new one leaving everyone on the Opus 5 series.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>siliconc0w</em>:</p>
+<blockquote>Yes - the frontier labs will figure out that competing on tokens isn&#x27;t a great business model and they&#x27;ll transition to products - either launching the products themselves or by gate-keeping the best domain-specific models and giving out that access for equity.<p>I wouldn&#x27;t even be so sure we&#x27;ll keep access to Opus, they&#x27;ll take that away too.  With a 6+ companies, it&#x27;d be hard to collude here but with only a handful plus &quot;safety&quot; , it&#x27;ll be easy.</blockquote>
+<p>↳ reply 2 — <em>hand2note</em>:</p>
+<blockquote>This assumes they have a monopoly. If there’s always a competitor close behind, Anthropic becomes no bigger than that competitor’s largest customer.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>edgarvaldes</em>:</p>
+<blockquote>Yesterday, while running some errands, I occasionally found myself reflecting on the impact of AI on my daily life. Before leaving home, I saw the worker laying tiles on my patio floor, he was aligning them with great care as he went about his task. I believe machines capable of doing this already exist, but there aren&#x27;t any in my city, and in any case, I couldn&#x27;t afford to rent one (also have no idea how to use one). I took the car and headed to the local market to buy Christmas decorations: it was crowded, even though we have services like Amazon and others like it that deliver products right to our doorsteps. The same holds true for almost everything else: people, shops, food, vehicles, roads, services... Everything around me could already be optimized, thanks to the technology developed over the last twenty years, yet everything still feels so mundane. I can&#x27;t imagine that by 2027 everything will have been completely transformed. Perhaps it is inertia, or an unfounded optimism regarding the obstinacy of the human spirit, for better or for worse.</blockquote>
+<p><strong>Top #3</strong> — <em>ismaildonmez</em>:</p>
+<blockquote>At some point Anthropic (and OpenAI) will only sell the products of the intelligence they have in-house.</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>GLM-5.4 Weights Released</title>
       <link>https://huggingface.co/zai-org/GLM-5.4</link>
@@ -197,6 +261,34 @@ but I&#x27;m pretty new at this and cannot figure out what format to download th
 </blockquote>]]></content:encoded>
     </item>
     <item>
+      <title>The UK Web Archive: continuing our work behind the scenes</title>
+      <link>https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes</link>
+      <guid isPermaLink="false">hn3-51022194</guid>
+      <pubDate>Wed, 23 Dec 2026 12:33:51 +0000</pubDate>
+      <description>125 points, 17 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes"><strong>→ Article</strong></a> <small>(bl.uk)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51022194">→ HN comments</a> &nbsp;·&nbsp; 125 points &nbsp;·&nbsp; 17 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>joelanman</em>:</p>
+<blockquote>this is from January?<p>more recent update:<p><a href="https:&#x2F;&#x2F;www.bl.uk&#x2F;stories&#x2F;blogs&#x2F;posts&#x2F;uk-web-archive-returns-millions-of-sites-available-again" rel="nofollow">https:&#x2F;&#x2F;www.bl.uk&#x2F;stories&#x2F;blogs&#x2F;posts&#x2F;uk-web-archive-returns...</a></blockquote>
+<p><strong>Top #2</strong> — <em>pjc50</em>:</p>
+<blockquote>&quot;Despite recent challenges&quot; = <a href="https:&#x2F;&#x2F;www.bl.uk&#x2F;about&#x2F;cyber-attack" rel="nofollow">https:&#x2F;&#x2F;www.bl.uk&#x2F;about&#x2F;cyber-attack</a><p>Yes, it&#x27;s taken them _years_ to get back to functional. They&#x27;re catastrophically under funded.</blockquote>
+<blockquote>
+<p>↳ reply — <em>arjie</em>:</p>
+<blockquote>Has any proponent of a cause ever said “I think this is important but it is overfunded”. Everything appears to be “catastrophically underfunded”. To paraphrase the great philosopher Syndrome “When everyone is catastrophically underfunded, no one is”.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>quietbritishjim</em>:</p>
+<blockquote>Wikipedia famously has more money than it can spend. Though that might change when AI drags away its readers (and therefore contributors).</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>arjie</em>:</p>
+<blockquote>Sure, you say that, but when I go to Wikipedia, this is what they have on the banner:<p>&gt; <i>Wikipedia is free to use, but not free to provide. An unprecedented rise in hardware costs is making the essential equipment needed to keep Wikipedia available to everyone much more expensive. Your donation helps our nonprofit meet those costs and ensures we&#x27;re prepared for the future. Please donate today. Thank you.</i><p>That certainly gives me the picture that they&#x27;re underfunded too. It so happens that everyone believes that they need money and the other guy doesn&#x27;t need money. It is curious indeed that everyone&#x27;s cause is underfunded. The information received from that statement will move my spending neither up nor down on anything.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>arjie</em>:</p>
+<blockquote>This thing is only 2.5 PB? 1 4U storage server could hold the whole thing. At the least, for disaster recovery, they could have run some kind of Library@Home program that splits the share across multiple private participants, encrypted if sharing is prohibited by law.<p>They still can do this, but it seems to me that most of these web archives are limited in this way because they cannot let others act as mirrors.</blockquote>]]></content:encoded>
+    </item>
+    <item>
       <title>Ask HN: What is your experience with DeepSeek harness?</title>
       <link>https://news.ycombinator.com/item?id=51021542</link>
       <guid isPermaLink="false">hn3-51021542</guid>
@@ -285,27 +377,19 @@ Nemochonk Nano<p>I had also build new plugins for it . DSH Session Search plugin
       <link>https://news.ycombinator.com/item?id=51020354</link>
       <guid isPermaLink="false">hn3-51020354</guid>
       <pubDate>Wed, 23 Dec 2026 08:57:45 +0000</pubDate>
-      <description>502 points, 389 comments. See description for top comments.</description>
+      <description>512 points, 418 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51020354"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51020354">→ HN comments</a> &nbsp;·&nbsp; 502 points &nbsp;·&nbsp; 389 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51020354">→ HN comments</a> &nbsp;·&nbsp; 512 points &nbsp;·&nbsp; 418 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>jmfldn</em>:</p>
 <blockquote>AI is a very high abstraction layer, so it depends what you mean by OS.<p>I get your general concerns, and agree with the premise of a lot of software disappearing, replaced by AI. But I don&#x27;t see it replacing the traditional OS (the resource manager that sits above the hardware). It will sit across it. And it could become a level we can&#x27;t go beneath. Kinda like closed source OSes now, but much more oppressive.<p>Another tick in the box for open models and open source kernels. Humans must remain in control, and have control.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>fouc</em>:</p>
-<blockquote>my original version of the post said &quot;AI will become the OS, and the OS will become the AI&quot;<p>The first part I was referring to the same sort of dynamic where we might describe the web browser as an OS. The second part was definitely about replacing traditional OS with a smart AI layer that can directly write &amp; modify everything it needs.  Maybe only with an immutable microkernel.  A bit of a crazy idea but would be fun to try.</blockquote>
-<p>↳ reply 2 — <em>AtHeartEngineer</em>:</p>
+<p>↳ reply 1 — <em>AtHeartEngineer</em>:</p>
 <blockquote>I think they mean the whole stack, including the kernel, which I can see happening</blockquote>
+<p>↳ reply 2 — <em>fouc</em>:</p>
+<blockquote>my original version of the post said &quot;AI will become the OS, and the OS will become the AI&quot;<p>The first part I was referring to the same sort of dynamic where we might describe the web browser as an OS. The second part was definitely about replacing traditional OS with a smart AI layer that can directly write &amp; modify everything it needs.  Maybe only with an immutable microkernel.  A bit of a crazy idea but would be fun to try.</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>imhoguy</em>:</p>
-<blockquote>&gt; All your messages with your friends and family, and all your payments and banking, will be mediated through AI-as-the-interface.<p>As someone born behind The Iron Curtain, well, people will use the system to get their minimal necessary needs met without bringing attention. Then for serious communication they will either overload the system with useless information to distract (dilute the context in AI terms) or switch to alternative untapped ways including meeting in person or writing letters by hand.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>sailfast</em>:</p>
-<blockquote>The biggest change for me here is that it’s now potentially possible to listen to everyone’s phone calls WHILE breaking the code they’re using in any language. Good encryption on self-hosted hardware will help with this potentially for folks that want to avoid these traps but that also makes identifying outlier traffic easier.<p>In-person might work but now means avoiding cameras, cars, etc so your movements can’t be effectively tracked.<p>I am optimistic that the tech available makes it easier than ever to communicate under the radar but it needs sufficient volume of noise at the top layer also.</blockquote>
-<p>↳ reply 2 — <em>esperent</em>:</p>
-<blockquote>&gt; overload the system with useless information<p>This works when you have a lot of people and comparatively few people checking it.<p>I don&#x27;t think we have good intuition for just how much information AI systems can process. At some point they&#x27;ll be able to process all the useless info that the entire population of earth could generate, and filter the noise in real time almost effortlessly to find whatever information is hidden inside.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>leftbit</em>:</p>
+<p><strong>Top #2</strong> — <em>leftbit</em>:</p>
 <blockquote>&gt; All desktop programs, mobile apps, and most of the web will be subsumed by the direct use of AI for everything.<p>Lots of applications depend on deterministic behaviour. I just don&#x27;t see how AI could handle that.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>fouc</em>:</p>
@@ -316,6 +400,14 @@ Nemochonk Nano<p>I had also build new plugins for it . DSH Session Search plugin
 </blockquote>
 <p>↳ reply 2 — <em>pornel</em>:</p>
 <blockquote>It already handles it via tools and harnesses.<p>The difference isn&#x27;t a complete disappearance of deterministic APIs. It&#x27;s disintermediation from &quot;find an app to do X yourself&quot; to &quot;LLM, do X for me&quot;. This may involve one-shotted code. This may be a single-user &quot;app&quot; written in English.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>imhoguy</em>:</p>
+<blockquote>&gt; All your messages with your friends and family, and all your payments and banking, will be mediated through AI-as-the-interface.<p>As someone born behind The Iron Curtain, well, people will use the system to get their minimal necessary needs met without bringing attention. Then for serious communication they will either overload the system with useless information to distract (dilute the context in AI terms) or switch to alternative untapped ways including meeting in person or writing letters by hand.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>sailfast</em>:</p>
+<blockquote>The biggest change for me here is that it’s now potentially possible to listen to everyone’s phone calls WHILE breaking the code they’re using in any language. Good encryption on self-hosted hardware will help with this potentially for folks that want to avoid these traps but that also makes identifying outlier traffic easier.<p>In-person might work but now means avoiding cameras, cars, etc so your movements can’t be effectively tracked.<p>I am optimistic that the tech available makes it easier than ever to communicate under the radar but it needs sufficient volume of noise at the top layer also.</blockquote>
+<p>↳ reply 2 — <em>esperent</em>:</p>
+<blockquote>&gt; overload the system with useless information<p>This works when you have a lot of people and comparatively few people checking it.<p>I don&#x27;t think we have good intuition for just how much information AI systems can process. At some point they&#x27;ll be able to process all the useless info that the entire population of earth could generate, and filter the noise in real time almost effortlessly to find whatever information is hidden inside.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -3816,118 +3908,6 @@ I have always been a techno- optimist absolutist. It would be a betrayal to flip
 <blockquote>
 <p>↳ reply — <em>mr_toad</em>:</p>
 <blockquote>&gt; the current body is not something inherently mapped on the brain<p>I wonder if that’s because human infants spend so long learning how to move, and if other animals that can move about as soon as they’re born would be more hardwired and less flexible.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>I am not afraid for the future of mathematics</title>
-      <link>https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/</link>
-      <guid isPermaLink="false">hn3-50989626</guid>
-      <pubDate>Mon, 21 Dec 2026 12:25:03 +0000</pubDate>
-      <description>228 points, 163 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/"><strong>→ Article</strong></a> <small>(terrytao.wordpress.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50989626">→ HN comments</a> &nbsp;·&nbsp; 228 points &nbsp;·&nbsp; 163 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>jharohit</em>:</p>
-<blockquote>I have felt something similar in software - while AI can write any and all software better than me, it still cannot come up with &quot;what&quot; to write and why making a small widget of a cat that follows my cursor is fun to me. It can make impeccable solar system simulations when I tell it to make but when I add controls on the speed of planets, I derive insights into relative motion of planets and that Mercury might be the closest planet to Earth when averaged over the year - something I gleamed by asking it &quot;what&quot; to do.<p>&quot;There is lot of space at the bottom&quot;<p>That&#x27;s how I have been feeling lately (as I cross 45B tokens this month lol)</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>snarf21</em>:</p>
-<blockquote>The serious question to me is: Is the smaller the thing you are making, the smaller the moat? If you or your employer make a cool new &quot;what&quot;, how are there not 100 copies in the &quot;app store&quot; in two days? It used to be that you could have first mover advantage but seems gone.<p>Sure, if you are just making a thing just for you it doesn&#x27;t matter but presumably most people still want to eat and have a place to live. I&#x27;ve been making a bunch of puzzle games to release next year as a hobby. My biggest challenge is asking if I can even get even the tiniest amount of monetization out of any of them. How quickly would there be 100 copies of Wordle in the app stores if it was released today?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>dist-epoch</em>:</p>
-<blockquote>People used to pay for compilers, text editors, databases, image viewers. Now all of them are free.<p>You got to move higher. People paid for software which took months to build with human hands, now AI can do it in days. So now you must use AI to build something over a month, and sell that. People will still pay for a month of effort.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>jsdalton</em>:</p>
-<blockquote>This is a good point, but the challenge the commenter above you talks about is the lack of any kind of moat around that month of effort.<p>AI might not have (yet) the ingenuity to come up with an idea that’s the accumulation of weeks worth of painstaking decisions but it can trivially copy such a product when it’s released.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>zarzavat</em>:</p>
-<blockquote>Is there any technical reason why AI cannot be better at figuring out what to make than humans?</blockquote>
-<p>↳ reply 3 — <em>BoppreH</em>:</p>
-<blockquote>&gt; it still cannot come up with &quot;what&quot; to write<p>Will that be true in one year? Ten? Twenty? I remember when people said that our job was safe because we would be prompt engineering experts, knowing all the magic keywords, how to provide examples, and how to promise rewards&#x2F;threats. Or that we would have to supervise each agent&#x27;s actions.<p>And what of the juniors? Why would any company hire a junior software engineer when the newest LLM is better in virtually every aspect? How can the profession be fine when there&#x27;s no path to acquire expertise?<p>I think there are ways forward that would keep software engineering in a recognizable form, but they&#x27;re not where we&#x27;re currently aiming for.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>wrp</em>:</p>
-<blockquote>Maybe it won&#x27;t matter much, in the large, if AI becomes able to understandably prove&#x2F;disprove any mathematical conjecture.<p>By analogy, think of the great history of world exploration. It used to be a heroic undertaking to probe the poles, the jungles, the ocean depths, etc. Men were venerated for just managing to get somewhere and report back. Now it&#x27;s just a matter of satellite imagery.<p>Maybe surveying the landscape of mathematical truth will come to be seen the same way. In that case, Tao&#x27;s comment is relevant...<i>&quot;This is why I am not afraid for the future of mathematics. There will always be those with the desire to see what their minds are capable of.&quot;</i></blockquote>
-<blockquote>
-<p>↳ reply — <em>awhitty</em>:</p>
-<blockquote>Small note, but that quote you’re pulling is from the guest author of the post, Adam Larios, and not Tao. I don’t think Tao has the same optimism, but I haven’t followed his blog that closely.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>MinimalAction</em>:</p>
-<blockquote>&gt; I am not afraid for the future of mathematics.<p>As a graduate student, I am afraid of my future. I don&#x27;t see any value I could bring on a technical basis that the AI would not. Each day makes me feel mathematics would of course survive as a field of learning for humans, but of genuine research could only be in the hands of robots. This romantic view held by author feels naive, and I wish it is true, but pragmatically, academia seems less resilient.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>piyh</em>:</p>
-<blockquote>You have never been more personally enabled to drive research forward than today</blockquote>
-<p>↳ reply 2 — <em>us-merul</em>:</p>
-<blockquote>You may be viewing your future too narrowly as one type of mathematician (perhaps as a tenure-track professor in academia). I’m sure you could apply your skillset, including using new advances in math with and without AI, to many other areas solving problems for people that will pay you a salary.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Meta Spies on Muse Conversations</title>
-      <link>https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html</link>
-      <guid isPermaLink="false">hn3-50989599</guid>
-      <pubDate>Mon, 21 Dec 2026 12:23:01 +0000</pubDate>
-      <description>476 points, 170 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html"><strong>→ Article</strong></a> <small>(schneier.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50989599">→ HN comments</a> &nbsp;·&nbsp; 476 points &nbsp;·&nbsp; 170 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>mcbuilder</em>:</p>
-<blockquote>The opening line says it all &quot;of course they do&quot;.<p>With AI it is so easy to spy on co-workers even. I have had two non-production repos used with out my knowledge by co-workers to present their own results. I was astounded, but also astounded how easy it was to find out their actions and do forensics on. I literally posted in their weekly update from Slack to Claude and it comes back in a minute with the exact commit they used and how, I didn&#x27;t even ask.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>falcor84</em>:</p>
-<blockquote>I&#x27;m confused, why put your code in repos accessible by others is you don&#x27;t want it accessible by others?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>1123581321</em>:</p>
-<blockquote>It’s often a convention that the repos are in a shared organization but different teams not only own them but own speaking about the details of them, as a social abstraction. While anyone could nose around, in practice, they used to be too busy or polite and new tools are reducing those frictions.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>BeetleB</em>:</p>
-<blockquote>Varies based on company&#x2F;org.<p>At Amazon (or parts of it), people were empowered to fix bugs&#x2F;add features in other teams&#x27; repos, under the &quot;Customer Obsession&quot; guise. This was pre-LLM.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>giancarlostoro</em>:</p>
-<blockquote>You gotta be insanely careful with this AI models can inadvertently pull from code accessible to them, which might include a random AGPL licensed project, it tries to see if you have code that does what you described, doesn&#x27;t even check for a license, and before you know it, you&#x27;re pushing AGPL&#x27;d code to prod.</blockquote>
-<p>↳ reply 3 — <em>xnorswap</em>:</p>
-<blockquote>It sounds like you may have a toxic workplace, but perhaps I&#x27;m not understanding the story here because I have so many questions, like:<p>- Why don&#x27;t you want colleagues building off your work?<p>- Why didn&#x27;t they reach out to you about what they were doing?<p>- Why didn&#x27;t you reach out to them to ask them rather than snooping?<p>You also said &quot;present their own results&quot;, and it&#x27;s not clear if you meant &quot;present [as] their own results&quot;, which would be dishonest, or they were actually presenting their own work but using something you&#x27;d built?</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>4d4m</em>:</p>
-<blockquote>I am hopeful Meta finds a solution to allow for deactivation without account deletion.  One could imagine their own parent coerced into keeping an account they don&#x27;t want just to maintain access to something they say they depend on for their lifestyle</blockquote>
-<p><strong>Top #3</strong> — <em>oever</em>:</p>
-<blockquote>Ideally everyone would already be categorizing their data by security level. I&#x27;m not yet, but I&#x27;m moving in that direction. Then we can (have an LLM) analyze what data streams are allowed and which ones are not.<p>If anyone has been doing this already, I&#x27;d like to learn from examples.</blockquote>
-<blockquote>
-<p>↳ reply — <em>thoughtpeddler</em>:</p>
-<blockquote>Yes, smart idea. We have amazing classifiers now, this is going to become best practice soon.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation</title>
-      <link>https://actionmeshv2.rsabathier.com/</link>
-      <guid isPermaLink="false">hn3-50989370</guid>
-      <pubDate>Mon, 21 Dec 2026 12:01:44 +0000</pubDate>
-      <description>142 points, 28 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://actionmeshv2.rsabathier.com/"><strong>→ Article</strong></a> <small>(actionmeshv2.rsabathier.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=50989370">→ HN comments</a> &nbsp;·&nbsp; 142 points &nbsp;·&nbsp; 28 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>bestouff</em>:</p>
-<blockquote>That reminds me of a friend of mine, he was great at drawing. His job was animating 3D models in a game company.<p>Now he&#x27;s selling gear in a sports retail shop.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>Waterluvian</em>:</p>
-<blockquote>I’d love to deep dive into the history of skills like these. I bet there have been countless. An entire world of becoming positively <i>great</i> at typesetting or core role memory weaving or rotoscoping, horseshoe making, etc.<p>Maybe it’s silly but suddenly I want to experience a Zachtronics like game about typesetting.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>Waterluvian</em>:</p>
-<blockquote>It&#x27;s insane that I thought and commented on this, and then later today Tom Scott comes out with a video about typesetting: <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=QdPBNbWylK8" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=QdPBNbWylK8</a></blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>totetsu</em>:</p>
-<blockquote>Haven’t you heard of the new interests inception feature YouTube is rolling out to premium partners?</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>bobajeff</em>:</p>
-<blockquote>I not sure if you&#x27;re implying that the skill has been automated but for those unaware this skill is still needed for many workflows. But I&#x27;m sure this model with help automate it somewhat.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>dagmx</em>:</p>
-<blockquote>As someone who’s worked professionally in the space for a while, these are very impressive results.<p>Especially if they hold up under more extreme lighting scenarios, this could be phenomenal for post production work to extract meshes for match move and projection use.</blockquote>
-<p><strong>Top #3</strong> — <em>dandaka</em>:</p>
-<blockquote>Why there are suddenly so many demos of gaussian splits? Because they allow to produce 3D assets from videos?</blockquote>
-<blockquote>
-<p>↳ reply — <em>the8472</em>:</p>
-<blockquote>Suddenly? The research has been going on for years. It&#x27;s fairly mainstream now that you can find it in commercial rendering engines.<p><a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=37069074">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=37069074</a></blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
