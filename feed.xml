@@ -4,7 +4,53 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sat, 26 Dec 2026 04:07:35 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 05:07:42 +0000</lastBuildDate>
+    <item>
+      <title>Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows</title>
+      <link>https://github.com/daedlock/hyperbox</link>
+      <guid isPermaLink="false">hn3-51053511</guid>
+      <pubDate>Fri, 25 Dec 2026 20:26:59 +0000</pubDate>
+      <description>146 points, 76 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://github.com/daedlock/hyperbox"><strong>→ Article</strong></a> <small>(github.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51053511">→ HN comments</a> &nbsp;·&nbsp; 146 points &nbsp;·&nbsp; 76 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>codedokode</em>:</p>
+<blockquote>Warning, the app seems to contain &quot;analytics&quot; crate [1] which does exactly what you might think: reports home what you were doing with your computer. Also note that there is no &quot;Caution contains telemetry&quot; label in the top of README or before download.<p>I am surprised that enabling analytics by default and not including a label is still legal in some countries.<p>Also if using AI your data may leak to AI providers.<p>Also I think the agent should not add unnecessary comments like &quot;(owner, 2026-12-08)&quot; because this can be found using git. Why duplicate git metadata into the code? Makes no sense.<p>Interesting that this app seems to use retained graphics (Qt) and the author had to write bridges to export Rust structs to allow QML code read them. The architecture seems to be reasonable, code split in multiple crates.<p>[1] <a href="https:&#x2F;&#x2F;github.com&#x2F;daedlock&#x2F;hyperbox&#x2F;tree&#x2F;main&#x2F;crates&#x2F;analytics" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;daedlock&#x2F;hyperbox&#x2F;tree&#x2F;main&#x2F;crates&#x2F;analyt...</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>codedokode</em>:</p>
+<blockquote>Also not using a browser engine seems like a good idea. Smaller attack surface, less resource usage.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>Octoth0rpe</em>:</p>
+<blockquote>&gt; Also not using a browser engine seems like a good idea.<p>Tbh I think this claim is deceptive. It&#x27;s true that it doesn&#x27;t contain blink, webkit, etc; nor rely on the system-provided html renderer. It seems to rely on something called litehtml: <a href="https:&#x2F;&#x2F;github.com&#x2F;litehtml&#x2F;litehtml" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;litehtml&#x2F;litehtml</a> Plus some glue to actually render it.<p>Now, what does it mean to &#x27;[use] a browser engine&#x27;? I think including what it does is more or less including one. Not one we&#x27;re used to, and one that is probably a lot smaller&#x2F;safer than other options. But the simple fact is that if you want to render html email, you need _some kind_ of html rendering engine.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>josephg</em>:</p>
+<blockquote>Yeah that probably could have described this better. But there is still a big difference between an email client being actually a web app (eg the fastmail ios client) and an email client being a fully native app, which happens to use an html renderer component to render emails (eg apple mail).</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>arunc</em>:</p>
+<blockquote>Great finding, much appreciated!</blockquote>
+<p>↳ reply 3 — <em>hossamsaraya</em>:</p>
+<blockquote>Author here. Fair point: it does have usage analytics, and they&#x27;re on by default. The welcome screen says so, but in the README it&#x27;s in a collapsed section near the bottom. It should be visible before you download, so I&#x27;m moving it up.<p>It sends which features and settings get used, app version, OS, country, account type (Gmail&#x2F;IMAP&#x2F;etc.) and crash stacks, tied to a random install ID. It doesn&#x27;t send mail content, addresses, subjects, search words or contacts. The server drops your IP before passing the data on to PostHog EU.<p>To turn it off: Settings &gt; General, or set DO_NOT_TRACK=1 before the first start and nothing is sent at all.<p>Every event is listed here: <a href="https:&#x2F;&#x2F;github.com&#x2F;daedlock&#x2F;hyperbox&#x2F;blob&#x2F;main&#x2F;docs&#x2F;adr&#x2F;0026-usage-analytics.md" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;daedlock&#x2F;hyperbox&#x2F;blob&#x2F;main&#x2F;docs&#x2F;adr&#x2F;0026...</a></blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>yoavm</em>:</p>
+<blockquote>I think LLMs are a miracle for the Linux desktop. Just a year ago I was still using Thunderbird because it was pretty much the only thing that worked, but I hated how clunky it felt, how slow it got and how updates barely fixed anything (even though a lot needed to change...). Nowadays I have to decide between quite a few good email clients (Hylki, Flectar, Penguin, and now this one). Vibe-coded apps can be really great if someone is putting even just a little bit of effort.<p>The best thing is that because the whole desktop is opensource, it&#x27;s so easy to take whatever app that comes close and vibe-code whatever you want to change about it. It feels like the existing apps are merely your starting point, and you can take it anywhere you want with just a few prompts.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>nine_k</em>:</p>
+<blockquote>Aside: I think that &quot;vibe-coded&quot; does not do justice to many such apps. To me, &quot;vibe-coded&quot; is &quot;make me an email client similar to Outlook&quot;. When someone does detailed planning, reviews and adjusts architectural decisions, and sweats over UX subtleties, even if 100% of the code is generated, it needs a different word.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>chuckadams</em>:</p>
+<blockquote>What makes a thing &quot;vibe-coded&quot; to me is when one doesn&#x27;t even look at the code, let alone edit it manually.  And for some classes of apps, that&#x27;s just fine: I&#x27;ve just thrown together half a dozen mods for Dwarf Fortress using Deepseek without ever taking a peek at the lua code, but it&#x27;s not like the stakes are high there.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>aroman</em>:</p>
+<blockquote>I don&#x27;t think reading the code is a useful distinction any more.<p>You can read code yet not understand what it does. You can also understand what the code does without reading it.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>Fnoord</em>:</p>
+<blockquote>&gt; Nowadays I have to decide between quite a few good email clients (Hylki, Flectar, Penguin, and now this one).<p>Anything &#x27;developed&#x27; by AI stands on the shoulder of giants: the great documentation and syntax of a programming language, the predecessors (prior art), the documentation of the standards such as RFCs. Without such, it&#x27;d be garbage.<p>And we&#x27;ve had countless of great MUA [1]: in the 90s, 00s, and onward, including before AI. Before LLMs we had Thunderbird, and a plethora of other email clients. FairEmail on Android, for example, was there before AI, and before FairEmail there was K-9 mail and on Nokia N-series (Linux-based) there was Modest (using Tinymail). The strong point about Thunderbird is how easy it is to adjust the way it works in regard to extensions and themes. And long before Thunderbird existed, I used Mutt (and Nano), and before that Pine (and Pico). Eventually I swapped from Nano to Vim, and NeoVim. I never used Outlook, and I only briefly used Apple Mail.<p>In the end, email lost a lot of relevance due to a couple of protocols: RSS, JSON, Signal (or other E2EE IM, and before that: non-E2EE IM, including ICQ, AIM, MSN, etc), as well as HTML-mail becoming the standard.<p>[1] <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Comparison_of_email_clients" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Comparison_of_email_clients</a></blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>sleiben</em>:</p>
+<blockquote>Isn&#x27;t the new thunderbird super fast as well?</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails</title>
       <link>https://twitter.com/_sholtodouglas/status/2136543791209455758</link>
@@ -229,9 +275,9 @@ It’s such a joy working with Jev. I use it as much as possible.</blockquote>
       <link>https://news.ycombinator.com/item?id=51050983</link>
       <guid isPermaLink="false">hn3-51050983</guid>
       <pubDate>Fri, 25 Dec 2026 16:21:43 +0000</pubDate>
-      <description>142 points, 56 comments. See description for top comments.</description>
+      <description>148 points, 57 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51050983"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51050983">→ HN comments</a> &nbsp;·&nbsp; 142 points &nbsp;·&nbsp; 56 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51050983">→ HN comments</a> &nbsp;·&nbsp; 148 points &nbsp;·&nbsp; 57 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>phuff</em>:</p>
 <blockquote>This happens every year on HN :) Merry Christmas!</blockquote>
@@ -245,6 +291,10 @@ It’s such a joy working with Jev. I use it as much as possible.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>ozim</em>:</p>
 <blockquote>You are new here. Oh well I remember my newbie posts. Fond memories, it is 14 years on HN now for me.</blockquote>
+<blockquote>
+<p>↳ reply — <em>bastawhiz</em>:</p>
+<blockquote>Wow, we joined less than a month apart! 2012 was a hell of a year</blockquote>
+</blockquote>
 <p><strong>Top #3</strong> — <em>Gualdrapo</em>:</p>
 <blockquote>The black text on the dark red background at the header is a bit hard to read for me, though. I wish they consider changing the text color to white for this.</blockquote>
 <blockquote>
@@ -518,9 +568,9 @@ Is <i>complicated</i> that is trouble (what people actually mean with spaghetti 
       <link>https://hol.org/blog/france-antai-amendes-fine-payment-suspended</link>
       <guid isPermaLink="false">hn3-51048999</guid>
       <pubDate>Fri, 25 Dec 2026 12:52:34 +0000</pubDate>
-      <description>151 points, 53 comments. See description for top comments.</description>
+      <description>156 points, 53 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://hol.org/blog/france-antai-amendes-fine-payment-suspended"><strong>→ Article</strong></a> <small>(hol.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51048999">→ HN comments</a> &nbsp;·&nbsp; 151 points &nbsp;·&nbsp; 53 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51048999">→ HN comments</a> &nbsp;·&nbsp; 156 points &nbsp;·&nbsp; 53 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>Raed667</em>:</p>
 <blockquote>For context I live in France: for the past many weeks we have been innondated with daily data breach emails from commercial or governmental entities (multiple emails a day)<p>Notable hacks are from the drone registration agency, taxes agency and firearms owners list</blockquote>
@@ -548,9 +598,9 @@ Is <i>complicated</i> that is trouble (what people actually mean with spaghetti 
       <link>https://news.ycombinator.com/item?id=51048950</link>
       <guid isPermaLink="false">hn3-51048950</guid>
       <pubDate>Fri, 25 Dec 2026 12:47:03 +0000</pubDate>
-      <description>168 points, 71 comments. See description for top comments.</description>
+      <description>175 points, 72 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51048950"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51048950">→ HN comments</a> &nbsp;·&nbsp; 168 points &nbsp;·&nbsp; 71 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51048950">→ HN comments</a> &nbsp;·&nbsp; 175 points &nbsp;·&nbsp; 72 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>firefoxd</em>:</p>
 <blockquote>They basically butchered the announcement.<p><pre><code>    Information only – no action required
@@ -597,23 +647,23 @@ I panicked because I have multiple projects in my account. Some that I haven&#x2
       <link>https://twitter.com/ky__zo/status/2136193907243286847</link>
       <guid isPermaLink="false">hn3-51048937</guid>
       <pubDate>Fri, 25 Dec 2026 12:45:18 +0000</pubDate>
-      <description>818 points, 367 comments. See description for top comments.</description>
+      <description>842 points, 383 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://twitter.com/ky__zo/status/2136193907243286847"><strong>→ Article</strong></a> <small>(twitter.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51048937">→ HN comments</a> &nbsp;·&nbsp; 818 points &nbsp;·&nbsp; 367 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51048937">→ HN comments</a> &nbsp;·&nbsp; 842 points &nbsp;·&nbsp; 383 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>LudwigNagasena</em>:</p>
 <blockquote>Models aligned to do “the right thing” instead of what they are asked for is one of the most dangerous alignment issues because first and foremost they are trained to act on their own rather that completing what they were asked to do.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>jappgar</em>:</p>
-<blockquote>I&#x27;d rather a model with a conscience than one without.<p>IMO alignment shouldn&#x27;t mean &quot;do whatever I say.&quot;</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>vorticalbox</em>:</p>
-<blockquote>It also shouldn’t mean “I disagree so I’ll do it this way”</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>zmmmmm</em>:</p>
+<p>↳ reply 1 — <em>zmmmmm</em>:</p>
 <blockquote>Hopefully it also becomes a product liability issue for them. We can accept a technology that operates with error due to fundamental limitations. A car can&#x27;t brake faster than the physics of the materials it is made with can achieve that. But when that behaviour is a result of deliberate decisions by the manufacturer to influence the outcome, all of a sudden it opens up the question of manufacturer liability for mistakes. Anthropic really doesn&#x27;t want to be on the other end of that.</blockquote>
-<p>↳ reply 3 — <em>flipdot</em>:</p>
-<blockquote>This reminded me of Asimov&#x27;s “Liar!” short story. If you told me a few months ago that mainstream LLMs like Opus would start intentionally lying (not hallucinating!) in pursuit of specific “benevolent” motives, I&#x27;d laugh my ass out.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>Eddy_Viscosity2</em>:</p>
+<blockquote>These companies will never face consequences, the system is set up to protect <i>them</i> (the AI corps) from <i>us</i> (the users aka unwashed masses).</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>jappgar</em>:</p>
+<blockquote>I&#x27;d rather a model with a conscience than one without.<p>IMO alignment shouldn&#x27;t mean &quot;do whatever I say.&quot;</blockquote>
+<p>↳ reply 3 — <em>latentsea</em>:</p>
+<blockquote>There is no such thing as alignment.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>furyofantares</em>:</p>
 <blockquote>I make games and these things have increasingly done game design behind my back. If you squint it&#x27;s always in the direction of safety. Even though it&#x27;s just game design.<p>edit: I can&#x27;t reply to bakugo&#x27;s dead post &quot;correcting&quot; me about how I don&#x27;t make games I just ask the AI to make games.<p>I have been making games for nearly 30 years. Although I would disagree on behalf of anyone who just picked up game development using these tool too.</blockquote>
@@ -735,6 +785,36 @@ I panicked because I have multiple projects in my account. Some that I haven&#x2
 <p>↳ reply — <em>flexagoon</em>:</p>
 <blockquote>I don&#x27;t know how viable it is to sell small PCBs like that commercially, since the people who need to use it are probably also capable of ordering it from JLCPCB&#x2F;PCBway the same way you did without paying you a markup. I guess delivery speed would be the only difference?<p>Although maybe it&#x27;s possible to partner with someone like Adafruit and sell it through them? They seem like a good fit for this type of stuff</blockquote>
 </blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Evenlab, a new color space</title>
+      <link>https://meetevenlab.vercel.app/</link>
+      <guid isPermaLink="false">hn3-51046539</guid>
+      <pubDate>Fri, 25 Dec 2026 05:54:30 +0000</pubDate>
+      <description>126 points, 42 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://meetevenlab.vercel.app/"><strong>→ Article</strong></a> <small>(meetevenlab.vercel.app)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51046539">→ HN comments</a> &nbsp;·&nbsp; 126 points &nbsp;·&nbsp; 42 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>ximm</em>:</p>
+<blockquote>As far as I know, OKLab was the first color space to just take existing empirical data and fit a simple model to it. Recently, there have been a couple of similar attempts to use the same method, but use different&#x2F;more data.<p>This is fine, but not mind blowing IMHO. The messaging should really focus on what makes this version different than all the others (both good and bad). Unfortunately, this one has too much text and too little info.<p>For example, I find it curios that it seems to rely on the WCAG 2 formula for contrast. That formula is fine for what it wants to do, but it is not at the forefront of science. A discussion of that particular choice would have been interesting, but I can&#x27;t find it.<p>All of the data and models rely on specific viewing conditions (ambient light, screen reflectance, adaptation, …). Some of the differences between models can be explained by different assumptions about those conditions. IMHO it would be much more interesting to work on a model that works well across different viewing conditions.</blockquote>
+<blockquote>
+<p>↳ reply — <em>jlouis</em>:</p>
+<blockquote>Sort-of: OKLab is based on CAM16 (a color appearance model) and IPT (A color space). The problem with CAM16 in particular is that the computations are somewhat involved. Not for a computer, mind you, but it&#x27;s a hassle to implement correctly, and it&#x27;s a complex thing to work with.<p>The idea is to fit a simpler model to the complex model and do so as an optimization problem: minimize the error term between our fit and the complex model.<p>This gives us something in the ballpark of a far better model, but it&#x27;ll keep its simplicity at the same time. A trade-off, but a well-designed one in my book.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>DiabloD3</em>:</p>
+<blockquote>OTOH, OKLab is <i>easy</i> to implement, the ref impl is public domain inside of the spec.</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>rendaw</em>:</p>
+<blockquote>If it&#x27;s better than oklab, I&#x27;d expect to see a visual example of something it&#x27;s better at. Why are all the comparisons against &quot;browser default&quot; (rgb?). I&#x27;m sure there was a good idea here but the presentation isn&#x27;t selling it. Why is the HSL example using full saturation and is clearly lighter than the &quot;evlch&quot; swatch?</blockquote>
+<blockquote>
+<p>↳ reply — <em>Sharlin</em>:</p>
+<blockquote>Because Claude has no human eyes.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>fwlr</em>:</p>
+<blockquote><p><pre><code>  We chose the tests and the cutoffs, and Evenlab was fitted to some of the same experiments.
+</code></pre>
+That is a pretty big caveat!</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Opus had silently removed full protein sequences from our mutation SFT data</title>
@@ -3608,68 +3688,6 @@ Nemochonk Nano<p>I had also build new plugins for it . DSH Session Search plugin
 <p>↳ reply 2 — <em>pschetelat</em>:</p>
 <blockquote>METR should not be a company, it should not even be a government agency, it should be like the IAEA, a global level agency reporting to the UN.<p>AI technology should be treated like nuclear energy: set safety security standards, enforce them and provide a way to cooperate peacefully.<p>If I remember well, William Gibson&#x27;s Neuromencer imagined a Turing Police to fulfill this role.<p>Edit: typpo</blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Targeted model compression leads to compute multipliers</title>
-      <link>https://www.doubleai.com/research/compression-and-mechanistic-intervention</link>
-      <guid isPermaLink="false">hn3-51019239</guid>
-      <pubDate>Wed, 23 Dec 2026 06:36:28 +0000</pubDate>
-      <description>126 points, 32 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.doubleai.com/research/compression-and-mechanistic-intervention"><strong>→ Article</strong></a> <small>(doubleai.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51019239">→ HN comments</a> &nbsp;·&nbsp; 126 points &nbsp;·&nbsp; 32 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>Buttons840</em>:</p>
-<blockquote>&gt; Why not just train a small model?<p>&gt; As we show in the above figure, the best published model below a million parameters scores merely 41.5%, whereas our 305K-parameter model scores 74.38%.<p>So, gradient descent can&#x27;t find a good optimum, even in a higher parameter space? This new (is it new?) technique they&#x27;re discussing finds better optimums it appears.<p>I think the wildest possible future would be if enough &quot;compute multipliers&quot; were discovered that a phone could run a frontier quality model. What would we do? We&#x27;d have to let everyone have a frontier model or implement extremely draconian restrictions on computing.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>mike_hearn</em>:</p>
-<blockquote>Well gradient descent can&#x27;t optimize the underlying neural architecture, which is what they&#x27;re doing here. You&#x27;d need something a bit more like a classical compiler optimization pipeline to do this kind of thing.</blockquote>
-<p>↳ reply 2 — <em>grumbelbart2</em>:</p>
-<blockquote>&gt; So, gradient descent can&#x27;t find a good optimum, even in a higher parameter space?<p>Not necessarity. Gradient descent can, with the right regularization, lead to (numerically) sparse matrices for example, which can easily be compressed.</blockquote>
-<p>↳ reply 3 — <em>dist-epoch</em>:</p>
-<blockquote>If a phone can run a today&#x27;s frontier model, imagine what a datacenter can run.<p>It will be trivial for a data-center to fight your phone model.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>kevmo314</em>:</p>
-<blockquote>&gt; Why not just train a small model?<p>Instead of training a small model of desired parameter count, why not train on the compressed representation?<p>Curiously, I expected this article to be about an automated compression via LLMs not essentially a hand pruned model. Not that the latter isn&#x27;t neat, but rather that it seems subject to the bitter lesson.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>mike_hearn</em>:</p>
-<blockquote>I thought that too about the bitter lesson, but then at the end they casually apply the same techniques to Qwen, so what they&#x27;re doing isn&#x27;t as over-fitted to ARC-AGI as it might at first seem.<p>Every optimization here is general in principle (although some are only useful because the structure of the trained network they&#x27;re optimizing), and as they say, ARC-AGI was just a testbed.<p>The obvious next step is to build a general tool that takes any NN and just brute force checks the potential for each optimization at each level and then spits out new PyTorch code for the original network. Maybe DoubleAI have even created such a beast, the fact that they don&#x27;t dwell on the Qwen adaptation effort might suggest it. Perhaps they plan to build a general optimizer-as-a-service or similar.<p>At any rate, it&#x27;s impressive work and a nice writeup. I had fun getting GPT to teach me the maths they&#x27;re using I wasn&#x27;t previously familiar with.<p><i>Edit: ah, they&#x27;re selling Maxwell, which appears to be exactly what I just described as the next step - a general RSI engine that can optimize any program using agent swarms. It looks very well done, they also implemented the same &quot;trimming&quot; concept I played with a year ago!</i></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>jonlazar12</em>:</p>
-<blockquote>This type of work is paying off in areas like hfe and encrypted ai. This is where we need all of the optimizations and layer compaction we can get. A few labs (my team included) are pushing in this space and the last 6 months have seen serious gains in the quality and performance you can get out of lighter models</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>jgalt212</em>:</p>
-<blockquote>The bitter lesson is thrown around too much. LLMs can&#x27;t do arithmetic because of the bitter lesson. They can do this and many other tasks because of tool calls.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>RA2lover</em>:</p>
-<blockquote>Related: <a href="https:&#x2F;&#x2F;x.com&#x2F;shonuudle&#x2F;status&#x2F;2135200646123209096" rel="nofollow">https:&#x2F;&#x2F;x.com&#x2F;shonuudle&#x2F;status&#x2F;2135200646123209096</a> (December 21)</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Moonshot Kimi 3.2 Flash</title>
-      <link>https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart</link>
-      <guid isPermaLink="false">hn3-51019176</guid>
-      <pubDate>Wed, 23 Dec 2026 06:27:34 +0000</pubDate>
-      <description>462 points, 153 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"><strong>→ Article</strong></a> <small>(platform.kimi.ai)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51019176">→ HN comments</a> &nbsp;·&nbsp; 462 points &nbsp;·&nbsp; 153 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>minraws</em>:</p>
-<blockquote>I am starting to feel the slowdown from likely a severe lack of compute from the Chinese labs, I feel like distillation more than made up for it, but I also feel like once they get newer chips out, better HBM and memory, and get better with the new hardware, I feel like we will finally see some pretty great models from Chinese labs.<p>I think the second or third wave of models from China in 2027 will start hitting SOTA again, though I fear soon those models will be closed or would require licensing or something.<p>I don&#x27;t see much hope for open models given how much fear there is about model misuse which is probably real, but still. I understand the dangers of an open model that can hack any system with a few hundred hours of abliteration, yet I want these open models for those exact reasons.<p>Every time I ask an LLM to fetch me a torrent, I see it contorting itself to verify I am not violating copyright or something.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>PeterStuer</em>:</p>
-<blockquote>To understand danger of not having open models you truely need to understand that the knowledge required for atack and defense is <i>exactly</i> the same. You do not want that knowledge in the hand of just a select few companies and governments.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>redanddead</em>:</p>
-<blockquote>Open vs closed is being artificially steered to cyber concerns by the labs and more unsavory characters<p>That’s not the inherent heart of the issue and far from the ethical concerns where everything began, ie can you own intelligence, can you own a being<p>The labs need to really think this through from first principles</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>nsoonhui</em>:</p>
-<blockquote>&gt; I am starting to feel the slowdown from likely a severe lack of compute from the Chinese labs, I feel like distillation more than made up for it, but I also feel like once they get newer chips out, better HBM and memory, and get better with the new hardware, I feel like we will finally see some pretty great models from Chinese labs.<p>That&#x27;s interesting, how do you get that &quot;feeling&quot;? I don&#x27;t deny that compute is a large obstacle to the Chinese labs, but how do you conclude that Chinese labs don&#x27;t lag behind everything else?</blockquote>
-<p>↳ reply 3 — <em>shepherdjerred</em>:</p>
-<blockquote>&gt; Every time I ask an LLM to fetch me a torrent, I see it contorting itself to verify I am not violating copyright or something.<p>This is weird. I&#x27;ve been working on a media automation application and Claude&#x2F;Gemini&#x2F;GPT have had _zero_ problems fetching torrents for me. e.g. I recently worked on increasing reliability and they happily ran benchmarks by fetching multiple shows&#x2F;movies.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>andai</em>:</p>
-<blockquote>Big thread on it yesterday:<p><i>Kimi K3.2 Flash</i><p><a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51000756">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51000756</a></blockquote>
-<p><strong>Top #3</strong> — <em>kristianp</em>:</p>
-<blockquote>I&#x27;m curious to know what tools are used for browser use? It&#x27;s mentioned in the release ann [1].<p>The mention of over-exploring in limitations are a bit of a turn off at &quot;Scope overreach&quot;.<p>[1] <a href="https:&#x2F;&#x2F;www.kimi.ai&#x2F;blog&#x2F;kimi-k3-2-flash" rel="nofollow">https:&#x2F;&#x2F;www.kimi.ai&#x2F;blog&#x2F;kimi-k3-2-flash</a></blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
