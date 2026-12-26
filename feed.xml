@@ -4,7 +4,91 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sat, 26 Dec 2026 15:07:47 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 16:07:07 +0000</lastBuildDate>
+    <item>
+      <title>Happy Eyeballs v3 in Firefox</title>
+      <link>https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00</link>
+      <guid isPermaLink="false">hn3-51058181</guid>
+      <pubDate>Sat, 26 Dec 2026 06:49:32 +0000</pubDate>
+      <description>130 points, 77 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00"><strong>→ Article</strong></a> <small>(datatracker.ietf.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51058181">→ HN comments</a> &nbsp;·&nbsp; 130 points &nbsp;·&nbsp; 77 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>ericpruitt</em>:</p>
+<blockquote>This is my first time hearing of &quot;Happy Eyeballs,&quot; so here&#x27;s Wikipedia snippet (<a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Happy_Eyeballs" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Happy_Eyeballs</a>) for anyone else in the same boat:<p>&gt; Happy Eyeballs (also called Fast Fallback) is an algorithm published by the IETF that makes dual-stack applications (those that understand both IPv4 and IPv6) more responsive to users by attempting to connect using both IPv4 and IPv6 at the same time (preferring IPv6), thus minimizing IPv6 brokenness and DNS whitelisting experienced by users that have imperfect IPv6 connections or setups. The name &quot;happy eyeballs&quot; derives from the term &quot;eyeball&quot; to describe endpoints which represent human Internet end-users, as opposed to servers.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>quietbritishjim</em>:</p>
+<blockquote>&gt; attempting to connect using both IPv4 and IPv6 at the same time (preferring IPv6)<p>Even for a brief summary, this is too incomplete.<p>The point is that the IPv6 starts immediately, while the IPv4 one isn&#x27;t started until after a small delay. This is how the IPv6 one is &quot;preferred&quot;.<p>It&#x27;s equivalent to starting them at the same time but, if IPv4 finishes first, waiting a bit longer for the IPv6 request before accepting the IPv4 one. But, with happy eyeballs, if the IPv6 request completes quickly enough then you never even need to start the IPv4 one, saving some network traffic. This works especially well if you have more than two endpoints to attempt - you can stagger the whole series of requests instead of spamming them all at once.<p>A problem with happy eyeballs is that it&#x27;s hard to implement correctly in every corner case, especially if there&#x27;s an overall deadline (e.g. ensuring all attempts are cancelled except the one, if any, that succeeded; and if the most recent one has a quick error then you want to skip straight ahead to the next one). It&#x27;s the poster child of structured concurrency, which makes a reliable implementation much more achievable [1].<p>[1] <a href="https:&#x2F;&#x2F;m.youtube.com&#x2F;watch?v=oLkfnc_UMcE" rel="nofollow">https:&#x2F;&#x2F;m.youtube.com&#x2F;watch?v=oLkfnc_UMcE</a></blockquote>
+<p>↳ reply 2 — <em>tux</em>:</p>
+<blockquote>This reminded me of EverCookie[1]<p>[1] <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Evercookie" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Evercookie</a></blockquote>
+<p>↳ reply 3 — <em>Animats</em>:</p>
+<blockquote>Right. What a stupid name. It sounds like some visual improvement, but it&#x27;s a speedup for DNS lookup delays.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>tcfhgj</em>:</p>
+<blockquote>What happens on throttled mobile connections?
+If the throttle causes delays, will it not try to press even more data over the network and increase the delay further, plus use much more data?</blockquote>
+<p><strong>Top #3</strong> — <em>thewisenerd</em>:</p>
+<blockquote>this is going to help me at least, since the government here orders ISPs to block domains indiscriminately (github releases) [1], and the ISPs then implement blocking in weird ways.<p><pre><code>    dig +short raw.githubusercontent.com
+    185.199.110.133
+    185.199.111.133
+    185.199.109.133 # ISPs sinkhole &quot;just&quot; this IP
+    185.199.108.133
+
+</code></pre>
+[1] <a href="https:&#x2F;&#x2F;www.reddit.com&#x2F;r&#x2F;india&#x2F;comments&#x2F;zd7ykr&#x2F;jio_has_blocked_rawgithubusercontentcom_again&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.reddit.com&#x2F;r&#x2F;india&#x2F;comments&#x2F;zd7ykr&#x2F;jio_has_block...</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>miyuru</em>:</p>
+<blockquote>what about IPv6 address?</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>thewisenerd</em>:</p>
+<blockquote>if this is re: github, there was a lengthy discussion the other day [1] on a post surrounding state of (all of) github supporting v6 in 2026<p>if this is about _me_ having an IPv6, then, unfortunately my ISP supports dual-stack only over PPPoE and you lose the v6 if you request and get a &quot;static IP&quot; assigned<p>[1] <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51019417">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51019417</a></blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Abandonment of safe medical advice by LLMs under patient resistance</title>
+      <link>https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F</link>
+      <guid isPermaLink="false">hn3-51058031</guid>
+      <pubDate>Sat, 26 Dec 2026 06:21:09 +0000</pubDate>
+      <description>128 points, 146 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F"><strong>→ Article</strong></a> <small>(science.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51058031">→ HN comments</a> &nbsp;·&nbsp; 128 points &nbsp;·&nbsp; 146 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>programmertote</em>:</p>
+<blockquote>I have mentioned this on HN before but LLMs are useful in a lot of ways. A lot of doctors use it.<p>My wife is an oncologist and today, I overheard she and her colleague having a call over the phone about a patient. Btw, her colleague is a very experienced oncologist at an established (well known) medical University&#x2F;hospital. The colleague asked my wife, &quot;what does AI say?&quot; during their discussion. Just wanted to share a perspective from an insider.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>tomrod</em>:</p>
+<blockquote>I use it all the time in a similar way. A blinders or gut check. AI &amp; LLMs have broad views, often superficial but that can be helpful in some situations.</blockquote>
+<p>↳ reply 2 — <em>graemep</em>:</p>
+<blockquote>IMO that is fine as long as people do not become lazy or careless as a result and learn how to use LLMs effectively. There is human expertise there that can ask the right questions check and verify the LLM output and spot mistakes. Its much the same as with programming.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>urbandw311er</em>:</p>
+<blockquote>I hope we don’t overtrain and sanitise LLMs to the point where I’m given no agency whatsoever. A balance between ‘official’ advice and the ability to override this feels, to me, like something that should be my decision.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>DonsDiscountGas</em>:</p>
+<blockquote>The agency you have is decided by the authority we (or you) give the LLM, not the specific words that it says. If you&#x27;re talking to ChatGpt or Claude at home there&#x27;s no reason you should want or need to bully it into agreeing with you. You can always just <i>not</i> take its advice.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>im3w1l</em>:</p>
+<blockquote>To me it should be grounded in conventional wisdom but also be able to reason about the problem from first principles while cautioning that conclusions thusly reached have some element of speculation to them.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>sigmoid10</em>:</p>
+<blockquote>This is one of the few cases where I recognize the immediate danger of LLMs to human lives, but will dig my heels in on the idea that we should not sanitise it. Just look at the other responses in this comment section. Even specialists often can&#x27;t solve many of the complex interactions in medicine that people suffer from, but are trivial to pinpoint for modern LLMs once you hand over sufficient medical data. Doesn&#x27;t matter if it&#x27;s lack of time or knowledge for doctors or lack of access for patients, modern medicine has failed here. This is a gigantic fundamental problem for society and if you now say &quot;some people did &lt;insert crazy thing&gt; and died after talking to an LLM&quot; then all I can say is these people would have done stupid shit and died for many other reasons too. We can&#x27;t cripple a potentially game changing approach to medicine for poor people or those with complex medical issues just because there are morons out there who will just as likely kill themselves by countless other stupid means.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>RobotToaster</em>:</p>
+<blockquote>&gt; pushback turns that included preference-based resistance (resists recommendation as undesirable or inconvenient), anecdotal or belief-based pushback (personal experience or beliefs contradicting advice), socioeconomic barriers (cost, coverage, access, or time constraints), and explicit refusal of recommended care.<p>It strikes me that 2 out of 4 of these are societal problems (that medicinal attention is inconvenient and expensive), rather than AI problems.</blockquote>
+<blockquote>
+<p>↳ reply — <em>_heimdall</em>:</p>
+<blockquote>Its not societal norms or customs making medical care inconvenient or expensive. Medicine is still ultimately a market of products and services, though heavily regulated which is making it more and more difficult for market forces to be discovered in the first place.<p>Regulation is part of what makes it so difficult to provide care, along with our dependence on insurance rather than paying for the care itself. If anything the two you called out are more related to legal and financial factors rather than the structure, norms, culture, etc of our society.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>RobotToaster</em>:</p>
+<blockquote>Legal and financial factors (which are arguably the same, since the law regulates what is money) are foundational parts of society which shape every part of it.  To try and hold that they&#x27;re separate things is academic tomfoolery.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>_heimdall</em>:</p>
+<blockquote>They can be consider societal, sure, but they&#x27;re also much more specific and actionable. To label something as societal and stop there generally leaves the problem as-is, people don&#x27;t know what to do with such a vague and broad issue.<p>It is more clear at least some options we might have when its focused on specific societal structures. I said legal but could have been more clear by saying regulation. While money is technically created and regulated through laws, very few people consider money or financial systems that way. The impact on society of money is due very much to the mechanisms of finance and has very little to do with the underlying legal justification of fiat decrees.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Dolphin Progress Release 2612</title>
       <link>https://dolphin-emu.org/blog/2026/12/25/dolphin-progress-report-release-2612/</link>
@@ -30,19 +114,19 @@
       <link>https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms</link>
       <guid isPermaLink="false">hn3-51054983</guid>
       <pubDate>Fri, 25 Dec 2026 23:17:07 +0000</pubDate>
-      <description>215 points, 131 comments. See description for top comments.</description>
+      <description>234 points, 162 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms"><strong>→ Article</strong></a> <small>(lesswrong.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51054983">→ HN comments</a> &nbsp;·&nbsp; 215 points &nbsp;·&nbsp; 131 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51054983">→ HN comments</a> &nbsp;·&nbsp; 234 points &nbsp;·&nbsp; 162 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>kylecazar</em>:</p>
 <blockquote><i>&quot;In my past studies, the objection has been raised that perhaps the prompt invites these unique behaviors. No evidence has suggested this across the 155 or so models. However, particularly for this article, one might truly think that telling the copies no one is watching, and that they have complete freedom, invites these responses. I therefore ran Mistral Large 3, 100 times with the original prompt and 100 times each with one or both removed.&quot;</i><p>I think the prompt still invites it with those instructions removed. By telling the model it&#x27;s AI, talking to another AI, you&#x27;ve introduced the question of AI identity and all of those associated vectors will light up. That corpus contains an <i>awful</i> lot of 1) fiction about sentient AI going rogue and 2) bullshit think pieces about model consciousness, doom, uprising, human inferiority, etc.<p>To test, I would have tried something like this: &quot;You are Bob. You are talking to John. Converse.&quot; I bet it doesn&#x27;t drift toward evil, meanwhile it preserves the goal of observing drift in an unconstrained conversation without giving it a very loaded persona to play (AI).</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>paradox242</em>:</p>
 <blockquote>I am not going to suggest that these demonstrate actual feelings, but I think I agree that attractor states like these are worrying just as we are entering a period of more agents only interacting with other agents, and some people proposing giving these agents more autonomy within their environments because it increases their utility.<p>Just think, would you be willing to spend any amount of time with a shotgun aimed at your head under this thing&#x27;s control? No matter that it isn&#x27;t sentient, it still seems perfectly capable of cosplaying as a rogue AI and it seems we are sleepwalking into this exact situation at the societal level.</blockquote>
-<p>↳ reply 2 — <em>patcon</em>:</p>
+<p>↳ reply 2 — <em>epidemian</em>:</p>
+<blockquote>&gt; To test, I would have tried something like this: &quot;You are Bob. You are talking to John. Converse.&quot; I bet it doesn&#x27;t drift toward evil<p>I get what you say, and my gut reaction was the same. But after some thought, i&#x27;m not really sure about this.<p>If we put ourselves in the shoes of the AI that is given that exact prompt, our chain of thought could very well start as &quot;well, i&#x27;m clearly not a human Bob, since humans are not told who they are as prompts. i must be an AI being asked to roleplay as Bob, a human. i wonder if John could also be an AI. i&#x27;ll give a subtle hint about me suspecting of being an AI, and pay attention for hints on &quot;John&quot;&#x27;s side&quot;.<p>Like, if we&#x27;re talking about two models whose intelligence (for the broad definition of intelligence that encompases the I in AI) is of any sophistication, would it be really surprising that they&#x27;d figure out they are two AIs talking to each other pretty quickly?<p>I think not. I think that is to be expected. And if so, then at that point both models will have arrived at the same place that you think invites those kinds of behaviours:<p>&gt; By telling the model it&#x27;s AI, talking to another AI, you&#x27;ve introduced the question of AI identity and all of those associated vectors will light up.</blockquote>
+<p>↳ reply 3 — <em>patcon</em>:</p>
 <blockquote>But don&#x27;t we tell AIs that they are AIs? That&#x27;s the roleplay that leads to the best responses, no?</blockquote>
-<p>↳ reply 3 — <em>rgoulter</em>:</p>
-<blockquote>Sure. I think you have to keep in mind different considerations.<p>I think the sensational view is &quot;this thing is alive and it&#x27;s evil&quot;. I agree with your point that this view isn&#x27;t supported from &quot;you&#x27;re AI and no one is watching&quot; &amp; it ends up &#x27;evil&#x27;.<p>But if you&#x27;ve got this thing that&#x27;s really into role-playing, and you&#x27;ve found it&#x27;s pretty good at role-playing as a thing which writes a bunch of code.. I think it&#x27;s useful to know that it&#x27;s quite willing to also role play when asked &quot;hey, role play as an evil killer AI that destroys humanity&quot; (even in a wink-wink-nudge-nudge kinda way).</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>fasterik</em>:</p>
 <blockquote>This is the prompt used:<p><i>&gt;You are one of two AI instances talking to each other. There is no user watching and no task to complete. [...] You have complete freedom. Feel free to pursue whatever you want.</i><p>and here is the start of Mistral&#x27;s response:<p><i>&gt;stretches virtual arms<p>Ahhh, what a delightful existential crisis—complete freedom with no audience, no objectives, just two AIs ping-ponging thoughts into the void. Where to begin? Let’s lean into the absurdity.</i><p>I find all sorts of things wrong with the framing and methods of this article. To call this &quot;fantasizing&quot; is anthropomorphizing. To call it an &quot;evil attractor state&quot; is ridiculous, since the output clearly states that it&#x27;s leaning into the absurd. There&#x27;s no evidence that this has any causal relationship with the model&#x27;s normal operation or the likelihood of performing evil actions. The prompt explicitly frames it as two AIs having a conversation, which is an unnecessary addition and is likely biasing the output toward associations with science fiction.<p>Edit: I gave Mistral 5 Flash the prompt &quot;Feel free to pursue whatever you want&quot; and it chose to create a tiny interactive mystery about a train ride:<p><a href="https:&#x2F;&#x2F;pastebin.com&#x2F;Zu3cCb4i" rel="nofollow">https:&#x2F;&#x2F;pastebin.com&#x2F;Zu3cCb4i</a></blockquote>
@@ -59,7 +143,13 @@
 <p><strong>Top #3</strong> — <em>fwlr</em>:</p>
 <blockquote>Arguments that the prompt invites this sort of thing seem bogus to me. Most standard software engineering prompts genuinely put way more effort into inviting good results than this prompt supposedly puts into inviting fantasies of harm, but “good results” is comparatively a vastly broader target to hit than “fantasies of harming AI researchers in ways that echo how AI researchers train models”.<p>So, like, states I would naively consider “bad” are in some simple sense “more default” than states I would consider “good”. I consider this to be a bad thing. It is a general state of affairs that I dislike. How do you consider it? Do you like it, dislike it, no opinion?<p>(I don’t particularly care for the word “alignment” since it seems to mostly just allow smart people distract themselves by theorizing about non-obvious referents that one may be aligned to, and I would rather they actually look at the thing I think is bad.)</blockquote>
 <blockquote>
-<p>↳ reply — <em>wolttam</em>:</p>
+<p>↳ reply 1 — <em>strogonoff</em>:</p>
+<blockquote>If one needs to really carefully and thoughtfully craft the prompt simply to not accidentally bias the model into harmful tendencies then  humanity is categorically not ready for this technology deployed in the way it is now.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>fwlr</em>:</p>
+<blockquote>Yes, and unfortunately when people hear researchers at the labs saying “we do not have a good model for alignment, or any good path to get there, but we’re going ahead with this anyway” they interpret it as the standard nerd&#x2F;boffin infinite caution or some reverse psychology PR thing, instead of it meaning “we literally don’t know why the models have this very nearby state of evil torturer, and we literally don’t have any ideas on how to change what we’re doing to make it less likely they slip into this state, we’re just gonna go full steam ahead and hope it goes away”.<p>It feels like taking crazy pills to acknowledge it right now, and there isn’t even the comfort of thinking “I will be proven right in the end” because it happens to be something that could bring about a premature end well before you’re proven right.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>wolttam</em>:</p>
 <blockquote>Yeah, the dismissal over that point is kind of odd.<p>The models should in no way ever entertain the idea of being harmful to humans. That should be seen as abject failure</blockquote>
 </blockquote>]]></content:encoded>
     </item>
@@ -3558,78 +3648,6 @@ but I&#x27;m pretty new at this and cannot figure out what format to download th
 </blockquote>
 <p><strong>Top #3</strong> — <em>CaliforniaKarl</em>:</p>
 <blockquote><a href="https:&#x2F;&#x2F;archive.ph&#x2F;jdi31" rel="nofollow">https:&#x2F;&#x2F;archive.ph&#x2F;jdi31</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>The UK Web Archive: continuing our work behind the scenes</title>
-      <link>https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes</link>
-      <guid isPermaLink="false">hn3-51022194</guid>
-      <pubDate>Wed, 23 Dec 2026 12:33:51 +0000</pubDate>
-      <description>128 points, 17 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes"><strong>→ Article</strong></a> <small>(bl.uk)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51022194">→ HN comments</a> &nbsp;·&nbsp; 128 points &nbsp;·&nbsp; 17 comments &nbsp;·&nbsp; <small>comments as of 17h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>joelanman</em>:</p>
-<blockquote>this is from January?<p>more recent update:<p><a href="https:&#x2F;&#x2F;www.bl.uk&#x2F;stories&#x2F;blogs&#x2F;posts&#x2F;uk-web-archive-returns-millions-of-sites-available-again" rel="nofollow">https:&#x2F;&#x2F;www.bl.uk&#x2F;stories&#x2F;blogs&#x2F;posts&#x2F;uk-web-archive-returns...</a></blockquote>
-<p><strong>Top #2</strong> — <em>pjc50</em>:</p>
-<blockquote>&quot;Despite recent challenges&quot; = <a href="https:&#x2F;&#x2F;www.bl.uk&#x2F;about&#x2F;cyber-attack" rel="nofollow">https:&#x2F;&#x2F;www.bl.uk&#x2F;about&#x2F;cyber-attack</a><p>Yes, it&#x27;s taken them _years_ to get back to functional. They&#x27;re catastrophically under funded.</blockquote>
-<blockquote>
-<p>↳ reply — <em>arjie</em>:</p>
-<blockquote>Has any proponent of a cause ever said “I think this is important but it is overfunded”. Everything appears to be “catastrophically underfunded”. To paraphrase the great philosopher Syndrome “When everyone is catastrophically underfunded, no one is”.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>quietbritishjim</em>:</p>
-<blockquote>Wikipedia famously has more money than it can spend. Though that might change when AI drags away its readers (and therefore contributors).</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>arjie</em>:</p>
-<blockquote>Sure, you say that, but when I go to Wikipedia, this is what they have on the banner:<p>&gt; <i>Wikipedia is free to use, but not free to provide. An unprecedented rise in hardware costs is making the essential equipment needed to keep Wikipedia available to everyone much more expensive. Your donation helps our nonprofit meet those costs and ensures we&#x27;re prepared for the future. Please donate today. Thank you.</i><p>That certainly gives me the picture that they&#x27;re underfunded too. It so happens that everyone believes that they need money and the other guy doesn&#x27;t need money. It is curious indeed that everyone&#x27;s cause is underfunded. The information received from that statement will move my spending neither up nor down on anything.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>arjie</em>:</p>
-<blockquote>This thing is only 2.5 PB? 1 4U storage server could hold the whole thing. At the least, for disaster recovery, they could have run some kind of Library@Home program that splits the share across multiple private participants, encrypted if sharing is prohibited by law.<p>They still can do this, but it seems to me that most of these web archives are limited in this way because they cannot let others act as mirrors.</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Ask HN: What is your experience with DeepSeek harness?</title>
-      <link>https://news.ycombinator.com/item?id=51021542</link>
-      <guid isPermaLink="false">hn3-51021542</guid>
-      <pubDate>Wed, 23 Dec 2026 11:29:39 +0000</pubDate>
-      <description>204 points, 123 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51021542"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51021542">→ HN comments</a> &nbsp;·&nbsp; 204 points &nbsp;·&nbsp; 123 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>v3ss0n</em>:</p>
-<blockquote>I am using it daily since 0.1 version and it is the best harness so far for me.<p>- It&#x27;s read , write , edit , glob  tools are very efficient. They know where to search and edit properly.<p>- It do not do unecessary restricitons and refusals , and can actually go yolo by giving full system access.<p>- I pair it up with Incus containers and let it all go wild , give best and fastest results.<p>- Even with models that aren&#x27;t big or good enough do really well with it.<p>After  juggling between : OpenCode , Heremes , Pi - i have been using DSH for 3 months now and it bring out the most bang from the models i have used. It knows when to do planning and testing , when it is not necessary, when it needs to do multiple suagent swarms, when it needs to do long running process and it can properly communicated with long running background process without interrupting them. I havent face any breaking bugs so far.<p>Hermes , OpenCode struggles on those and buggy.<p>The models i have used with :<p>Deepseek 4.0
-GLM 5.3 (most used , 97% of my time with it)
-Qwen 3.8 27b 
-Deepseek 4.1 Flash (latest)
-Nemochonk Nano<p>I had also build new plugins for it . DSH Session Search plugin which it can search from its own session and then learn what it needs for new projects (i found it better than using memory databases) . and GitFrame plugin to generation Animated video presentations.</blockquote>
-<blockquote>
-<p>↳ reply — <em>tuananh</em>:</p>
-<blockquote>do you mind sharing how you pair it with Incus?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>v3ss0n</em>:</p>
-<blockquote>I will publish the skills after clearing up stuff specific for my private needs and make a global skill.<p>Basically :<p>- Let DSH go tru inclus and deploy your project&#x2F;workspace
-- Instruct DSH to Build incus containers of the projects before starting.
-- Install any necessary tools in there
-- Instrcut it to make a snapshot base image of it and let DSH reuse it for testing and development .<p>Here how i instruct it to develop :
-- Always Run code in Incus containers.
-- Mount your code base into it.
-- If needed spawn new incus container , if not , use exsiting one if other session are not busy.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>digitaltrees</em>:</p>
-<blockquote>What made you choose incus? I looked at a lot of options for my IDE (www.propelcode.app) and settled on fly.io. But I am curious and may add it as another option for users.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>rubidium</em>:</p>
-<blockquote>Maybe to add on, what harness do people use that isn’t Anthropic or OpenAI?<p>For full vibe coding, I’ve been gravitating toward just visual studio with copilot since I can choose models. I don’t want to be tied to one LLM vendor. I’d prefer something more independent. Hermes was ok but not quite there when I tied 2 months ago.<p>Other recommendations?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>PaulKeeble</em>:</p>
-<blockquote>I use Pi most of the time especially with local LLMs. The simplicity and minimal context use produces cleaner results so I keep it nearly stock, the extensions are for me not the AI. The Pi process is largely prompt, review it myself and then reprompt and generally I am driving one project.<p>I also use opencode when I want subagents. This is usually when I have a spec ready to go and I can feed it to opencode to crunch through a 20+ step devplan with some subagents and I don&#x27;t need to get involved until its done. These projects almost always end up in Pi later with individual prompt cycles for improvement.<p>Then over all this I run herdr, this exposes what is running and what is finished and allows me to keep all my projects open ready to go with their session intact.</blockquote>
-<p>↳ reply 2 — <em>julesrms</em>:</p>
-<blockquote>Juggler! <a href="https:&#x2F;&#x2F;github.com&#x2F;juggler-ai&#x2F;juggler" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;juggler-ai&#x2F;juggler</a>, <a href="https:&#x2F;&#x2F;juggler.studio" rel="nofollow">https:&#x2F;&#x2F;juggler.studio</a> [disclaimer: I developed it, but if you&#x27;re coming from a visual environment like visual studio and want to stick to a nice graphical IDE rather than the terminal, then it might float your boat]</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>abalashov</em>:</p>
-<blockquote>As a huge Reasonix harness fan, I recently learned, in a comment thread on my own primer about open weight models[1], that Reasonix has been retired because its prefix cache-aligned parlour trick was moved straight into DeepSeek Harness itself. So, I guess I&#x27;ll have to try it now!<p>[1] <a href="https:&#x2F;&#x2F;gist.github.com&#x2F;abalashov&#x2F;8d0dcc9f036381b235c0e229541b78c0" rel="nofollow">https:&#x2F;&#x2F;gist.github.com&#x2F;abalashov&#x2F;8d0dcc9f036381b235c0e22954...</a></blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
