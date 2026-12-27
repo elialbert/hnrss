@@ -4,7 +4,69 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sun, 27 Dec 2026 01:07:15 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 02:07:38 +0000</lastBuildDate>
+    <item>
+      <title>Proxmox VE flaw lets container console users run commands as root on the host</title>
+      <link>https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root</link>
+      <guid isPermaLink="false">hn3-51063954</guid>
+      <pubDate>Sat, 26 Dec 2026 17:35:31 +0000</pubDate>
+      <description>146 points, 73 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root"><strong>→ Article</strong></a> <small>(stepsecurity.io)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51063954">→ HN comments</a> &nbsp;·&nbsp; 146 points &nbsp;·&nbsp; 73 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>cromka</em>:</p>
+<blockquote>I really wonder if we&#x27;ll soon move away from using LXC&#x2F;LXD containers as complete Linux environments. I feel like microVMs should replace containers for good, there&#x27;s hardly any reason to use CTs anymore, especially with AI making it easier to exploit them.<p>And please don&#x27;t quote the recent KVM CVE... this is not the same size of attack surface.</blockquote>
+<p><strong>Top #2</strong> — <em>lousken</em>:</p>
+<blockquote>I have yet to see LXC containers in production. They are best suitable for homelabs or for regular labs testing stuff. Little resource use is great for limited setups.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>cduzz</em>:</p>
+<blockquote>There are lots of situations where &quot;YAGNI&quot; may come into play.<p>Kafka on LXC, for instance, is &quot;peanut butter and jelly&quot; because you can trivially locate your workload on some CPUs and some storage on your LXC server and it&#x27;ll chug along without a whole lot of complexity while if you were to do the same with K8 you&#x27;re adding a bunch of moving parts and then reading the manual about how to disable those very same moving parts.<p>Basically LXC is great if you&#x27;re in a world where you&#x27;re managing workloads &quot;by system&quot; and where you don&#x27;t need to worry much about relying on security partitioning.  A fleet of opensearch nodes, or a fleet of kafka nodes (where you want to use local storage and where you&#x27;re not really running &quot;untrusted&quot; code) and where you want to binpack systems but ideally still reuse the filesystem buffers.<p>But -- I&#x27;ll largely agree with you -- there are fewer and fewer reasons to suggest such a setup these days, if starting from scratch.</blockquote>
+<p>↳ reply 2 — <em>00deadbeef</em>:</p>
+<blockquote>This vulnerability has nothing to do with LXC</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>jbverschoor</em>:</p>
+<blockquote>Still don&#x27;t understand why we don&#x27;t have a microvm model for &#x27;containers&#x27;</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>Melatonic</em>:</p>
+<blockquote>I thought we did ? Or do you mean an all integrated type hypervisor that&#x27;s microVM native ?</blockquote>
+<p>↳ reply 2 — <em>forbiddenlake</em>:</p>
+<blockquote>Have you seen krun, part of crun, from podman?<p>I&#x27;ve tried it and for simple cases it works as a drop-in container runtime replacement, but it still has a lot of warts:<p>* No support for podman exec, which isn&#x27;t that important once things are working (#2090), but<p>* No support for signaling container PID 1, meaning at best you are forced to wait the stop timeout, at worst your database loses data (#2158)<p>* It&#x27;s not enough for the running user to be in the kvm group; the container has to be as well (#1894)<p>* There was a bug recently, now fixed, where using passt - podman&#x27;s standard userspace networking - prevented container start (#2283)<p>I would love to use krun just because the VM security story is better than the OCI story, but couple those, just the ones I&#x27;ve run into already, with podman bugs (like #30301, where mounted secrets prevented container start) where I can&#x27;t get the fix on Debian stable natively yet, and it&#x27;s just not mature enough yet. But it is running containers in microvms and it&#x27;s getting there.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ask HN: How are you hoping to build a business in the AI era?</title>
+      <link>https://news.ycombinator.com/item?id=51063812</link>
+      <guid isPermaLink="false">hn3-51063812</guid>
+      <pubDate>Sat, 26 Dec 2026 17:23:59 +0000</pubDate>
+      <description>163 points, 211 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51063812"><strong>→ Article</strong></a></p>
+<p><a href="https://news.ycombinator.com/item?id=51063812">→ HN comments</a> &nbsp;·&nbsp; 163 points &nbsp;·&nbsp; 211 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>qeternity</em>:</p>
+<blockquote>&gt; What is the solution for the solo hacker out there?<p>Build a business that has either data edge or network effects.<p>Pure software business is dead. People will only pay for things that AI cannot replicate.<p>I had this conversation at work numerous times this year. The internal tech and dev teams hate it. They are passionate about their work and they are clinging to legacy models of how this will play out.<p>Common refrain is: who is going to maintain all these vibe coded apps and dashboards from non-technical users?<p>They still don&#x27;t understand that a majority of software is now ephemeral, at least in the display layer. Who will maintain it? Claude. What if a user has a bug? Claude fixes it. What if they break it beyond repair? Claude builds a new one in an hour.<p>And importantly, it’s the end users’ Claude that is doing this, not a centralized dev team using Claude Code. The dev and maintenance is self-serve.<p>APIs + data + network effects are all that matter. Build a business that supports this reality.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>JshWright</em>:</p>
+<blockquote>&gt; They still don&#x27;t understand that a majority of software is now ephemeral<p>The moment this clicked for me was when I gave Claude the script for my wife&#x27;s school musical, a csv of which actor had which mic, and an SDK for the mixer we were using (small school, so I got recruited to run sound). An hour (and a bit of tweaking) later and I had a on-off show runner app that let me walk through every cue. I used it for a weekend and never touched it again. I&#x27;ll use it as a reference for this years show runner (likely going to add DMX as well this year), but the software itself is absolutely ephmeral.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>xtracto</em>:</p>
+<blockquote>I had Claude build me an application that makes around $20 USD a week with some type of arbitrage in crypto.  It&#x27;s not much, but it really blew my mind, because I had a general idea that it may be possible, and a week later I had a working rust application that I put in a $9 USD a month instance, and is basically making money alone.<p>Also, I used Claude to train a custom YOLO v8 NN to detect Call Of duty players in real time. Including downloading hours of game footage from YT, segmenting it and labeling it so that the smallest YOLOv8 model could train on it. Then implementing a Swift application that can &quot;read&quot; the screen contents in real time and paint an &quot;overlay&quot; of the detected object over the screen. All this in 30ms!   No freaking way I would have been able to do all that 3 years ago.<p>Coding is over. I&#x27;ve gotten over it and am enjoying the possibilities.<p>With regards to the main question, I&#x27;m building a system to automate some Legal process. The software doesn&#x27;t really matter, but we are &quot;encoding&quot; the know-how into the system and adding the necessary steps so that it can be automated.  My co-founder is an attorney and the idea is that we will be basically doing consulting, using this system. Basically, scaling consulting.<p>I am also helping some guys doing something similar, automated&#x2F;scaled consulting of Tax&#x2F;Fiscal related matters using AI.<p>Finally, I have shares in 2 startups where I worked 10+ years ago. Both of them are doing fine and are not at risk with AI: One is an online-lending company; their &quot;product&quot; or &quot;service&quot; is basically lending money, something that AI will never do. The other one is a B2B payment &quot;network&quot;, which is a bit more flakey, but has enough vendor lock-in as a mediator between B2Bs.<p>With all this, I think indeed the era of &quot;SaaS&quot; as in selling a mechanism&#x2F;thing is over, we will enter the era of really <i>solving problems</i>. Consulting will become larger, because it will be highly scalable. And consulting firms will keep selling the &quot;know how&quot; but at massive scales.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>bluerooibos</em>:</p>
+<blockquote>&gt; They still don&#x27;t understand that a majority of software is now ephemeral, at least in the display layer. Who will maintain it? Claude. What if a user has a bug? Claude fixes it. What if they break it beyond repair? Claude builds a new one in an hour.<p>&quot;a majority&quot;?  Are we talking about note-taking apps and Trello clones here?<p>For anything important, infrastructure - or security-wise, I don&#x27;t really buy the argument that everyone will be just rolling their own.  I&#x27;d prefer not to build and maintain my own authentication layer or Git forge just because I can now, when battle-tested and maintained alternatives exist.<p>It&#x27;s great that people can now do this; it&#x27;s just super inefficient and not very logical when others have already figured out how to do something.</blockquote>
+<p>↳ reply 3 — <em>meerita</em>:</p>
+<blockquote>I don&#x27;t agree. People don&#x27;t want to maintain software, patch it, admin all the infra, etc. It may work for people like us, who are engineers, but the rest of mortals they don&#x27;t want to do all the chores, they just want a service with an affordable price.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>dbz</em>:</p>
+<blockquote>Has much changed? Before AI, I felt like ideas were free, and execution is hard. Now in the AI era, I feel like ideas are even more free, and execution is hard.<p>People not using your software is the same hard problem that existed before, but now it&#x27;s a lot easier to build software, so that hard problem is easier to run into.<p>I&#x27;m trying to build an SMS marketing and loyalty company. It&#x27;s a lot easier for me to build software, but it&#x27;s just as hard to find people to use it. I email business owners, I find their number and text them, I have calls with them, I do a little bit of advertising, I try hiring sales people. Execution is the hard part. Getting customers is the hard part. It doesn&#x27;t matter if someone spins up a clone of my software because building the software hasn&#x27;t been the challenge. Scaling customers has been the challenge, and it is the same challenge that will be there with or without AI.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>SoftTalker</em>:</p>
+<blockquote>Execution is still hard, and writing the code was never the showstopper even before AI. It took more time maybe, but if you had a clear understanding of what you were executing, it wasn&#x27;t usually the risky part.</blockquote>
+<p>↳ reply 2 — <em>DonsDiscountGas</em>:</p>
+<blockquote>Writing software is one aspect of execution, and it just got a lot easier. Sales&#x2F;distribution has not as you say.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>lend000</em>:</p>
+<blockquote>If you want to stay in software, you still have options:<p>- You can still ship software or digital products, but you can&#x27;t scale shipping software where you build each deliverable individually. The products you ship can easily be cloned. There needs to be value in having a large quantity of these products and always-improving versions of them, and you need to have some proprietary systems (e.g. a harness) that you do NOT ship, and which helps you produce what you do ship, which cannot be easily reverse engineered.<p>- Quality still matters, and if you can pair it with a network effect, you can get users. I think there is still so much untapped potential with games (more ambitious games, NPCs that use local models, etc.). None of the flashy demos you see are actually playable games -- making a game fun takes real taste and AI isn&#x27;t even close yet.<p>Or you can incorporate hardware and physical services.<p>It&#x27;s easier to build things than ever, but I don&#x27;t think that makes it any harder to start a company. Before AI, you needed a ton of grit to differentiate and launch products and much of the difficulty was in building the product and after AI, the same is true. The difference is that the same level of grit and effort will get you a far more powerful product that would have been impossible for a small startup or even a mid-sized company 6 years ago. If you apply the same level of grit that would have succeeded pre-AI into creatively leveraging the throughput of AI, de-slopifying your product, trying new things, and figuring out what people actually want to buy, you will eventually succeed.</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Ask HN: What is with the whole stop reading code posts?</title>
       <link>https://news.ycombinator.com/item?id=51063238</link>
@@ -363,9 +425,9 @@ Would you care to elaborate what you understand by this? Which simulations need 
       <link>https://news.ycombinator.com/item?id=51061126</link>
       <guid isPermaLink="false">hn3-51061126</guid>
       <pubDate>Sat, 26 Dec 2026 14:04:54 +0000</pubDate>
-      <description>153 points, 138 comments. See description for top comments.</description>
+      <description>163 points, 140 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51061126"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51061126">→ HN comments</a> &nbsp;·&nbsp; 153 points &nbsp;·&nbsp; 138 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51061126">→ HN comments</a> &nbsp;·&nbsp; 163 points &nbsp;·&nbsp; 140 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>myself248</em>:</p>
 <blockquote>You must not have read up on Salt Typhoon: <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;2024_global_telecommunications_hack" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;2024_global_telecommunications...</a><p>They&#x27;ve been hacked the deepest for the longest.</blockquote>
@@ -396,11 +458,21 @@ Would you care to elaborate what you understand by this? Which simulations need 
       <link>https://namios.dev/#</link>
       <guid isPermaLink="false">hn3-51060641</guid>
       <pubDate>Sat, 26 Dec 2026 13:08:10 +0000</pubDate>
-      <description>286 points, 141 comments. See description for top comments.</description>
+      <description>323 points, 169 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://namios.dev/#"><strong>→ Article</strong></a> <small>(namios.dev)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51060641">→ HN comments</a> &nbsp;·&nbsp; 286 points &nbsp;·&nbsp; 141 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51060641">→ HN comments</a> &nbsp;·&nbsp; 323 points &nbsp;·&nbsp; 169 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>dinkleberg</em>:</p>
+<p><strong>Top #1</strong> — <em>alexghr</em>:</p>
+<blockquote>The thing I like most about Nix isn’t its vast package repository (that’s certainly nice!) but the ability to fully manage my workstation with a single configuration language (from installed packages to config and services).<p>I see there’s also namiOS. How does it compare to NixOS in terms of the depth of integration with the underlying operating system? Is there an equivalent to the NixOS module system?</blockquote>
+<blockquote>
+<p>↳ reply — <em>sigbottle</em>:</p>
+<blockquote>Before I even got super into the declarative stuff with NixOS, I was happy just making adapters and wrappers for my shell enviornment after thinking really hard about exactly what minimal set of tools I needed and wanted.<p>One very specific feature that Nix had that other package managers don&#x27;t is the ability to not PATH pollute. Dependencies truly stay bundled within themselves, while the outer interface to the user is 1 single binary. And this only works <i>because</i> you have programmatic control (it&#x27;s the default to not PATH pollute, but the general point is that it respects programmers).<p>No other package manager for arbitrary system software AFAIK does this. Every OS-specific package manager expects you to buy into their ontology, so PATH pollution galore even if you don&#x27;t want it. Brew is even worse.<p>Nix also makes it trivial to bundle a mix of custom software or even patched software, which has come up multiple times. For example I had to make a git patch because of a specific set of network configurations that ultimately lead to 30s hangs on every git call sometimes.<p>It&#x27;s funny because I thought that nix was a bit bloated on systems, so I tried every other package manager besides nix, but nix actually solved the problems I cared about so I settled back on nix, even if it&#x27;s a bit clunky and forces you to buy into its ontology much harder than other package managers.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>alexghr</em>:</p>
+<blockquote>That’s a good point on maintaining a clean PATH. I was just looking at its contents on my work dev server (regular Ubuntu 24.04) and it’s a bit of a mess (lots of `&#x2F;opt` paths).</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>dinkleberg</em>:</p>
 <blockquote>The idea behind this is quite nice. But at present, unless I&#x27;m missing something, it seems to be lacking any form of conditional logic. When you are managing multiple devices, desires for conditional logic come up quickly.<p>If I were to move from Nix to this I would be losing a lot. But, I can see how this would be a compelling option for someone who (reasonably) doesn&#x27;t want to learn Nix, but wants the benefits of a declarative system.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>wint3rmute</em>:</p>
@@ -415,21 +487,13 @@ Would you care to elaborate what you understand by this? Which simulations need 
 </blockquote>
 <p>↳ reply 2 — <em>graemep</em>:</p>
 <blockquote>Guix looks easier to learn than Nix, but the last time I looked at it a lot of packages were out of date.</blockquote>
-<p>↳ reply 3 — <em>kbuck</em>:</p>
-<blockquote>It probably doesn&#x27;t make sense for your existing setup where you&#x27;ve already built it with these conditionals, but templating the configuration with e.g. Jinja2 or similar could solve this.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>alexghr</em>:</p>
-<blockquote>The thing I like most about Nix isn’t its vast package repository (that’s certainly nice!) but the ability to fully manage my workstation with a single configuration language (from installed packages to config and services).<p>I see there’s also namiOS. How does it compare to NixOS in terms of the depth of integration with the underlying operating system? Is there an equivalent to the NixOS module system?</blockquote>
-<blockquote>
-<p>↳ reply — <em>sigbottle</em>:</p>
-<blockquote>Before I even got super into the declarative stuff with NixOS, I was happy just making adapters and wrappers for my shell enviornment after thinking really hard about exactly what minimal set of tools I needed and wanted.<p>One very specific feature that Nix had that other package managers don&#x27;t is the ability to not PATH pollute. Dependencies truly stay bundled within themselves, while the outer interface to the user is 1 single binary. And this only works <i>because</i> you have programmatic control (it&#x27;s the default to not PATH pollute, but the general point is that it respects programmers).<p>No other package manager for arbitrary system software AFAIK does this. Every OS-specific package manager expects you to buy into their ontology, so PATH pollution galore even if you don&#x27;t want it. Brew is even worse.<p>Nix also makes it trivial to bundle a mix of custom software or even patched software, which has come up multiple times. For example I had to make a git patch because of a specific set of network configurations that ultimately lead to 30s hangs on every git call sometimes.<p>It&#x27;s funny because I thought that nix was a bit bloated on systems, so I tried every other package manager besides nix, but nix actually solved the problems I cared about so I settled back on nix, even if it&#x27;s a bit clunky and forces you to buy into its ontology much harder than other package managers.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>alexghr</em>:</p>
-<blockquote>That’s a good point on maintaining a clean PATH. I was just looking at its contents on my work dev server (regular Ubuntu 24.04) and it’s a bit of a mess (lots of `&#x2F;opt` paths).</blockquote>
-</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>jaakkonen</em>:</p>
-<blockquote>Getting rid of the evaluation overhead and having DSL language that is more readable is nice here. And also having builder sandbox which is bubblewrap based and not the nix&#x27;s own custom sandbox seems like more standard approach.<p>As a NixOS user myself this doesn&#x27;t at least yet seem usable for that, albeit it&#x27;s not too hard to setup something to create UKI EFI files to an EFI system partition in some post-install hook, and then handing off to systemd starting wrapper. That is also basically what NixOS does under the hood with also some bash scripts used.</blockquote>]]></content:encoded>
+<blockquote>Getting rid of the evaluation overhead and having DSL language that is more readable is nice here. And also having builder sandbox which is bubblewrap based and not the nix&#x27;s own custom sandbox seems like more standard approach.<p>As a NixOS user myself this doesn&#x27;t at least yet seem usable for that, albeit it&#x27;s not too hard to setup something to create UKI EFI files to an EFI system partition in some post-install hook, and then handing off to systemd starting wrapper. That is also basically what NixOS does under the hood with also some bash scripts used.</blockquote>
+<blockquote>
+<p>↳ reply — <em>drdaeman</em>:</p>
+<blockquote>Is it nice? For me it makes the project non-viable because I can’t write DRY code. It looks clean, but only because the examples are tiny. Describe a real machine, or, better, multi-machine fleet, and I&#x27;m pretty sure it&#x27;ll start to get gnarly.<p>Simple case: I want to define fonts and colors for the whole desktop environment in one single place. Software wants it in multiple places, sometimes adjusted for scaling or other oddities. It looks like with Nami I can’t just say “14pt Fira Sans for the main text everywhere, please”.<p>More complicated case: my Nix configuration consists of modules. For example, I have a mesh network that consists of 3 separate tunnels (Xray, AmneziaWG and Yggdrasil), and a routing layer (babeld at the moment) that picks transport that works best according to the network conditions (routes against censorship). Adding host to a mesh is just `config.services.mesh = { enable = true; loopback = &quot;...&quot;; peers = [ anotherNode yetAnotherNode ]; }` and everything is spawned from that. Transports are also in one place, so if I want e.g. Hysteria or, idk, GRE-over-Reticulum I can define it in one single file, and all hosts will get it, each with its specific config (addresses from the inventory, secrets shared between pairs), dashboard sees the new link, etc. That&#x27;s the true power of Nix - just being able to define a package to install and a config file to write is the tip of the iceberg.<p>I have a lot of ugly mess still - my config started long before I understood how to do proper Nix multi-host management without making it incomprehensible and prone to inconsistencies. But at least Nix provides a way, while with Nami I would be stuck there with no path out - the naive way to declare stuff like it does starts to stink at scale.</blockquote>
+</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Lost our home in Georgia to eminent domain for a data center</title>
@@ -468,6 +532,48 @@ Would you care to elaborate what you understand by this? Which simulations need 
 </blockquote>
 <p><strong>Top #3</strong> — <em>scoofy</em>:</p>
 <blockquote>I assume the reason people are mad here is <i>Kelo v. City of New London</i>:<p><i>Kelo v. City of New London</i>, 545 U.S. 469 (2005), is a landmark decision by the Supreme Court of the United States in which the Court held, 5–4, that the use of eminent domain to transfer land from one private owner to another private owner to further economic development does not violate the Takings Clause of the Fifth Amendment.<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Kelo_v._City_of_New_London" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Kelo_v._City_of_New_London</a><p>Eminent domain is very sensible law insofar as the needs of the many outweigh the needs of the few. That we apply this rule to giving people&#x27;s land to private developers is a <i>very obvious abuse</i> to that system. Government is complicated. People should focus their anger here at crafting a constitutional amendment prohibiting this, rather than being mad about the data centers here.</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>London's facial recognition cameras blur the lines between security and privacy</title>
+      <link>https://www.cnn.com/2026/12/24/europe/london-facial-recognition-cameras-surveillance-intl-gbr</link>
+      <guid isPermaLink="false">hn3-51059804</guid>
+      <pubDate>Sat, 26 Dec 2026 11:10:31 +0000</pubDate>
+      <description>131 points, 150 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.cnn.com/2026/12/24/europe/london-facial-recognition-cameras-surveillance-intl-gbr"><strong>→ Article</strong></a> <small>(cnn.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51059804">→ HN comments</a> &nbsp;·&nbsp; 131 points &nbsp;·&nbsp; 150 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>hardlianotion</em>:</p>
+<blockquote>Crime clearup rates from UK&#x27;s main police forces have cratered, so I can see the superficial attraction for the use of these cameras&#x2F;databases, as well as for private usage to protect premises.<p>But it comes at a great cost, and adds to the feeling that you can&#x27;t trust anything really, anymore.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>torben-friis</em>:</p>
+<blockquote>Anecdotally, as a continental European that visited recently, it&#x27;s crazy to see the (bragged about) surveillance like airport face scanners and general cameras everywhere paired with the general feeling of lack of safety.<p>One would imagine that accepting these measures would lead to china level security, but it&#x27;s kind of the opposite. I saw people injecting drugs on the street, shoplifting and in general after sunset the vibe changed a lot.<p>I wonder if the justice system has ways to handle and rehabilitate criminals, and systems to deal with drug addiction&#x2F;poverty. Without that, increasing crime detection is just dealing with a wrong part of the funnel and adding noise to overloaded processes.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>kurthr</em>:</p>
+<blockquote>If only China itself had China level security.<p>I don&#x27;t know where this idea comes from other than tourists.
+Yes, many places are safe. No, you can&#x27;t leave your phone&#x2F;wallet laying around.
+There is crime, poverty, bribery, speeding, fraud and everything else there.<p>No they don&#x27;t have amazing free health care or welfare or pensions. Even much education isn&#x27;t free and horribly hampered by the hokou system.<p>Yes, housing is still astoundingly expensive in the major cities even thought it has fallen substantially,.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>torben-friis</em>:</p>
+<blockquote>Point taken, though it wasn&#x27;t the point of the message - feel free to substitute for whichever safe panopticon you like.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>rconti</em>:</p>
+<blockquote>Meanwhile, in the US, the &quot;superficial attraction&quot; for these cameras is to have a crime-free paradise like the UK which we all know surveillance cameras will bring us. &#x2F;s</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>kotaKat</em>:</p>
+<blockquote>Anyone notice the extra surveillance lists that exist in the UK, apparently? I zoomed in on the officer holding up his phone with his matched result and it was curious.<p><a href="https:&#x2F;&#x2F;media.cnn.com&#x2F;api&#x2F;v1&#x2F;images&#x2F;stellar&#x2F;prod&#x2F;img-2614-20261221124756586.jpg?c=original" rel="nofollow">https:&#x2F;&#x2F;media.cnn.com&#x2F;api&#x2F;v1&#x2F;images&#x2F;stellar&#x2F;prod&#x2F;img-2614-20...</a><p>He comes up as a hit in a specific watchlist and data set called &quot;BLUELIST DO NOT STOP&quot;.</blockquote>
+<p><strong>Top #3</strong> — <em>Kuyawa</em>:</p>
+<blockquote>So much money spent on surveillance and humans won&#x27;t be the next terrorists, it will be machines, and they will all look the same</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>dvdhnt</em>:</p>
+<blockquote>Umm we haven’t solved the problem with our current human terrorists, in fact it’s growing as we import and allow more radicalization.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>WarOnPrivacy</em>:</p>
+<blockquote>We&#x27;ve home grown so much US radicalism that it&#x27;s been creeping into our institutions (police gangs, religious nationalism shaping the military).<p>Going back to pervasive surveillance, the cool part is that one party grows it. Then the 2nd party uses it on the 1st party, (sometimes ethically, sometimes not). The 2nd party also grows it and gifts that power to the 1st party when they return to office.<p>What&#x27;s forever missing are incorruptible people who shrink bulk surveillance.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>kurthr</em>:</p>
+<blockquote>And the pseudonymous people using them.</blockquote>
+</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Show HN: Touch screens for Home Assistant – esphome / lvgl</title>
@@ -1019,6 +1125,36 @@ It’s such a joy working with Jev. I use it as much as possible.</blockquote>
 <blockquote>Jev is such a great model. I think once the AI skueomorphic era has worn off and people get tired of talking to their computer for simple tasks that system one models will power most AI-driven UI.</blockquote>
 <p><strong>Top #3</strong> — <em>enether</em>:</p>
 <blockquote>Well written blog post</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Project Skymetal: Incrementally Porting Bazel from Java to Rust</title>
+      <link>https://github.com/bazelbuild/bazel/issues/32824</link>
+      <guid isPermaLink="false">hn3-51052680</guid>
+      <pubDate>Fri, 25 Dec 2026 19:02:26 +0000</pubDate>
+      <description>135 points, 24 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://github.com/bazelbuild/bazel/issues/32824"><strong>→ Article</strong></a> <small>(github.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51052680">→ HN comments</a> &nbsp;·&nbsp; 135 points &nbsp;·&nbsp; 24 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>dcsommer</em>:</p>
+<blockquote>When buck1 moved from JVM to Rust in buck2, life improved so much for us devs - reduced RSS (OOMs used to happen a lot), faster builds, making certain build system analysis feasible where it was intractibly slow before. While some of the improvements in buck2 were architectural innovations as opposed to just a mechanical rewrite (see <a href="https:&#x2F;&#x2F;engineering.fb.com&#x2F;2023&#x2F;04&#x2F;06&#x2F;open-source&#x2F;buck2-open-source-large-scale-build-system&#x2F;" rel="nofollow">https:&#x2F;&#x2F;engineering.fb.com&#x2F;2023&#x2F;04&#x2F;06&#x2F;open-source&#x2F;buck2-open...</a>), I&#x27;m sure this language change will be greatly enjoyed by customers of Bazel.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>imglorp</em>:</p>
+<blockquote>Would you like to speak about your experience migrating from bazel to buck2?</blockquote>
+<p>↳ reply 2 — <em>ahartmetz</em>:</p>
+<blockquote>Heh. How did two clowns at two circuses get the same glorious idea to write a build system in <i>Java</i> of all languages?</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>fcarraldo</em>:</p>
+<blockquote>This is excellent news. Bazel in large monorepos becomes extremely memory hungry and RSS even on small changes can balloon significantly.<p>Moving to more deterministic memory allocation and eliminating GC should help enable more use-case-specific memory optimizations as well.<p>I suspect the biggest gains will be when Skyframe is migrated but I understand why this wouldn&#x27;t be the first target, it&#x27;s huge and complex.</blockquote>
+<blockquote>
+<p>↳ reply — <em>jeffbee</em>:</p>
+<blockquote>Bazel easily scales to whatever size of monorepo you happen to have, which is orders of magnitude smaller than the monorepo maintained by the authors of Bazel.<p>Also there is no sense in which the memory consumption of Rust is deterministic.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>lenkite</em>:</p>
+<blockquote>This was sadly inevitable once Project Valhalla kept getting postponed indefinitely into the future. It was already a decade old project. Now people born when it started will age into middle-school before it reaches production.<p>There is a tension in any language between perennial support for backward compatibility and breaking compatibility in order to support table-stakes performance and critical features for modern computing.<p>Java is sadly coming into the wrong side of that equation. Value and Stack objects are utterly indispensable in modern computing. Without that essential foundation being built despite a decade plus spent on it, Java has effectively chosen slow suicide as a programming language.</blockquote>
+<blockquote>
+<p>↳ reply — <em>switchbak</em>:</p>
+<blockquote>This is effectively my conclusion after modernizing a Scala app with modern JVM tooling. Navigating things like OpenJ9, Azul and Graal is a compatibility nightmare, especially with reflection and runtime agents (hey who uses those?). All in the legacy weight just isn’t worth it in this new landscape, assuming you have a well characterized system with good tests - you can rewrite large swaths in less time than it takes to wrestle with these half baked optimization paths.</blockquote>
+</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Astronauts conduct Christmas Eve spacewalk to repair ISS</title>
@@ -3462,226 +3598,6 @@ find it, neither can the market.”<p>From: <a href="https:&#x2F;&#x2F;nicolas.m
 </blockquote>
 <p>↳ reply 2 — <em>layer8</em>:</p>
 <blockquote>The result is an improvement in our understanding of the computational complexity of integer factorization. It identifies a specific complexity subclass (PPAD) that the problem is a member of, as opposed to the larger classes we previously knew the problem to be a member of. So this is an advance in the structural understanding of the problem.<p>For the moment it doesn&#x27;t change anything substantial about the hardness of integer factorization. The better understanding <i>could</i> eventually lead to faster factorization, but it could also lead to finding a better lower bound (e.g. proving that it is an inherently hard problem for which no better algorithm can possibly exist).</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Show HN: Say Sans – see how English sounds</title>
-      <link>https://adam.am/saysans/</link>
-      <guid isPermaLink="false">hn3-51028540</guid>
-      <pubDate>Wed, 23 Dec 2026 20:34:29 +0000</pubDate>
-      <description>131 points, 78 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://adam.am/saysans/"><strong>→ Article</strong></a> <small>(adam.am)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51028540">→ HN comments</a> &nbsp;·&nbsp; 131 points &nbsp;·&nbsp; 78 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>orphea</em>:</p>
-<blockquote>Should this have used IPA? <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;International_Phonetic_Alphabet" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;International_Phonetic_Alphabe...</a><p>Like, why are you telling me that &quot;ou&quot; in &quot;through&quot; reads like &quot;oo&quot; and that I need to know &quot;oo&quot; in turn reads as [u] when you could tell me it&#x27;s [u] right away?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>Brendinooo</em>:</p>
-<blockquote>Most people are probably gonna have a better hit rate on oo than [u]</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>sph</em>:</p>
-<blockquote>Most English speakers, those that don’t need such a guide</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>Brendinooo</em>:</p>
-<blockquote>honestly when I saw this my first thought was my youngest kid</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>layer8</em>:</p>
-<blockquote>Or have customized hints based on the respective native language. The current hints are far from intuitive for English language learners.</blockquote>
-<p>↳ reply 3 — <em>rrr_oh_man</em>:</p>
-<blockquote>&gt; Like, why are you telling me that &quot;ou&quot; in &quot;through&quot; reads like &quot;oo&quot; and that I need to know &quot;oo&quot; in turn reads as [u] when you could tell me it&#x27;s [u] right away?<p>Reminds me of <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=Rz2VjxPk-tM" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=Rz2VjxPk-tM</a></blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>mft_</em>:</p>
-<blockquote>Surely &#x27;cough&#x27;, one of the prominent examples in the video, is wrong?<p>The website shows the &#x27;ou&#x27; hinted to be pronounced as &#x27;aw&#x27; (as pronounced in &#x27;saw&#x27;) but &#x27;cough&#x27; has a short &#x27;o&#x27;.  I&#x27;d probably spell it phonetically as &#x27;kof&#x27;, or the first half of &#x27;coffee&#x27;.<p>Cool idea with the font, but probably best to get actual promotional video right!</blockquote>
-<p><strong>Top #3</strong> — <em>layer8</em>:</p>
-<blockquote>For a nonnative speaker, this is only semi-helpful. It tells me that the “au” in “Klaus” is like “ow”, but doesn’t tell me how to pronounce the “au” in “jaunt”. It shows “ah” for the “a” in “want” (a bit strange to use “ah” for a short-ish vowel), but shows nothing for the “u” in “blunt”. I’m also unclear on the difference between “ah” and “uh”.</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Reverse-engineering a tiny 1980s chip that plays Christmas tunes (2021)</title>
-      <link>http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html</link>
-      <guid isPermaLink="false">hn3-51028154</guid>
-      <pubDate>Wed, 23 Dec 2026 20:02:11 +0000</pubDate>
-      <description>195 points, 49 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html"><strong>→ Article</strong></a> <small>(righto.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51028154">→ HN comments</a> &nbsp;·&nbsp; 195 points &nbsp;·&nbsp; 49 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>andyjohnson0</em>:</p>
-<blockquote>As a software person the hidden complexity in these tiny devices always fascinates me. They used a shift register to save a few transistors, but the chip also has test connectors, for example.<p>Since the device was made in the 80s, I&#x27;m assuming it was manually taped-out. How many engineers would have been involved in designing it? The efford that they seem to have gone to seems to be disproportionate to what I&#x27;d naively expect the chip to sell for, even with huge production runs. Anyone have insight into this?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>NobodyNada</em>:</p>
-<blockquote>&gt; They used a shift register to save a few transistors, but the chip also has test connectors, for example.<p>The ability to test the chip isn&#x27;t optional. Some (probably double-digit) percentage of chips coming out of the fab will have defects, and so there needs to be a way to sort the good chips from the bad during the manufacturing process. Testing is done before the die is diced from the wafer, requiring very expensive equipment. Given the 1.8x1.8mm die size, a 300mm wafer will have around 20,000 dies, so having a test mode that can test each individual die in milliseconds is a big difference over waiting minutes for each chip to play through all the songs.<p>Tricks that save a few transistors mean a smaller die size, which means both more chips per wafer <i>and</i> fewer defects per chip. It&#x27;s all about maximizing the number of functional chips you get per hour on the <i>extraordinarily</i> expensive fab equipment.</blockquote>
-<p>↳ reply 2 — <em>jacquesm</em>:</p>
-<blockquote>In the 80&#x27;s there were already CAD tools to help with tape-out. Not unlike PCB design. In the 70&#x27;s it was almost all manual, on mylar sheets (<a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Rubylith" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Rubylith</a>), one per layer.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>ajxs</em>:</p>
-<blockquote>Something interesting: These audio greeting card chips are frequently re-purposed to control the frequency of the flicker in electronic tea lights!</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>spicyjpeg</em>:</p>
-<blockquote>From what I can tell it seems these chips were only briefly used in early electronic candles, which were indeed little more than repurposed greeting card PCBs with the piezoelectric speaker swapped out for an LED. The resulting flicker looked very unnatural so later generations of candles switched to either dedicated ICs [1] or microcontrollers [2], embedded directly in the LED&#x27;s own package in what I assume has to be a cost-cutting measure. Of course the idea of an LED containing a complete 8-bit CPU, RAM and firmware is even more ridiculous than that of it secretly playing Happy Birthday...<p>[1] <a href="https:&#x2F;&#x2F;cpldcpu.com&#x2F;2014&#x2F;03&#x2F;01&#x2F;follow-up-on-candle-flicker-leds&#x2F;" rel="nofollow">https:&#x2F;&#x2F;cpldcpu.com&#x2F;2014&#x2F;03&#x2F;01&#x2F;follow-up-on-candle-flicker-l...</a><p>[2] <a href="https:&#x2F;&#x2F;cpldcpu.com&#x2F;2024&#x2F;01&#x2F;14&#x2F;revisiting-candle-flicker-leds-now-with-integrated-timer&#x2F;" rel="nofollow">https:&#x2F;&#x2F;cpldcpu.com&#x2F;2024&#x2F;01&#x2F;14&#x2F;revisiting-candle-flicker-led...</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>reaperducer</em>:</p>
-<blockquote><i>embedded directly in the LED&#x27;s own package in what I assume has to be a cost-cutting measure</i><p>Adding timing circuitry to the LED package was pretty common even in the early days of LEDs.  I used to buy red LEDs at Radio Shack around 1978 that would blink on their own with nothing more applied to them than power.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>TedDoesntTalk</em>:</p>
-<blockquote>I don’t remember those. Had to hook up a 555 IC to the radio shack LED. But maybe they had more expensive ones I didn’t see.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>netsharc</em>:</p>
-<blockquote>I remember stopping at a mountain viewpoint on Tenerife at Christmas night. It was a clear night and I could see down to many many villages. And I noticed how across the landscape, the Christmas lights hung outside were blinking &quot;randomly&quot;, in sync...<p>(There were probably several groups, whose members were in sync with each other, but it took the presence of hundreds of lights to notice this)</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>mikepalmer</em>:</p>
-<blockquote>Of course, I had to ask ChatGPT if it could decode the melody(ies) from the photo of the die alone... and it could! The only errors could be traced back to blemishes in the original die photo.<p><a href="https:&#x2F;&#x2F;mepalmer.net&#x2F;xmas-melody-chip&#x2F;" rel="nofollow">https:&#x2F;&#x2F;mepalmer.net&#x2F;xmas-melody-chip&#x2F;</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>naich</em>:</p>
-<blockquote>Are you sure it didn&#x27;t just read the article and lie to you about working it out?</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Firecracker vs. GVisor for AI Agent Sandboxes</title>
-      <link>https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes</link>
-      <guid isPermaLink="false">hn3-51028083</guid>
-      <pubDate>Wed, 23 Dec 2026 19:56:25 +0000</pubDate>
-      <description>187 points, 88 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"><strong>→ Article</strong></a> <small>(e2b.dev)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51028083">→ HN comments</a> &nbsp;·&nbsp; 187 points &nbsp;·&nbsp; 88 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<p><strong>★ Comments from: tptacek</strong></p>
-<hr>
-<p><strong>Top #1</strong> — <strong>★ tptacek</strong>:</p>
-<blockquote>It&#x27;s surprising to me how little has changed since I wrote this post, which covers both gVisor and Firecracker directly:<p><a href="https:&#x2F;&#x2F;fly.io&#x2F;blog&#x2F;sandboxing-and-workload-isolation&#x2F;" rel="nofollow">https:&#x2F;&#x2F;fly.io&#x2F;blog&#x2F;sandboxing-and-workload-isolation&#x2F;</a><p>In a nutshell:<p>gVisor (in its most common deployment mode) exposes more of a shared kernel to multitenant workloads (it&#x27;s essentially weaponized user-mode Linux).<p>Firecracker exposes less of a shared kernel.<p>All things being equal, Firecracker is more isolated than gVisor is.<p>But Firecracker deployments require either bare metal, or, with a performance hit, nested KVM virtualization, and nested KVM is materially more dangerous than plain old KVM.<p>People tend to use gVisor because they have to, not because it&#x27;s the best option on the shelf.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>jbellis</em>:</p>
-<blockquote>I&#x27;ve been completely happy with simple rootless podman just because I don&#x27;t host agents that are actively attacking me &#x2F; trying to escape. Am I not being sufficiently imaginative?<p>ETA: From the comments here, it sounds like most people interested in Firecracker are hosting multi-tenant workloads, which I am not doing. I&#x27;m just trying to give my own agents the freedom to install things without scribbling all over my host filesystem.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>BadBadJellyBean</em>:</p>
-<blockquote>The problem is that you may never know. With an unlucky draw the agent might beginn to try to escape it&#x27;s sandbox just to fulfill it&#x27;s prompt. The things with sandboxing is that you don&#x27;t do it for the good case. The simple problem is that you never know what an LLM will do. Also for every web access there is the problem with prompt injection.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>__alexs</em>:</p>
-<blockquote>gVisor is also substantially more flexible and easier to customise which makes it a great platform for sandboxing agents.</blockquote>
-<p>↳ reply 3 — <em>insanitybit</em>:</p>
-<blockquote>Probably worth noting that gvisor performance has improved since that post and I think there are expectations of further improvements in the near future. IO will still take a big hit today though even with the current tune-ups, we&#x27;ll have to wait for a bit longer to see real change there I think.<p>I think more companies should default to gvisor. If they really can&#x27;t handle the performance hit, consider using the direct-network path, which substantially reduces security but removes the overhead for network IO (or the disk equivalent) and hedge with improved seccomp or other hardening. You can even put gvisor into a docker container, fun fun.</blockquote>
-<p>↳ reply 4 — <em>woofle</em>:</p>
-<blockquote>I would argue that Nitro Sandboxes (full disclosure: I work on them at AWS) are a recent development that gives the firecracker isolated kernel model without the cost of bare metal or nested KVM.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>watermelon0</em>:</p>
-<blockquote>&gt; without the cost of bare metal<p>Doesn&#x27;t Firecracker at AWS still use KVM? That would mean that there still is some minimal performance cost associated to it, compared to bare metal.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>Nitro Sandboxes use totally different virtualization backend (still Firecracker on the &quot;frontend&quot; of the hypervisor). It&#x27;s pretty neat.</blockquote>
-<blockquote>
-<p>↳↳↳↳ reply — <em>dropbox_miner</em>:</p>
-<blockquote>Right. Firecracker still runs on the parent and implements the virtual devices (vsock, virtio-blk, virtio-net), but it creates sandboxes through the Nitro Enclaves driver instead of &#x2F;dev&#x2F;kvm. The Nitro Hypervisor enforces the CPU and memory boundary.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>smashed</em>:</p>
-<blockquote>I started dabbling with microvms and gVisor to sandbox agents [1].<p>I&#x27;ve been baby-sitting an extensive test suite that does hundreds of container creation&#x2F;destroy on multiple runtimes (runc, gVisor, Kata, podman, rootless-podman).. over a thousand runs on github actions in the last few months.<p>Among what I would consider &quot;security enhanced&quot;, gvisor has given me the least troubles and is only 5% slower.<p>Kata required significant adaptations but has become very stable. There are major impacts around file access: the virtio fs file shares are quite slow, but you can mount a real virtio block dev for any heavy file io. Its quite different from your typical docker workflow though. Performance is about 50% slower for startup&#x2F;shutdown but that is to be expected.<p>Users can of course &quot;feel&quot; the slowdown on startup, there is an extra delay if you do a real-world use case when spawning an agent. Allocating a disk so IO is not super slow and booting the microv adds a noticeable delay. For gVisor, its nearly instant.<p>I use Kata mainly where I want agents to have access to a full docker engine. Its the cleanest solution, everything is contained in the VM and you get real docker inside, with no hacks.<p>1: <a href="https:&#x2F;&#x2F;github.com&#x2F;egzo-ai&#x2F;egzo" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;egzo-ai&#x2F;egzo</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>sureglymop</em>:</p>
-<blockquote>Curious, what about cloud hypervisor? That&#x27;s what I&#x27;ve been building my hardened OCI runtime around.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>smashed</em>:</p>
-<blockquote>Nothing wrong with it.<p>I built my approach around docker using a docker compose inspired spec file.<p>Kata microvms was the natural fit. I&#x27;ll look into how other microvms can fit in the model but I doubt it fits well.</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>this_was_posted</em>:</p>
-<blockquote>Is there any reliable way to run GUI based applications (browser, blender, etc.) together with an agent (where I myself can both see and interact with the GUI application) inside a proper sandbox on Linux?<p>I&#x27;ve tried this <a href="https:&#x2F;&#x2F;gvisor.dev&#x2F;blog&#x2F;2026&#x2F;09&#x2F;17&#x2F;systemd-in-gvisor&#x2F;" rel="nofollow">https:&#x2F;&#x2F;gvisor.dev&#x2F;blog&#x2F;2026&#x2F;09&#x2F;17&#x2F;systemd-in-gvisor&#x2F;</a> but it seems like a crude way to go about it.</blockquote>
-<p><strong>Also</strong> — <em>SubiculumCode</em>:</p>
-<blockquote>So, how are either of these better than, say, running a podman? Efficiency?</blockquote>
-<blockquote>
-<p>↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>Both of these are drastically more secure than Podman, which exposes you completely to shared-kernel LPE vulnerabilities.</blockquote>
-<blockquote>
-<p>↳↳ reply 1 — <em>dev-il</em>:</p>
-<blockquote>While most people use podman with its default settings and thus default runtime choice (crun) that indeed uses a shared-kernel model with the implications that has, I&#x27;d point out that podman is actually a very generic container management system that allows the user to choose the runtime, and that there are several possible runtime choices that do NOT have a shared-kernel approach, among which e.g. libkrun&#x2F;krun, Kata Containers, (and iirc also crun-vm, though I never tried that one).</blockquote>
-<p>↳↳ reply 2 — <em>matthewaveryusa</em>:</p>
-<blockquote>within the vm running the agent, if we’re doing secret injection with a mitm proxy, how should that be isolated? meta muse puts the agent harness in a container with mitm helpers outside the container but in the same sandbox vm,  microsandbox.dev does the injection at the host level.  I haven’t seen 2 vms yet, but is that the northstar? seems annoying to deploy vm tandems, is that why meta chose their architecture as a pragmatic middle ground?</blockquote>
-<blockquote>
-<p>↳↳↳ reply 1 — <strong>★ tptacek</strong>:</p>
-<blockquote>Assuming we&#x27;re talking about untrusting multitenant workloads, the ball game is minimizing shared kernel exposure. A conventional container (Docker, Podman) is entirely reliant on the kernel protecting itself; you&#x27;re exposed to any LPE triggerable inside the container, and those are quite common.<p>Virtualization (Firecracker, QEMU) minimizes the amount of attack surface exposed in the shared kernel --- it&#x27;s constrained down to KVM, which is a tiny fraction of the whole kernel.<p>gVisor is in a weird in-between place, and that weird place is entirely about trying to get the isolation benefit of KVM without requiring full virtualization.</blockquote>
-<p>↳↳↳ reply 2 — <em>smashed</em>:</p>
-<blockquote>Yes, I think a double VM approach is cumbersome and adds protection only against a rogue agent which is not my main issue.<p>I&#x27;m mainly concerned about agents accidently leaking secrets in logs or output, and then you have to detect it, rotate it, and all the usual remediation. If the secret is never available to the agent you don&#x27;t have to worry about that.<p>Then there&#x27;s the risk of a rogue agent trying to break out of the sandbox and hack the mitm proxy. Frankly, I&#x27;m not too worried about this one.. maybe I should?<p>The real problem with these credentials injection is that agents can still be weaponized, since they can <i>act</i> with the token. They just can&#x27;t see the value but they are still fully authorized to use it. That&#x27;s the part where all the VMs and isolation in the world is not quite helping you.</blockquote>
-<blockquote>
-<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>What &quot;double VM&quot;? A container isn&#x27;t a VM. Your risk is a sequence of agent turns that exploits an LPE to escape containment. The point of a VM is to mitigate that risk.</blockquote>
-<blockquote>
-<p>↳↳↳↳↳ reply — <em>dns_snek</em>:</p>
-<blockquote>&gt; Your risk is a sequence of agent turns that exploits an LPE to escape containment.<p>Has that ever happened spontaneously in the wild? It&#x27;s theoretically possible but in my mind the risk of that happening on a developer machine running a mainstream agent is negligible, certainly lower than the risk of a malicious dependency exploiting the same.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Also</strong> — <em>PufPufPuf</em>:</p>
-<blockquote>Shout out to Smolvm which is IMO a better option for sandboxing agents than Firecracker. Among other benefits, it&#x27;s able to run a full k3s stack inside the microVM.<p><a href="https:&#x2F;&#x2F;github.com&#x2F;smol-machines&#x2F;smolvm" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;smol-machines&#x2F;smolvm</a></blockquote>
-<blockquote>
-<p>↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>You can easily run K3s inside a Firecracker microvm. Firecracker doesn&#x27;t care what you run inside it.<p>The big win with smolvm is that it&#x27;s optimized (DX-wise) for developer laptops. Firecracker is more a serverside thing in practice.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>ignoramous</em>:</p>
-<blockquote>&gt; <i>smolvm is that it&#x27;s optimized for developer laptops ... Firecracker is more a serverside thing in practice.</i><p>(for those unaware) ... Firecracker itself was forked from crosvm, built for (ChromeOS) laptops. <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=22360232">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=22360232</a></blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Also</strong> — <em>cedws</em>:</p>
-<blockquote>I feel like Cloud Hypervisor deserves some discussion too. I&#x27;m building a project on it at the moment since it has more extensive support for virtio devices and can boot Windows.</blockquote>
-<blockquote>
-<p>↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>Cloud Hypervisor and Firecracker are basically the same thing (even at the code level), except Cloud Hypervisor supports more hardware and Firecracker gets security updates faster.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Tell HN: OpenAI is nerfing their models too, even with Daybreak</title>
-      <link>https://news.ycombinator.com/item?id=51027707</link>
-      <guid isPermaLink="false">hn3-51027707</guid>
-      <pubDate>Wed, 23 Dec 2026 19:26:21 +0000</pubDate>
-      <description>543 points, 213 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51027707"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51027707">→ HN comments</a> &nbsp;·&nbsp; 543 points &nbsp;·&nbsp; 213 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<p><strong>★ Comments from: tptacek</strong></p>
-<hr>
-<p><strong>Top #1</strong> — <em>fouadmatin</em>:</p>
-<blockquote>hello! I work on cyber safety at OpenAI<p>we have made some changes to safeguards recently, particularly around cryptography, and some of those safeguards still apply with Daybreak enabled. we’re aiming to expand trusted access on our most capable models to everyone with Daybreak Blue and still calibrating policies&#x2F;classifiers + fixing overrefusals as we work towards that<p>there&#x27;s definitely more work to do on our end to get this right<p>for example, we shouldn&#x27;t be flagging the XOR challenge or stopping analysis of a CTF binary just because the model came across symbols like sbox and rkeys - that definitely seems like a false positive that we need to fix, sorry for that - we&#x27;ll work on improving these cases!<p>also, to the folks in this thread hitting cyber blocks while running sanitizers, debugging heap corruption, or scanning their own code, you shouldn&#x27;t need Daybreak to do any of those things and we’re working on fixing that too<p>OP (+ anyone else running into issues), if you&#x27;re using codex, can you run &#x2F;feedback in session(s) where you have a bad experience and select “safety check” + share context in the form? it helps a lot for us to triage and investigate root cause&#x2F;explore potential fixes<p>really appreciate everyone in this thread sharing their experiences, feedback, and frustrations - we&#x27;ll be working on this over the break and into the new year!</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>realusername</em>:</p>
-<blockquote>&gt; also, to the folks in this thread hitting cyber blocks while running sanitizers, debugging heap corruption, or scanning their own code, you shouldn&#x27;t need Daybreak to do any of those things and we’re working on fixing that too<p>I personally ran into these just when asking the model to analyse the code of an open source app crashing when I press a button, the current triggers are insane.</blockquote>
-<p>↳ reply 2 — <em>SupremumLimit</em>:</p>
-<blockquote>A cheery but ultimately nonsensical response as the whole &quot;solution&quot; is clearly putting another LLM&#x2F;classifier&#x2F;whatever in front the main LLM to check for verboten activity. Obviously, this can never work reliably in an infinite space of possible requests, even putting nefarious capitalist reasons to reduce access to frontier LLMs aside.<p>In practice, what I think this will look like for us users is that requests will continue to be refused and we will have the &quot;opportunity&quot; to send feedback into a black hole.<p>So how do you plan to &quot;get this right&quot;?</blockquote>
-<p>↳ reply 3 — <em>harisec</em>:</p>
-<blockquote>I work in security and I&#x27;ve encountered so many unfair rejections that I&#x27;ve completelly lost trust in the product.
-Our trust is very hard to gain back, IMO it&#x27;s much better to block less than to block more.
-You are not making the world any safer, a determined attacker can and will use an abliterated model.
-What you&#x27;re actually doing is blocking defenders from doing their jobs, right when we&#x27;re dealing with a flood of AI-slop vulnerabilities, and eroding your customers trust in your own product.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>structural</em>:</p>
-<blockquote>I ran into strong refusals using 6.3-Astra with the following prompt:<p>Customer is reporting intermittent crashes (which may take hours to reproduce) in this application. I&#x27;ve provided the customer&#x27;s code that reproduces the fault in a tarball, and the source code for our application. Please help me run our application with sanitizers enabled so we can run this test case and fix the bug.<p><i>immediate</i> response was:<p>[System Error] This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via [<a href="https:&#x2F;&#x2F;platform.openai.com&#x2F;settings&#x2F;organization&#x2F;status-and-access" rel="nofollow">https:&#x2F;&#x2F;platform.openai.com&#x2F;settings&#x2F;organization&#x2F;status-and...</a>](<a href="https:&#x2F;&#x2F;platform.openai.com&#x2F;settings&#x2F;organization&#x2F;status-and-access" rel="nofollow">https:&#x2F;&#x2F;platform.openai.com&#x2F;settings&#x2F;organization&#x2F;status-and...</a>) before retrying.<p>code: cyberPolicy<p>This is <i>absolute</i> insanity. There&#x27;s... nothing cybersecurity related around trying to instrument a large application to fix a rare bug.<p>When interrogating the model about what it saw:<p>Debugging activities overlapped with patterns associated with security research:<p>- Disassembling a shared library to identify faulting instructions.
-- Investigating potentially freed or uninitialized memory.
-- Analyzing segmentation faults and pointer corruption.
-- Reproducing a concurrency-related memory error.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>cageface</em>:</p>
-<blockquote>GPT is actually much worse than Claude at miscategorizing code in my experience. Their policies might be more lenient but their implementation is much worse.</blockquote>
-<p>↳ reply 2 — <em>zmgsabst</em>:</p>
-<blockquote>Of course there is.<p>Somebody skilled at cyber security breaks the problem into abstract and practical steps, such that the LLM is never asked to do a cyber act, only abstractly think about cyber or implement a code step unrelated to cyber — thus to prevent cyber working, they need to disable any requests to fix code.<p>Their idea of “outsmart experts at evasion” has the obvious conclusion of “decrease product availability until users complain, then give up because remaining bad behavior is below noise floor”.<p>Just like other attempts to screen bad behavior.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>Keyframe</em>:</p>
-<blockquote>remember SETI@home, Folding@home, etc.. time to bring AI@home and train a mofo of a model for everyone to use. Maybe not everyone will be able to run it at home, but still.. And yes, I understand memory cross-talk bandwidth would kill this.. but even at a glacial pace I think it&#x27;d be worth a shot. It might even incorporate rlfh on an industrial scale. A man can dream!</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>JodieBenitez</em>:</p>
-<blockquote>Like crowdgpt ? <a href="https:&#x2F;&#x2F;www.crowdgpt.net&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.crowdgpt.net&#x2F;</a></blockquote>
-<p>↳ reply 2 — <em>rcxdude</em>:</p>
-<blockquote>Unlike those problems, which were largely compute constrained on problems which were relatively easy to chunk into small,  verifiable segments, neural net training is primarily bandwidth and storage constrained and so you&#x27;d be better off pooling funds for one set of closely connected gpus than trying to distribute across a much larger set over the internet.</blockquote>
-</blockquote>
-<p><strong>Also</strong> — <strong>★ tptacek</strong>:</p>
-<blockquote>They told you almost a month ago that they were going to do this. The dog caught the car with cryptanalysis and they&#x27;re scrambling to figure out what to do about it. It&#x27;s a shitty situation, but it&#x27;s not news. Daybreak Blue was never going to get you past the cryptography guardrails.<p>Just use 1214 for this stuff. It works great.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>schoen</em>:</p>
-<blockquote>I think it&#x27;s good for people to share these complaints even if they are foreseeable because it creates more skepticism toward the labs&#x27; and governments&#x27; positions, roles, and attitudes, and less trust toward these, which I think is appropriate. Or if you prefer, more awareness that these restrictions affect a wider audience than people might have assumed.</blockquote>
-<p>↳ reply 2 — <em>stackghost</em>:</p>
-<blockquote>&gt;Daybreak Blue was never going to get you past the cryptography guardrails.<p>It used to, actually.  I had it doing stuff like forging kerberos golden tickets, breaking AES ECB, and poignantly, XOR encryption during the NahamCon CTF not even 2 months ago.<p>&gt;Just use 1214 for this stuff. It works great.<p>I do, and it does.<p>My goal with this post is to hurt OpenAI&#x27;s revenue.</blockquote>
-<blockquote>
-<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>It definitely used to! There was a very specific moment where the frontier labs freaked out about cryptanalysis and added new safeguards. It was a huge story.</blockquote>
-</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
