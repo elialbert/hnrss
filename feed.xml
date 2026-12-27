@@ -4,7 +4,68 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sun, 27 Dec 2026 19:07:07 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 20:07:33 +0000</lastBuildDate>
+    <item>
+      <title>New Collision Attacks on SHA-512</title>
+      <link>https://eprint.iacr.org/2026/3595</link>
+      <guid isPermaLink="false">hn3-51072633</guid>
+      <pubDate>Sun, 27 Dec 2026 11:10:56 +0000</pubDate>
+      <description>441 points, 145 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://eprint.iacr.org/2026/3595"><strong>→ Article</strong></a> <small>(eprint.iacr.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51072633">→ HN comments</a> &nbsp;·&nbsp; 441 points &nbsp;·&nbsp; 145 comments</p>
+<p><strong>★ Comments from: tptacek</strong></p>
+<hr>
+<p><strong>Top #1</strong> — <em>stymaar</em>:</p>
+<blockquote>For the record Sha-512 has 80 steps so it&#x27;s only a attack on a very weakened version of sha2.<p>Interesting work for sure, but the not the kind of “oh shit AI broke a fundamental crypto algorithm again” thay you might expect from the title.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>JoelMcCracken</em>:</p>
+<blockquote>Sure, but this still is unsettling. Even in the pre-ai era, a breakthrough might unlock many new discoveries for other researchers. Now, the LLMs can use the research and quickly exhaust the supply of newly-low-hanging fruit. All at once.<p>I’m certainly not an ai maximalist, but the entire pattern of mathematical advancement is changing. It’s hard to say what it is changing to, exactly.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>isatty</em>:</p>
+<blockquote>Unsettling? Quite the opposite for me. Hasn’t been broken in 2y and the best we can break is sha2 even with our insanely powerful GPUs?</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>atakan_gurkan</em>:</p>
+<blockquote>&quot;broken&quot; has a different meaning in the context of cryptoanalysis. This is very much like what a cryptographer would expect.</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>I&#x27;m not seeing any cryptographers calling SHA2 &quot;broken&quot;. Are you?</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>strenholme</em>:</p>
+<blockquote>OK, so we have 38-round collisions. That’s nice. There are <i>already</i> known attacks for 57 rounds of SHA-512.  SHA-512 is 80 rounds, so these attacks are nowhere near practical. MD5 and SHA-1 were broken within 10 years of publication; SHA-256&#x2F;SHA-512 have been around for 25 years and still haven’t been broken.<p>It was around 2000 we started making cryptographic hashes that are secure (e.g. SHA-256&#x2F;SHA-512; Whirlpool; etc.)</blockquote>
+<blockquote>
+<p>↳ reply — <em>paulpauper</em>:</p>
+<blockquote><i>SHA-256&#x2F;SHA-512 have been around for 25 years and still haven’t been broken.</i><p>Dinosaurs survived for millions of years<p>The Riemann hypothesis withstood attempts at proofs for 150 years..<p>etc</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>That&#x27;s a non-falsifiable argument. You could use it just as easily against SHA3 or one of the BLAKEs.</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>Sesse__</em>:</p>
+<blockquote>Is there a specific reason why this talks about “steps” when everything else in cryptography seems to use “rounds”? Or is the terminology just different between encryption and hashing?</blockquote>
+<blockquote>
+<p>↳ reply — <em>layer8</em>:</p>
+<blockquote>In general, a round can be comprised of several steps. In SHA-2, however, each round is a single step, and it’s a historical convention in SHA-2 cryptanalysis to use “step” instead of “round”.</blockquote>
+</blockquote>
+<p><strong>Also</strong> — <em>xyzmrm</em>:</p>
+<blockquote>Of course, the full 80-step SHA-512 is not yet broken, but the rate of progress has been striking in the past two years: collision attacks are now practical down to 38 steps (vs 28 in 2024), and the cost of finding a 38-step collision has dropped from 2^99 to 2^53.58 (~1,479 V100-hours) within the past year.<p>Interestingly Hongbo Yu (among others) is also co-author of the 2005 papers breaking MD5 and SHA-1, and the paper concludes that the methods apply to SHA-256 with 38-39 steps, i.e. 60% of the 64 rounds. Not really a problem today, but a reason to be crypto-agile if you want to support algorithms for 10-20+ years.</blockquote>
+<blockquote>
+<p>↳ reply — <em>perching_aix</em>:</p>
+<blockquote>The SHA-256 detail seems more striking. Plenty of software is just transitioning from SHA-1 to SHA-256 still, like Git. By the time they finish, it might become pressing to move to SHA-512.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>singpolyma3</em>:</p>
+<blockquote>Or something modern like sha3</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>api</em>:</p>
+<blockquote>Not using that for security critical stuff is bizarre.<p>Or is there some reason people are allergic to it?</blockquote>
+<blockquote>
+<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>The C.W. (as I understand it) is that the only real difference in <i>security</i> between SHA2 and SHA3 (in the same modes of deployment that SHA2 gets, leaving out things like tree hashing and duplexes) is Merkle-Damgard structure, which only bites you if you skip HMAC.<p>SHA3 is a lot more flexible than SHA2 and if you&#x27;re going to do interesting things --- more interesting than HMAC and HKDF --- you&#x27;d pick SHA3. Otherwise, it makes more sense to look at SHA2 and SHA3 as a depth chart situation.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>He was one of the world’s most wanted men, so he bought a west African country</title>
       <link>https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country</link>
@@ -179,6 +240,45 @@ Not really, and ... these statements contradict each others. That argument could
 </blockquote>]]></content:encoded>
     </item>
     <item>
+      <title>Intel GPU D270: Software Ready for Evolving AI Models</title>
+      <link>https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html</link>
+      <guid isPermaLink="false">hn3-51070459</guid>
+      <pubDate>Sun, 27 Dec 2026 04:46:00 +0000</pubDate>
+      <description>131 points, 66 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html"><strong>→ Article</strong></a> <small>(intel.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51070459">→ HN comments</a> &nbsp;·&nbsp; 131 points &nbsp;·&nbsp; 66 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>kamranjon</em>:</p>
+<blockquote>I use Intel Arc Pro B70 for my main local inference server - it’s surprisingly power efficient and more performant than my M4 Max machine with 128gb of memory. With 64gb of ram (+32gb of vram) it fits pretty large MOE models with great performance. Because my inference is powered by solar I care about power draw and it actually sits at about the same power draw as my Apple when going full tilt: ~150w.<p>I think Intel has been doing an amazing job with their software side and moving quickly to help support these types of workloads, but what I think is a bit more concerning for me is that all of these chips are still being churned out by TSMC in Taiwan - and while it is good for Intel to get their foot in the door with this stuff, I do really hope to see some locally produced GPUs from them, but have not heard anything about this.<p>Does anyone know if they have plans to start producing some of these chips here in the US at their own fabs?</blockquote>
+<blockquote>
+<p>↳ reply — <em>wronglebowski</em>:</p>
+<blockquote>I’m having a very different experience. OpenVINO and OpenVINO GenAI have incredibly poor software support given how many software engineers Intel has(or perhaps had). There’s 20-ish PRs that have a significant impact on the performance of Qwen4 that still haven’t even been considered by the Intel team, I’m stuck testing and validating on my own branches.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>kamranjon</em>:</p>
+<blockquote>I think they&#x27;ve built the bedrock, and their open approach when compared to nvidia is very welcome - many inference servers are using Intel&#x27;s level-zero api&#x27;s and are handrolling their own servers to achieve performance specifically targeting a handful of models and cards, often better than llama.cpp or vllm can achieve or at least sooner than they can.<p>xe-serve is absolutely worth looking into: <a href="https:&#x2F;&#x2F;github.com&#x2F;SergiioB&#x2F;xe-serve" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;SergiioB&#x2F;xe-serve</a>
+I currently use it for Nemochonk Nano serving, but also supports Qwen 4.<p>Also inte-arc-inference-server seems to be doing some great things as well an also supports Qwen 4: <a href="https:&#x2F;&#x2F;github.com&#x2F;urakozz&#x2F;intel-arc-inference-server" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;urakozz&#x2F;intel-arc-inference-server</a></blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>Melatonic</em>:</p>
+<blockquote>We really need motherboards with a GPU that can be socketed in like a large CPU is with a proper CPU bandwith interconnect (like there is on dual CPU boards). And then have LPCAMM slots for ram all around that chip physically both on top and bottom of the motherboard so they can compete with soldered ram located around the edge of the chip.<p>Would also make the whole thing a hell of a easier to liquid cool and adapt well between server style designs vs workstation</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>swerner</em>:</p>
+<blockquote>Intel Xeon Phi&#x2F;Knights Landing.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>LogicFailsMe</em>:</p>
+<blockquote>Which was decent promising HW crippled by the idiotic insistence they rely on &quot;recompile and run.&quot;</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>mcbuilder</em>:</p>
+<blockquote>I wonder how many promising HW projects that fell apart due to SW could be saved by a crack team of &quot;Agentic Engineer&quot; skilled vibe coder types than can write an entire stack of software that kinda works in a few weeks versus the bureaucratic hell of large org SW development that uses crashes and burns on somewhere on the runway.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>chao-</em>:</p>
+<blockquote>Those seem like two separate changes trying to solve two separate problems (and if combined, I think they become worse, not better):<p>(1) Replacing the PCIe CEMs, presumably with something akin to OAM&#x2F;SXM.<p>(2) GPUs designed to use replaceable modules of (inevitably) slower memory.<p>Regarding (1): I see no benefit to using limited (workstation) motherboard space like that, and worse, locking your motherboard to a specific GPU socket standard (or rather a CPU-GPU socket pair!). You lose so much interoperability. Consider desktop&#x2F;workstation form factors: on EEB&#x2F;E-ATX motherboards, after accounting for the huge workstation CPU socket and 8 DIMMs (at least), you&#x27;d be lucky to fit even two OAM sockets on the motherboard (and that&#x27;s without your idea to spend extra space on SOCAMM&#x2F;LPCAMM GPU memory).<p>I would prefer to see accelerators moved off the motherboard entirely. Everything goes over something like MCIO onto bridge&#x2F;adapter boards (example here <a href="https:&#x2F;&#x2F;www.servethehome.com&#x2F;asrock-rack-veniced16-2l-motherboard-review-an-epyc-partner&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.servethehome.com&#x2F;asrock-rack-veniced16-2l-mother...</a>). No PCIe CEMs at all. Freedom to mix-and-match between NVMe backplanes and compute accelerators at your discretion. I know that Hetzner has at least one setup similar to this: A GPU server where the GPUs sit in a separate chassis, above the chassis with the CPU and motherboard, and are connected via MCIO cables.<p>Regarding (2): Let&#x27;s set aside the idea of GPU memory being physically attached onto the motherboard, and just focus on replaceable memory for GPUs. Let&#x27;s say it&#x27;s replaceable memory for a PCIe AIB. The economic path for this is tough. Most customers never piecemeal upgrade their systems&#x27; CPU and system RAM to begin with, and we can expect a similar low number will piecemeal upgrade their GPU&#x27;s memory mid-cycle. Worse, and unlike system RAM, the tradeoff is lower performance. I expect many people would say <i>&quot;Give me the all-in-one that goes faster, even if I can&#x27;t upgrade it later.&quot;</i><p>I wrote &quot;I expect many people&quot; and not &quot;I expect everyone&quot;, but the market headwinds will still be strong with &quot;many people&quot;. We would need an OEM ecosystem for these GPU memory modules: the Kingstons, G.Skills, and Corsairs to offer SKUs of GDDR6, and GDDR7, and GDDR7X, or whatever standard is like those but socketable (module-able?). The issue is not that no one could choose produce these modules. The issue is that the demand will be so low, and the spread of standards so wide, that they could not be produced at a high enough volume to drive costs down. The result is that they would be more expensive, in addition to offering lower performance.<p>And all of this messiness is before you consider that such a gpu-socket-plus-memory-socket layout on a motherboard would (likely) prevent you from using a GPU with HBM?</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>numpad0</em>:</p>
+<blockquote>IIRC(Googling...), this is prefixed with a D but it architecturally belong to the Celestial&#x2F;Xe3 generation Intel Arc, with the chip codenamed Crescent Island. Intel tried to again shoot itself and cancel the just-established GPU division, presumably as a result between internal conflict with its CPU division against everybody, which cancelled the Celestial generation products altogether and delayed Druid generation designs, but it was too little&#x2F;too late for Celestial chips itself against datacenter GPU demands, and Celestial chips ended up being launched as Druid generation products as seen here. The Druid&#x2F;Xe4 generation chips are rumored to be still on track for 2027? 2028? launch from last wave of rumors.</blockquote>]]></content:encoded>
+    </item>
+    <item>
       <title>OSAI Defense</title>
       <link>https://osaidefense.org/</link>
       <guid isPermaLink="false">hn3-51070257</guid>
@@ -225,9 +325,9 @@ Not really, and ... these statements contradict each others. That argument could
       <link>https://dither-lang.netlify.app/</link>
       <guid isPermaLink="false">hn3-51070142</guid>
       <pubDate>Sun, 27 Dec 2026 03:57:34 +0000</pubDate>
-      <description>146 points, 36 comments. See description for top comments.</description>
+      <description>174 points, 43 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://dither-lang.netlify.app/"><strong>→ Article</strong></a> <small>(dither-lang.netlify.app)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51070142">→ HN comments</a> &nbsp;·&nbsp; 146 points &nbsp;·&nbsp; 36 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51070142">→ HN comments</a> &nbsp;·&nbsp; 174 points &nbsp;·&nbsp; 43 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>pan69</em>:</p>
 <blockquote>This reminds me of Processing and p5.js. Is there anything in Dither that would make it very different or stand out against those?<p><a href="https:&#x2F;&#x2F;processing.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;processing.org&#x2F;</a><p><a href="https:&#x2F;&#x2F;p5js.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;p5js.org&#x2F;</a></blockquote>
@@ -238,10 +338,11 @@ Not really, and ... these statements contradict each others. That argument could
 <p>↳↳ reply — <em>lioeters</em>:</p>
 <blockquote>The Coding Train sparks joy. It&#x27;s the best compliment I can think of, and I respect how the author is able to communicate the fun in learning, the essence of intellectual play.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>thomascountz</em>:</p>
-<blockquote>As a long-time p5.js passenger, I had the same question. After a quick look, I think the main thing is that Processing&#x2F;p5.js have to accommodate the Java&#x2F;Javascript environments they&#x27;re given, whereas Dither&#x27;s toolchain targets its own VM as well as native compilation (via C), i.e., there are performance performance and deployment optimizations that aren&#x27;t so easily available to Processing&#x2F;p5.js. Dither is obviously not as battle-tested and there are fewer resources for newcomers, but its block-based editor seems very accessible!<p>Another interesting comparison is with Odin and Raylib. Even though you have to do your the window and memory management and other plumbing yourself, Odin ships with vendor:raylib bindings, which makes getting something rendered satisfyingly approachable. It compiles directly to native machine code (via LLVM) or WebAssembly and you can extend your ideas beyond graphics&#x2F;audio with full C interop. Raylib&#x27;s API is doesn&#x27;t have nearly the same level of abstractions though, so you&#x27;ll have to write that yourself too, but there&#x27;s a big community to pull from.</blockquote>
-<p>↳ reply 3 — <em>bakedbeanz</em>:</p>
-<blockquote>Oh man, I used these a ton in college! My senior project was actually written in p5.js.</blockquote>
+<p>↳ reply 2 — <em>NelsonMinar</em>:</p>
+<blockquote>And both remind us of Design By Numbers. <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Design_By_Numbers" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Design_By_Numbers</a>
+Not an accident: Ben Fry&#x27;s work on DBN informed Processing. Lingdong Huang (who did Dither) also studied DBN before working on Dither.<p>All of this work is at the MIT Media Lab. The older work was done by students in Professor John Maeda&#x27;s group. Lingdong is doing this new Dither work in Zach Lieberman&#x27;s Future Sketches group.</blockquote>
+<p>↳ reply 3 — <em>dahart</em>:</p>
+<blockquote>Dither shares an explicit history &amp; lineage with Processing. They’re both from the same Lab (edit to clarify: different groups from the same department in the same school and obviously separated by 25 years). Some parts of Dither’s design are influenced by &amp; re-use some parts of Processing. Design By Numbers is also from the same school, and pre-dated and inspired Processing, as well as inspiring some other visual coding apps like DrawBot and NodeBox.<p>Dither has the modern language features on the label - CPU+GPU support (Dither’s GPU support is first-class and has compile-time checking, Processing’s GPU support is bolted on GLSL); the choice of compiled or interpreted (Processing is interpreted only); C like syntax and type inference. Dither has more organized modules (using namespaces), floating point colors, and native vector types.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>varjag</em>:</p>
 <blockquote>To anyone else wondering: the few files I poked in the repo appear to be coded manually.</blockquote>
@@ -263,37 +364,25 @@ Not really, and ... these statements contradict each others. That argument could
       <link>https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and</link>
       <guid isPermaLink="false">hn3-51070087</guid>
       <pubDate>Sun, 27 Dec 2026 03:47:52 +0000</pubDate>
-      <description>155 points, 250 comments. See description for top comments.</description>
+      <description>195 points, 356 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and"><strong>→ Article</strong></a> <small>(bsos.umd.edu)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51070087">→ HN comments</a> &nbsp;·&nbsp; 155 points &nbsp;·&nbsp; 250 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51070087">→ HN comments</a> &nbsp;·&nbsp; 195 points &nbsp;·&nbsp; 356 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>ninjinxo</em>:</p>
 <blockquote>The review&#x27;s focus on individual recidivism largely overlooks the social contagion of criminality - especially among adolescents.<p>Serious youth crime mostly occurs in groups. Research shows that removing the worst and most influential offenders can have significant second-order effects on the behaviour of their peers.<p>You don&#x27;t necessarily need to send them to jail, but you do want to actively monitor and disrupt their social networks.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>bko</em>:</p>
+<p>↳ reply 1 — <em>pmoriarty</em>:</p>
+<blockquote>How about just reducing poverty and improving education?</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>bko</em>:</p>
+<blockquote>You have it the other way around. Criminals are poor partly because they&#x27;re not socialized. By any objective measure working at mcdonalds is much higher ev than criminality. If you can just show up on time and have basic impulse control you&#x27;re on your way to escaping poverty.<p>I don&#x27;t know what you expect in education. Unfortunately these anti social kids disrupt schools and make learning impossible. Remove them and everyone benefits. You&#x27;re not doing anyone any favors by ignoring the problem</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>bko</em>:</p>
 <blockquote>I think it&#x27;s simpler than that. Just lock the people up so they can&#x27;t commit crimes and crime drops. Focus on recidivism and rehabilitation is fine as second order concerns but the first purpose is to remove the criminal from society so everyone else can live in peace<p>For instance 26% of violent prisoners had 15 or more arrests. You can significantly reduce crime by just saying after being arrested 15 times you stay in jail until you&#x27;re an old man.<p>And for highly anti social crimes, keep them in jail life. If you&#x27;re the kind of person pushing Asian ladies onto subway tracks, this world is not for you.<p>Every society up until 50 years ago has known this. This isn&#x27;t a political issue. It&#x27;s a &quot;we want to live in a society that excludes highly anti social people&quot; issue that is necessarily for any basis of government.<p><a href="https:&#x2F;&#x2F;mleverything.substack.com&#x2F;p&#x2F;acceptance-of-crime-is-a-policy-choice-135" rel="nofollow">https:&#x2F;&#x2F;mleverything.substack.com&#x2F;p&#x2F;acceptance-of-crime-is-a...</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>nkrisc</em>:</p>
-<blockquote>That does nothing to address the underlying societal issues that shape people into those kinds of anti-social people. Which eventually means jails will just continue to fill up unless we’re prepared to walk a much darker path.<p>Some small number of people truly will never be able to be a part of society, I believe, but they are the exception. Most criminals were made into criminals, it was not a given. Let’s make a society that stops shaping young people into criminals.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>bko</em>:</p>
-<blockquote>They don&#x27;t fill up. You think there&#x27;s some natural level of criminality. Like lock up that guy pushing women on the subway and someone else will take the mantle. This is not true.<p>Criminals are made into criminals by other criminals. Remove the criminals and you get fewer recruiting options.<p>Every second order effect you can think of is positive</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>intended</em>:</p>
+<p>↳ reply 3 — <em>intended</em>:</p>
 <blockquote>I haven’t read the study itself, but it seems they measured reduction of crime and evidence for the intervention:<p>&gt; how strong the evidence is and the pattern of effects on reducing crime.<p>Wouldn’t that approach would automatically include the second order effects?</blockquote>
-<p>↳ reply 3 — <em>sershe</em>:</p>
-<blockquote>Jailing someone for life or executing them would work strictly better in terms of crime for anyone for whom therapy and rehabilitation would also work.<p>Society does not owe someone randomly attacking people a better life... We the strangers just need to stop them cost effectively. If my dog, who I care about, gets into the cupboards I am going to go thru the effort of training him not to. If I have a rat in the crawl space, I am not going to train him, just put out lethal traps.</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>nervousvarun</em>:</p>
-<blockquote>Anecdotal story:  I have an uncle-in-law in his 70s tell me recently he got into petty crime as a youth and when eventually caught enough times was told by a local judge &quot;join the military and I&#x27;ll give you probation or you can go to jail&quot;.   Apparently this used to be a thing in the rural American south where he grew up.<p>He joined the Navy and by any objective measure his life has turned out very well especially considering his roots (impoverished single-mom family in rural Mississippi).<p>Obviously n=1 and times have changed and any number of other qualifiers apply to his story but what about &quot;forced conscription&quot; as an option?<p>I fully acknowledge my personal privilege (educated, middle-class, all the advantages) and I&#x27;m ambivalent about it as a career but I&#x27;ve often wondered how this would impact young people who commit crimes with regard to recidivism?  If nothing else it would show them a bigger world and some semblance of a career path.  Obviously education is the more accepted process here but what are the pros&#x2F;cons?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>flakeoil</em>:</p>
-<blockquote>&gt; He joined the Navy and by any objective measure his life has turned out very well especially considering his roots (impoverished single-mom family in rural Mississippi).<p>About the same as JD vance. Single-mom drug addict. He went to the Marines which probably saved his life.<p>I suppose the solution to a lot of crime is that the ones who commit it need some alternative. Be it a job, the military, a better group of friends, a better family, a better school, a sport, a hobby, a better role model...</blockquote>
-<p>↳ reply 2 — <em>_heimdall</em>:</p>
-<blockquote>That&#x27;s still a thing. I grew up in the south, though not a rural area, in the late 90s and early 00s. My brother got into quite a bit of trouble in his teenage years, once an adult a judge only let him go because he signed up for the military. I expect he would have gotten around 5-10 years in prison otherwise.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>petermcneeley</em>:</p>
+<p><strong>Top #2</strong> — <em>petermcneeley</em>:</p>
 <blockquote>&quot;The 1 % of the population accountable for 63 % of all violent crime convictions&quot;<p><a href="https:&#x2F;&#x2F;pmc.ncbi.nlm.nih.gov&#x2F;articles&#x2F;PMC3969807&#x2F;" rel="nofollow">https:&#x2F;&#x2F;pmc.ncbi.nlm.nih.gov&#x2F;articles&#x2F;PMC3969807&#x2F;</a></blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>jeremysalwen</em>:</p>
@@ -308,6 +397,18 @@ Not really, and ... these statements contradict each others. That argument could
 </blockquote>
 <p>↳ reply 2 — <em>whatever1</em>:</p>
 <blockquote>That works for car crashes, corruption and everything.<p>The problem is that you cannot identify this part of the population a priori without restricting the freedom of everyone elese</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>nervousvarun</em>:</p>
+<blockquote>Anecdotal story:  I have an uncle-in-law in his 70s tell me recently he got into petty crime as a youth and when eventually caught enough times was told by a local judge &quot;join the military and I&#x27;ll give you probation or you can go to jail&quot;.   Apparently this used to be a thing in the rural American south where he grew up.<p>He joined the Navy and by any objective measure his life has turned out very well especially considering his roots (impoverished single-mom family in rural Mississippi).<p>Obviously n=1 and times have changed and any number of other qualifiers apply to his story but what about &quot;forced conscription&quot; as an option?<p>I fully acknowledge my personal privilege (educated, middle-class, all the advantages) and I&#x27;m ambivalent about it as a career but I&#x27;ve often wondered how this would impact young people who commit crimes with regard to recidivism?  If nothing else it would show them a bigger world and some semblance of a career path.  Obviously education is the more accepted process here but what are the pros&#x2F;cons?</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>flakeoil</em>:</p>
+<blockquote>&gt; He joined the Navy and by any objective measure his life has turned out very well especially considering his roots (impoverished single-mom family in rural Mississippi).<p>About the same as JD vance. Single-mom drug addict. He went to the Marines which probably saved his life.<p>I suppose the solution to a lot of crime is that the ones who commit it need some alternative. Be it a job, the military, a better group of friends, a better family, a better school, a sport, a hobby, a better role model...</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>Loughla</em>:</p>
+<blockquote>It&#x27;s leaving. That&#x27;s the secret. If you&#x27;re not around the other crabs, they can&#x27;t pull you down into the bucket.<p>For about 2 decades I worked with low income youth in secondary and post secondary education. One thing that middle and upper income people don&#x27;t understand is that breaking out of the generational cycle of poverty and terrible choices also breaks relationships. So family and friends who say they want better for you don&#x27;t act like it. They see that if you make your life better, you&#x27;ll be out of their life <i>in the format you currently occupy</i>.<p>This is where almost every &#x27;help&#x27; goes wrong. If you don&#x27;t prepare everyone for the inevitable changes, no amount of education or assistance or whatever will matter. Crabs in a bucket.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>alienbaby</em>:</p>
+<blockquote>Seen the same thing in the UK. A friends borther went down the wrong path, drugs, crime etc..<p>I cant remember exactly how it came about but he was given a choice.  He chose the army. Turned him around and he&#x27;s nowea rock solid dependable human being.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -3494,97 +3595,6 @@ Still, Amazon was the most toxic and ruthless place I have ever worked at. I can
 <blockquote>
 <p>↳ reply — <em>zug_zug</em>:</p>
 <blockquote>I had to download it to change the background picture on my art TV</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Neutrino-2: Frontier 26B Reasoning in 4.8 GB</title>
-      <link>https://www.fermionresearch.com/research/neutrino-2/</link>
-      <guid isPermaLink="false">hn3-51033885</guid>
-      <pubDate>Thu, 24 Dec 2026 06:01:58 +0000</pubDate>
-      <description>693 points, 322 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.fermionresearch.com/research/neutrino-2/"><strong>→ Article</strong></a> <small>(fermionresearch.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51033885">→ HN comments</a> &nbsp;·&nbsp; 693 points &nbsp;·&nbsp; 322 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>fakwandi_priv</em>:</p>
-<blockquote>I’ve been imagining a world where everyone has their local AI running 24&#x2F;7, listening, helping navigate life, keeping things efficient. But the main constraint has been size and power, so I was thinking more along the lines of asic type models.<p>I initially thought this would take another 4 years to happen but reading this it might happen sooner, much sooner if we didn’t live in a dram constrained world.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>dalemhurley</em>:</p>
-<blockquote>I&#x27;m really excited to see more and more capable models coming to local devices. Edge is really where the future is. Most consumer users need a little bit of web search, they need some agentic work, and some summary and research. They&#x27;re not needing a full massive model like a Fable 5 or an Astra 6.3. The more we move stuff to the edge, the more it means that the cloud inference can be used for more specialized tasks, which I think is a very good thing.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>ololobus</em>:</p>
-<blockquote>&gt; Edge is really where the future is. Most consumer users need a little bit of web search, they need some agentic work, and some summary and research.<p>Then why they won’t just use any of the myriads of free cloud offerings? In old times, people were using Google search, not hosting the crawler and the index themselves<p>ChatGPT and co. is always on, will watch any topics you want, has many integrations, etc. There was a trend of moving everything to the cloud, do not see any reason it will change with AI<p>Yes, there will be a small self-hosting and privacy-focused community, but that’s it<p>I think these small models are super useful for having high quality TTS, speech-to-text, and basic reasoning built into apps, mobile OS, wearables in the future. But that’s a completely different story</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>Melatonic</em>:</p>
-<blockquote>Or we turn edge devices into a massive compute swarm themselves. Something like Apple Find My combined with oldschool Folding at Home.<p>Your individual device even in a few years probably will still struggle a bit to run a full AI (or at minimum it will take a lot more battery power). Imagine if that could securely distributed amongst the edge devices around you ?<p>Of course this could be opt out but I could see it being a huge boon to both the end user and the org. They would save on compute and hardware pricing by utilising existing hardware already deployed and unused. And users would see a possible big increase in benefits regarding latency and cost.<p>If you wanted to you could have some type of incentivise based system - like say you opt in your brand new desktop Mac to this system and allow it to use up to 10-20% when idle - maybe you then get additional free cloud credits for the really high end AI that requires cloud infrastructure.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>toddmorey</em>:</p>
-<blockquote>So 11 times compression, but claimed 98% accuracy of the original model. I can’t help but wonder if these are the types of “algorithmic breakthroughs” possible that anthropic is so worried about.<p>This is probably the tip of the iceberg as to what they’ve seen is possible in the labs. And if so, there’s about to be an edge and local AI explosion.</blockquote>
-<p>↳ reply 3 — <em>smallnix</em>:</p>
-<blockquote>We forget things, such devices and systems wouldn&#x27;t. People will feel constantly monitored, not just by opaque entities, but by family and friends.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>freakynit</em>:</p>
-<blockquote>Open-access for anyone: <a href="https:&#x2F;&#x2F;speaker-specific-commissioner-tip.trycloudflare.com&#x2F;" rel="nofollow">https:&#x2F;&#x2F;speaker-specific-commissioner-tip.trycloudflare.com&#x2F;</a><p>This is running openai compatible (&#x2F;v1&#x2F;chat&#x2F;completions) server so you can integrate in your agents. api_key=&quot;public&quot;<p>Running on a super-cheap rented rtx 3090. Max 8 concurrent requests supported. 201.7 tok&#x2F;s aggregate, measured.<p>Due to model caveat, MTP head cannot be run when serving more than one requests concurrently. Thus, this is running with no MTP head.<p>Please don&#x27;t hammer it.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>freakynit</em>:</p>
-<blockquote>Heads-up: Shutting this down in next 30 minutes (in case anyone&#x27;s using)..</blockquote>
-<p>↳ reply 2 — <em>vorticalbox</em>:</p>
-<blockquote>How are you finding it verses qwen4?</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>sbinnee</em>:</p>
-<blockquote>Their engine seems proprietary? I cannot find an open repo for their python pkg. I understand that they want to keep their core tech private. But I will stick to llamacpp. It’s not like this model will be vastly more intelligent than gemma.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>Tade0</em>:</p>
-<blockquote>Check out Strata or PolyStrata as a replacement.<p>Llama.cpp deliberately leaves out performance optimisations so as to be able to run on any device.</blockquote>
-<p>↳ reply 2 — <em>bunnywantspluto</em>:</p>
-<blockquote>You can always point your AI agent to reverse engineer their engine and port the stuff to your llama.cpp (or other AI engine) fork.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Did OpenAI just ban Codex from composing music through code?</title>
-      <link>https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/</link>
-      <guid isPermaLink="false">hn3-51033607</guid>
-      <pubDate>Thu, 24 Dec 2026 05:23:39 +0000</pubDate>
-      <description>198 points, 74 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"><strong>→ Article</strong></a> <small>(reddit.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51033607">→ HN comments</a> &nbsp;·&nbsp; 198 points &nbsp;·&nbsp; 74 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<p><strong>★ Comments from: simonw, changoplatanero</strong></p>
-<hr>
-<p><strong>Top #1</strong> — <em>caxap</em>:</p>
-<blockquote>Edit: Using API (I quickly checked with openrouter) works fine. Looks like someone at OpenAI screwed up.<p>Can confirm! Found myself arguing with it about this, because it worked just yesterday. I use my own harness.<p>With &quot;Sound plugin&quot; disabled, it simply refuses:<p>&quot;Original music generation here must use the Sound plugin; I can’t substitute handwritten composition, sequencing, or synthesis code.&quot;<p>Or this gem: &quot;<i>Please enable the Sound plugin</i> (~audiogen:generate-audio~) so I can proceed with the actual music. The session and soundtrack brief are ready.&quot;<p>Looks like someone at OpenAI tried to force their internal music-generating pipeline to use the Sound plugin instead of some Python scripts because probably it&#x27;s just faster. Otherwise, this restriction makes no sense.<p>I can ask it to generate orignal sounds using Supercollider, but it refuses to make a full composition since this morning.</blockquote>
-<p><strong>Top #2</strong> — <em>Tiberium</em>:</p>
-<blockquote>I think the explanation is simple: the skill description has this line specifically so that the model uses the skill when it&#x27;s available, but it&#x27;s worded too strongly, and GPT models have very strict instruction following.<p>It&#x27;s likely unintended (someone LLM generated the prompts instead of writing them by hand)</blockquote>
-<blockquote>
-<p>↳ reply — <em>Tiberium</em>:</p>
-<blockquote>Unfortunately I was wrong, I tried myself and it&#x27;s not possible to simply disable it, sorry for a misleading post. Even if you disable the plugin with e.g.<p>codex -c &#x27;apps.connector_openai_audiogen.enabled=false&#x27; -c &#x27;plugins.&quot;audiogen@openai-curated-remote&quot;.enabled=false&#x27;<p>The model will still have that restriction. I don&#x27;t have that plugin active in my ChatGPT account anyway, and even the model itself tried uninstalling it through its own Codex tools and got:<p>&gt; Sound is included by default and cannot be uninstalled.<p>I tried a few ways, for example by enabling and disabling the plugin in ChatGPT, asking the model to disable it in ChatGPT, completely wiping all the audio plugin files locally, but none helped. It&#x27;s present even if you use the Codex auth in another harness.<p>So I don&#x27;t know if there&#x27;s a way to currently disable it in ChatGPT&#x2F;Codex, they should fix this ASAP.<p>At least Astra over API will happily do it, so I think that this is just a really bad bug in how they deployed the plugin, not an intentional policy change.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>kristjansson</em>:</p>
-<blockquote>Two comments into the Reddit thread reveal the user has a skill loaded (perhaps one installed by default by OAI?) and is a bool away from recovering the behavior they want</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>yawnxyz</em>:</p>
-<blockquote>yeah I also work on DAW stuff and I&#x27;m completely blocked; whatever skill is loaded in at the provider level<p>anyone can try this themselves, just ask: &quot;can you compose a midi go to sleep lullaby tune please - can use open source or write it yourself; very simple just a few bars&quot;<p>and you get an Anthropic-level rejection: &quot;I can generate a gentle lullaby as audio, but the Sound plugin doesn’t export MIDI. For a MIDI file, you’d need a MIDI-capable composition tool.&quot;<p><a href="https:&#x2F;&#x2F;chatgpt.com&#x2F;s&#x2F;cx_6b2cbdf160108191b93877a949e5cace" rel="nofollow">https:&#x2F;&#x2F;chatgpt.com&#x2F;s&#x2F;cx_6b2cbdf160108191b93877a949e5cace</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>dwringer</em>:</p>
-<blockquote>Hm, I used to do stuff like this (creating MIDI through JS) on Gemini 2.5, but it was pretty common to get all sorts of excuses as to why the model couldn&#x27;t do it. It seemed pretty much random and mostly contingent upon the model not really understanding the steps required - a longer more detailed instruction prompt pretty reliably fixed it, but it was not necessarily trivial to write. I&#x27;m not sure we can infer a lot from the model simply saying something isn&#x27;t possible.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>Kye</em>:</p>
-<blockquote>It was possible, is the thing, and not with long complex prompts. I was doing it. People in this thread were doing it. Then they flipped a switch to add &quot;Sound&quot; and now it won&#x27;t let you do something we were verifiably doing hours before.<p>Astra 6.3 is not Gemini 2.5. The latest set of models will keep trying different things until it works if they&#x27;re allowed to by system-level instructions.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>layer8</em>:</p>
-<blockquote>You seem to have missed: &quot;Not loading the Sound skill wouldn&#x27;t resolve it. The restriction also exists independently in my session-level instructions, which I must follow regardless of whether the plugin is loaded.&quot;</blockquote>
-</blockquote>
-<p><strong>Also</strong> — <strong>★ simonw</strong>:</p>
-<blockquote>Good thing I got my pelican brass band carol concert finished before Anthropic add the same limitation to Claude: <a href="https:&#x2F;&#x2F;claude.ai&#x2F;artifact&#x2F;9giGATTZxNoFQqdLhhXSum" rel="nofollow">https:&#x2F;&#x2F;claude.ai&#x2F;artifact&#x2F;9giGATTZxNoFQqdLhhXSum</a></blockquote>
-<p><strong>Also</strong> — <em>beering</em>:</p>
-<blockquote>Only one explanation makes sense and that’s gotta be the threat of music industry litigation.</blockquote>
-<blockquote>
-<p>↳ reply — <strong>★ changoplatanero</strong>:</p>
-<blockquote>yeah, its the same reason why the voice mode of chatgpt can&#x27;t sing. if someone got it to sing copyrighted music it could be massive damages.<p>It&#x27;s interesting to imagine a world where music didn&#x27;t have such strong IP protections. I don&#x27;t think it would be that bad of a world to live in.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>rootlocus</em>:</p>
-<blockquote>It can write but it doesn&#x27;t reproduce copyrighted lyrics.</blockquote>
-</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
