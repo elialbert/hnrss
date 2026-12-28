@@ -4,7 +4,55 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Mon, 28 Dec 2026 00:07:33 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 01:07:16 +0000</lastBuildDate>
+    <item>
+      <title>Windows 3.1 source code leaked</title>
+      <link>https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/</link>
+      <guid isPermaLink="false">hn3-51075782</guid>
+      <pubDate>Sun, 27 Dec 2026 16:58:30 +0000</pubDate>
+      <description>152 points, 31 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/"><strong>→ Article</strong></a> <small>(osnews.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51075782">→ HN comments</a> &nbsp;·&nbsp; 152 points &nbsp;·&nbsp; 31 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>fhdkweig</em>:</p>
+<blockquote>About 25 years ago, they leaked Windows XP and Server 2003 source code.  You can find it at <a href="https:&#x2F;&#x2F;archive.org&#x2F;details&#x2F;windows-source-code" rel="nofollow">https:&#x2F;&#x2F;archive.org&#x2F;details&#x2F;windows-source-code</a> .</blockquote>
+<blockquote>
+<p>↳ reply — <em>jeroenhd</em>:</p>
+<blockquote>While you can build quite a lot, that&#x27;s not the full Windows XP source code, unfortunately.<p>Now that LLMs have become good enough to port XNU far enough that iOS boots on Android phones, I wonder when someone will waste the tokens to generate a secure enough fork of the leaked XP OS to run on old hardware again.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>nixonpjoshua</em>:</p>
+<blockquote>given how many devices STILL run XP doesn&#x27;t seem like a total waste. I personally as of a only a year ago was running XP to run old lab equipment that didn&#x27;t support any newer OS and airgapped it since it&#x27;s XP.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>grumbelbart2</em>:</p>
+<blockquote>I would love to install it on a newer system. Around 2010, I ran Windows 95 on a modern machine, and it was just <i>so</i> blazingly fast that I look back to that ever since. Every input yielded an practically immediate reaction.<p>Today, I have to wait 3-10 seconds for Windows 11 to open the file explorer on Win+e. It&#x27;s just absurd.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>bentley</em>:</p>
+<blockquote>Microsoft has previously published MS-DOS 1.25, 2.0, 4.0, and some other bits and pieces (Zork, 3D Movie Maker, Comic Chat) under the MIT license.<p>I’m still holding out hope for a FOSS release of Windows 3.1 (and other operating systems like MS-DOS 6.22, Windows 1.x through 3.0, and Windows 9x). Microsoft employees probably feel the same way, but getting classic software cleared by the legal department doubtless gets harder and harder as the releases include more and more third‐party code.</blockquote>
+<p><strong>Top #3</strong> — <em>controversial97</em>:</p>
+<blockquote>Discussion at <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51046210">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51046210</a></blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>JSON Huang: an algorithm for parsing JSON on GPUs</title>
+      <link>http://chunkofcoal.com/posts/gpu-json/</link>
+      <guid isPermaLink="false">hn3-51075712</guid>
+      <pubDate>Sun, 27 Dec 2026 16:51:00 +0000</pubDate>
+      <description>448 points, 86 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="http://chunkofcoal.com/posts/gpu-json/"><strong>→ Article</strong></a> <small>(chunkofcoal.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51075712">→ HN comments</a> &nbsp;·&nbsp; 448 points &nbsp;·&nbsp; 86 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>matthewmatthew</em>:</p>
+<blockquote>Hi, I&#x27;ve received quite a few requests for benchmarks against simdjson. The motivation behind this series is to share the underlying algorithm for parsing JSON on the GPU and, admittedly, show off `pleasant` a little.<p><a href="https:&#x2F;&#x2F;github.com&#x2F;friendlymatthew&#x2F;pleasant" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;friendlymatthew&#x2F;pleasant</a><p>I&#x27;ve been working locally on getting this parser to outperform simdjson in both raw throughput and energy efficiency. To guide the optimizations, I&#x27;m using graph.profile() to see how much GPU time each stage of the computation graph takes.<p>My plan is to dedicate a post to each stage of the algorithm, followed by a series of posts documenting the optimizations, profiling results, and benchmarks against simdjson.<p>In the meantime, I&#x27;d love for you to give pleasant a spin and let me know what you think!</blockquote>
+<p><strong>Top #2</strong> — <em>ashvardanian</em>:</p>
+<blockquote>For anyone curious about the performance of GPU-based JSON parsing, I&#x27;ve actually had a use case for it for a while now, and the StringZilla v6 &quot;release candidate&quot; [0] on the main branch has had both SIMD CPU and GPU (NVIDIA, AMD, Apple) backends for the last few months.<p>I mostly use it in my UStore DBMS engine [1] to bridge the gap between OLTP and OLAP. The idea is for data to live in row-like free-form JSON documents and, for analytics, be staged via io_uring&#x2F;SPDK&#x2F;cuFile into GPU-resident BLOBs, parsed into typed columns and exposed as Apache Arrow containers.<p>Some numbers from StringWars [2] on GH Archive data, in GB&#x2F;s:<p><pre><code>                                             JSON Pointer    JSONPath
+    Intel Granite Rapids (1 core)                    3.48        1.40
+    NVIDIA RTX PRO 6000 Blackwell (188 SMs)        131.00       16.00
+</code></pre>
+Both benchmarks locate matching spans for 3 paths in a single pass, the latter involving wildcards, recursive descent and filters. That&#x27;s <i>excluding</i> data transfers.<p>[0] <a href="https:&#x2F;&#x2F;github.com&#x2F;ashvardanian&#x2F;StringZilla" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ashvardanian&#x2F;StringZilla</a><p>[1] <a href="https:&#x2F;&#x2F;github.com&#x2F;unum-cloud&#x2F;UStore" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;unum-cloud&#x2F;UStore</a><p>[2] <a href="https:&#x2F;&#x2F;github.com&#x2F;ashvardanian&#x2F;StringWars&#x2F;tree&#x2F;main&#x2F;subdocuments" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ashvardanian&#x2F;StringWars&#x2F;tree&#x2F;main&#x2F;subdocu...</a></blockquote>
+<p><strong>Top #3</strong> — <em>halflife</em>:</p>
+<blockquote>This is a very good explanation of prefix sum, for parallel computation, which I never knew about. And applying it to monads for a state machine is pretty cool!</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Model_Citizens: 40th Chaos Communication Congress</title>
       <link>https://events.ccc.de/congress/2026/infos/startpage.html</link>
@@ -198,9 +246,9 @@ Am I alone in that?</blockquote>
       <link>https://news.ycombinator.com/item?id=51073273</link>
       <guid isPermaLink="false">hn3-51073273</guid>
       <pubDate>Sun, 27 Dec 2026 12:48:39 +0000</pubDate>
-      <description>286 points, 308 comments. See description for top comments.</description>
+      <description>363 points, 375 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51073273"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51073273">→ HN comments</a> &nbsp;·&nbsp; 286 points &nbsp;·&nbsp; 308 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51073273">→ HN comments</a> &nbsp;·&nbsp; 363 points &nbsp;·&nbsp; 375 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>mojuba</em>:</p>
 <blockquote>Steve Jobs explains the magic of computers to an audience of graphical designers in 1983. He was 28 at the time.<p>Not that there&#x27;s anything new to me as a software engineer but the example of how it&#x27;s &quot;magic&quot; is brilliant.<p>---<p>[Computers] are exceptionally simple, but they&#x27;re really fast. The raw instructions that we have to feed these little microprocessors — even the raw instructions that we have to feed these giant Cray-1 supercomputers — are the most trivial of instructions. They&#x27;re: get some data from here, get a number from here, fetch a number, add two numbers together, test to see if it&#x27;s bigger than zero, go put it over there. It&#x27;s the most mundane thing you could ever imagine.<p>But the key thing about it is, let&#x27;s say I could move 100 times faster than anyone in here. In the blink of your eye, I could run out there and I could grab a bouquet of fresh spring flowers or something, and I could run back in here and I could snap my fingers, and you would all think I was a magician or something. And yet, I was basically doing a series of really simple instructions — moving, running out there, grabbing some flowers, running back, snapping my fingers — but I could just do them so fast that you would think that there was something magical going on.
@@ -216,10 +264,18 @@ It&#x27;s the exact same way with the computer. It can go grab these numbers and
 <p><strong>Top #2</strong> — <em>obastani</em>:</p>
 <blockquote>Coase&#x27;s explanation of why firms exist [1]. It explained something I didn&#x27;t even realize needed explaining. In a perfectly efficient market, firms should not exist; individuals simply contract with one another. Of course, markets are not perfectly efficient; contracting incurs transaction costs. Firms arise when hiring is cheaper than contracting.<p>[1] <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;The_Nature_of_the_Firm" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;The_Nature_of_the_Firm</a></blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>monktastic1</em>:</p>
-<blockquote>This is one I suspect most of us already understand intuitively. When should I hire an employee instead of contracting? When the various overheads of contracting get too high. Of course, employment is just another contract, but one whose terms are generally more favorable to both parties under those conditions. Do that enough times and you have a &quot;firm.&quot;</blockquote>
-<p>↳ reply 2 — <em>irq-1</em>:</p>
+<p>↳ reply 1 — <em>irq-1</em>:</p>
 <blockquote>This doesn&#x27;t address the need for aggregated capital; the cost of a ship has to be covered in full. Family wealth was the foundation of a &#x27;firm&#x27; and changes in social rules about liability and inheritance lead to joint ventures.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>chrisvls</em>:</p>
+<blockquote>The need for aggregated capital doesn&#x27;t require a firm, as one person can raise capital from many other people with independent contracts. Columbus did not form a firm for the voyage that led to the Americas. He raised the capital personally, mostly from the state. Matching the size and timing of outlays to revenue requires finance, but not necessarily a firm.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>antisthenes</em>:</p>
+<blockquote>&gt; Columbus did not form a firm for the voyage that led to the Americas. He raised the capital personally, mostly from the state.<p>Come on. The state is the firm in this example. That&#x27;s not a counterexample of anything. Columbus is just the temp capital manager.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>monktastic1</em>:</p>
+<blockquote>This is one I suspect most of us already understand intuitively. When should I hire an employee instead of contracting? When the various overheads of contracting get too high. Of course, employment is just another contract, but one whose terms are generally more favorable to both parties under those conditions. Do that enough times and you have a &quot;firm.&quot;</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>saisundar</em>:</p>
 <blockquote>The selfish gene. Survival of the fittest isn&#x27;t about the strongest species or the fittest animal, its about which gene best replicates itself and via what animal evolved biological form.<p>Its nothing ground breaking now, but it gave me a mental model I reach for again and again, and furthers my curiosity.</blockquote>
@@ -3563,74 +3619,6 @@ Still, Amazon was the most toxic and ruthless place I have ever worked at. I can
 <blockquote>Some more discussion: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036197">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036197</a></blockquote>
 <p><strong>Top #3</strong> — <em>begueradj</em>:</p>
 <blockquote><a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036197">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036197</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Judge bans Meta glasses in the Netherlands</title>
-      <link>https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct</link>
-      <guid isPermaLink="false">hn3-51036197</guid>
-      <pubDate>Thu, 24 Dec 2026 11:35:41 +0000</pubDate>
-      <description>1198 points, 6 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct"><strong>→ Article</strong></a> <small>(thefirewall.eu)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51036197">→ HN comments</a> &nbsp;·&nbsp; 1198 points &nbsp;·&nbsp; 6 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>r721</em>:</p>
-<blockquote>Previously: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036098">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036098</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>dang</em>:</p>
-<blockquote>Comments moved thither. Thanks!<p>We&#x27;ll add the current link to the toptext there as well.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>mattvr</em>:</p>
-<blockquote>Why consolidate to a thread with far fewer upvotes?</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>vintagedave</em>:</p>
-<blockquote>Dupes: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036136">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036136</a> and <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036267">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51036267</a> @dang, maybe you can merge please?</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Jensen Huang says Nvidia will now be a frontier AI model company</title>
-      <link>https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda</link>
-      <guid isPermaLink="false">hn3-51036170</guid>
-      <pubDate>Thu, 24 Dec 2026 11:33:09 +0000</pubDate>
-      <description>1124 points, 689 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"><strong>→ Article</strong></a> <small>(vectorwire.ai)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51036170">→ HN comments</a> &nbsp;·&nbsp; 1124 points &nbsp;·&nbsp; 689 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>xivzgrev</em>:</p>
-<blockquote>“Rather than selling the product, we’re essentially going to be renting the product,” Huang said of chips wherever end-use questions exist<p>Wow - he&#x27;s using the new market &amp; regulatory demand of tracking chips to justify a switch to subscription model ie hardware as a service.<p>I don&#x27;t know how that will play out but I give him kudos on seeking to turn a bad hand into a new growth engine for Nvidia</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>im_down_w_otp</em>:</p>
-<blockquote>NVIDIA has been wanting to figure out how to become its own hyperscaler for years. I strongly suspect it’s no small part of why they engaged in so many debt-equity deals with the datacenter build-out firms. Regardless if the firms succeed or fail, NVIDIA gets to rent&#x2F;lease out access to their core IP through captured partners or they get to take over the firms’ assets and do the same. All for the at-cost pricing of some GPUs.<p>HP faced a similar realization years ago, but they were too late to the game. They asked themselves, “Why are we selling servers to Amazon, et al., at terrible margins only to have them turn around and rent them out at huge margins to users through AWS?”, so they tried to make HP Cloud as an answer to that question.<p>NVIDIA knows it needs a new growth market outside of designing reference GPU hardware. It’s up against too many barriers there. Moore’s Law, Amdahl’s Law, TSMC capacity, AMD&#x2F;Intel&#x2F;Broadcom shaving off marketshare, and upgrade cycles that will slow down as recent-Gen hardware lingers as “good enough”.<p>They need some other area of the market to expand into, and setting themselves up to make long-tail recurring revenue through financing options and through renting&#x2F;leasing access to their core IP is a pretty obvious one.<p>The risk they face is they’re now going to be directly competing with not just AMD and Intel, but now also all the hyperscalers and frontier model providers too, rather than just being a supplier to them.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>will4274</em>:</p>
-<blockquote>It&#x27;s also why both Google and Microsoft have shown interest in designing their own chips. If chip companies start trying to take cloud margins, cloud companies will start trying to take chip margins.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>mullingitover</em>:</p>
-<blockquote>Well, Google hasn&#x27;t shown <i>interest</i> in designing their own chips, they&#x27;ve <i>been</i> actively making their own chips for over a decade now. The thing that changed recently is they&#x27;ve started selling them.<p>Of course nvidia&#x27;s moat is CUDA, but I&#x27;ve seen reports of agents boiling that away with MOAT[1]. So the moat may be more of a wading pool.<p>[1] <a href="https:&#x2F;&#x2F;rocm.blogs.amd.com&#x2F;software-tools-optimization&#x2F;moat-agent-ports&#x2F;README.html" rel="nofollow">https:&#x2F;&#x2F;rocm.blogs.amd.com&#x2F;software-tools-optimization&#x2F;moat-...</a></blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>isignal</em>:</p>
-<blockquote>The full quote is<p>&gt; On chip control he went past tracking. “Wherever there are questions, we will retain ownership of our technology through the entire supply chain,” he said. “Rather than selling the product, we’re essentially going to be renting the product” — monitored for its entire life, a shift he hopes builds “one of the largest recurring revenues businesses in the world”[2].<p>---<p>I think he is saying that if he is restricted from selling to Malaysia, he would instead run a rental service there and monitor end users directly. But may not be a general statement.</blockquote>
-<p>↳ reply 3 — <em>Merrill</em>:</p>
-<blockquote>It&#x27;s an old business model going back to IBM before various antitrust actions.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>amluto</em>:</p>
-<blockquote>The robotics play will be interesting.<p>For many current ML use cases, delegating inference to the clouds (i.e. a remote provider over the internet) works fairly well.<p>For robotics?  Sure, it can work. But if I’m going to run a factory that uses 200 robots that all run large ML models, I want the inference hardware to be <i>in the factory</i>, TYVM.  I want this for latency reasons. I want this for safety reasons (a fiber cut should not lobotomize the robots).  I want this for continuity reasons (modern PLCs are meant to run for years or decades between failures - you stick them in a cabinet, provide reliable power, and they keep working).<p>For another real world example: Waymo operates a large fleet of, well, robots.  Waymo is basically Google, and Google controls a huge datacenter inference fleet. But they still put inference hardware in each car, for obvious reasons.<p>OpenAI and Anthropic do not have a credible play here right now.  Nvidia, however, has been selling edge inference hardware for years, and this market will surely continue to grow.</blockquote>
-<p><strong>Top #3</strong> — <em>blueblisters</em>:</p>
-<blockquote>The biggest roadblock to being a frontier ai company is talent.<p>Anthropic and OpenAI managed to hire (poach) the handful of people who know how to train these models from GDM, academia and weird niches. While these folks are obviously motivated commercially, many of them are also ideologically inspired by and aligned with the rationalist discourse around AI safety&#x2F;alignment and ASI maximalism (bitter lesson, scale pilled, eating the whole economy etc.).<p>Nvidia doesn’t come off as the kind of company aligned with either. In fact Jensen regularly dismisses both and seems to regard AI as a normal technology.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>CuriouslyC</em>:</p>
-<blockquote>Talent is overrated. Training models is a lot of trial and error, and the foundation labs have more money to do experiments to figure out hyper-parameters and try architectures&#x2F;techniques, and choose how to distribute RL budget for optimal results. Better researchers can make more efficient use of your compute, but a lot of the low hanging fruit has become diffused knowledge.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>0xBA5ED</em>:</p>
-<blockquote>It&#x27;s not. Talent can still mean the difference between brute forcing something for a year and getting an elegant solution overnight.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>larodi</em>:</p>
-<blockquote>That’s a whole generation  of self-taught talent coming this way…</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>seizethecheese</em>:</p>
-<blockquote>Well, in this case talent sounds like a double edged sword. For OpenAI they lost a huge chunk of talent and know-how when Anthropic split off, for the reasons you mentioned. And now Anthropic is facing a backlash also for similar reasons.</blockquote>
-</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
