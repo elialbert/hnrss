@@ -4,7 +4,42 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Mon, 28 Dec 2026 05:07:50 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 06:07:34 +0000</lastBuildDate>
+    <item>
+      <title>The anime girl blocking bots from websites</title>
+      <link>https://www.keyspace.blog/p/the-anime-girl-protecting-websites</link>
+      <guid isPermaLink="false">hn3-51077295</guid>
+      <pubDate>Sun, 27 Dec 2026 19:34:00 +0000</pubDate>
+      <description>126 points, 156 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.keyspace.blog/p/the-anime-girl-protecting-websites"><strong>→ Article</strong></a> <small>(keyspace.blog)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51077295">→ HN comments</a> &nbsp;·&nbsp; 126 points &nbsp;·&nbsp; 156 comments</p>
+<p><strong>★ Comments from: tptacek</strong></p>
+<hr>
+<p><strong>Top #1</strong> — <strong>★ tptacek</strong>:</p>
+<blockquote>What&#x27;s frustrating about Anubis discourse is that I&#x27;m not sure there&#x27;s any evidence the proof-of-work system is doing anything. Having a de facto standard piece of software to interpose between websites and bots is a very good idea! But you could have put almost anything there and probably gotten the same results. Google faced the same problem with bots creating Youtube accounts, and they addressed it with a gateway that implemented a VM in Javascript that probed platform details --- no proof of work, just a complex bit of software work.<p>Serious proof of work systems exploit asymmetries between attackers and defenders. In an attack on a password hash, the marginal value of the next guessed password is epsilon. People who know the password make very few guesses,  so you can ratchet the cost of a guess up sky-high and attackers will bear almost all the expense.<p>But with crawler bots, that asymmetry doesn&#x27;t exist. The value of a fetched page is the same to a legitimate user and to a bot! (It might even be higher for the attacker, who saves all the tokens from the fetched page, forever.)<p>Tavis Ormandy, several years ago, had another critique of the Anubis approach: serious bot factory attackers actually have an edge over normal users on these challenges, because they have more flexibility in how they marshal compute to respond to those challenges.<p>I&#x27;ve said this I think 3-4 times now in stories about Anubis, but they should look into replacing the current POW system with something more like what Google did, and get rid of the pointless burned cycles.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>Timon3</em>:</p>
+<blockquote>&gt; But with crawler bots, that asymmetry doesn&#x27;t exist. The value of a fetched page is the same to a legitimate user and to a bot!<p>Could you explain how? As far as I can see, the value of a fetched page is obviously much, much lower to a bot than a legitimate user, no?<p>- Humans can&#x27;t really go beyond navigating in more than 2-4 tabs at the same time, while the bot is part of a system that makes thousands+ requests in parallel. So each &quot;navigation failure&quot; automatically hits the human much harder.<p>- The extra load doesn&#x27;t matter all that much for human users, whereas bots can only solve a limited number of PoW challenges at once, so this reduces the profitability of each bot node.<p>- Humans usually load your website once and then navigate&#x2F;reload a couple of times, whereas bots hammer servers with repeated requests. In all likelihood, the bot already has an up-to-date copy of the site available, whereas the human is actively reading or referencing it for something.<p>- The scrapers just want to gather as much as possible, they don&#x27;t really care about <i>your</i> content specifically (except maybe rare cases), so if your website is more trouble than someone else&#x27;s, they&#x27;ll probably focus on them for now. Compared to that, the human <i>chose</i> your website.<p>This also seems to align with what I&#x27;ve seen admins share over the last months. Remember, these scrapers are like tigers - you don&#x27;t have to outrun them, you just have to outrun most people&#x2F;the average website.<p>&gt; I&#x27;ve said this I think 3-4 times now in stories about Anubis, but they should look into replacing the current POW system with something more like what Google did, and get rid of the pointless burned cycles.<p>Is there an existing open-source implementation you would recommend? If not, maybe you could create a PoC to substantiate your idea? I&#x27;d expect such an approach to be far less effective in the age of LLMs, but admittedly I haven&#x27;t looked into the Youtube page you mentioned.</blockquote>
+<p>↳ reply 2 — <em>xena</em>:</p>
+<blockquote>This is basically how the enterprise headless chrome detection feature works.</blockquote>
+<p>↳ reply 3 — <em>gruez</em>:</p>
+<blockquote>&gt;but they should look into replacing the current POW system with something more like what Google did, and get rid of the pointless burned cycles.<p>That&#x27;s not really feasible within an open source project because otherwise the attacker can read the source and produce the &quot;expected&quot; response. Even closed source solutions like turnstile have trouble keeping a lid on it, eg. <a href="https:&#x2F;&#x2F;github.com&#x2F;chris124567&#x2F;cfsolve" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;chris124567&#x2F;cfsolve</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>The programs themselves don&#x27;t need to be open source, just the engine that runs them. But at any rate, my point is that the POW itself isn&#x27;t doing anything here. It could be &quot;fizzbuzz&quot; with the &quot;i&#x27;s&quot; replaced with &quot;o&#x27;s&quot; (&quot;fozzbuzz&quot;) and it&#x27;d do the same job. It filters out bots that don&#x27;t give a shit.</blockquote>
+</blockquote>
+<p>↳ reply 4 — <em>lesspassiveobse</em>:</p>
+<blockquote>I prefer PoW a million times over malware probing my webgl and audio hashes and deciding that as I use linux I am not human, thanks.</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>I don&#x27;t think computer science much cares what you prefer, is my point.</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>rickydroll</em>:</p>
+<blockquote>I spent a lot of time in the mid-2000s working on Hashcash as an anti-spam system, and Anubis suffers many of the same flaws as the naive implementations.<p>Long story short, I would embed Hashcash into HTTP and, via the 402 Payment Required response, demand payment. In this case, the payment would be a Hashcash chain stamp (my term), which asks the user to solve X tiny Hashcash puzzles to get access. A Hashcash chain token is better than the original because it lets you increase cost with much finer granularity than the basic token. Unfortunately, I can&#x27;t explain it simply. I need to relearn the math I knew back then to understand it and make sure it&#x27;s a good solution.<p>Once the basic payment request&#x2F;response mechanism is working, then the problem becomes identifying signals that differentiate users from bots and agents. Once you can identify the signals, you can start applying methods to increase and decrease access costs.<p>I need to think this through a bit more, write it up, and find some friendly critics to help make the idea robust before we burn tokens on an implementation.</blockquote>
+<p><strong>Top #3</strong> — <em>molticrystal</em>:</p>
+<blockquote>Bot prevention of publicly available websites should [have] never existed in the first place. It is fighting a problem that was impossible to overcome to begin with, differentiating human access from machine access.  Anything a human can do with an electronic interface, software or machine ultimately can approximate or do as well.  The best you can do for the more intelligent machines is try to direct them to better resources more equipped to handle them.<p>Instead of bot prevention a more proper approach is rate limiting, throttling and if needed accounts, though accounts have their own issues like privacy and management, but if you need imperfect friction to make high volume scraping unprofitable it will certainly provide. But back to limits, the larger the volume of requests or the more data required past a limit, the more aggressively the transmission should be made slower.  This is a much less brittle approach than the arms race of fingerprinting(see curl_cffi) and behavioral heuristics. Not to mention in refutation to any usability of anubis, it lends itself fairly easily to offline solvers of which some already exist.<p>This won&#x27;t stop multi-ip based access but that is a different class of problem and attempts to stop it with bot prevention methods are finished the moment the defensive wall is surmounted.</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>AI debt insurance cost surges to record level</title>
       <link>https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de</link>
@@ -257,9 +292,9 @@ Both benchmarks locate matching spans for 3 paths in a single pass, the latter i
       <link>https://tinyapps.org/</link>
       <guid isPermaLink="false">hn3-51073734</guid>
       <pubDate>Sun, 27 Dec 2026 13:45:12 +0000</pubDate>
-      <description>334 points, 67 comments. See description for top comments.</description>
+      <description>363 points, 76 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://tinyapps.org/"><strong>→ Article</strong></a> <small>(tinyapps.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51073734">→ HN comments</a> &nbsp;·&nbsp; 334 points &nbsp;·&nbsp; 67 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51073734">→ HN comments</a> &nbsp;·&nbsp; 363 points &nbsp;·&nbsp; 76 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>LanceJones</em>:</p>
 <blockquote>I used to run a Windows 95 shareware newsletter in 1996-97. Most of the apps were sub 2MB because I was using a 28.8Kbps modem to download them. CNET acquired my newsletter when I hit 120k subscribers. Thanks for the memories!</blockquote>
@@ -269,23 +304,27 @@ Both benchmarks locate matching spans for 3 paths in a single pass, the latter i
 <p>↳ reply 2 — <em>kbmr</em>:</p>
 <blockquote>Can you share the name of the newsletter?</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>ricardobeat</em>:</p>
-<blockquote>Related: I&#x27;m on a quest to make native, sub-1MB apps easy to make again! Check out <a href="https:&#x2F;&#x2F;github.com&#x2F;ricardobeat&#x2F;milktea" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;ricardobeat&#x2F;milktea</a>.<p>It&#x27;s primarily a TUI framework, but you can also build them as desktop or mobile apps under 2MB. Still a work in progress, would love to get some feedback on it.</blockquote>
-<p><strong>Top #3</strong> — <em>smusamashah</em>:</p>
+<p><strong>Top #2</strong> — <em>smusamashah</em>:</p>
 <blockquote>A 1.19MB 3d animation software for windows 98 <a href="https:&#x2F;&#x2F;www.anim8or.com&#x2F;download&#x2F;index_v098.html" rel="nofollow">https:&#x2F;&#x2F;www.anim8or.com&#x2F;download&#x2F;index_v098.html</a><p>New version is 4+ MB</blockquote>
 <blockquote>
 <p>↳ reply — <em>lukevp</em>:</p>
 <blockquote>Oh man, me and a bunch of my friends in high school used to make 3d animations on this!! Thanks for the reminder!</blockquote>
-</blockquote>]]></content:encoded>
+<blockquote>
+<p>↳↳ reply — <em>ericpruitt</em>:</p>
+<blockquote>I made some basic animations with anim8or when I was in elementary school with a character I designed. I made the original version of the character as ASCII art using symbols on a portable electronic dictionary&#x2F;organizer my mom had. I can&#x27;t recall exactly what made me decide to animate it.</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>enjoyyourlife</em>:</p>
+<blockquote>9 year old discussion: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=14748924">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=14748924</a><p>I remember that being posted shortly after I created my account here.</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023</title>
       <link>https://epoch.ai/data-insights/nvidia-euv-capacity-share</link>
       <guid isPermaLink="false">hn3-51073598</guid>
       <pubDate>Sun, 27 Dec 2026 13:29:24 +0000</pubDate>
-      <description>355 points, 283 comments. See description for top comments.</description>
+      <description>389 points, 302 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share"><strong>→ Article</strong></a> <small>(epoch.ai)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51073598">→ HN comments</a> &nbsp;·&nbsp; 355 points &nbsp;·&nbsp; 283 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51073598">→ HN comments</a> &nbsp;·&nbsp; 389 points &nbsp;·&nbsp; 302 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>01100011</em>:</p>
 <blockquote>Shower thought: what happens in some far future scenario where the price of doped and etched silicon goes to nearly zero, and the bottlenecks of computation are simply energy and heat dissipation? Do we build increasingly specialized hardware that just sits dark 99% of the time?<p>I have this weird vision of a future where dark silicon is a building material.</blockquote>
@@ -322,8 +361,16 @@ Am I alone in that?</blockquote>
 <p>↳ reply 2 — <em>newsclues</em>:</p>
 <blockquote>One company with a massive global supply chain but some very key suppliers (cymer) in the USA</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>simpaticoder</em>:</p>
-<blockquote>Interesting that 50% of EUV capacity has been HBM (high-bandwidth memory) manufacture, which is solely used by AI data-centers. That is, consumers don&#x27;t really have access to it. This is somewhat startling and worrying because it&#x27;s very new. The usual way for startups to innovate is with commodity hardware; but this super-capital-intensive wave is enabling something different, and far more asymmetrical.</blockquote>]]></content:encoded>
+<p><strong>Top #3</strong> — <em>dotancohen</em>:</p>
+<blockquote>EUV: Extreme ultraviolet lithography<p>That&#x27;s the process by which these high precision processors are mass produced.</blockquote>
+<blockquote>
+<p>↳ reply — <em>hinkley</em>:</p>
+<blockquote>Veritasium did a video on it a year ago. This tech is so exotic it’s a miracle it works. It involves laser pulses hitting microscopic beads of mercury tens of thousands of times per second to flash them into plasma that has the right band gap spectrum to illuminate the lithography masks.<p><a href="https:&#x2F;&#x2F;youtube.com&#x2F;watch?v=MiUHjLxm3V0" rel="nofollow">https:&#x2F;&#x2F;youtube.com&#x2F;watch?v=MiUHjLxm3V0</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <em>ijustlovemath</em>:</p>
+<blockquote>I thought it was tin? Also I find it so cool how each bead is hit twice, once to deform and once to plasmize</blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Ask HN: What is your favorite deep, elegant, or beautiful explanation?</title>
@@ -3634,32 +3681,6 @@ Still, Amazon was the most toxic and ruthless place I have ever worked at. I can
 <p>↳ reply 2 — <em>saturn8601</em>:</p>
 <blockquote>As a hoarder of way too much retro computing junk, I am in awe of all the amazing projects people come up with. In a chip and tech scarcity environment like we are living in, its always a positive to perform the &quot;reuse&quot; before the &quot;reduce&quot; and &quot;recycle&quot;.<p>However I haven&#x27;t been able to reconcile the problem of electricity usage. These old machines use more power compared to the latest cheap MCUs so people need to account for the power usage of keeping these things going.<p>Oh how I dream of the US having invested in abundant solar so that we could have Chinese prices for electricity. Then every last processor in every last piece of eWaste could be used for something until it literally burns out (then finally recycled hopefully with a cheap electric based process.</blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Rust 1.101</title>
-      <link>https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/</link>
-      <guid isPermaLink="false">hn3-51037898</guid>
-      <pubDate>Thu, 24 Dec 2026 14:10:34 +0000</pubDate>
-      <description>186 points, 38 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"><strong>→ Article</strong></a> <small>(blog.rust-lang.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51037898">→ HN comments</a> &nbsp;·&nbsp; 186 points &nbsp;·&nbsp; 38 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>TrueDuality</em>:</p>
-<blockquote>Oh wow, per-function optimization settings is a pretty crazy feature I didn&#x27;t know I wanted. We have several embedded targets this is likely going to be benefit from in a huge way... Just have to go through the change process to update the compiler...</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>krkoch</em>:</p>
-<blockquote>It&#x27;s not as complete and portable, but I&#x27;ve been using `#pragma hot` in c code to get O3, and the possibility to relocate the function to faster memory.</blockquote>
-<p>↳ reply 2 — <em>Paul-E</em>:</p>
-<blockquote>`#[optimize(none)]` looks like the most interesting one to me at the moment. It looks like it would be useful for debugging and learning.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>faangguyindia</em>:</p>
-<blockquote>What I want from rust is<p>a) go like compile speeds<p>b) do not take several GBs of space per project</blockquote>
-<blockquote>
-<p>↳ reply — <em>okanat</em>:</p>
-<blockquote>I think (a) is never going to happen. Go sacrifices performance and programming expressiveness for its compile times. While I do hope build speed will improve and polymorphisation brings more flexibility, I think there is a fundamental difference in programming paradigm between Rust and Go.<p>I know Rust gets a lot of interest from backend devs but it is not a primarily backend language. It is a systems programming language.<p>As an embedded developer, I prefer to sacrifice some (or a lot of) build time to get the best optimization. If Rust is used in my browser, I prefer it to have very optimized monomorphised code so it first into L1 cache. Same for Linux kernel, I want the drivers to be performant.<p>I care about expressing as much as possible in the type system, I like the detailed typesafe macros that reduce copies. All of those features are not free. They have their cost in compile time.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>IshKebab</em>:</p>
-<blockquote>The relative paths thing is long overdue. Nice work! Should make reproducible builds a lot easier.</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
