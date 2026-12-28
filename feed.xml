@@ -4,7 +4,68 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Mon, 28 Dec 2026 21:07:50 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 22:07:09 +0000</lastBuildDate>
+    <item>
+      <title>OpenSSH 10.7</title>
+      <link>https://www.openssh.org/releasenotes.html</link>
+      <guid isPermaLink="false">hn3-51087429</guid>
+      <pubDate>Mon, 28 Dec 2026 13:41:43 +0000</pubDate>
+      <description>462 points, 120 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.openssh.org/releasenotes.html"><strong>→ Article</strong></a> <small>(openssh.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51087429">→ HN comments</a> &nbsp;·&nbsp; 462 points &nbsp;·&nbsp; 120 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>hellcow</em>:</p>
+<blockquote>From the release notes:<p>&gt; This release contains an unprecedented number of bug fixes, including
+some with security impact. To put this in perspective, in the 2.5
+months between openssh-10.6 and 10.7, more changes were committed than
+in the entirety of 2025.<p>&gt; This release also constitutes the OpenSSH project&#x27;s initial response
+to the growing uncertainty about classical cryptography, especially
+Finite Field cryptography and Elliptic Curve cryptography in 256-bit
+prime fields. Our focus is to facilitate the move to post-quantum
+cryptography as quickly as possible, to prefer interim classical
+algorithms with increased security margin for cases where this is not
+immediately practical and to accelerate deprecation of classical
+algorithms, starting with those with the least security margin. This
+release contains a number of new features and other changes towards
+this goal; there will be more to come.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>throw0101c</em>:</p>
+<blockquote>Under §New features:<p><pre><code>    * ssh-keygen(1): change the default type when generating new keys
+      from ed25519 to ecdsa using a 384-bit prime field (NIST P-384).
+
+    * All: add support for post-quantum composite ML-DSA-87 &#x2F; ECDSA NIST
+      P-384 signatures and certificates (ssh-mldsa87-p384,
+      ssh-mldsa87-p384-cert) per draft-ietf-sshm-composite-sigs-01, as
+      a post-quantum alternative with a higher security margin. Thanks
+      to RuSSH and AsyncSSH for interop testing.</code></pre></blockquote>
+<blockquote>
+<p>↳↳ reply — <em>SV_BubbleTime</em>:</p>
+<blockquote>Defaults to P384. That’s a reasonable take and exactly my suspicion that outside of the pants shitting and “true believers” buying up all the “news” (statements released directly to effect stock prices)… that ECC wasn’t even remotely broken at worse weakened slightly to an unknown amount.<p>Everytime I do the math, even a 1&#x2F;3 strength attack on P256 is very practically outside of ability for everyone. even using every consumer GPU ever made. For cracking a public&#x2F;private pair in one year’s time, and that’s per key. My math could be way off, but I’d like to see someone estimate the computing power of 2^85.3 ECDSA operations per second; then line that up to how many X GPUs or FPGAs would you need. My guesses put it in the billions of individual processors.<p>Lots of hate, but no one ever doing the math. Why is that?</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>tyre</em>:</p>
+<blockquote>&gt; Lots of hate, but no one ever doing the math. Why is that?<p>Lots of people, including the NSA, are doing the math. Maybe it is 1&#x2F;3rd weaker today and we’re okay, but that’s assuming stasis, which was the assumption at the start of 2026 when no one had verifiable concerns about imminent weaknesses in P256.<p>What we are preparing for isn’t the rumored weakening, but the one after and the one after and the one after.<p>It takes time to move. These things are best done with buffer. The further back your last vulnerable message is, the less impactful a capture-now-decrypt-later attack is.<p>There are many reasons to improve security after Doing The Math.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>logicchains</em>:</p>
+<blockquote>It&#x27;d be interesting to know how many of those are memory safety bugs that would be avoided by a language like Rust, and how many are logic bugs.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>throw0101c</em>:</p>
+<blockquote>Somewhat related, &quot;Early preview: Post-quantum cryptography PPA for Ubuntu 24.04 LTS (Noble)&quot;:<p>* <a href="https:&#x2F;&#x2F;discourse.ubuntu.com&#x2F;t&#x2F;early-preview-post-quantum-cryptography-ppa-for-ubuntu-24-04-lts-noble&#x2F;93084" rel="nofollow">https:&#x2F;&#x2F;discourse.ubuntu.com&#x2F;t&#x2F;early-preview-post-quantum-cr...</a><p>And also a PPA where you can install a &quot;openssh-pq&quot; package (currently 10.6p2):<p>* <a href="https:&#x2F;&#x2F;launchpad.net&#x2F;%7Enovid&#x2F;+archive&#x2F;ubuntu&#x2F;openssh-pq" rel="nofollow">https:&#x2F;&#x2F;launchpad.net&#x2F;%7Enovid&#x2F;+archive&#x2F;ubuntu&#x2F;openssh-pq</a></blockquote>
+<p><strong>Top #3</strong> — <em>yayachiken</em>:</p>
+<blockquote>Now that we all move back to ECDSA, do we have to worry about nonce reuse again?<p>Probably not, especially now that Linux fixed most of its quirks related to urandom initialization during boot?<p>Is there still relevant operational guidance one should follow, that might seem non-obvious? I mean something like &quot;Make sure all your VMs use virtio-rng&quot;, stuff like that.</blockquote>
+<blockquote>
+<p>↳ reply — <em>the8472</em>:</p>
+<blockquote>There&#x27;s RFC 6979 for deterministic nonce derivation, but idk if openssh uses that.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>yayachiken</em>:</p>
+<blockquote>I tried to research a bit and found that openssh-portable delegates to OpenSSL on Linux.<p>OpenSSL seems to use &quot;hedged nonces&quot; (take entropy, mix in cleartext and key, then hash it) for ECDSA signatures by default. But I wasn&#x27;t able to confirm the entire call-chain 100%. OpenSSL gives me headaches.<p>On top, as long as your client uses proper RNG, your private keys are safe, and that should be simple enough to ensure. So even when connecting to untrusted end-points and wonky appliances the main problem is <i>their</i> host key being lost and subsequent MITM, not leaking your private key.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>traceroute66</em>:</p>
+<blockquote>&gt; I tried to research a bit and found that openssh-portable delegates to OpenSSL on Linux.<p>According to their `INSTALL` file it will take `libcrypto` from any of LibreSSL, OpenSSL, AWS-LC or BoringSSL.<p>&gt;OpenSSL seems to use &quot;hedged nonces&quot; (take entropy, mix in cleartext and key, then hash it)<p>IIRC its something like `sha256(key||cleartext) ⊕ RAND_bytes`<p>But as you say, OpenSSL codebase is stuff of nightmares.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>A SpaceX Odyssey: Hacking the Starlink User Terminal</title>
       <link>https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/</link>
@@ -313,9 +374,9 @@
       <link>https://www.nethack.org/common/index.html</link>
       <guid isPermaLink="false">hn3-51084462</guid>
       <pubDate>Mon, 28 Dec 2026 09:21:31 +0000</pubDate>
-      <description>169 points, 53 comments. See description for top comments.</description>
+      <description>213 points, 62 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.nethack.org/common/index.html"><strong>→ Article</strong></a> <small>(nethack.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51084462">→ HN comments</a> &nbsp;·&nbsp; 169 points &nbsp;·&nbsp; 53 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51084462">→ HN comments</a> &nbsp;·&nbsp; 213 points &nbsp;·&nbsp; 62 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>gadtfly</em>:</p>
 <blockquote><p><pre><code>    2026  NetHack 5.0.1
@@ -345,7 +406,9 @@
 <p>↳ reply 2 — <em>thaumasiotes</em>:</p>
 <blockquote>Why is the release gap between 2003 and 2015 so much more notable than the one between 2015 and 2023?</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>ourmandave</em>:</p>
+<p><strong>Top #2</strong> — <em>david_shaw</em>:</p>
+<blockquote>If you&#x27;re a fan of NetHack and <i>actual</i> Rogue-likes, I highly recommend you check out &quot;Dungeon Crawl Stone Soup,&quot; otherwise known as DCSS or simply &quot;crawl.&quot;<p><a href="https:&#x2F;&#x2F;crawl.develz.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;crawl.develz.org&#x2F;</a><p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Dungeon_Crawl_Stone_Soup" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Dungeon_Crawl_Stone_Soup</a></blockquote>
+<p><strong>Top #3</strong> — <em>ourmandave</em>:</p>
 <blockquote>Nethack change log...<p><a href="https:&#x2F;&#x2F;github.com&#x2F;NetHack&#x2F;NetHack&#x2F;blob&#x2F;NetHack-5.0&#x2F;doc&#x2F;fixes5-0-0.txt" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;NetHack&#x2F;NetHack&#x2F;blob&#x2F;NetHack-5.0&#x2F;doc&#x2F;fixe...</a></blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>joe_hills</em>:</p>
@@ -357,14 +420,6 @@
 </blockquote>
 <p>↳ reply 2 — <em>jareklupinski</em>:</p>
 <blockquote>&gt; falling while going down stairs and dropping items due to encumbrance or punishment wasn&#x27;t subjecting fragile ones to breakage<p>good heavens</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>mikeegg1</em>:</p>
-<blockquote>I&#x27;ve been playing it for many decades (when it would fit on a single floppy) and I&#x27;ve still not won. It&#x27;s the only game I still play.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>riffraff</em>:</p>
-<blockquote>I&#x27;ve ascended a couple times but it&#x27;s hard, I feel the protection racket[0] trick was the best way to have a chance.<p>For the last few years I&#x27;ve been playing Dungeon Crawl Stone Soup which is less frustrating, and I enjoy the web tiles.<p>[1] <a href="https:&#x2F;&#x2F;nethackwiki.com&#x2F;wiki&#x2F;Protection_racket" rel="nofollow">https:&#x2F;&#x2F;nethackwiki.com&#x2F;wiki&#x2F;Protection_racket</a></blockquote>
-<p>↳ reply 2 — <em>ourmandave</em>:</p>
-<blockquote><i>and I&#x27;ve still not won.</i><p>The records for ascension speedruns in time (49 mins) or turns (2251) is insane.<p>As a casual, I&#x27;ve only ever played with cheats (debug mode) just to play the various quests and endings.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -372,31 +427,19 @@
       <link>https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military</link>
       <guid isPermaLink="false">hn3-51084326</guid>
       <pubDate>Mon, 28 Dec 2026 09:09:05 +0000</pubDate>
-      <description>824 points, 876 comments. See description for top comments.</description>
+      <description>885 points, 36 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military"><strong>→ Article</strong></a> <small>(nytimes.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51084326">→ HN comments</a> &nbsp;·&nbsp; 824 points &nbsp;·&nbsp; 876 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51084326">→ HN comments</a> &nbsp;·&nbsp; 885 points &nbsp;·&nbsp; 36 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>Lucasoato</em>:</p>
 <blockquote><a href="https:&#x2F;&#x2F;archive.is&#x2F;CXMEh" rel="nofollow">https:&#x2F;&#x2F;archive.is&#x2F;CXMEh</a></blockquote>
-<p><strong>Top #2</strong> — <em>free_bip</em>:</p>
-<blockquote>At this point, the minimum acceptable response to what&#x27;s happening in the US would be the equivalent of what happened to Germany after WW2. Removal &amp; Nuremberg-style ICC prosecution of everyone involved in the decision tree from the president all the way down to individuals enacting illegal orders in Iran&#x2F;Cuba.<p>Anything less would be an abject failure to uphold international norms.</blockquote>
+<p><strong>Top #2</strong> — <em>dobin</em>:</p>
+<blockquote>Whats with the original <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51083354">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51083354</a> with 270 comments?</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>craftkiller</em>:</p>
-<blockquote>I think that is unlikely to happen. Germany didn&#x27;t voluntarily prosecute themselves. It took complete unconditional military defeat. Taking down the US military would require a global coalition, and a war at least as devastating as World War 2. At a minimum, it would require NATO to forsake the US and may require NATO countries actively participating in the coalition.</blockquote>
-<p>↳ reply 2 — <em>jmspring</em>:</p>
-<blockquote>Agreed.  Cuba has been a boogey man for decades.  The Cubans in Florida have caused outsized political issues for a long time as well.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>giancarlostoro</em>:</p>
-<blockquote>For those unaware, Cuba&#x27;s had an energy crisis starting from 2021 to 2022, barely able to keep power for half of the country. A colleague of mine had to ship a solar based power generator from the states to Cuba so her grandmother can keep a fridge going overnight, otherwise the food spoils, this is just for the sole purpose of preserving food, she said it cost a lot, which I believe, any time my uncle had to go to Venezuela, he had occasions where he needed to bribe police there so they wouldn&#x27;t confiscate things he brought with him. I also learned that some foods cannot even be acquired through normal means, you basically have to go through &quot;the black market&quot; is how she sort of described it.<p>My colleague had told me that at first they said it was an issue with the power plant, but then it became clear as the outages became bigger that they just had no oil. Venezuela was supplying them with oil in exchange for people from Cuba like doctors and military personnel to use against dissidents in Venezuela is my understanding.<p>There&#x27;s a lot more going on than most people realize.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>spankalee</em>:</p>
-<blockquote>Why has Cuba had an energy crisis?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>trial3</em>:</p>
-<blockquote>best explanation i can give you is here [0]<p>[0] <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Sealioning" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Sealioning</a></blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>ngcazz</em>:</p>
-<blockquote>This is why Cubans don&#x27;t have freedom. It&#x27;s not their regime; they are hostages of the US</blockquote>
+<p>↳ reply 1 — <em>trymas</em>:</p>
+<blockquote>I assume some anti-spam&#x2F;shadow-flag mechanism.<p>Moderators said multiple times that posts that are new, get lots of comments&#x2F;upvotes get automatic anti-brigading measures enabled.<p>I think dang&#x2F;tomhow will need to manually merge all those threads.</blockquote>
+<p>↳ reply 2 — <em>dang</em>:</p>
+<blockquote>It set off the flamewar detector. We&#x27;ll merge the threads.<p>Edit: merged thither.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -3697,50 +3740,6 @@ I&#x27;m not overally familiar with how it works from finance, but if ordering a
 <blockquote>
 <p>↳ reply — <em>jeremyjh</em>:</p>
 <blockquote>No, it is just disguising itself as a Nix tool. But I’d be surprised if the vector is not in some nix flake they ran because that is a poor disguise for most people. It could also be that it adapts the name to the package manager in use.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Coinbase Hack – $80M+ Stolen</title>
-      <link>https://crypto.news/coinbase-confirms-corporate-funds-theft/</link>
-      <guid isPermaLink="false">hn3-51049880</guid>
-      <pubDate>Fri, 25 Dec 2026 14:24:43 +0000</pubDate>
-      <description>286 points, 112 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://crypto.news/coinbase-confirms-corporate-funds-theft/"><strong>→ Article</strong></a> <small>(crypto.news)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51049880">→ HN comments</a> &nbsp;·&nbsp; 286 points &nbsp;·&nbsp; 112 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>lkbm</em>:</p>
-<blockquote>When I first bought crypto, and as I traded, I used Coinbase, because Mt Gox incidents and others had recently happened, and I trusted Coinbase.<p>Some time around 2017, my coworker saw me trading on Coinbase (and thus paying multiple hundreds in fees) and asked why I didn&#x27;t use GDAX. &quot;Because I trust Coinbase.&quot;<p>He promptly informed me that I was an idiot.<p>To this day (yes, even today), I trust Cionbase&#x27;s security. I should problem figure out how to do self-custody somewhere secure, but so many people have lost their self-hosted wallets, and so many user machines get compromised.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>sunaurus</em>:</p>
-<blockquote>What point do you see in cryptocurrency if you use it through some centralized bank-like service?<p>The whole original pitch behind cryptocurrency was that you don&#x27;t have to trust a bank. None of the trade-offs&#x2F;downsides of cryptocurrency make sense to me if you just end up giving your private keys to a third party anyway. So I don&#x27;t understand what the value proposition even is for you?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>Lerc</em>:</p>
-<blockquote>Not having to use a bank to do something incentivises banks to avoid adding terms and conditions for their own benefit.  This has always been the case with alternatives.  You don&#x27;t have to use the alternative to gain the benefits.  The alternative just has to be available to prevent exploitation.<p>The other foundational principal of bitcoin is it&#x27;s monetary policy as driven by consensus.  No individual can dictate terms to their own benefit without others agreeing to validate it.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>lkbm</em>:</p>
-<blockquote>Personally, I like banks and happily use them. I think crypto may have value to people for int&#x27;l transfers and crime, but for me it was just speculation.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>comboy</em>:</p>
-<blockquote>FYI Coinbase and GDAX are the same company</blockquote>
-<p>↳ reply 3 — <em>ProllyInfamous</em>:</p>
-<blockquote>Would it incentivize you knowing that <i>a 25¢TXfee will still get confirmations, [typically] within a few hours</i>, using your own at-home full-node for full-custody &amp; TXinitiation .?<p>Src: did so last month, asking <i>nobody but the concensus network</i> for permission<p>protip: enable `replace-by-fee Tx` checkbox if you have urgency with your transaction – which allows you to re-initiate any unconfirmed transaction, using a higher fee, by re-signing a new transaction (won&#x27;t doublespend)</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>me551ah</em>:</p>
-<blockquote>Their adjusted net income was 78M last quarter. How is this a “small amount”?</blockquote>
-<blockquote>
-<p>↳ reply — <em>surajama</em>:</p>
-<blockquote>The articles mentions they have $8B+ in cash and cash equivalent. This would be &lt; 1% of their corporate treasury. Obviously still a big deal but not an existential crisis.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>piker</em>:</p>
-<blockquote>That conclusion very much depends on the other side of that balance sheet.</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>kikimora</em>:</p>
-<blockquote>They said “small amount of cash”. Someone on X saw movement of funds and attributed it to CoinBase hack. Whenever 80M and small amount of cash are the same is not established.</blockquote>
-<blockquote>
-<p>↳ reply — <em>derangedHorse</em>:</p>
-<blockquote>Whether*</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
