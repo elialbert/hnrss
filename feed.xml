@@ -4,7 +4,7 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sun, 27 Dec 2026 23:08:06 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:07:33 +0000</lastBuildDate>
     <item>
       <title>Model_Citizens: 40th Chaos Communication Congress</title>
       <link>https://events.ccc.de/congress/2026/infos/startpage.html</link>
@@ -243,9 +243,9 @@ It&#x27;s the exact same way with the computer. It can go grab these numbers and
       <link>https://eprint.iacr.org/2026/3595</link>
       <guid isPermaLink="false">hn3-51072633</guid>
       <pubDate>Sun, 27 Dec 2026 11:10:56 +0000</pubDate>
-      <description>441 points, 145 comments. See description for top comments.</description>
+      <description>528 points, 165 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://eprint.iacr.org/2026/3595"><strong>→ Article</strong></a> <small>(eprint.iacr.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51072633">→ HN comments</a> &nbsp;·&nbsp; 441 points &nbsp;·&nbsp; 145 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51072633">→ HN comments</a> &nbsp;·&nbsp; 528 points &nbsp;·&nbsp; 165 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <p><strong>★ Comments from: tptacek</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>stymaar</em>:</p>
@@ -283,7 +283,7 @@ It&#x27;s the exact same way with the computer. It can go grab these numbers and
 <p><strong>Also</strong> — <em>xyzmrm</em>:</p>
 <blockquote>Of course, the full 80-step SHA-512 is not yet broken, but the rate of progress has been striking in the past two years: collision attacks are now practical down to 38 steps (vs 28 in 2024), and the cost of finding a 38-step collision has dropped from 2^99 to 2^53.58 (~1,479 V100-hours) within the past year.<p>Interestingly Hongbo Yu (among others) is also co-author of the 2005 papers breaking MD5 and SHA-1, and the paper concludes that the methods apply to SHA-256 with 38-39 steps, i.e. 60% of the 64 rounds. Not really a problem today, but a reason to be crypto-agile if you want to support algorithms for 10-20+ years.</blockquote>
 <blockquote>
-<p>↳ reply — <em>perching_aix</em>:</p>
+<p>↳ reply 1 — <em>perching_aix</em>:</p>
 <blockquote>The SHA-256 detail seems more striking. Plenty of software is just transitioning from SHA-1 to SHA-256 still, like Git. By the time they finish, it might become pressing to move to SHA-512.</blockquote>
 <blockquote>
 <p>↳↳ reply — <em>singpolyma3</em>:</p>
@@ -294,6 +294,20 @@ It&#x27;s the exact same way with the computer. It can go grab these numbers and
 <blockquote>
 <p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
 <blockquote>The C.W. (as I understand it) is that the only real difference in <i>security</i> between SHA2 and SHA3 (in the same modes of deployment that SHA2 gets, leaving out things like tree hashing and duplexes) is Merkle-Damgard structure, which only bites you if you skip HMAC.<p>SHA3 is a lot more flexible than SHA2 and if you&#x27;re going to do interesting things --- more interesting than HMAC and HKDF --- you&#x27;d pick SHA3. Otherwise, it makes more sense to look at SHA2 and SHA3 as a depth chart situation.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>EthanHeilman</em>:</p>
+<blockquote>This shouldn&#x27;t be that surprising.<p>Every time I&#x27;ve done cryptanalysis research there was a path to squeeze out a few extra rounds at the cost of say another year of work and significant complexity. As a human researcher it isn&#x27;t worth it since the extra round or two doesn&#x27;t enable any new attacks. Its only worth pushing if the extra round doesn&#x27;t bring diminishing returns. When I was working on md6 [0], it was clear I could get much better results with just scaling compute time by 100X. I didn&#x27;t have access to that much compute and the results were not so much better that it was worth it.<p>This is a lot of hill climbing slack in cryptanalysis results. The question to me is can these incremental improvements keep stacking on each other or will they just hit diminishing returns. The danger of a break here is real, but currently progress is not sufficient to show that doing the existing methods harder will actually break SHA-256 anytime soon.<p>I do think SHA-2 collision resistance is probably breakable given enough time and new ideas.<p>&gt;  Not really a problem today, but a reason to be crypto-agile if you want to support algorithms for 10-20+ years.<p>Completely agree<p>[0]: Restoring the Differential Resistance of MD6 (2011) <a href="https:&#x2F;&#x2F;eprint.iacr.org&#x2F;2011&#x2F;374" rel="nofollow">https:&#x2F;&#x2F;eprint.iacr.org&#x2F;2011&#x2F;374</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>&gt; <i>As a human researcher it isn&#x27;t worth it since the extra round or two doesn&#x27;t enable any new attacks. Its only worth pushing if the extra round doesn&#x27;t bring diminishing returns.</i><p>This is a point Nadia Heninger made relatively recently, in a talk, about factoring. In particular, that the academic incentives don&#x27;t favor pushing this kind of research forward.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>EthanHeilman</em>:</p>
+<blockquote>It is definitely the case. There was a similar problem with zero knowledge proofs. Incremental hill-climbing wasn&#x27;t worth a paper until cryptocurrencies started using zero knowledge proofs. Then all of sudden it was worth publishing and we have a massive increase in speed and utility of zero knowledge proofs because everyone could build on everyone else&#x27;s stupid little tricks.</blockquote>
+<blockquote>
+<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>Her point is actually more more startling than this: it&#x27;s that attack research itself is disfavored; it isn&#x27;t going to help you get an industry job, because what industry is looking for is complicated new shit, not a better understanding of the old shit. But she gets into specifics about how grad students are in particular not rewarded for factoring research, and how likely it is that there are gains to be made in factoring still on the table (as I understand her).</blockquote>
 </blockquote>
 </blockquote>
 </blockquote>
