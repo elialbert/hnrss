@@ -4,7 +4,51 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 05:07:31 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:07:09 +0000</lastBuildDate>
+    <item>
+      <title>String operations are evil</title>
+      <link>https://boppreh.com/strings</link>
+      <guid isPermaLink="false">hn3-51110347</guid>
+      <pubDate>Tue, 29 Dec 2026 21:29:12 +0000</pubDate>
+      <description>136 points, 65 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://boppreh.com/strings"><strong>→ Article</strong></a> <small>(boppreh.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51110347">→ HN comments</a> &nbsp;·&nbsp; 136 points &nbsp;·&nbsp; 65 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>tikhonj</em>:</p>
+<blockquote>One of my favorite examples of strings being trick is that if you run a command like<p><pre><code>    rsync -r * ~&#x2F;some&#x2F;path
+</code></pre>
+and there is a file named --delete, rsync will interpret the file name as a flag and delete all your files.<p>Unfortunately our whole shell system is built around using undifferentiated strings like this, so the only way to fully avoid this problem would be to either write a typed wrapper on top of shell operations or move to some other fundamentally redesigned system.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>glandium</em>:</p>
+<blockquote>The fundamental problem in the command is that rsync never sees the `*`. It&#x27;s expanded by the shell. Which is why rsync has no other choice than to interpret `--delete` as a flag.<p>OTOH, it&#x27;s also a nice feature that not all command line programs have to deal with glob expansion on their own.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>marcosdumay</em>:</p>
+<blockquote>They all have to implement argument parsers.<p>Maybe they shouldn&#x27;t have to implement either. But compared to what we have, it wouldn&#x27;t be a big loss to put globs in the parsing libraries and would solve a lot of different kinds of problems.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>shakna</em>:</p>
+<blockquote>That&#x27;s kinda how Windows does it. It just hands a string from the terminal, of all args, to the program and says to deal with it.<p>And CLI parsing Windows, as a result, is an absolute mess.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>BoppreH</em>:</p>
+<blockquote>Yes! I learned that one surprisingly late, but I made sure to include a related example in the article.<p>Lots of CLI programs have a special `--` arg that means &quot;take the rest of the args literally&quot; (like `rm -rf -- &quot;$file&quot;`), but this is (1) unsafe by default, and (2) not always available. One of the many reasons why shell scripting is not a reliable foundation for automation.<p>---<p>Edit: your example was actually much better than mine, I added it to the post.</blockquote>
+<p>↳ reply 3 — <em>bestouff</em>:</p>
+<blockquote>That&#x27;s true, but that&#x27;s also why most commands have a &quot;--&quot; flag which means &quot;everything from now on is plain arguments, not flags&quot;.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>dijit</em>:</p>
+<blockquote>Yet, strings are the most interoperable system we have...<p>I wonder why perl fell out of fashion, I am not aware of any language that has gone further to support string manipulation as a first-class citizen, yet strings remain the single way that allows you to talk to anything....<p>A lot of the grumblings in TFA are about shells, but shells are not universal. Some expand before execution, some pass globs direct to the binary... I learned all the special bash incantations a decade and a half ago as a sysadmin...<p>if you want to keep it simple single quotes is literals, double quotes keeps it as &quot;one thing&quot; and it pays dividends to read the manual on the kinds of in-line operations you can do to variables (defaults, substitutions - even validations). It&#x27;s very powerful.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>theamk</em>:</p>
+<blockquote>I used to write a lot of Perl, switched to Python, and never looked back (except one-liners, I still do those in Perl). Reasons for Python:<p>- Uniform style. In Perl, every program was in different style. Reading others&#x27; code is almost like reading other language.<p>- Great stdlib. In Perl, I had to reach to CPAN for seemingly everything.<p>- Much cleaner syntax - I am so happy I don&#x27;t have to worry about *FH or @_ anymore.<p>- Ironically, better string manipulation! Specifically repr(x)&#x2F;ascii(x) and !a format is a real life-saver in so many cases. Perl&#x27;s version is third-party and much more verbose.</blockquote>
+<p>↳ reply 2 — <em>jcranmer</em>:</p>
+<blockquote>&gt; Yet, strings are the most interoperable system we have...<p>Not really, &quot;strings&quot; aren&#x27;t really interoperable at all. For example, what &quot;charset&quot; is the string in? Like, the article completely glosses over the fact that things like file names and program arguments aren&#x27;t strings, they&#x27;re bag of bytes that are uninterpreted by the OS because they don&#x27;t care which are conventionally interpreted as having some charset which is now de facto UTF-8 but actually specified nowhere and nobody enforces it so who really knows, and if you&#x27;re in a language which insists that strings are Unicode strings and thus &quot;no really, which charset is this really?&quot; is something that they <i>have</i> to do.<p>Claiming that strings are interoperable is generally an unwillingness to either specify the structure of the data, validate (and error when invalid!) input data, or to test plausible error or edge cases.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>layer8</em>:</p>
+<blockquote>The problem isn’t really string operations, it’s representing structured data as mere strings, as an unstructured linear sequence of characters. Taking the arguably simplest example given in the article, a filesystem path, even this isn’t a string, it’s a list of strings (path elements) where the individual strings are constrained to certain characters and possibly additional conditions (so not arbitrary strings as well), plus perhaps a flag that marks whether the path is relative or absolute. It’s a data structure that has to conform to a certain grammar, or schema.<p>For the parsing side, there is the old rule “parse, don’t validate”, meaning that input should be parsed into a structured representation where invalid states are unrepresentable. One can imagine a corresponding rule for output, that data must be held in a structured representation as long as possible, only serializing it into a string at the interface boundary that requires it. That means that composing the output will always be done on the structured representation, where injection, escaping, and other similar considerations are not an issue.</blockquote>
+<blockquote>
+<p>↳ reply — <em>ritcgab</em>:</p>
+<blockquote>&gt; The problem isn’t really string operations, it’s representing structured data as mere strings, as an unstructured linear sequence of characters.<p>Exactly this.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Ask HN: Best short but information dense books?</title>
       <link>https://news.ycombinator.com/item?id=51109767</link>
@@ -326,21 +370,21 @@ piece on the 29. December 2005 in &quot;The Perils of JavaSchools&quot;:<p>&gt; 
       <link>https://github.com/kpdyer/dualcoll</link>
       <guid isPermaLink="false">hn3-51107070</guid>
       <pubDate>Tue, 29 Dec 2026 17:38:47 +0000</pubDate>
-      <description>141 points, 16 comments. See description for top comments.</description>
+      <description>149 points, 20 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/kpdyer/dualcoll"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51107070">→ HN comments</a> &nbsp;·&nbsp; 141 points &nbsp;·&nbsp; 16 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51107070">→ HN comments</a> &nbsp;·&nbsp; 149 points &nbsp;·&nbsp; 20 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <p><strong>★ Comments from: tptacek</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>orlp</em>:</p>
 <blockquote>This works by first doing the hard part (a SHA-1 collision, can be off-the shelf), which collapses the SHA-1 inner state for both inputs. From there it extends both inputs by an identical suffix, which preserves the SHA-1 collision. This identical suffix is cleverly chosen so that MD5 also collides.<p>Still clever, but far easier than colliding both at once directly, making the complexity more like m + n rather than m * n.</blockquote>
-<p><strong>Top #2</strong> — <strong>★ tptacek</strong>:</p>
-<blockquote>Fun fact: TLS 1.0 actually did combine MD5 and SHA1 (one of Paul Kocher&#x27;s contributions to the protocol).</blockquote>
-<p><strong>Top #3</strong> — <em>userbinator</em>:</p>
+<p><strong>Top #2</strong> — <em>userbinator</em>:</p>
 <blockquote>The inclusion of SHA-0 seems unnecessary, because to a first approximation, no one cares about SHA-0 (neither MD4, where collisions can be found trivially.) If I&#x27;m understanding this correctly, the interesting part here is how relatively easy MD5 collisions are to compute, such that they can be done <i>to cancel out the SHA difference</i> in a small number of blocks.</blockquote>
 <blockquote>
 <p>↳ reply — <em>kpdyer</em>:</p>
 <blockquote>Author here. I agree that MD5 + SHA-1 is the more interesting result.<p>However, in this attack we start with a block-aligned message pair that already collides in SHA, so the shared suffix cancels the MD5 state difference while keeping SHA equal. Prior full MD5&#x2F;MD4 collision attacks put different bytes in each message, which in this setting would break the SHA collision. Cancelling a difference using identical blocks relies on a strategy that appears to be specific to MD5. That is, given SHA-1(m) == SHA-1(m*), we construct a suffix s such that MD5(m || s) == MD5(m* || s) (and SHA-1(m || s) == SHA-1(m* || s)). The constraint that the suffix must be identical for both messages makes the task a lot harder than a normal collision search.<p>What I find surprising is that even though this is practical for SHA-0 || MD5, I don&#x27;t think there is an easy way to do this for SHA-0 || MD4, even though ordinary MD4 collisions are much easier to find than MD5. The best known approach, Joux&#x27;s multicollision attack, still costs 64 SHA collisions plus ~2^64 MD4 evaluations.<p>With that being said: SHA-0 was included because it made the full attack easy to test, while using existing SHA-1 collisions was more of a party trick that also shows this works when the prefixes aren&#x27;t under our control.</blockquote>
 </blockquote>
+<p><strong>Top #3</strong> — <strong>★ tptacek</strong>:</p>
+<blockquote>Fun fact: TLS 1.0 actually did combine MD5 and SHA1 (one of Paul Kocher&#x27;s contributions to the protocol).</blockquote>
 <p><strong>Also</strong> — <em>perching_aix</em>:</p>
 <blockquote>Would throwing CRC into the mix be doable cheaply or is that a big complication? Or other older ones that are also broken?<p>CRC-32 + MD5 + SHA1 is the usual combo for integrity verification in my impression (with SHA-256 and&#x2F;or SHA-512 sometimes depending).</blockquote>
 <blockquote>
@@ -637,6 +681,28 @@ It&#x27;s proven super helpful to test all of this.</blockquote>
 <blockquote>I found cai_glistening_summit.next in claude.ai local storage in my regular browser, not just Claude Desktop. The next check was due Dec 25. On Dec 29 I captured about four minutes of network traffic, including a page load, and saw no device_check_token or SendBrowserReport requests. So it was scheduled in the browser too, and it looks inactive for me now. I can&#x27;t tell whether a report was ever sent.</blockquote>]]></content:encoded>
     </item>
     <item>
+      <title>Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM</title>
+      <link>https://john-leitch.github.io/win31.html</link>
+      <guid isPermaLink="false">hn3-51104864</guid>
+      <pubDate>Tue, 29 Dec 2026 15:16:26 +0000</pubDate>
+      <description>133 points, 66 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://john-leitch.github.io/win31.html"><strong>→ Article</strong></a> <small>(john-leitch.github.io)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51104864">→ HN comments</a> &nbsp;·&nbsp; 133 points &nbsp;·&nbsp; 66 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>anonymousiam</em>:</p>
+<blockquote>Looks like the &quot;developer credits&quot; easter egg works just fine.<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;List_of_Easter_eggs_in_Microsoft_products" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;List_of_Easter_eggs_in_Microso...</a></blockquote>
+<p><strong>Top #2</strong> — <em>chungy</em>:</p>
+<blockquote>Pretty cool, though the 286&#x2F;386&#x2F;486 PC speeds feel wildly inauthentic (appears to just pause processing more and more on each step down).  A real 286 isn&#x27;t quite <i>that</i> slow on Windows 3.1 (and you can see this for yourself pretty easily via 86Box), and certainly not so jumpy on input events.</blockquote>
+<p><strong>Top #3</strong> — <em>mrbuttons454</em>:</p>
+<blockquote>canyon.mid plays. I consider this feature complete.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>modeless</em>:</p>
+<blockquote>Needs the Microsoft Entertainment Pack games. SkiFree, Chip&#x27;s Challenge, Pipe Dream, JezzBall, Rodent&#x27;s Revenge, etc.</blockquote>
+<p>↳ reply 2 — <em>vunderba</em>:</p>
+<blockquote>It&#x27;s super cool to see this running but it definitely doesn&#x27;t sound anything like what the original Canyon MIDI file sounded like back in the day on Windows 3.1.<p>From what I can tell its using a much simpler Web Audio approximation of the musical instruments, but if you want to do this right and make it sound more period-authentic, you&#x27;d need to emulate the Yamaha OPL2 FM chip using the MSADLIB.DRV instrument patches.<p>Like this:<p><a href="https:&#x2F;&#x2F;retromidi.specr.net&#x2F;canyon" rel="nofollow">https:&#x2F;&#x2F;retromidi.specr.net&#x2F;canyon</a></blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
       <title>Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model</title>
       <link>https://kantiai.com/</link>
       <guid isPermaLink="false">hn3-51104266</guid>
@@ -818,7 +884,7 @@ and that &quot;The attacker <i>exploited a vulnerability</i> involving an employ
       <pubDate>Tue, 29 Dec 2026 13:22:29 +0000</pubDate>
       <description>149 points, 3 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/constantterm/gln/tree/main"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51103319">→ HN comments</a> &nbsp;·&nbsp; 149 points &nbsp;·&nbsp; 3 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51103319">→ HN comments</a> &nbsp;·&nbsp; 149 points &nbsp;·&nbsp; 3 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>mellosouls</em>:</p>
 <blockquote>Dupe:<p><a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51102377">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51102377</a></blockquote>
@@ -1204,6 +1270,36 @@ The only untought thing &#x2F; &quot;misalignment&quot; was that they could go t
 </blockquote>
 <p>↳ reply 2 — <em>0xWTF</em>:</p>
 <blockquote>My guess is this is Maimonides Health, which is in significant financial distress (there&#x27;s a state-backed, $2.2B merger with NYCHH in flight) and the catchment is relatively close to NYU Langone so I can see doctors electing to change their commute direction in many cases.<p>My understanding is that Maimonides basically ignored all the warning signs for way too long. The system was held together with duct tape and misaligned incentives. Contracts were running out, the billing system in particular was past end of life (they literally can&#x27;t bill a patient).<p>So it&#x27;s not PE, but state money probably feels very similar.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>A £6 radar motion sensor that detects people through a closed door</title>
+      <link>https://shkspr.mobi/blog/2026/12/feeling-the-motion-a-4-in-1-zigbee-sensor-_tze284_gnpflcoq-ts0601/</link>
+      <guid isPermaLink="false">hn3-51098506</guid>
+      <pubDate>Tue, 29 Dec 2026 03:36:59 +0000</pubDate>
+      <description>125 points, 23 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://shkspr.mobi/blog/2026/12/feeling-the-motion-a-4-in-1-zigbee-sensor-_tze284_gnpflcoq-ts0601/"><strong>→ Article</strong></a> <small>(shkspr.mobi)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51098506">→ HN comments</a> &nbsp;·&nbsp; 125 points &nbsp;·&nbsp; 23 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>blacksmith_tb</em>:</p>
+<blockquote>I built a 24gHz mm wave presence detector with ESPHome last week (different sensor, an Rd-03E, $10), not battery powered though, just usb. It&#x27;s quite sensitive, at least it gives pretty good distance measurements anywhere in front of it (up to 6m according to its specs, though I have it at the foot of a stairwell, so it&#x27;s only got more like 3m or so). Unlike PIR you can&#x27;t &quot;fool&quot; it by not moving or moving very slowly.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>holgerschurig</em>:</p>
+<blockquote>&gt; 24gHz mm<p>The unit prefix for 10^9 is always a capital G, giga. I&#x27;ve actually seen more misuse of M (Mega) as m (milli). Is if the concept of these prefixes isn&#x27;t taught in schools toroughly. But both need to be capitalized.<p>So it it&#x27;s never gHz, always GHz. A lower case g would be the acceleration of gravitational gravity (9.82 m&#x2F;s^2) and you don&#x27;t multiply it often with Hz. No idea what the resulting dimension (m&#x2F;s^3) would be useful for ...<p>But see light! People from non-SI unit countries often don&#x27;t know that units based on researcher surnames (like here: Heinrich Hertz) are capitalized. So many people write hz ... which would be h * z, whatever h and z are.<p>Technically, one doesn&#x27;t need to write &quot;24 GHz mm wave&quot;, since the given frequency alone implies the &quot;millimeter wave&quot; attribute already. You can convert it simply: mm = 299.792458 &#x2F; GHz. Where the 299,something constant is the light speed. So 24 GHz is around 12.49 mm. So one can omit the &quot;mm wave&quot; term.</blockquote>
+<p>↳ reply 2 — <em>ews</em>:</p>
+<blockquote>mine (also esphome) can detect my cats, and slowly moves up and down when my cats are sleeping, like it&#x27;s sensitive enough to detect the cat moving or even breathing. It&#x27;s a pretty interesting piece of tech.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>Havoc</em>:</p>
+<blockquote>LD2410 sensors.<p>They also have a decent bit of range (couple meters) and are quite accurate and reliable unlike the crappy IR sensors.</blockquote>
+<p><strong>Top #3</strong> — <em>faangguyindia</em>:</p>
+<blockquote>I use something similar in my pc, so when i go off the pc it locks the keyboard and mouse turns off the desktop screens.<p>This prevents pets or kids from ruining the work that&#x27;s running on pc and i believe it also saves some energy over time as sometimes i stay off the desk for extended periods of time.</blockquote>
+<blockquote>
+<p>↳ reply — <em>jrflowers</em>:</p>
+<blockquote>How do you wake up your pc with a locked keyboard and mouse?</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>sam1714</em>:</p>
+<blockquote>Power switch. I have my desktops set that way because I got tired of accidental hits on the keyboard and mouse (especially) waking them up.</blockquote>
+</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -3671,171 +3767,6 @@ It&#x27;s the exact same way with the computer. It can go grab these numbers and
 </blockquote>
 <p>↳ reply 2 — <em>_qua</em>:</p>
 <blockquote>That book remains one of the single best science books I&#x27;ve ever read.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>"Goodbye, World " A funeral for coding</title>
-      <link>https://shkspr.mobi/blog/2026/12/goodbye-world-a-funeral-for-coding/</link>
-      <guid isPermaLink="false">hn3-51073170</guid>
-      <pubDate>Sun, 27 Dec 2026 12:36:53 +0000</pubDate>
-      <description>125 points, 133 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://shkspr.mobi/blog/2026/12/goodbye-world-a-funeral-for-coding/"><strong>→ Article</strong></a> <small>(shkspr.mobi)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51073170">→ HN comments</a> &nbsp;·&nbsp; 125 points &nbsp;·&nbsp; 133 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>adamddev1</em>:</p>
-<blockquote>I&#x27;m still coding.<p>I can sympathize with the mourning that people do when they are forced into agentic development by management.<p>But I don&#x27;t like how people give in to the narrative push that &quot;we don&#x27;t code anymore.&quot;<p>People are still carefully crafting critical things. People will still be pushing forward and innovating, instead of just letting LLMs echo guesses and copies of what was done in the past.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>rhdunn</em>:</p>
-<blockquote>I&#x27;m also still coding.<p>I&#x27;ve never gotten on with agentic coding. AI-assisted autocomplete is great, but handing the full writing and designing process over to AI is not something I&#x27;m interested in doing.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>Asraelite</em>:</p>
-<blockquote>What model do you use for autocomplete? It feels like development on autocomplete-focused models completely stopped two years ago.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>rhdunn</em>:</p>
-<blockquote>I&#x27;m using a combination of the JetBrains AI assistant provider and their local models for autocomplete.<p>You can hook any model into the autocomplete loop, including local models running in llama-server&#x2F;ollama&#x2F;etc. and other models via different provider APIs (Mistral, OpenAI, etc.).</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>2sk21</em>:</p>
-<blockquote>As I posted on another thread, I still write code manually every day with no AI assistance and I thoroughly enjoy it! I am in the fortunate position of being able to do this as I am retired and no longer have to develop software for a living.</blockquote>
-<p>↳ reply 3 — <em>ijustlovemath</em>:</p>
-<blockquote>We are not using agents to build our life critical medical device. Way too much nondeterminism to qualify it for use, so it stays out of our toolchains.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>skeeter2020</em>:</p>
-<blockquote>This is relatively harmless but purely performative. Coding (at least as I see it) was never about memorizing magical incantations; I suspect the death of the high priests that controlled access to mainframes was viewed similarly by some when we moved to personal computers. I&#x27;m probably one of the dinosaurs most threatened by what still seems a worst case chicken little scenario - and not immune to bouts of deep worry and concern! - but I&#x27;m going to hold on to the AI-augmented approach till the end of my career. Sometimes I feel like I must be on crazy-pills when I see professional developers and ancillary roles alike rush to voluntarily replace themselves with AI, but then I get outside (hopefully on a bicycle) and recognize that in many ways AI has freed me from a lot of the minutiae AND the corporate requirements; life can be good for an old dog.<p>For new dogs... I&#x27;m not so sure, but that&#x27;s up to them to figure out.</blockquote>
-<blockquote>
-<p>↳ reply — <em>api</em>:</p>
-<blockquote>&gt; the death of the high priests that controlled access to mainframes was viewed similarly by some when we moved to personal computers<p>The PC was 100% viewed with absolute horror by mainframe guys, as was the rise of the graphical user interface (by both old Unix heads and older PC users). The GUI was pronounced the &quot;point and drool interface.&quot; Their complaint was that GUIs would allow &quot;stupid people&quot; (meaning people who hadn&#x27;t memorized arcane expressions) into the room.<p>Gate keeping around professions is incredibly normal. There&#x27;s multiple explanations for the rise of science, industry, and modernity, but one of them is the weakening of trade guilds and closed priesthoods. There was a time when allowing anyone else into a trade could get you <i>killed,</i> often hideously. Many old school trade guilds had oaths that involved a promise to be mutilated or impaled or similar if the secrets were revealed, a practice that inspired the oaths of fraternal orders (which today are normally performative and not serious). People were burned alive for daring to intrude upon the closed guild of priests and philosophers (the Church).<p>You see it with art as well, not just with present AI art but with every former time technology has touched art or music. Photography can&#x27;t be art, etc.<p>Music had a whole string of this. Recorded music isn&#x27;t real music. Synthesizers make the music &quot;for you&quot; and aren&#x27;t real music. Sequencers are &quot;muzak&quot; and aren&#x27;t real music. Dance loops aren&#x27;t real music. Auto-tune isn&#x27;t real music. And of course you can&#x27;t just play a bunch of records on turntables with a mixer and scratch them and have a guy do slam poetry over top... that&#x27;s not music! (Spoiler: yes, that is all music.)<p>Now people doing all of the above things that were formerly not real music are angry that people are using AI to make music.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>hagbard_c</em>:</p>
-<blockquote>&gt; The GUI was pronounced the &quot;point and drool interface.&quot;<p>An accurate description in many cases<p>&gt; GUIs would allow &quot;stupid people&quot; (meaning people who hadn&#x27;t memorized arcane expressions) into the room.<p>And arrive they did, in droves. They were and are not &#x27;stupid&#x27; though, just not used to and in some cases decidedly incompatible with the ways computing apparatus works. Tell them to first press button A, then fill in line B, select radiobutton C, double-click link D and drag the resulting icon into window E and they´ll try, fail, try again, fail again, blame the computer, blame you, blame everything until someone points out they pressed the wrong button, forgot to fill in the field, double-clicked the radio button but single-clicked the link and only moved the mouse over the icon without dragging it. Was that their fault or the fault of the GUI?<p>&gt; Music had a whole string of this.<p>Indeed...<p>&gt; Auto-tune isn&#x27;t real music<p>Correct<p>&gt; Now people ... are angry that people are using AI to make music.<p>Are they? They&#x27;re making muzak, machine-generated (not -reproduced) auditory pabulum. Maybe the models will evolve and become capable of making music but thus far this has not been the case. Here&#x27;s an idea: put a bunch of models on a totally isolated network without any input from the outside, not even if they try their best. Tell them to create music in the style they like best, tell the other models to criticise the results while they also create music. Let this go on for a long time, then open the Faraday cage and tell them to reproduce their current favourites. What will that sound like? Will it be &#x27;Hooked on Bach&#x27; or v56.bis modem noise? Who knows. I don&#x27;t.</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>_the_inflator</em>:</p>
-<blockquote>I literally recreated all tech demos on C64 which took the scene as well as myself years to discover, learn and perfect within 5 minutes using AI. Largest part was the testing of different CIA settings.<p>One minute for extremely challenging technical stuff including graphics and music done from scratch - insane contrast to all the hours and days spend even using cross-development setups nowadays. And the story doesn&#x27;t end here: perfect explanation, fantastic advice and optimization techniques AI just found out.<p>The demo scene is dead now. You cannot beat this power. Last year Opus was to dumb to even do a simple raster IRQ, and not even time a double raster IRQ, one year later it perfectly comes up with multiplexer no border sprites over VSP and a track loader.<p>I am shocked and stunned at the same time.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>tomxor</em>:</p>
-<blockquote>&gt; recreated all tech demos on C64 [...] The demo scene is dead now<p>Couple things I think you are overlooking:<p>1. As with all art, the end result is only part of the purpose. The journey to that end is what gives it meaning. The human process of discovery, learning and craft and the intrinsic challenge and pleasure of this process is what makes producing art humanly rewarding. There is also the cultural context, humans inspiring other humans, derivation, like conversation is something that happens slowly between humans. Generated end results have no meaningfully rewarding process beyond the output, and the rate of output actually works to devalue itself in the eyes of humans.<p>2. These models have ingested all public domain work. Recreation is a reflection of the history of that work, it would not exist without that history.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>alecst</em>:</p>
-<blockquote>You&#x27;re overlooking something too. People do this as a social experience. A demo used to be proof of effort. It used to invite people to ask you questions, to build friendships. That&#x27;s over.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>tomxor</em>:</p>
-<blockquote>True it&#x27;s an inherently social experience, that was part of my main point. If I ask you a question about your demo you are still able to respond and discuss if you made it yourself, and we will enjoy some real human connection over this duscussion.<p>You cannot if you generated it from an LLM.<p>If you ask the LLM it will retroactively fabricate a history of work which in my experience is incoheasive and uninteresting since it was not derived from actual thought. Even if you manage to generate something believable, congrats you have tricked another human, you are not having a genuine social experience and you are losing out.<p>I do think LLMs negatively effect things like the demo scene, by devaluing demos in other humans eyes.. I suspect this is what _the_inflator felt when they generated &quot;all c64 demos&quot;. But it cannot replace the human components that make humans interested in demos.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>0xpgm</em>:</p>
-<blockquote>The demo scene folks are more interested in the journey than the destination.<p>Just like I can easily photocopy Mona Lisa, but being able to do a Mona Lisa painting from scratch is something else</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>New Collision Attacks on SHA-512</title>
-      <link>https://eprint.iacr.org/2026/3595</link>
-      <guid isPermaLink="false">hn3-51072633</guid>
-      <pubDate>Sun, 27 Dec 2026 11:10:56 +0000</pubDate>
-      <description>570 points, 175 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://eprint.iacr.org/2026/3595"><strong>→ Article</strong></a> <small>(eprint.iacr.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51072633">→ HN comments</a> &nbsp;·&nbsp; 570 points &nbsp;·&nbsp; 175 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<p><strong>★ Comments from: tptacek</strong></p>
-<hr>
-<p><strong>Top #1</strong> — <em>stymaar</em>:</p>
-<blockquote>For the record Sha-512 has 80 steps so it&#x27;s only a attack on a very weakened version of sha2.<p>Interesting work for sure, but the not the kind of “oh shit AI broke a fundamental crypto algorithm again” thay you might expect from the title.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>JoelMcCracken</em>:</p>
-<blockquote>Sure, but this still is unsettling. Even in the pre-ai era, a breakthrough might unlock many new discoveries for other researchers. Now, the LLMs can use the research and quickly exhaust the supply of newly-low-hanging fruit. All at once.<p>I’m certainly not an ai maximalist, but the entire pattern of mathematical advancement is changing. It’s hard to say what it is changing to, exactly.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>isatty</em>:</p>
-<blockquote>Unsettling? Quite the opposite for me. Hasn’t been broken in 2y and the best we can break is sha2 even with our insanely powerful GPUs?</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>atakan_gurkan</em>:</p>
-<blockquote>&quot;broken&quot; has a different meaning in the context of cryptoanalysis. This is very much like what a cryptographer would expect.</blockquote>
-<blockquote>
-<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>I&#x27;m not seeing any cryptographers calling SHA2 &quot;broken&quot;. Are you?</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>strenholme</em>:</p>
-<blockquote>OK, so we have 38-round collisions. That’s nice. There are <i>already</i> known attacks for 57 rounds of SHA-512.  SHA-512 is 80 rounds, so these attacks are nowhere near practical. MD5 and SHA-1 were broken within 10 years of publication; SHA-256&#x2F;SHA-512 have been around for 25 years and still haven’t been broken.<p>It was around 2000 we started making cryptographic hashes that are secure (e.g. SHA-256&#x2F;SHA-512; Whirlpool; etc.)</blockquote>
-<blockquote>
-<p>↳ reply — <em>paulpauper</em>:</p>
-<blockquote><i>SHA-256&#x2F;SHA-512 have been around for 25 years and still haven’t been broken.</i><p>Dinosaurs survived for millions of years<p>The Riemann hypothesis withstood attempts at proofs for 150 years..<p>etc</blockquote>
-<blockquote>
-<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>That&#x27;s a non-falsifiable argument. You could use it just as easily against SHA3 or one of the BLAKEs.</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>Sesse__</em>:</p>
-<blockquote>Is there a specific reason why this talks about “steps” when everything else in cryptography seems to use “rounds”? Or is the terminology just different between encryption and hashing?</blockquote>
-<blockquote>
-<p>↳ reply — <em>layer8</em>:</p>
-<blockquote>In general, a round can be comprised of several steps. In SHA-2, however, each round is a single step, and it’s a historical convention in SHA-2 cryptanalysis to use “step” instead of “round”.</blockquote>
-</blockquote>
-<p><strong>Also</strong> — <em>xyzmrm</em>:</p>
-<blockquote>Of course, the full 80-step SHA-512 is not yet broken, but the rate of progress has been striking in the past two years: collision attacks are now practical down to 38 steps (vs 28 in 2024), and the cost of finding a 38-step collision has dropped from 2^99 to 2^53.58 (~1,479 V100-hours) within the past year.<p>Interestingly Hongbo Yu (among others) is also co-author of the 2005 papers breaking MD5 and SHA-1, and the paper concludes that the methods apply to SHA-256 with 38-39 steps, i.e. 60% of the 64 rounds. Not really a problem today, but a reason to be crypto-agile if you want to support algorithms for 10-20+ years.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>perching_aix</em>:</p>
-<blockquote>The SHA-256 detail seems more striking. Plenty of software is just transitioning from SHA-1 to SHA-256 still, like Git. By the time they finish, it might become pressing to move to SHA-512.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>singpolyma3</em>:</p>
-<blockquote>Or something modern like sha3</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>api</em>:</p>
-<blockquote>Not using that for security critical stuff is bizarre.<p>Or is there some reason people are allergic to it?</blockquote>
-<blockquote>
-<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>The C.W. (as I understand it) is that the only real difference in <i>security</i> between SHA2 and SHA3 (in the same modes of deployment that SHA2 gets, leaving out things like tree hashing and duplexes) is Merkle-Damgard structure, which only bites you if you skip HMAC.<p>SHA3 is a lot more flexible than SHA2 and if you&#x27;re going to do interesting things --- more interesting than HMAC and HKDF --- you&#x27;d pick SHA3. Otherwise, it makes more sense to look at SHA2 and SHA3 as a depth chart situation.</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>EthanHeilman</em>:</p>
-<blockquote>This shouldn&#x27;t be that surprising.<p>Every time I&#x27;ve done cryptanalysis research there was a path to squeeze out a few extra rounds at the cost of say another year of work and significant complexity. As a human researcher it isn&#x27;t worth it since the extra round or two doesn&#x27;t enable any new attacks. Its only worth pushing if the extra round doesn&#x27;t bring diminishing returns. When I was working on md6 [0], it was clear I could get much better results with just scaling compute time by 100X. I didn&#x27;t have access to that much compute and the results were not so much better that it was worth it.<p>This is a lot of hill climbing slack in cryptanalysis results. The question to me is can these incremental improvements keep stacking on each other or will they just hit diminishing returns. The danger of a break here is real, but currently progress is not sufficient to show that doing the existing methods harder will actually break SHA-256 anytime soon.<p>I do think SHA-2 collision resistance is probably breakable given enough time and new ideas.<p>&gt;  Not really a problem today, but a reason to be crypto-agile if you want to support algorithms for 10-20+ years.<p>Completely agree<p>[0]: Restoring the Differential Resistance of MD6 (2011) <a href="https:&#x2F;&#x2F;eprint.iacr.org&#x2F;2011&#x2F;374" rel="nofollow">https:&#x2F;&#x2F;eprint.iacr.org&#x2F;2011&#x2F;374</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>&gt; <i>As a human researcher it isn&#x27;t worth it since the extra round or two doesn&#x27;t enable any new attacks. Its only worth pushing if the extra round doesn&#x27;t bring diminishing returns.</i><p>This is a point Nadia Heninger made relatively recently, in a talk, about factoring. In particular, that the academic incentives don&#x27;t favor pushing this kind of research forward.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>EthanHeilman</em>:</p>
-<blockquote>It is definitely the case. There was a similar problem with zero knowledge proofs. Incremental hill-climbing wasn&#x27;t worth a paper until cryptocurrencies started using zero knowledge proofs. Then all of sudden it was worth publishing and we have a massive increase in speed and utility of zero knowledge proofs because everyone could build on everyone else&#x27;s stupid little tricks.</blockquote>
-<blockquote>
-<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
-<blockquote>Her point is actually more more startling than this: it&#x27;s that attack research itself is disfavored; it isn&#x27;t going to help you get an industry job, because what industry is looking for is complicated new shit, not a better understanding of the old shit. But she gets into specifics about how grad students are in particular not rewarded for factoring research, and how likely it is that there are gains to be made in factoring still on the table (as I understand her).</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>He was one of the world’s most wanted men, so he bought a west African country</title>
-      <link>https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country</link>
-      <guid isPermaLink="false">hn3-51072509</guid>
-      <pubDate>Sun, 27 Dec 2026 10:48:46 +0000</pubDate>
-      <description>313 points, 166 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country"><strong>→ Article</strong></a> <small>(pulitzercenter.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51072509">→ HN comments</a> &nbsp;·&nbsp; 313 points &nbsp;·&nbsp; 166 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>namenotrequired</em>:</p>
-<blockquote>Note, the article is from September. The reward for helping catch him has since increased to two million euros [1]. The president of Sierra Leone has also more or less acknowledged Jos’ presence earlier this month [2]<p>1. <a href="https:&#x2F;&#x2F;www.politie.nl&#x2F;en&#x2F;wanted&#x2F;fugitives&#x2F;2022&#x2F;september&#x2F;jos-leijdekkers" rel="nofollow">https:&#x2F;&#x2F;www.politie.nl&#x2F;en&#x2F;wanted&#x2F;fugitives&#x2F;2022&#x2F;september&#x2F;jo...</a><p>2. <a href="https:&#x2F;&#x2F;nos.nl&#x2F;artikel&#x2F;2644190-president-sierra-leone-erkent-impliciet-dat-jos-leijdekkers-in-zijn-land-is" rel="nofollow">https:&#x2F;&#x2F;nos.nl&#x2F;artikel&#x2F;2644190-president-sierra-leone-erkent...</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>consp</em>:</p>
-<blockquote>And wants to &quot;trade&quot; him for a political dissident knowing well that the Dutch authorities will never do that.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>rokhayakebe</em>:</p>
-<blockquote>The guy has a child with his daughter.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>amelius</em>:</p>
-<blockquote>I&#x27;m going to ask AI how to best approach this.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>jacquesm</em>:</p>
-<blockquote>His family was just found guilty of money laundering but they won&#x27;t go to jail for that. Which imnsho as family member of a former drugs smuggler and criminal sets a really bad example. Not that I would have been tempted but there are many more people in that situation.<p><a href="https:&#x2F;&#x2F;nos.nl&#x2F;artikel&#x2F;2644529-moeder-en-zus-van-bolle-jos-schuldig-aan-witwassen-maar-hoeven-niet-de-cel-in" rel="nofollow">https:&#x2F;&#x2F;nos.nl&#x2F;artikel&#x2F;2644529-moeder-en-zus-van-bolle-jos-s...</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>lostlogin</em>:</p>
-<blockquote>There is plenty of precedent for that among world leaders. That’s just table stakes.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>pythonic_hell</em>:</p>
-<blockquote>My controversial take is that the article appears to saying that he has brought economic and social stability to the country. This could be quite an interesting case study in what happens when you bring in these levels of foreign investments into a struggling country.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>incompatible</em>:</p>
-<blockquote>You probably get Dutch disease (an appropriate name in this case), but with drugs instead of oil.<p><a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Dutch_disease" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Dutch_disease</a></blockquote>
-<p>↳ reply 2 — <em>ecommerceguy</em>:</p>
-<blockquote>Miami comes to mind.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
