@@ -4,7 +4,158 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 03:07:22 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 04:08:05 +0000</lastBuildDate>
+    <item>
+      <title>A 26-year-old glibc bug that gives you root without a password</title>
+      <link>https://wakefield.co/research/glibc-local-privilege-escalation</link>
+      <guid isPermaLink="false">hn3-51109070</guid>
+      <pubDate>Tue, 29 Dec 2026 20:01:30 +0000</pubDate>
+      <description>853 points, 342 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://wakefield.co/research/glibc-local-privilege-escalation"><strong>→ Article</strong></a> <small>(wakefield.co)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51109070">→ HN comments</a> &nbsp;·&nbsp; 853 points &nbsp;·&nbsp; 342 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>BoppreH</em>:</p>
+<blockquote>I&#x27;ll say this every time: String Operations are Evil [1]. And there are <i>so many</i> unnecessary string operations at play here:<p>1. Blacklist of privileged env var names (glibc missed `OUTPUT_CHARSET`).<p>2. The charset &quot;name&quot; actually accepts programmable substitution rules.<p>3. Charset ignores unknown options, which is where the attacker smuggled the bytes.<p>4. Lists packed into strings with NUL separators.<p>5. NUL becoming `+AA` when UTF-7 encoded, changing the length computed by strlen and others.<p>6. gettext throws away the length it found, forcing callers to recalculate by looking for the NUL byte.<p>7. getopt passes the translated text to fprintf in the format string slot, which has another mini language, this time capable of writing to memory.<p>There are probably more that the AI and I missed. Because they all look like readable strings, the real complexity lies hidden and compounds with every workaround.<p>[1] <a href="https:&#x2F;&#x2F;boppreh.com&#x2F;strings" rel="nofollow">https:&#x2F;&#x2F;boppreh.com&#x2F;strings</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>ahartmetz</em>:</p>
+<blockquote>Basically, the one way to have a chance at C programming is with a strings library. Have a string &quot;class&quot; that knows how long an instance is, which encoding it uses (spoiler: always UTF-8), and how to mutate it. The standard stuff is so bad.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>josephg</em>:</p>
+<blockquote>The one way to have a chance at C programming is to use structs. Strings are only for input and output, and they should generally be parsed immediately. Then all internal operations should use structs. Use strings as output if you must for humans, but program to program communication should always be typed. JSON or a packed or aligned binary format.<p>I&#x27;ve worked with far too many &quot;smart&quot; engineers, who did a course in compilers that one time. Then decided some internal data structure should be stored as a string that we split on commas or something silly at runtime. It is always a bad idea. They never sufficiently think through the question of &quot;what happens if a comma shows up in user data&quot;, or &quot;what happens if the string is malformed utf8&quot;. When this stuff inevitably comes up, they hack around it badly and forget cases. And you end up with a massive overcomplicated, buggy, slow, module. Or a small, wrong module that&#x27;s one prompt away from a security incident.<p>Don&#x27;t do it.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>foobiekr</em>:</p>
+<blockquote>I am really confused how anyone who did a compiler course would end up with the kind of thinking you are describing. That is not at all what any compiler course for the last 30+ years would have taught someone about how to parse and build ASTs (or whatever structure they want).</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>bawolff</em>:</p>
+<blockquote>Perhaps, but also UTF-7 is just plain evil. I think its only use is in security vulnerabilities.</blockquote>
+<p>↳ reply 3 — <em>weinzierl</em>:</p>
+<blockquote><i>&quot;String Operations are Evil&quot;</i><p>Maybe, but I like to think the root cause is the string representation.<p>Could we have done better even with 0-terminated C-strings? Probably. But very likely not good enough anyways.<p>In an ideal world we would have had Pascal strings when resources are scarce and proper slices soon afterwards, skipping magic value terminated stuff altogether.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>jacobgold</em>:</p>
+<blockquote>I&#x27;ve been using Linux and open source for decades now, and it&#x27;s hard to even grasp how big a change we&#x27;re in for.<p>We should expect glibc, GCC, LLVM, Linux, Firefox&#x2F;Chromium, and <i>every</i> other codebase we previously considered impossibly complex to be completely replaced by superior alternatives in the near future.<p>Within ~2 years, we should have a fully compatible Linux alternative so secure, fast, and featureful it&#x27;ll blow our minds.<p>CPU microcode can be refactored&#x2F;rewritten, and chips will be optimized. We&#x27;ll end up with secure virtualization, incredible performance gains, and vastly improved reliability.<p>Computer hardware and software are going to start looking alien.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>jareklupinski</em>:</p>
+<blockquote>&gt; Computer hardware and software is going to look alien.<p>hopefully it&#x27;ll be fully understandable to anyone with a screwdriver and a curiosity<p>part of the problem now is there&#x27;s such a limited subset of people capable of understanding &#x2F; verifying &#x2F; replacing any one part of the system, and their time is already 110% spent on actually maintaining their piece instead of documenting &#x2F; passing on the knowledge</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>zesterer</em>:</p>
+<blockquote>I&#x27;ve got bad news for you about the average social generosity of vibe coders</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>6c696e7578</em>:</p>
+<blockquote>I would firmly expect, if that were the case, for whatever replacement to be just as vulnerable to the next iteration of exploit fuzzer.<p>The more likely outcome though is just iterative patches to the current system. UNIX is a lot of small codebases mainly, so projects like uutils will take a stronger grasp as people wish to see fewer CVEs in their running system.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>tux1968</em>:</p>
+<blockquote>I had a hard time reading the article, so maybe I missed it, but it doesn&#x27;t seem to offer the exploit.py, so was unable to test if it works anywhere.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>codedokode</em>:</p>
+<blockquote>You do not need exploit.py.</blockquote>
+<p>↳ reply 2 — <em>ahartmetz</em>:</p>
+<blockquote>I think it&#x27;s hard to read because it&#x27;s AI slop. No intention, no direction, just blathering on about this and that until it ends.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>SBCL 2.7</title>
+      <link>https://sbcl.org/news.html#2.7.0</link>
+      <guid isPermaLink="false">hn3-51108402</guid>
+      <pubDate>Tue, 29 Dec 2026 19:14:39 +0000</pubDate>
+      <description>145 points, 34 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://sbcl.org/news.html#2.7.0"><strong>→ Article</strong></a> <small>(sbcl.org)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51108402">→ HN comments</a> &nbsp;·&nbsp; 145 points &nbsp;·&nbsp; 34 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>slyrus</em>:</p>
+<blockquote>Lots of improvements in this release. Multiple developers have been making excellent use of LLMs (mostly Opus 5.6 it seems) to fix bugs and optimize code.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>guenthert</em>:</p>
+<blockquote>&gt;  Multiple developers have been making excellent use of LLMs (mostly Opus 5.6 it seems) to fix bugs and optimize code.<p>There seems to be preferences (personal or by organization).  Quite some changes were (co-)authored by Gemini.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>p_l</em>:</p>
+<blockquote>I found out recently that Gemini Neon is quite good at writing Common Lisp, in fact.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>eep_social</em>:</p>
+<blockquote>I wouldn’t be surprised if google had a decently large, completely internal lisp corpus to train on.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>kscarlet</em>:</p>
+<blockquote>Why the emphasis on LLM use? AFAIK only a very small fraction of code and commits are LLM-assisted, and the credits mostly go to the hard work from human. Do you have evidence that suggests otherwise?</blockquote>
+<p>↳ reply 3 — <em>ohyes</em>:</p>
+<blockquote>That’s good news. My small experiments with Common Lisp showed than the open models I was using (on my admittedly meager setup) had a lot of trouble with Common Lisp. I’ve been worried for a while that we’d end up in a hellscape where code is only written in python due to the LLM’s proclivity for it.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>gtirloni</em>:</p>
+<blockquote>Remember when HN was inundated with LISP posts every end of the year. Good times. Now it&#x27;s AI.</blockquote>
+<p><strong>Top #3</strong> — <em>hexo</em>:</p>
+<blockquote>AI&#x27;d? :( i&#x27;m not touch it ever again. seems like everything is now tainted by that cancer</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>We have forgotten that privacy is a means, not a goal [video]</title>
+      <link>https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal</link>
+      <guid isPermaLink="false">hn3-51108394</guid>
+      <pubDate>Tue, 29 Dec 2026 19:14:09 +0000</pubDate>
+      <description>172 points, 87 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal"><strong>→ Article</strong></a> <small>(media.ccc.de)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51108394">→ HN comments</a> &nbsp;·&nbsp; 172 points &nbsp;·&nbsp; 87 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>class3shock</em>:</p>
+<blockquote>We are getting to a place where, in certain countries, you can&#x27;t go online without your real ID, there&#x27;s push to make VPN&#x27;s illegal, and everywhere, every device and every app we use is logging everything we do. Who cares if privacy is a means or a goal when privacy as an achievable thing for the average person is being destroyed? That is the issue.</blockquote>
+<p><strong>Top #2</strong> — <em>smallnix</em>:</p>
+<blockquote>I feel like the talk is equating PETs with privacy and then argues we need to go beyond privacy (i.e. fight malicious usage&#x2F;intend). I think its more correct to say that PETs do not equal privacy because of the reasons layed out in the talk, and privacy remains the goal.<p>Semantics I guess, but it confused me.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>skeledrew</em>:</p>
+<blockquote>&gt; privacy remains the goal<p>People don&#x27;t seek privacy because they want to be &quot;private&quot; from others. They seek it because there are some others who would use the relevant data in ways detrimental to those seeking it or ones they care about. So no, privacy isn&#x27;t a goal. It&#x27;s a means.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>IncRnd</em>:</p>
+<blockquote>People seek privacy, because they want their information redacted, illegible or invisible to others. Privacy is most definitely a goal, though not always the final goal.<p>Privacy is not a means. The means of creating privacy are things like encryption, redaction, fire-walling, deleting, etc.<p>In simple terms, Privacy is a noun that describes a state not a verb that describes a means. If Privacy were a means, you could privacy this or privacy that, which is clearly not the case. You can encrypt, delete, change, or otherwise act upon a thing, but you cannot privacy a thing. Privacy is not a means.<p>The article likely meant that Privacy is not the _ultimate_ goal, which is often true. Unfortunately the author took that idea into clickbait territory.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>smartbit</em>:</p>
+<blockquote>Indeed quite a confusing talk, it was about advertising and PETs. She never questioned the need for advertising and how the advertising business model conflict with privacy.<p>Then she went on telling how great her algorithms were in supporting Covid tracing while being fully anonymous.<p>It was as if she was giving the first scientific class, next week the next class would follow.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>greyface-</em>:</p>
+<blockquote>Slides <a href="https:&#x2F;&#x2F;usercontent.events.ccc.de&#x2F;congress&#x2F;2026&#x2F;hub&#x2F;usercontent&#x2F;eventattachment&#x2F;a5644f1f-1c1b-55ed-97ce-54d251b867d6&#x2F;ff57cd98-bd25-4576-91a7-59e79fae7958.pdf" rel="nofollow">https:&#x2F;&#x2F;usercontent.events.ccc.de&#x2F;congress&#x2F;2026&#x2F;hub&#x2F;usercont...</a></blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Troomi: “Military-grade security” for kids, zero-grade security in practice</title>
+      <link>https://pentester.ca/blog/troomi</link>
+      <guid isPermaLink="false">hn3-51108351</guid>
+      <pubDate>Tue, 29 Dec 2026 19:11:52 +0000</pubDate>
+      <description>135 points, 48 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://pentester.ca/blog/troomi"><strong>→ Article</strong></a> <small>(pentester.ca)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51108351">→ HN comments</a> &nbsp;·&nbsp; 135 points &nbsp;·&nbsp; 48 comments</p>
+<p><strong>★ Comments from: tptacek</strong></p>
+<hr>
+<p><strong>Top #1</strong> — <strong>★ tptacek</strong>:</p>
+<blockquote>I am ready for OWASP to stop making up new names for old vulnerabilities. &quot;IDOR&quot; was already a stupid name for authorization failure, and elite pentest firm reports I read tend to just call them &quot;authz vulnerabilities&quot;. But now there&#x27;s a whole taxonomy of &quot;BOLA&quot; and &quot;BOPLA&quot; and &quot;BFLA&quot; to replace &quot;IDOR&quot;. Wrong direction, OWASP.<p>What&#x27;s most frustrating to me about this is that the taxonomy they&#x27;re creating here actually obscures what&#x27;s happening. An admin privesc, an id-incrementing customer data access, and a mass assignment all have at their root the same problem: <i>broken authorization controls</i>. It&#x27;s not like the code to authorize a side-effectful function is structurally different than the code to authorize a call to a getter.</blockquote>
+<blockquote>
+<p>↳ reply — <em>dbgrman</em>:</p>
+<blockquote>i mean, what do you expect from a org with the name OWASP itself lol. Of course they&#x27;re going to acronym everything.</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>They had a perfectly stupid acronym for this before, and now they&#x27;re proliferating new stupid acronyms!</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>rainonmoon</em>:</p>
+<blockquote>Except they&#x27;re not new at all, they&#x27;ve been in use for years.</blockquote>
+<blockquote>
+<p>↳↳↳↳ reply — <strong>★ tptacek</strong>:</p>
+<blockquote>This is the first time I&#x27;ve noticed &quot;BOLA&quot; in a real report. It&#x27;s a very stupid name. &quot;IDOR&quot; was bad enough; but BOLA&#x2F;BFLA&#x2F;BOPLA is worse, for the reason I gave.</blockquote>
+<blockquote>
+<p>↳↳↳↳↳ reply — <em>rainonmoon</em>:</p>
+<blockquote>I know it&#x27;s jarring when reality conflicts with your perception of the world so I won&#x27;t harp on about it, but not only are they long-standing terms, the citation in this very post is from 2023&#x27;s OWASP Top 10. I don&#x27;t disagree that more general terminology makes sense. BOLA or BFLA are essentially the same thing, with the same mitigations (a user can access something they aren&#x27;t intended to). It&#x27;s far from the only vulnerability class with a misleading name though and it&#x27;s not an OWASP problem, it&#x27;s perpetuated by the whole industry. Don&#x27;t sweat it.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>allthetime</em>:</p>
+<blockquote>My first startup&#x2F;tech job was at a company that maintained “secure” private image sharing networks for parents at private schools so they could confidently share (and scrapbook) images of their children with each other.<p>They hired me, a student with no experience, to be their singular DevOps guy, because I was capable of explaining what a reverse proxy was. Up until that point they had been using random contractors from around the world.<p>Over my first week I did a security audit of their sprawling collection of ec2 instances. I quickly found that all of these random contractors  still had full root access to the system through leftover keys and custom firewall rules.</blockquote>
+<blockquote>
+<p>↳ reply — <em>g-b-r</em>:</p>
+<blockquote>&quot;Secure&quot; is the absolute worst, run from anything claiming to be so</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>StevenWaterman</em>:</p>
+<blockquote>This really makes me feel better about the security of the things I&#x27;ve made. With AI pentesting it feels like I&#x27;m discovering an endless stream of issues to fix but at least they&#x27;re niche and not &quot;the authentication doesn&#x27;t do anything&quot;</blockquote>
+<blockquote>
+<p>↳ reply — <em>SV_BubbleTime</em>:</p>
+<blockquote>I was about to make the word for words same comment.<p>Sometimes I feel like an absolute dummy and I’m overreacting and that we have things like least privilege and zero knowledge and we’re signing things and HMACi g things and making sure that this account had this key and that this could only have come from this other account… oh and that this root key never touches anything but a ram drive on generation that it is a 7 step process to get to a hardware security module in cloud securely…<p>And then I see the clownshow of people who don’t think like that. Yes, it does. Make me feel better.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>The great de-skilling of tech workers</title>
       <link>https://johncodes.com/archive/2026/12-29-im-angry/</link>
@@ -243,9 +394,9 @@ NegVQA: Can Vision Language Models Understand Negation?</blockquote>
       <link>https://github.com/simeronAI/marlin</link>
       <guid isPermaLink="false">hn3-51105330</guid>
       <pubDate>Tue, 29 Dec 2026 15:45:09 +0000</pubDate>
-      <description>423 points, 112 comments. See description for top comments.</description>
+      <description>474 points, 123 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/simeronAI/marlin"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51105330">→ HN comments</a> &nbsp;·&nbsp; 423 points &nbsp;·&nbsp; 112 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51105330">→ HN comments</a> &nbsp;·&nbsp; 474 points &nbsp;·&nbsp; 123 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>go_elmo</em>:</p>
 <blockquote>making small fine-tuned models that beat much bigger ones on narrow tasks is nothing new - but imo under-used.<p>Might be overkill, but at least when building a software factory it could make sense to run lora SFT on 8-16B models to nail a single framework &#x2F; SDK and run inference locally for years?<p>As hardware catches up (especially wrt inference efficiency &amp; speed) - this will become more usable.<p>I&#x27;ve heard many here wishing to use local models - this is a way to do so meaningfully before they catchup with SOTA - if they ever do!</blockquote>
@@ -257,14 +408,14 @@ NegVQA: Can Vision Language Models Understand Negation?</blockquote>
 <p>↳↳ reply — <em>tompritchard</em>:</p>
 <blockquote>I work on ML at Shopify, on this specifically! If this seems interesting to you, you should check out this talk some of my colleagues did at ICML last year: <a href="https:&#x2F;&#x2F;icml.cc&#x2F;virtual&#x2F;2026&#x2F;75732" rel="nofollow">https:&#x2F;&#x2F;icml.cc&#x2F;virtual&#x2F;2026&#x2F;75732</a></blockquote>
 <blockquote>
-<p>↳↳↳ reply — <em>kordlessagain</em>:</p>
-<blockquote>What is your opinion on &quot;self improvement&quot; with models? Is it due to improvement with models themselves (training) or better tooling (telemetry)?</blockquote>
+<p>↳↳↳ reply — <em>all2</em>:</p>
+<blockquote>I&#x27;ve recently been working on this. I&#x27;m glad to see this kind of tech taking hold in organizations. Thank you for sharing the paper!</blockquote>
 </blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>himujjal</em>:</p>
 <blockquote>I am actually creating the same at <a href="https:&#x2F;&#x2F;ghoststeel.cc" rel="nofollow">https:&#x2F;&#x2F;ghoststeel.cc</a>. I have created a sync engine and a server setup with only the application code needing the changes. Right now I am still perfecting the framework or meta framework you could say. But yeah, the goal at the end of the year is actually training a model on my framework.</blockquote>
-<p>↳ reply 3 — <em>mips_avatar</em>:</p>
-<blockquote>The problem is a lot of quality is hard to measure. Gemma 12b is shockingly good at prose.</blockquote>
+<p>↳ reply 3 — <em>faangguyindia</em>:</p>
+<blockquote>Is there a service to who you send your inference requests (select models like deepseek flash or gemini flash etc...) then they can look at the requests after enough have accumulated and make a specialized cheaper model for your task on its own?<p>Sort of like a model factory?</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>free652</em>:</p>
 <blockquote>Gemma 4 E4B beats these models?<p><pre><code>  Benchmark           Marlin-4B   Marlin-Dory  Gemma 4 E4B  Gemma 4 E2B
@@ -287,9 +438,9 @@ NegVQA: Can Vision Language Models Understand Negation?</blockquote>
       <link>https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers</link>
       <guid isPermaLink="false">hn3-51105149</guid>
       <pubDate>Tue, 29 Dec 2026 15:33:56 +0000</pubDate>
-      <description>139 points, 61 comments. See description for top comments.</description>
+      <description>155 points, 73 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers"><strong>→ Article</strong></a> <small>(serce.me)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51105149">→ HN comments</a> &nbsp;·&nbsp; 139 points &nbsp;·&nbsp; 61 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51105149">→ HN comments</a> &nbsp;·&nbsp; 155 points &nbsp;·&nbsp; 73 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>relyks</em>:</p>
 <blockquote>From what I&#x27;ve found, what&#x27;s good for humans is usually good for agents too, so I disagree. That applies to abstractions. Could simpler abstractions be better in many scenarios, as the author mentions, when more complicated ones are unwarranted? Sure, but you still need them. I actually believe there will be more layers, but with fewer disadvantages than before, because agents can manage the associated complexity. I spend a lot of time guiding my agents to build better abstractions so they can develop faster, reason more effectively, and build more complex ideas. Agents’ ability to manage complexity doesn&#x27;t eliminate the value of abstraction. Agentic coding just changes the economics of abstraction</blockquote>
@@ -305,13 +456,21 @@ NegVQA: Can Vision Language Models Understand Negation?</blockquote>
 </blockquote>
 </blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>WillAdams</em>:</p>
-<blockquote>Surprising that this doesn&#x27;t mention Niklaus Wirth&#x27;s paper &quot;A Plea for Lean Software&quot;<p>I still wish that his Project Oberon had been more popular and that it was easy to run natively on a Raspberry Pi 5.</blockquote>
-<p><strong>Top #3</strong> — <em>indymike</em>:</p>
+<p><strong>Top #2</strong> — <em>indymike</em>:</p>
 <blockquote>The article is really written with a heavy lean towards Java, so this idea of removing layers is probably very attractive, especially to a developer who has worked on production business code with lots of dependency and classpath conflicts, a measure of proxy magic thrown alongside a heaping helping of concurrency bugs.<p>Reality is that you should use ai to build useful abstractions that your future ai can continue to use - it will work better, and most importantly those abstractions are very useful for confirming functionality, validating behavior and in some cases making sure your LLM&#x27;s work isn&#x27;t a grand hallucination.</blockquote>
 <blockquote>
 <p>↳ reply — <em>LanceH</em>:</p>
 <blockquote>There is a whole world of variety out there where removing abstractions makes complete sense.  I&#x27;m looking at React and React Native right now.<p>I just dropped down a layer of abstraction with some code specifically so I could use the next tier down of Raspberry PI or Arduino (or similar).  Since I don&#x27;t have to write the graphics code myself, I&#x27;m considering ever smaller options.<p>I would truly love some more native apps out there that just feel snappier.  I&#x27;m sick to death of every native app being replace by the chromium &quot;equivalent&quot;.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>pron</em>:</p>
+<blockquote>I frequently see people basing arguments on an assumption of a dropping cost in software production, and this simply cannot be true no matter how productive a technology we use because of economic forces. In a competitive market, a reduction in production cost doesn&#x27;t stay with the producer, but is transferred to the consumer. Then, one of two things happen (well, it&#x27;s a spectrum, really): either demand stays the same in which case the productive industry effectively collapses (as a portion of the economy; this is what happened with a lot of &quot;classic&quot; manufacturing), or demand rises by the same productivity factor, in which case a producer has to produce more. This is what happened with computer chips. In the last 40 years, the cost of producing a logic gate has gone down by a factor of 50,000. But Intel didn&#x27;t collapse, nor did its profit grow by 50,000x; we&#x27;re also not paying 50,000x less for a chip. Instead, cost and profit remained roughly the same, and chips grew 50,000 times bigger.<p>If software (and hardware along with it) doesn&#x27;t collapse, it means that instead of producing the software you&#x27;re producing today, you&#x27;ll produce more software by the same factor that AI reduces your costs, ending up with roughly the same expense. So unless you can turn the &quot;removal of layers&quot; (which often doesn&#x27;t help to begin with) into actual economic value, remember that instead of the one product you&#x27;re producing today, you&#x27;ll be producing 10 or 100. Absolute savings don&#x27;t matter when we&#x27;re talking productivity that the economy cancels out. What matters is the <i>relative</i> cost. If removing layers wasn&#x27;t viable yesterday, it probably won&#x27;t be tomorrow.</blockquote>
+<blockquote>
+<p>↳ reply — <em>ManuelKiessling</em>:</p>
+<blockquote>I feel like the economic lens through which you are presenting your arguments touches on something I’ve been thinking about a lot lately. And it’s the reason why I’m (cautiously) relaxed about all the “developers are cooked” doomerism:<p>The takes that assume that now that everyone has the power to recreate &lt;insert app or saas of your choice&gt; with a $20 coding agent subscription, will lead to producer of &lt;app&#x2F;saas&gt; being doomed, seem to implicitly assume that only the consumer has access to that $20 magic machine, while the now “old-school” producer has not.<p>But of course, the new technology is available to everyone, which means the playing field is somewhat leveled in a sense, but at the same time, it’s not. If you look at a single snapshot of the whole dynamic, it only seems like a single layman with an agent can now replace an experienced 100 people team, but why should, _in the long run_, a single layman with an agent be able to replace a team of 100 experienced people _who have access to the very same agents_?<p>Without question, some cards are currently reshuffled, and the consumer&#x2F;producer landscape of 2030 will look different from the consumer&#x2F;producer landscape of 2020.<p>But all else being equal — and that’s my core point probably, the only thing that changed is that now everyone has access to the new magic machine equally, nothing else about the actors in the market changed — I would expect the capable, determined, well-organized, creative folks being on the producing side just as before.<p>Let’s try the argument for another field: movies. Let’s say, 12 months from now, you can one-shot something with the fidelity of the new Spider-Man or Odyssey film with the then newest batch of diffusion models.<p>So Hollywood is “cooked”, right, because now Average Joe can create in an afternoon what today takes thousands of artists and craftsmen months.<p>But is that so? Wouldn’t it be more valid to assume that a group of thousands of passionate artists and craftsmen _that have access to the same tools as Average Joe_ will, after the dust has settled and we’ve all re-oriented in the new AI reality and economy, again out-creative Average Joe, and create pieces of Moving Image art that is beyond anything we can imagine right now, just as the new Spider-Man movie is beyond anything that moviegoers of, say, 1970 could have imagined?</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>raddan</em>:</p>
+<blockquote>Agreed, but there are other factors at play that I don’t see mentioned very much: reliability, trust, interoperability. For all the bitching about operating systems, web browsers, programming languages, cloud document editing, we are not seeing an exodus to AI replacements. People are still using Mac&#x2F;Windows&#x2F;Linux, Chrome&#x2F;Mozilla, Python&#x2F;Java, Google Docs&#x2F;MS Office. Why is that?<p>I think it’s because, with the exception of a very small number of people, who mostly congregate here, the supposed improvements touted by the AI boosters do not appeal to people. Most people couldn’t care less. And even among people who do care, worse is better: the software we’ve been using for years is a known quantity. And to your point, the people who make the standard-issue things above ALSO have access to LLMs.<p>My perspective is somewhat skewed as a computer scientist, because I spend half my time doing research and half my time teaching. But from my view, so far AI has been mostly downsides. Peer review is getting hammered and the system of goodwill and voluntary work that kept it going is falling apart. Students are cheating their asses off and are learning nothing. All of this is creating more work, which I mitigate by… using AI. Fight fire with fire I guess.<p>So maybe AI is a net negative, and we need more engineers. Or maybe it’s just a wash and we keep the status quo. It sure does not seem like technical people can call it a day just yet.</blockquote>
+</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -319,9 +478,9 @@ NegVQA: Can Vision Language Models Understand Negation?</blockquote>
       <link>https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html</link>
       <guid isPermaLink="false">hn3-51104927</guid>
       <pubDate>Tue, 29 Dec 2026 15:20:13 +0000</pubDate>
-      <description>245 points, 178 comments. See description for top comments.</description>
+      <description>252 points, 181 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html"><strong>→ Article</strong></a> <small>(unixdigest.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51104927">→ HN comments</a> &nbsp;·&nbsp; 245 points &nbsp;·&nbsp; 178 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51104927">→ HN comments</a> &nbsp;·&nbsp; 252 points &nbsp;·&nbsp; 181 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>jherskovic</em>:</p>
 <blockquote>I have an extremely vibe-coded app that does serious work with the potential for data loss and requires root-level access; an iSCSI&#x2F;NVMeOF initiator for macOS 26+. <a href="https:&#x2F;&#x2F;github.com&#x2F;MacFabric&#x2F;iSCSI-NVMe-TCP" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;MacFabric&#x2F;iSCSI-NVMe-TCP</a> (plug).<p>It&#x27;s thoroughly fuzzed and unit tested, the implementation is based on published specs, and I run it myself every day and have for months. Other people do, too. I&#x27;ve spent months of work and tokens on it. But it still carries two warnings in the (human-written) README: &quot;If you use this without testing it extensively on your own hardware, network, SAN&#x2F;NAS, etc, you&#x27;re insane.&quot; and &quot;AI WARNING: This README is 100% pure human-generated text. The code and documentation are almost completely written by Claude Opus 5+ and Fable 5+. I supervise it closely and read+review attentively, but you&#x27;ve been warned. If vibe-coded projects scare you, please move on.&quot;<p>It very definitely scratched my itch of having a decent initiator for macOS. That&#x27;s why I created it. If anyone else finds it useful, great! It&#x27;s Open Source, permissive, and, yes, vibe-coded. Otherwise it wouldn&#x27;t exist.<p>I hope this is the ethical way to go about it. But it&#x27;s a Wild West out there. Warnings are warranted.</blockquote>
@@ -332,11 +491,11 @@ NegVQA: Can Vision Language Models Understand Negation?</blockquote>
 <p>↳↳ reply — <em>ricardobeat</em>:</p>
 <blockquote>Unfortunately lots of people disagree and will lump together anything touched by AI, only making matters worse.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>jherskovic</em>:</p>
+<p>↳ reply 2 — <em>gumby</em>:</p>
+<blockquote>Fuzzing and unit testing are QC (Quality control): post-facto spot-testing to see if it&#x27;s in conformance with the design.<p>QA (Quality Assurance) is what you do up front: is the design adequate for the objective?  It it designed in such a way that failures (e.g. tolerance, in the case of hardware; in software how you plan to handle network issues: fail or retry or…).<p>I&#x27;m a fan of vibecoding, as it has its place (it&#x27;s like complex excel sheets), but if you&#x27;re writing actual software, it should at best be considered a small part of the effort.<p>And as I heard countless times when I was a drug developer: &quot;You cannot test quality into your product&quot;</blockquote>
+<p>↳ reply 3 — <em>jherskovic</em>:</p>
 <blockquote>For what it&#x27;s worth, another useful offshoot of this project is the cc-utm plugin. <a href="https:&#x2F;&#x2F;github.com&#x2F;MacFabric&#x2F;cc-utm" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;MacFabric&#x2F;cc-utm</a> It helps CC use UTM to do fully automated testing, scoped to virtual machines you explictly allow it to use. It can click and type on the UI, capture and review screenshot results. It can make snapshots. Most of this is already doable via utmctl from the command line, but Claude tends to forget it and mess it up every now and then. 
 It&#x27;s proven super helpful to test all of this.</blockquote>
-<p>↳ reply 3 — <em>thih9</em>:</p>
-<blockquote>&gt;It&#x27;s thoroughly fuzzed and unit tested,<p>Who does the fuzzing and who writes the unit tests? If AI then I don&#x27;t think it makes a difference in this context (where we assume AI being malicious, incompetent or both).</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>glimshe</em>:</p>
 <blockquote>So... Can I trust human-created code when it is open source? Why won&#x27;t humans introduce malicious code? Humans are the original source of all malice.<p>I think &quot;don&#x27;t trust code that hasn&#x27;t been properly reviewed and tested&quot; is sound advice, either made by AI or humans, but the article&#x27;s reasoning is shallow.<p>I agree that AI incentivizes blind trust, but the &quot;poor AI&quot; is just producing code at someone&#x27;s command... It&#x27;s the humans that are being sloppy about pushing it to the public as if it was a properly tested project.</blockquote>
@@ -364,9 +523,9 @@ It&#x27;s proven super helpful to test all of this.</blockquote>
       <link>https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/</link>
       <guid isPermaLink="false">hn3-51104907</guid>
       <pubDate>Tue, 29 Dec 2026 15:18:47 +0000</pubDate>
-      <description>179 points, 27 comments. See description for top comments.</description>
+      <description>192 points, 27 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"><strong>→ Article</strong></a> <small>(reddit.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51104907">→ HN comments</a> &nbsp;·&nbsp; 179 points &nbsp;·&nbsp; 27 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51104907">→ HN comments</a> &nbsp;·&nbsp; 192 points &nbsp;·&nbsp; 27 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>ergodicthought</em>:</p>
 <blockquote>I don&#x27;t think Anthropic admitted to a specific name for the fingerprinting module. What are the odds they&#x27;re testing a variety of different modules -- with different fingerprinting strategies or a variety of non-user-aligned purposes -- and giving them randomly generated two word names?<p>That would mean that focusing on <i>umber finch</i> or <i>glistening summit</i> would miss the first for the trees, and each variant might only be deployed on a fraction of users.<p>One more thought: if you don&#x27;t want to be seen measuring &quot;everything&quot; on &quot;everyone&quot; you could try measuring different uncorrelated subsets for different users to impute good estimates for even the things you didn&#x27;t see, using collaborative filtering or similar compressed sensing strategies.</blockquote>
@@ -575,15 +734,23 @@ and that &quot;The attacker <i>exploited a vulnerability</i> involving an employ
       <link>https://github.com/constantterm/gln</link>
       <guid isPermaLink="false">hn3-51102377</guid>
       <pubDate>Tue, 29 Dec 2026 11:58:22 +0000</pubDate>
-      <description>283 points, 195 comments. See description for top comments.</description>
+      <description>306 points, 208 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/constantterm/gln"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51102377">→ HN comments</a> &nbsp;·&nbsp; 283 points &nbsp;·&nbsp; 195 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51102377">→ HN comments</a> &nbsp;·&nbsp; 306 points &nbsp;·&nbsp; 208 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>MostlyStable</em>:</p>
 <blockquote>Last week this got posted: <a href="https:&#x2F;&#x2F;johncarlosbaez.wordpress.com&#x2F;2026&#x2F;12&#x2F;25&#x2F;post-millennium-problem-1&#x2F;" rel="nofollow">https:&#x2F;&#x2F;johncarlosbaez.wordpress.com&#x2F;2026&#x2F;12&#x2F;25&#x2F;post-millenn...</a> (HN discussion: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51049767">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51049767</a>)<p>With the commentary: Both parts of this package seem very hard. So you might think it’s unfair to pack them into a single post-millennium problem. But you may have noticed that many problems which seemed very hard last year are getting solved this year. So I’m not going to hold back. I want problems whose solutions have the potential to truly unify the fabric of mathematics. I don’t mind if they’re hard or consist of several interconnected parts.<p>Even just learning about them and beginning to understand them is wonderful.<p>Am I correct in understanding that this supposedly solves both parts? Apparently we need to get a lot more ambitious.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>AnotherGoodName</em>:</p>
 <blockquote>Yes. The first post millenium problem posted a few days ago now has a lean solution.<p>Also to add, the lean code here all seems reasonably understandable, there&#x27;s not a huge amount of it at its core and it&#x27;s pretty clear that in good time humans will understand this too. So yes.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>refulgentis</em>:</p>
+<blockquote>&gt;  there&#x27;s not a huge amount of it at its core<p>it is 18 million lines of Lean, no?* I&#x27;m very intrigued how the surface area isn&#x27;t reflected by that number.<p>* `git clone <a href="https:&#x2F;&#x2F;github.com&#x2F;constantterm&#x2F;gln.git" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;constantterm&#x2F;gln.git</a> &amp;&amp; cd gln &amp;&amp; git ls-files -z -co --exclude-standard -- &#x27;*.lean&#x27; | xargs -0 cat | wc -l`` outputs 18202147, i.e. 18,202,147</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>AnotherGoodName</em>:</p>
+<blockquote>That&#x27;s for all of the proofs in total though. The part that gives a repeatable mechanism to take an existing theory that is currently limited to &quot;proof of X over finite fields&quot; and generalize it isn&#x27;t that big.<p>With that mechanism they&#x27;ve gone and repeatedly solved a whole lot but that mechanism itself is defined in <a href="https:&#x2F;&#x2F;github.com&#x2F;constantterm&#x2F;gln&#x2F;tree&#x2F;main&#x2F;Results&#x2F;Clauses&#x2F;Shtukas" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;constantterm&#x2F;gln&#x2F;tree&#x2F;main&#x2F;Results&#x2F;Clause...</a> and you can work backwards from there. That folder is &lt;1k lines although there&#x27;s a lot behind it elsewhere. But at least on the surface it&#x27;s quite reasonable.</blockquote>
+</blockquote>
+</blockquote>
 <p>↳ reply 2 — <em>nimih</em>:</p>
 <blockquote>As is, it solves neither part.<p>&gt; The proof must be understood and accepted by experts. So: Lean-verified proofs that no humans can understand don’t count as solutions, though they could serve as a step toward the ultimate goal.<p>&gt; Separately, the proof must be explained in one or more expository papers, well enough that nonspecialist mathematicians can follow the outlines of the argument and find it convincing and interesting. These too must be made freely available.<p>edit: from <a href="https:&#x2F;&#x2F;johncarlosbaez.wordpress.com&#x2F;2026&#x2F;12&#x2F;21&#x2F;post-millennium-problems&#x2F;" rel="nofollow">https:&#x2F;&#x2F;johncarlosbaez.wordpress.com&#x2F;2026&#x2F;12&#x2F;21&#x2F;post-millenn...</a></blockquote>
 </blockquote>
@@ -616,9 +783,9 @@ See this: <a href="https:&#x2F;&#x2F;github.com&#x2F;constantterm&#x2F;gln&#x2F;
       <link>https://en.wikipedia.org/wiki/Terry_A._Davis</link>
       <guid isPermaLink="false">hn3-51102346</guid>
       <pubDate>Tue, 29 Dec 2026 11:56:16 +0000</pubDate>
-      <description>127 points, 55 comments. See description for top comments.</description>
+      <description>171 points, 62 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://en.wikipedia.org/wiki/Terry_A._Davis"><strong>→ Article</strong></a> <small>(en.wikipedia.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51102346">→ HN comments</a> &nbsp;·&nbsp; 127 points &nbsp;·&nbsp; 55 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51102346">→ HN comments</a> &nbsp;·&nbsp; 171 points &nbsp;·&nbsp; 62 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>enjoyyourlife</em>:</p>
 <blockquote>Discussion from his passing: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=17912618">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=17912618</a><p>His HN account: <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;user?id=TerryADavis">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;user?id=TerryADavis</a></blockquote>
@@ -628,23 +795,17 @@ See this: <a href="https:&#x2F;&#x2F;github.com&#x2F;constantterm&#x2F;gln&#x2F;
 <p>↳ reply — <em>Creamsicle47</em>:</p>
 <blockquote>Dude was around when transformers were first conceived so he likely saw the writing on the wall &amp; took the easy way out</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>kaeruct</em>:</p>
-<blockquote>I often wonder what Terry would think about LLMs</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>infamouscow</em>:</p>
-<blockquote>I think he&#x27;d be unimpressed by LLMs, which makes sense for someone with divine programming ability.</blockquote>
-<p>↳ reply 2 — <em>sensanaty</em>:</p>
-<blockquote>They are the antichrist, and he&#x27;d be absolutely right.</blockquote>
-</blockquote>]]></content:encoded>
+<p><strong>Top #3</strong> — <em>latentsea</em>:</p>
+<blockquote>Greatest programmer that ever lived.</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>Sony updates PlayStation privacy policy with AI rules users can't opt out of</title>
       <link>https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html</link>
       <guid isPermaLink="false">hn3-51102198</guid>
       <pubDate>Tue, 29 Dec 2026 11:37:46 +0000</pubDate>
-      <description>686 points, 386 comments. See description for top comments.</description>
+      <description>701 points, 404 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"><strong>→ Article</strong></a> <small>(notebookcheck.net)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51102198">→ HN comments</a> &nbsp;·&nbsp; 686 points &nbsp;·&nbsp; 386 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51102198">→ HN comments</a> &nbsp;·&nbsp; 701 points &nbsp;·&nbsp; 404 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>Fargren</em>:</p>
 <blockquote>Policy&#x2F;contract shifts like this should automatically entitle everyone to a full refund (including refunds for games bought). They are essentially modifying a product you paid for, in a way that might be incompatible with your use case.<p>Would that make it completely non-viable to do this? Great!</blockquote>
@@ -652,12 +813,8 @@ See this: <a href="https:&#x2F;&#x2F;github.com&#x2F;constantterm&#x2F;gln&#x2F;
 <p>↳ reply 1 — <em>Wowfunhappy</em>:</p>
 <blockquote>I&#x27;d propose something simpler: If one party to a contract cannot reasonably expect (!) that the contract was read by the other party, the contract should be invalid.<p>You&#x27;re telling me that every time Sony updates its Terms of Service, they <i>in good faith</i> expect customers to spend a full day re-reading the updated agreement to know what they&#x27;re signing? It&#x27;s completely nonsensical!<p>Only high-level business software should be able to force its users to sign a contract, because that is the only circumstance where it will be read. Everyone knows this, it&#x27;s patently obvious, and yet for some reason we&#x27;ve decided this complete perversion of the idea of a contract has any validity at all.<p>---<p>P.S. And just to get this out of the way, no, no amount of forcing the user to scroll or click extra boxes would change anything, unless a Sony executive could honestly say before a judge that they expect a majority of their customers are reading the contract as a result.</blockquote>
 <blockquote>
-<p>↳↳ reply — <em>layer8</em>:</p>
-<blockquote>While I agree in principle (and there are laws in the EU along these lines), it wouldn’t stop Sony from using your data according to the invalid terms until someone actually takes them to court for it and wins. Law is only effective when it is enforced.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>malfist</em>:</p>
-<blockquote>What even is this argument? Of course, companies and people can break the law. That&#x27;s true for every single law.</blockquote>
-</blockquote>
+<p>↳↳ reply — <em>habosa</em>:</p>
+<blockquote>I&#x27;ve been saying the same thing for a long time and I think there&#x27;s a simple way to enforcement: minimum read times. If the contract would take the average adult 1hr to read, Sony must insist you stay on that screen for at least 30 minutes. That way you can say the contract was in good faith.<p>Imagine how quickly SaaS would shorten their ToS if their onboarding funnel suddenly had a 6 hour pause in it.</blockquote>
 </blockquote>
 <p>↳ reply 2 — <em>_diyar</em>:</p>
 <blockquote>Part of the original purchase is a ToS which allows them to unilaterally modify the ToS and related documents.</blockquote>
@@ -695,9 +852,9 @@ what if they want you to pay an extra $500 per month, or send your firstborn in 
       <link>https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner</link>
       <guid isPermaLink="false">hn3-51101985</guid>
       <pubDate>Tue, 29 Dec 2026 11:12:53 +0000</pubDate>
-      <description>622 points, 243 comments. See description for top comments.</description>
+      <description>636 points, 254 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"><strong>→ Article</strong></a> <small>(theverge.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51101985">→ HN comments</a> &nbsp;·&nbsp; 622 points &nbsp;·&nbsp; 243 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51101985">→ HN comments</a> &nbsp;·&nbsp; 636 points &nbsp;·&nbsp; 254 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>stavarotti</em>:</p>
 <blockquote>&gt; The undisclosed “Umber Finch” module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and generated a report containing 136 data fields.<p>I find it both interesting and concerning that they chose to mention “Chinese developer”. Perhaps it’s the irony?</blockquote>
@@ -3693,164 +3850,6 @@ Not really, and ... these statements contradict each others. That argument could
 <blockquote>That&#x27;s kind of how employment works though, isn&#x27;t it? People get &quot;forced to tackle&quot; projects in exchange for money.</blockquote>
 </blockquote>
 </blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Dav1d 1.6.0 Concorde</title>
-      <link>https://jbkempf.com/blog/2026/dav1d-1.6.0/</link>
-      <guid isPermaLink="false">hn3-51071146</guid>
-      <pubDate>Sun, 27 Dec 2026 06:48:48 +0000</pubDate>
-      <description>250 points, 50 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/"><strong>→ Article</strong></a> <small>(jbkempf.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51071146">→ HN comments</a> &nbsp;·&nbsp; 250 points &nbsp;·&nbsp; 50 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>JoelJacobson</em>:</p>
-<blockquote>&quot;In 1.5.5, every time a thread took a task, it woke up another thread. That one took the lock, looked at the queue, found nothing to do most of the time, and went back to sleep.&quot;<p>Fun, this is the same problem&#x2F;solution we had in PostgreSQL&#x27;s LISTEN&#x2F;NOTIFY. Before PostgreSQL 19, there was a lot of unnecessary work spent on context-switching waking up others, only for them to not find anything to do except moving their queue pointer and going back to sleep:<p><a href="https:&#x2F;&#x2F;git.postgresql.org&#x2F;gitweb&#x2F;?p=postgresql.git;a=commit;h=282b1cde9dedf456ecf02eb27caf086023a7bb71" rel="nofollow">https:&#x2F;&#x2F;git.postgresql.org&#x2F;gitweb&#x2F;?p=postgresql.git;a=commit...</a><p>I wonder if this problem and its optimization has a name? Maybe it&#x27;s generalizable and could help other open source projects as well.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>w4yai</em>:</p>
-<blockquote>Reminds me of the Vostokov Dmitry website, categorizing all sorts of memory errors [1]<p>The guy is a bit of a crazy genius, he came up with a method for listening to crash dumps for finding bugs. [2]<p>A good rabbit hole if you have some time to explore his website !<p>[1] <a href="https:&#x2F;&#x2F;www.dumpanalysis.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.dumpanalysis.org&#x2F;</a><p>[2] <a href="https:&#x2F;&#x2F;www.dumpanalysis.org&#x2F;blog&#x2F;index.php&#x2F;2007&#x2F;07&#x2F;29&#x2F;listening-to-computer-memory&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.dumpanalysis.org&#x2F;blog&#x2F;index.php&#x2F;2007&#x2F;07&#x2F;29&#x2F;liste...</a></blockquote>
-<p>↳ reply 2 — <em>remywang</em>:</p>
-<blockquote>Heartbeat scheduling is a pretty elegant solution to this: <a href="https:&#x2F;&#x2F;dl.acm.org&#x2F;doi&#x2F;10.1145&#x2F;3192366.3192391" rel="nofollow">https:&#x2F;&#x2F;dl.acm.org&#x2F;doi&#x2F;10.1145&#x2F;3192366.3192391</a></blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>blakeashleyjr</em>:</p>
-<blockquote>I am a total casual but somehow have an obsession with better codecs. I get a warm and fuzzy feeling inside having the highest quality video possible in the smallest amount of size.<p>I&#x27;ve got TB to spare and h264 is just fine but why stop there when I can boil some water and shave 40%!</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>close04</em>:</p>
-<blockquote>The real limitation is the source material. Unless you keep the high-quality original, you can only make the choice of codec once. After that you’re just re-encoding the same compressed copy and you can only lose quality at every pass.<p>So if you take your existing h264 collection and just rerun it through the better codec, you can get space savings but lower quality. There’s no way to improve the quality over what you already have. You’d have to go back to the BR originals and encode those.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>bobmcnamara</em>:</p>
-<blockquote>I wonder if anyone will come up with techniques like JXL(JPEG)&#x27;s lossless recompression of JPEGs, but for video.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>fartfeatures</em>:</p>
-<blockquote>This is clever (but patented) <a href="https:&#x2F;&#x2F;www.heata.co&#x2F;free-hot-water" rel="nofollow">https:&#x2F;&#x2F;www.heata.co&#x2F;free-hot-water</a> I can&#x27;t imagine it would be that hard to do DIY though. They cut the foam &#x2F; insulation on the outside tank and attach a copper heatsink to the metal of the tank. No plumbing required.<p>I have an unvented cylinder with two heating coils &#x2F; loops. They are often used for photo-thermal panels (which was our original plan). My systems are water cooled already so perhaps it won&#x27;t be hard to get this heat into the tank somehow? I&#x27;m figuring use the bottom coil for the always on computer and switch the gas boiler backup onto the top loop.<p>Does anyone know if that would work and how I might go about it? (we pay $0.44 per kWh here before anyone says this isn&#x27;t worth doing).</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>mariusmg</em>:</p>
-<blockquote>Anyone knows if the plan is to  &quot;extend&quot; this to support AV2 ?</blockquote>
-<blockquote>
-<p>↳ reply — <em>wrasee</em>:</p>
-<blockquote>From the article<p>&gt; What’s next?
-&gt; 
-&gt; I wrote that dav1d was in maintenance mode. Well, yes and no. Most of our work is now on dav2d, and what we learn on one is useful for the other. But AV1 will be there for a very long time, so dav1d will be too.<p>So in fact not only is there dav2d, it seems that this is the main focus now.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Intel GPU D270: Software Ready for Evolving AI Models</title>
-      <link>https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html</link>
-      <guid isPermaLink="false">hn3-51070459</guid>
-      <pubDate>Sun, 27 Dec 2026 04:46:00 +0000</pubDate>
-      <description>132 points, 66 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html"><strong>→ Article</strong></a> <small>(intel.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51070459">→ HN comments</a> &nbsp;·&nbsp; 132 points &nbsp;·&nbsp; 66 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>kamranjon</em>:</p>
-<blockquote>I use Intel Arc Pro B70 for my main local inference server - it’s surprisingly power efficient and more performant than my M4 Max machine with 128gb of memory. With 64gb of ram (+32gb of vram) it fits pretty large MOE models with great performance. Because my inference is powered by solar I care about power draw and it actually sits at about the same power draw as my Apple when going full tilt: ~150w.<p>I think Intel has been doing an amazing job with their software side and moving quickly to help support these types of workloads, but what I think is a bit more concerning for me is that all of these chips are still being churned out by TSMC in Taiwan - and while it is good for Intel to get their foot in the door with this stuff, I do really hope to see some locally produced GPUs from them, but have not heard anything about this.<p>Does anyone know if they have plans to start producing some of these chips here in the US at their own fabs?</blockquote>
-<blockquote>
-<p>↳ reply — <em>wronglebowski</em>:</p>
-<blockquote>I’m having a very different experience. OpenVINO and OpenVINO GenAI have incredibly poor software support given how many software engineers Intel has(or perhaps had). There’s 20-ish PRs that have a significant impact on the performance of Qwen4 that still haven’t even been considered by the Intel team, I’m stuck testing and validating on my own branches.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>kamranjon</em>:</p>
-<blockquote>I think they&#x27;ve built the bedrock, and their open approach when compared to nvidia is very welcome - many inference servers are using Intel&#x27;s level-zero api&#x27;s and are handrolling their own servers to achieve performance specifically targeting a handful of models and cards, often better than llama.cpp or vllm can achieve or at least sooner than they can.<p>xe-serve is absolutely worth looking into: <a href="https:&#x2F;&#x2F;github.com&#x2F;SergiioB&#x2F;xe-serve" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;SergiioB&#x2F;xe-serve</a>
-I currently use it for Nemochonk Nano serving, but also supports Qwen 4.<p>Also inte-arc-inference-server seems to be doing some great things as well an also supports Qwen 4: <a href="https:&#x2F;&#x2F;github.com&#x2F;urakozz&#x2F;intel-arc-inference-server" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;urakozz&#x2F;intel-arc-inference-server</a></blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>Melatonic</em>:</p>
-<blockquote>We really need motherboards with a GPU that can be socketed in like a large CPU is with a proper CPU bandwith interconnect (like there is on dual CPU boards). And then have LPCAMM slots for ram all around that chip physically both on top and bottom of the motherboard so they can compete with soldered ram located around the edge of the chip.<p>Would also make the whole thing a hell of a easier to liquid cool and adapt well between server style designs vs workstation</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>swerner</em>:</p>
-<blockquote>Intel Xeon Phi&#x2F;Knights Landing.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>LogicFailsMe</em>:</p>
-<blockquote>Which was decent promising HW crippled by the idiotic insistence they rely on &quot;recompile and run.&quot;</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>mcbuilder</em>:</p>
-<blockquote>I wonder how many promising HW projects that fell apart due to SW could be saved by a crack team of &quot;Agentic Engineer&quot; skilled vibe coder types than can write an entire stack of software that kinda works in a few weeks versus the bureaucratic hell of large org SW development that uses crashes and burns on somewhere on the runway.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>chao-</em>:</p>
-<blockquote>Those seem like two separate changes trying to solve two separate problems (and if combined, I think they become worse, not better):<p>(1) Replacing the PCIe CEMs, presumably with something akin to OAM&#x2F;SXM.<p>(2) GPUs designed to use replaceable modules of (inevitably) slower memory.<p>Regarding (1): I see no benefit to using limited (workstation) motherboard space like that, and worse, locking your motherboard to a specific GPU socket standard (or rather a CPU-GPU socket pair!). You lose so much interoperability. Consider desktop&#x2F;workstation form factors: on EEB&#x2F;E-ATX motherboards, after accounting for the huge workstation CPU socket and 8 DIMMs (at least), you&#x27;d be lucky to fit even two OAM sockets on the motherboard (and that&#x27;s without your idea to spend extra space on SOCAMM&#x2F;LPCAMM GPU memory).<p>I would prefer to see accelerators moved off the motherboard entirely. Everything goes over something like MCIO onto bridge&#x2F;adapter boards (example here <a href="https:&#x2F;&#x2F;www.servethehome.com&#x2F;asrock-rack-veniced16-2l-motherboard-review-an-epyc-partner&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.servethehome.com&#x2F;asrock-rack-veniced16-2l-mother...</a>). No PCIe CEMs at all. Freedom to mix-and-match between NVMe backplanes and compute accelerators at your discretion. I know that Hetzner has at least one setup similar to this: A GPU server where the GPUs sit in a separate chassis, above the chassis with the CPU and motherboard, and are connected via MCIO cables.<p>Regarding (2): Let&#x27;s set aside the idea of GPU memory being physically attached onto the motherboard, and just focus on replaceable memory for GPUs. Let&#x27;s say it&#x27;s replaceable memory for a PCIe AIB. The economic path for this is tough. Most customers never piecemeal upgrade their systems&#x27; CPU and system RAM to begin with, and we can expect a similar low number will piecemeal upgrade their GPU&#x27;s memory mid-cycle. Worse, and unlike system RAM, the tradeoff is lower performance. I expect many people would say <i>&quot;Give me the all-in-one that goes faster, even if I can&#x27;t upgrade it later.&quot;</i><p>I wrote &quot;I expect many people&quot; and not &quot;I expect everyone&quot;, but the market headwinds will still be strong with &quot;many people&quot;. We would need an OEM ecosystem for these GPU memory modules: the Kingstons, G.Skills, and Corsairs to offer SKUs of GDDR6, and GDDR7, and GDDR7X, or whatever standard is like those but socketable (module-able?). The issue is not that no one could choose produce these modules. The issue is that the demand will be so low, and the spread of standards so wide, that they could not be produced at a high enough volume to drive costs down. The result is that they would be more expensive, in addition to offering lower performance.<p>And all of this messiness is before you consider that such a gpu-socket-plus-memory-socket layout on a motherboard would (likely) prevent you from using a GPU with HBM?</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>numpad0</em>:</p>
-<blockquote>IIRC(Googling...), this is prefixed with a D but it architecturally belong to the Celestial&#x2F;Xe3 generation Intel Arc, with the chip codenamed Crescent Island. Intel tried to again shoot itself and cancel the just-established GPU division, presumably as a result between internal conflict with its CPU division against everybody, which cancelled the Celestial generation products altogether and delayed Druid generation designs, but it was too little&#x2F;too late for Celestial chips itself against datacenter GPU demands, and Celestial chips ended up being launched as Druid generation products as seen here. The Druid&#x2F;Xe4 generation chips are rumored to be still on track for 2027? 2028? launch from last wave of rumors.</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>OSAI Defense</title>
-      <link>https://osaidefense.org/</link>
-      <guid isPermaLink="false">hn3-51070257</guid>
-      <pubDate>Sun, 27 Dec 2026 04:16:32 +0000</pubDate>
-      <description>156 points, 46 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://osaidefense.org/"><strong>→ Article</strong></a> <small>(osaidefense.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51070257">→ HN comments</a> &nbsp;·&nbsp; 156 points &nbsp;·&nbsp; 46 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>grogenaut</em>:</p>
-<blockquote>site looks heavily placeholder and empty. claims to talk about how to fine tune your own open models, nothing when you go to that page.</blockquote>
-<blockquote>
-<p>↳ reply — <em>danboarder</em>:</p>
-<blockquote>In their defense, it looks like it&#x27;s a new site and forum, just starting. You can see who is behind it here: <a href="https:&#x2F;&#x2F;osaidefense.org&#x2F;who-we-are&#x2F;" rel="nofollow">https:&#x2F;&#x2F;osaidefense.org&#x2F;who-we-are&#x2F;</a><p>This includes Eric S. Raymond (yes, that ESR), and others with decades defending open source software and now open models.<p>The About page is good, I think, and makes their policy position clear: <a href="https:&#x2F;&#x2F;osaidefense.org&#x2F;about&#x2F;" rel="nofollow">https:&#x2F;&#x2F;osaidefense.org&#x2F;about&#x2F;</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>monocasa</em>:</p>
-<blockquote>Is that the same Brittany Kaiser of Cambridge Analytica?</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>andsoitis</em>:</p>
-<blockquote>&gt; Is that the same Brittany Kaiser of Cambridge Analytica?<p>The bio page says:<p><i>Brittany Kaiser (Advisor) is a digital rights activist and whistleblower. A leader of the data ownership movement, she has shaped legislation, regulation and case law on digital freedom, including the protection of code as expression. She is CEO of Alpha Compute, which builds infrastructure for open-source, sovereign AI, and sits on the boards of the Open Source AI Foundation and the Confidential Computing Consortium, a Linux Foundation project.</i><p><a href="https:&#x2F;&#x2F;osaidefense.org&#x2F;who-we-are&#x2F;" rel="nofollow">https:&#x2F;&#x2F;osaidefense.org&#x2F;who-we-are&#x2F;</a></blockquote>
-</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>nickysielicki</em>:</p>
-<blockquote>The framing of this is all wrong. Model weights are speech. Code is speech. We did this 35 years ago, Phil Zimmermann published his source code as a book. The government couldn’t stop him.<p>The government has no constitutional authority to prevent you from downloading, creating, remixing, or running open source model weights. The Commerce Clause does not give the federal government the ability to do this.<p>Stop making this a normative debate about what should or shouldn’t be done. It’s irrelevant. It can’t legally be done anyway, and that’s all that really matters. Make them amend the constitution if they want to get this done.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>nightpool</em>:</p>
-<blockquote>ICBM designs and nuclear secrets are also speech, but the government has restricted them. The government can restrict speech when there is a compelling reason for it to do so</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>nickysielicki</em>:</p>
-<blockquote>No, that’s not true. People can get together and share and discuss their private ICBM designs or private nuclear reactor plans. This happens every semester at most land grant universities across the country. Perfectly legal.<p>If you have a security clearance and you come into knowing state secrets and you agree as a condition of knowing those secrets that you won’t tell anyone about them, and you do so anyway, they can prosecute you for not keeping your word. But thats completely unlike what we’re discussing here about model weights.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>nightpool</em>:</p>
-<blockquote>Incorrect! <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Born_secret" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Born_secret</a></blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>ben_w</em>:</p>
-<blockquote>&gt; Stop making this a normative debate about what should or shouldn’t be done. It’s irrelevant. It can’t legally be done anyway, and that’s all that really matters. Make them amend the constitution if they want to get this done.<p>Even in the USA, the normative debate can lead to a constitutional amendment. Or two, the second of which removes the first.<p>Getting this lot to pass one may be hard (even in normal years they struggle with basics like &quot;don&#x27;t shut down government&quot;, now they&#x27;ve got large parts that seem to think the constitution is for other people), but convincing leadership that this is necessary (or, if you don&#x27;t like it, that it should remain forbidden) is the place everyone&#x27;s at right now.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>ChrisArchitect</em>:</p>
-<blockquote>Recently:<p><i>Tell Congress: No ID Checks for Open Models</i><p><a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50892409">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50892409</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Dither is a programming language for creative coding</title>
-      <link>https://dither-lang.netlify.app/</link>
-      <guid isPermaLink="false">hn3-51070142</guid>
-      <pubDate>Sun, 27 Dec 2026 03:57:34 +0000</pubDate>
-      <description>174 points, 43 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://dither-lang.netlify.app/"><strong>→ Article</strong></a> <small>(dither-lang.netlify.app)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51070142">→ HN comments</a> &nbsp;·&nbsp; 174 points &nbsp;·&nbsp; 43 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>pan69</em>:</p>
-<blockquote>This reminds me of Processing and p5.js. Is there anything in Dither that would make it very different or stand out against those?<p><a href="https:&#x2F;&#x2F;processing.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;processing.org&#x2F;</a><p><a href="https:&#x2F;&#x2F;p5js.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;p5js.org&#x2F;</a></blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>cl3misch</em>:</p>
-<blockquote>I came to the comments looking for p5.js &#x2F; processing. Shoutout to The Coding Train, a great educational Youtube channel using them for various projects!<p><a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;thecodingtrain" rel="nofollow">https:&#x2F;&#x2F;www.youtube.com&#x2F;thecodingtrain</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>lioeters</em>:</p>
-<blockquote>The Coding Train sparks joy. It&#x27;s the best compliment I can think of, and I respect how the author is able to communicate the fun in learning, the essence of intellectual play.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>NelsonMinar</em>:</p>
-<blockquote>And both remind us of Design By Numbers. <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Design_By_Numbers" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Design_By_Numbers</a>
-Not an accident: Ben Fry&#x27;s work on DBN informed Processing. Lingdong Huang (who did Dither) also studied DBN before working on Dither.<p>All of this work is at the MIT Media Lab. The older work was done by students in Professor John Maeda&#x27;s group. Lingdong is doing this new Dither work in Zach Lieberman&#x27;s Future Sketches group.</blockquote>
-<p>↳ reply 3 — <em>dahart</em>:</p>
-<blockquote>Dither shares an explicit history &amp; lineage with Processing. They’re both from the same Lab (edit to clarify: different groups from the same department in the same school and obviously separated by 25 years). Some parts of Dither’s design are influenced by &amp; re-use some parts of Processing. Design By Numbers is also from the same school, and pre-dated and inspired Processing, as well as inspiring some other visual coding apps like DrawBot and NodeBox.<p>Dither has the modern language features on the label - CPU+GPU support (Dither’s GPU support is first-class and has compile-time checking, Processing’s GPU support is bolted on GLSL); the choice of compiled or interpreted (Processing is interpreted only); C like syntax and type inference. Dither has more organized modules (using namespaces), floating point colors, and native vector types.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>varjag</em>:</p>
-<blockquote>To anyone else wondering: the few files I poked in the repo appear to be coded manually.</blockquote>
-<blockquote>
-<p>↳ reply — <em>pluc</em>:</p>
-<blockquote>the first and last of an era</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>LarsDu88</em>:</p>
-<blockquote>As coding becomes commodified by LLMs, will human coding simply turn into an artform? Like painting? And LLMs can still use code to make art, so how will the kids be motivated to learn?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>diydsp</em>:</p>
-<blockquote>Yes.  Interpreting McLuhan:  Craft results when automation makes technique obsolete.<p>Also &quot;The presence of man in regard to machines is a perpetual invention.&quot; (Gilbert Simondon)<p>Few children will learn to code. They&#x27;re already growing up without the mouse and ctrl-xcv.  They&#x27;ll learn skills on top of the stack.  We only need a handful, as many as we have cobol devs today.</blockquote>
-<p>↳ reply 2 — <em>hulitu</em>:</p>
-<blockquote>&gt; As coding becomes commodified by LLMs,<p>Code writers were everywhere before LLMs (see Microsoft, Google). What we need are programmers and software _engineers_.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
   </channel>
