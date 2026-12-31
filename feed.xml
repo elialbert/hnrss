@@ -4,7 +4,171 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 22:08:23 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 23:07:59 +0000</lastBuildDate>
+    <item>
+      <title>ChatGPT Desktop uploads local code with training and analytics off</title>
+      <link>https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass</link>
+      <guid isPermaLink="false">hn3-51133672</guid>
+      <pubDate>Thu, 31 Dec 2026 15:01:25 +0000</pubDate>
+      <description>1236 points, 439 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"><strong>→ Article</strong></a> <small>(mooth.ai)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51133672">→ HN comments</a> &nbsp;·&nbsp; 1236 points &nbsp;·&nbsp; 439 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>minimaxir</em>:</p>
+<blockquote>Response from Tibo: <a href="https:&#x2F;&#x2F;x.com&#x2F;thsottiaux&#x2F;status&#x2F;2138705110570336332" rel="nofollow">https:&#x2F;&#x2F;x.com&#x2F;thsottiaux&#x2F;status&#x2F;2138705110570336332</a><p>&gt; First, if you have training turned off in Codex, we don’t use your data to train our models. We enforce this on the server, regardless of what the client sends us. We’ve confirmed that this was respected here as well.<p>&gt; Now, about the Git diffs. I just went through the code with the team. In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off. The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks. The data reaches the servers, after which it goes unused. Overall, that’s a pretty unfortunate mistake and isn’t what you would expect to happen.<p>&gt; We’ve disabled the feature and deployed a server-side change to discard these events. We’re also refactoring how we handle these settings so individual features can’t accidentally bypass them.<p>&gt; As part of this, we’ll do an audit to see if we’ve missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on. Our intent here is that you can disable all data collection outside of what’s strictly necessary for the normal functioning of the agent.<p>---<p>In a reply:<p>&gt;&gt; You mentioned the data reached your servers but went unused. Was that data retained anywhere, including logs or backups? And will previously collected data be permanently deleted?<p>&gt; Data was stored without processing. All data that unintentionally made it to our servers is in the process of being deleted and that deletion will be completed today.<p>&gt;&gt; Also, when did OpenAI first become aware of this issue?<p>&gt; We became aware of it a couple of hours ago some time after 7:30am, after which the investigation immediately started to understand the issue. We receive a too many GitHub issues to go through, but I am looking with the team for better ways to surface issues filed that are related to privacy &amp; security.<p>&gt;&gt; Given that this dates back to June, will affected users be able to determine what information was collected from their machines?<p>&gt; We&#x27;re deleting the data that made it to the servers by mistake and will not retain the data or any information about the data itself, which means that we won&#x27;t be able to provide this information.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>nurple</em>:</p>
+<blockquote>Back in 2019, Shoshana Zuboff detailed this exact strategy of plausible deniability: &quot;oops, so sorry, we didn&#x27;t know there was [data collection] there! Sorry, sorry. Somebody put that [data collection] there, but we never intended to use it! This is their business, to obfuscate, to misdirect, to engineer our ignorance with mechanisms and methods that are indetectable and indecipherable, and if they confront you, deny it, deny it as long as possible until they habituate. If there&#x27;s some element that fails to get habituated, then create an adaptation... it will be back.&quot;<p><a href="https:&#x2F;&#x2F;youtu.be&#x2F;hIXhnWUmMvw?t=1314" rel="nofollow">https:&#x2F;&#x2F;youtu.be&#x2F;hIXhnWUmMvw?t=1314</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <em>spongebobstoes</em>:</p>
+<blockquote>can you describe what a better response would look like?<p>if you start by assuming bad intent then of course you reach negative conclusions<p>don&#x27;t mistake cynicism for wisdom</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>Timon3</em>:</p>
+<blockquote>Don&#x27;t mistake naivete for neutrality. It&#x27;s not cynical to accept that tech businesses have been using such strategies for more than a decade.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>dr_kiszonka</em>:</p>
+<blockquote>Thanks for reposting it here.<p>Do we trust Tibo?</blockquote>
+<p>↳ reply 3 — <em>cma</em>:</p>
+<blockquote>Even if analytics are on, why are they sending this?  Most people think of analytics as stuff like dwell time, interaction cadence, profiling numbers etc.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>otsaloma</em>:</p>
+<blockquote>This and earlier Claude issues seem to have all been in the <i>desktop</i> apps, i.e. CLI coding agents have been unaffected. Is there a particular reason for this? Couldn&#x27;t the CLIs just as well bundle unauthorized spying and telemetry? Is it just easier to bundle and hide this stuff in some giant Electron install and background async this-and-that web UI? I&#x27;m just wondering if the CLI apps are somehow inherently safer.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>Wowfunhappy</em>:</p>
+<blockquote>Well, in the case of Codex, the CLI is open source, so that probably makes it harder.<p>The Claude Code CLI ships as a 300 mb binary that draws its UI in React, so I&#x27;m not convinced it really makes a difference.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>sylware</em>:</p>
+<blockquote>Can you register a new account and pay through that CLI?<p>(like the steam client)</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>Wowfunhappy</em>:</p>
+<blockquote>No, you still need a web browser to sign in.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>neuronexmachina</em>:</p>
+<blockquote>I assume the Codex CLI app relies more on server-side anti-abuse&#x2F;anti-fraud. I&#x27;m curious if the server-side monitoring has different thresholds, and if there&#x27;s proportionally more server-side mistaken bans and rate-limits for CLI usage than Desktop.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>amluto</em>:</p>
+<blockquote>Whoa there.  This uploaded:<p>&gt; any untracked files outside .gitignore (tested with .env.local and other synthetic files as examples). No filename filtering or secret redaction runs.<p>This is… bad.</blockquote>
+<blockquote>
+<p>↳ reply — <em>barbieceo</em>:</p>
+<blockquote>insane not more people are talking about this. but the astroturfing and double standards feels very real here.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Niri 26.12 Released</title>
+      <link>https://lwn.net/Articles/1117144/</link>
+      <guid isPermaLink="false">hn3-51133629</guid>
+      <pubDate>Thu, 31 Dec 2026 14:58:42 +0000</pubDate>
+      <description>164 points, 74 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://lwn.net/Articles/1117144/"><strong>→ Article</strong></a> <small>(lwn.net)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51133629">→ HN comments</a> &nbsp;·&nbsp; 164 points &nbsp;·&nbsp; 74 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>mariocesar</em>:</p>
+<blockquote>I often experiment with different workflows to the detriment of my own productivity :&#x2F; I spend too much time optimizing how I work and too little time actually working.<p>Somehow, niri saved me from myself. I felt productive on day one. It just felt natural. I&#x27;ve made relatively few customizations [1], and for once, I&#x27;ve always felt like that was enough.<p>I really appreciate the developers&#x27; focus on getting the fundamentals right. I&#x27;m incredibly grateful for this project.<p>[1] <a href="https:&#x2F;&#x2F;github.com&#x2F;mariocesar&#x2F;dotfiles&#x2F;blob&#x2F;main&#x2F;home&#x2F;linux&#x2F;.config&#x2F;niri&#x2F;config.kdl" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;mariocesar&#x2F;dotfiles&#x2F;blob&#x2F;main&#x2F;home&#x2F;linux&#x2F;...</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>Geezus_42</em>:</p>
+<blockquote>Have you checked out Noctalia shell?</blockquote>
+<p>↳ reply 2 — <em>boomskats</em>:</p>
+<blockquote>Couldn&#x27;t have phrased it better. Niri saved me from myself, and then faded away into the background. I barely think about it any more.</blockquote>
+<p>↳ reply 3 — <em>preisschild</em>:</p>
+<blockquote>Same here. Im using the Zirconium [1] bootable container image which includes dux shell + niri for a year now on my 32:9 monitor. Having used gnome before i expected a lot of configuration (&amp; installing extensions) before it felt usable, but with niri and dms (now dux) everything worked as expected.<p>[1]: <a href="https:&#x2F;&#x2F;github.com&#x2F;zirconium-dev&#x2F;zirconium" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;zirconium-dev&#x2F;zirconium</a></blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>jakswa</em>:</p>
+<blockquote>This being on the frontpage just reminded me that I&#x27;ve been using niri about a year or so and have had zero complaints. I started using AI to &quot;rice up&quot; (feels like the wrong term still) my linux desktop, customize the waybar regularly, etc etc. I&#x27;ve spent the whole last year on niri -- a work thinkpad and a gaming desktop. I was able to find a donation button to send my thanks. Cheers to niri in 2027!</blockquote>
+<p><strong>Top #3</strong> — <em>starky</em>:</p>
+<blockquote>Super happy that they implemented shortcuts on release, my biggest annoyance when I set up Niri was that I couldn&#x27;t just use the super key alone to bring up my program launcher and had to remap my super key to a keyboard shortcut.<p>I&#x27;m a massive fan of Niri. It feels like they took how I used a traditional DE and then removed everything that was extraneous to that. The default configuration is pretty good and it is easy enough to configure on top of that.<p>It definitely has some quirks though, often caused by programs assuming that they are in a traditional DE. For example, I wish that floating windows spawned by a tiled window are fixed relative to the tiled window (e.g. file transfer dialogs for my file manager should stay on top of the file manager).</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Home Assistant, beyond the light switch</title>
+      <link>https://dr-knz.net/ha/</link>
+      <guid isPermaLink="false">hn3-51133521</guid>
+      <pubDate>Thu, 31 Dec 2026 14:51:14 +0000</pubDate>
+      <description>131 points, 78 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://dr-knz.net/ha/"><strong>→ Article</strong></a> <small>(dr-knz.net)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51133521">→ HN comments</a> &nbsp;·&nbsp; 131 points &nbsp;·&nbsp; 78 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>patrickk</em>:</p>
+<blockquote>I use an AIR-1 Air Quality Sensor[1] (not affiliated) to ramp up and down a 3D printed Nukit tempest air purifier[2]. The advantage over off the shelf solutions is cheaper, readily available Ikea filters, repairability, no cloud ties, local monitoring and control, and infinite tweaking possibilities via HA-MCP.<p>It’s a good way to increase your quality of life, reducing pollen, indoor smoke particles, viruses from coughing etc.<p>Future ideas include solar modelling the entire house with local AI in blender - house roof, garage roof, shed roof, potentially a south facing bifacial solar fence, figuring out all the components, sizing inverters, batteries, hot water tank, heat pump, prerequisite insulation and so on then calculating payback period and local subsidies and incentives.<p>[1] <a href="https:&#x2F;&#x2F;apolloautomation.com&#x2F;products&#x2F;air-1" rel="nofollow">https:&#x2F;&#x2F;apolloautomation.com&#x2F;products&#x2F;air-1</a> (this is quite expensive, you could also make your own with ESP32+sensors)<p>[2] <a href="https:&#x2F;&#x2F;makerworld.com&#x2F;en&#x2F;models&#x2F;2470181-nukit-tempest-euro-frame-air-purifier-starkvind#profileId-2711914" rel="nofollow">https:&#x2F;&#x2F;makerworld.com&#x2F;en&#x2F;models&#x2F;2470181-nukit-tempest-euro-...</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>flexagoon</em>:</p>
+<blockquote>Love the AIR-1. I only have mine set to light up when either CO2 or PM cross a threshold, but it&#x27;s an amazing open source device.</blockquote>
+<p>↳ reply 2 — <em>averysmallbird</em>:</p>
+<blockquote>Oh my goodness the Nukit is so cool. Thanks for the recommendation.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>ryandrake</em>:</p>
+<blockquote>Site has some great ideas, BUT... I really, really don&#x27;t like this trend (now seen at least twice on projects posted to HN) of software installation being &quot;copy this prompt to an AI agent and let it go hog wild installing and configuring things.&quot; I really hope this doesn&#x27;t catch on. These ideas would be better if they described the <i>actual steps</i> you needed to take to set them up.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>jdeibele</em>:</p>
+<blockquote>Strongly disagree.   I&#x27;ve been able to implement things that I wanted with Home Assistant using an LLM that never would have been done if I had to edit YAML files or learn HA&#x27;s GUI or use something else like Node-Red.<p>I use two sensors in the house and one outside to monitor air quality and if high enough, it turns on the house fan for a few minutes to move the air around.  If that doesn&#x27;t work, the previous owner installed a heat recovery ventilator and that turns on until the air quality is good enough.   If outside air quality is bad - say there&#x27;s a wild fire near enough to affect things - then don&#x27;t bring outside air in.<p>One hard part is being able to conceptualize what I want.  A second hard part was finding out what hardware I could use.  And it used to be that the third hard part was implementing things in software.<p>The HRV is controlled by a switch that has off&#x2F;low&#x2F;high.   Carrier will sell you much more sophisticated controllers for undoubtedly a very sophisticated price.   I have it permanently set to on and use a $10-$15 smart switch in the attic to turn it on and off.<p>I fervently wish this was easier for people.   I do think that Matter is helping - 2 of the air sensors and a bunch of leak detectors at every sink and toilet, washing machine, dish washer, and hot water heater are from IKEA and were less than $200 for 15 devices.   Starting from scratch, somebody won&#x27;t try to bring in various Zigbee devices, Tasmota, Tuya WiFi, 433MHz radios, etc.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>swatcoder</em>:</p>
+<blockquote>If happy path instructions are there, your LLM agent can use them as a reference for n installation more suited to you.<p>But somebody who wants more transparency and a hands-on install also gets insight into how the tool was designed to be integrated.<p>I don&#x27;t think the above commenter was saying (in their comment) that <i>nobody</i> should install things with the support of agents, just that people publishing software and guides should take for granted that everyone will.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>sbarre</em>:</p>
+<blockquote>You can always ask your agent to explain the steps to you instead of just going ahead immediately.<p>I&#x27;ve had great success with this as a learning tool, pointing an agent at a generic tutorial or docs, giving it my specific context, and having it output tailored instructions just for my setup.<p>Best of both worlds</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>Zak</em>:</p>
+<blockquote>This is the first time I&#x27;ve seen it, and I thought `curl ...|bash` was bad.<p>It&#x27;s fine to use AI tools to help set up just about anything, but just yesterday I was commenting on a post here about agents erroneously deleting files to say it&#x27;s a well-known failure mode and it&#x27;s user error to give it the opportunity. Maybe that won&#x27;t be true forever, but as far as I can tell, it&#x27;s true for now.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>ecliptik</em>:</p>
+<blockquote>Claude helped me put all my disparate smart home devices into HA in a few hours, culminating in getting them all to show up in Apple Home in my phone which I didn&#x27;t know was possible.<p>It also started me down a rabbit hole of measuring our house and feeding it photos to make a to-the-inch accurate 3D model that includes a FPS walkthrough feature. Useful for when furniture shopping to take a few photos of something, giving it to Claude, then seeing how it would look in a room in a few minutes.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>RickS</em>:</p>
+<blockquote>&gt; It also started me down a rabbit hole of measuring our house and feeding it photos to make a to-the-inch accurate 3D model that includes a FPS walkthrough feature. Useful for when furniture shopping to take a few photos of something, giving it to Claude, then seeing how it would look in a room in a few minutes.<p>I&#x27;m just wrapping a blog post on doing something very similar, although less photo driven, using voice input to a long-running agent turn so you can just walk around your house, announce measurements, and get a 3d model out the other side.<p>Incredible to be like &quot;I bought a dining set in Q4 2025, find it and put it in&quot; and that just... works.<p>It&#x27;s also useful for lighting realistically and then using to accurately depict the state of your smart lights, etc.<p>If anyone has specific wonderings about how to set this up, I&#x27;d very much appreciate comments, since I want the doc to be useful.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>persolb</em>:</p>
+<blockquote>I wonder how many of us had the same idea: <a href="https:&#x2F;&#x2F;jwbatey.com&#x2F;projects&#x2F;home-layout&#x2F;" rel="nofollow">https:&#x2F;&#x2F;jwbatey.com&#x2F;projects&#x2F;home-layout&#x2F;</a><p>Ended up doing splats first; then a 3D blender model which looks great, then a downrez html&#x2F;js 3D model</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>ajcp</em>:</p>
+<blockquote>I did the same over the weekend for my cabin, except you can also remodel the place as well: cabin.itsokayitsofficial.io (Apologies for non-HTTPS, need to update cert for subdomains)<p>Just four photos of each room, four exterior shots, sketched-out floor plans with measurements, and Claude 5.6 at Med. Happy to share prompts :)</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>US enacts first law banning prediction market contracts tied to war, terrorism</title>
+      <link>https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html</link>
+      <guid isPermaLink="false">hn3-51133483</guid>
+      <pubDate>Thu, 31 Dec 2026 14:48:13 +0000</pubDate>
+      <description>387 points, 246 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html"><strong>→ Article</strong></a> <small>(finance.yahoo.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51133483">→ HN comments</a> &nbsp;·&nbsp; 387 points &nbsp;·&nbsp; 246 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>derf_</em>:</p>
+<blockquote>I am certain this makes things easier for prosecutors, but 17 CFR § 40.11 already prohibited contracts on &quot;terrorism, assassination, war, gaming, or an activity that is unlawful under any State or Federal law&quot; [0].<p>[0] <a href="https:&#x2F;&#x2F;www.law.cornell.edu&#x2F;cfr&#x2F;text&#x2F;17&#x2F;40.11" rel="nofollow">https:&#x2F;&#x2F;www.law.cornell.edu&#x2F;cfr&#x2F;text&#x2F;17&#x2F;40.11</a></blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>demosthanos</em>:</p>
+<blockquote>A few key differences:<p>* The new law extends the prohibition to US military operations outside war (for obvious recently relevant reasons) and to individual deaths in general.<p>* The existing law makes this discretionary for the CFTC, the new law removes that discretion and makes it fully illegal.<p>The second is especially important because the CFTC had announced its intention to use their discretion to change the existing categorical bans on certain types of contracts to replace it with a case-by-case framework. Now that rule change can&#x27;t extend to these death contracts, they must be always illegal all the time.<p><a href="https:&#x2F;&#x2F;www.reuters.com&#x2F;world&#x2F;cftc-proposes-new-rules-govern-prediction-markets-wsj-reports-2026-06-10&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.reuters.com&#x2F;world&#x2F;cftc-proposes-new-rules-govern...</a></blockquote>
+<p>↳ reply 2 — <em>massysett</em>:</p>
+<blockquote>You are citing a regulation of the CFTC, an executive-branch entity. CFTC may change its regulations. The story is about a law enacted by Congress. CFTC cannot change a law Congress enacted.</blockquote>
+<p>↳ reply 3 — <em>reaperducer</em>:</p>
+<blockquote>Is there a polymarket for the chances that the U.S. bombs yet another country when Congress starts talking about Epstein again?<p>Because every time Congress starts talking about Epstein, the missiles start flying.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>helsinkiandrew</em>:</p>
+<blockquote>&gt; bans the platforms from offering bets on events related to war, terrorism, or death.<p>What about bets on the oil price, Raytheon getting new contracts for missile replacements, head of country X changing before end of year etc</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>noitpmeder</em>:</p>
+<blockquote>Hard to do this without also banning trading (shorting, ...) those companies (Exon, Lockheed, ...) on the stock market. And really most of those just force people to make the same bets, less efficiently.<p><a href="https:&#x2F;&#x2F;fincyclopedia.net&#x2F;derivatives&#x2F;d-derivatives&#x2F;dirty-hedge&#x2F;" rel="nofollow">https:&#x2F;&#x2F;fincyclopedia.net&#x2F;derivatives&#x2F;d-derivatives&#x2F;dirty-he...</a></blockquote>
+<blockquote>
+<p>↳↳ reply — <em>airstrike</em>:</p>
+<blockquote>shorting stock is notoriously harder to do and they are still different because derivatives on a stock price are ultimately derivatives on something that has an underlying value<p>the bets from betting markets have no underlying value. you&#x27;re never <i>long</i> anything</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>whats_a_quasar</em>:</p>
+<blockquote>Bets on the oil price are just oil futures. Can&#x27;t ban those, you actually need them for functioning of commodities markets. You could bet on new contracts indirectly through stocks but banning bets on specific contract outcomes for federal contractors seems like a very good idea to disincentivize insider betting&#x2F;corruption. Bets on head of country changing through democratic processes seems totally fine, bets on stuff like the ayatollah being killed or Maduro being abducted would be banned by this law, betting on other ways autocratic heads of states change seems like a gray area.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>Havoc</em>:</p>
+<blockquote>They should also ban bets on anything where the betting person can reasonably and effectively alter the outcome. Likely impossible to effectively enforce but worth a try</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>smlavine</em>:</p>
+<blockquote>How does this intersect with competing with money in &quot;games of skill&quot;?</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>parineum</em>:</p>
+<blockquote>&quot;ban bets on anything where the betting person can reasonably and effectively alter outcome in a manner not expected by other bettors&quot;</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>lesuorac</em>:</p>
+<blockquote>Wheres the line between that and insurance?<p>Like I could reasonably be expected to affect the outcome of say my house burning down. Not even straight arson but just like using more or less gas appliances.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>"Good Enough" Local Inference on Mac</title>
       <link>https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/</link>
@@ -245,23 +409,35 @@ Recently, run advent of AI-based projects, and it was the third most popular one
       <link>https://news.ycombinator.com/item?id=51130763</link>
       <guid isPermaLink="false">hn3-51130763</guid>
       <pubDate>Thu, 31 Dec 2026 10:11:24 +0000</pubDate>
-      <description>539 points, 201 comments. See description for top comments.</description>
+      <description>667 points, 238 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://news.ycombinator.com/item?id=51130763"><strong>→ Article</strong></a></p>
-<p><a href="https://news.ycombinator.com/item?id=51130763">→ HN comments</a> &nbsp;·&nbsp; 539 points &nbsp;·&nbsp; 201 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51130763">→ HN comments</a> &nbsp;·&nbsp; 667 points &nbsp;·&nbsp; 238 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>grvdrm</em>:</p>
 <blockquote>Happy New Year everyone!<p>I spent the last 2&#x2F;3 of 2026 trying to dislodge numerous behaviors and rewire and learn new things and ways of living. Life as a 44-yo dad of 2 girls + 20 yrs in corp has been great.<p>But 2026&#x27;s exploratory adventures told me that I should feel better about me, having more fun, try more things, take more risks, and learn and practice how to exist and thrive in challenging moments.<p>So here&#x27;s to 2027. I don&#x27;t have too many specific resolutions (nor am I against the concept). I hope what I said above resonates with some of you, and if so, you&#x27;re discovering ways to explore and push forward.<p>My biggest push: Music. Making it. However it sounds and from whatever weird nook of my brain it comes from. Learning more about it. Designing sounds. I&#x27;m spending time on the thing I grew up doing, still love, and until some months ago, was almost entirely devoid of as a maker.<p>Here&#x27;s my latest in case you want to listen!<p>YT: <a href="https:&#x2F;&#x2F;youtu.be&#x2F;fk_j9oZIqkk?si=KXESRZBD-foDBCPg" rel="nofollow">https:&#x2F;&#x2F;youtu.be&#x2F;fk_j9oZIqkk?si=KXESRZBD-foDBCPg</a>
 Soundcloud: <a href="https:&#x2F;&#x2F;on.soundcloud.com&#x2F;2UUKgYJNDz1s7KwBA6" rel="nofollow">https:&#x2F;&#x2F;on.soundcloud.com&#x2F;2UUKgYJNDz1s7KwBA6</a></blockquote>
 <blockquote>
-<p>↳ reply — <em>YZF</em>:</p>
+<p>↳ reply 1 — <em>YZF</em>:</p>
 <blockquote>I also need to practice more guitar and finish my new guitar build that&#x27;s sitting there staring at me. I was a 44yo with 2 girls 14 years ago ;) Now I think I&#x27;ve had enough of my corp job. Sounds like you got the right ideas - go for it.</blockquote>
 <blockquote>
 <p>↳↳ reply — <em>grvdrm</em>:</p>
 <blockquote>Have a place where we can see your progress? Let&#x27;s keep each other accountable!</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>YZF</em>:</p>
+<blockquote>It&#x27;s embarrassing how much I&#x27;ve been procrastinating on this (I&#x27;ve got my excuses): <a href="https:&#x2F;&#x2F;www.tdpri.com&#x2F;threads&#x2F;feeling-the-itch.1210223&#x2F;?post_id=13871721#post-13871721" rel="nofollow">https:&#x2F;&#x2F;www.tdpri.com&#x2F;threads&#x2F;feeling-the-itch.1210223&#x2F;?post...</a><p>You can also see my last build here: <a href="https:&#x2F;&#x2F;www.tdpri.com&#x2F;threads&#x2F;maybe-a-2023-brotherhood-build.1137232&#x2F;page-5#replies" rel="nofollow">https:&#x2F;&#x2F;www.tdpri.com&#x2F;threads&#x2F;maybe-a-2023-brotherhood-build...</a></blockquote>
 </blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>wainstead</em>:</p>
-<blockquote>Happy New Year! Boldog új évet to my Hungarian friends!<p>Tonight I&#x27;m running a D&amp;D session for my friends. Great way to end the year.</blockquote>
+<p>↳ reply 2 — <em>daem</em>:</p>
+<blockquote>Aria is a banger! Happy New Year!!</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>melq</em>:</p>
+<blockquote>Happy New Year all. This year I broke an opiate addiction, got sober, lost 60 pounds, and got my diabetes in remission. Unfortunately I haven&#x27;t worked in almost 2 years, I still feel technically capable and more able to work than ever. I am hoping I am still able to get interviews, and that the SRE market doesn&#x27;t collapse. I am somewhat hopeful.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>1-more</em>:</p>
+<blockquote>Not one step back, beloved. We&#x27;re gonna make it!!</blockquote>
+<p>↳ reply 2 — <em>trevithick</em>:</p>
+<blockquote>Congratulations. And good luck.</blockquote>
+</blockquote>
 <p><strong>Top #3</strong> — <em>keithnz</em>:</p>
 <blockquote>Happy New Year from NZ!  So far 2027 is ok..... safe to follow guys..... no promises for the rest of the year</blockquote>
 <blockquote>
@@ -470,9 +646,9 @@ It’s a full-time job.</blockquote>
       <link>https://symbolic.software/blog/2026-12-30-whatsapp/</link>
       <guid isPermaLink="false">hn3-51129195</guid>
       <pubDate>Thu, 31 Dec 2026 06:05:35 +0000</pubDate>
-      <description>412 points, 153 comments. See description for top comments.</description>
+      <description>436 points, 160 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://symbolic.software/blog/2026-12-30-whatsapp/"><strong>→ Article</strong></a> <small>(symbolic.software)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51129195">→ HN comments</a> &nbsp;·&nbsp; 412 points &nbsp;·&nbsp; 153 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51129195">→ HN comments</a> &nbsp;·&nbsp; 436 points &nbsp;·&nbsp; 160 comments &nbsp;·&nbsp; <small>comments as of 17h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>miohtama</em>:</p>
 <blockquote>For reference, the EU wants to make all services collect more metadata and make this available to the internal police without a court order.<p>- Chat Control<p>- Lawful access<p>- various other initiatives<p>Canada already passed a similar bill and can force services to &quot;collect&quot; more metadata, effectively making VPN, Signal, etc. all backdoored.</blockquote>
@@ -3561,140 +3737,6 @@ Is the message that the behavior is markedly different and that the behavior is 
 </blockquote>
 <p><strong>Top #3</strong> — <em>al_borland</em>:</p>
 <blockquote>&gt; Sell the outcome, not the AI. People seldom care about the technology itself. They care about what their lives look like with it.<p>Most of the AI industry would be wise to look at lessons from the past.<p>Steve Jobs covered this directly back in 1997.<p><a href="https:&#x2F;&#x2F;youtube.com&#x2F;watch?v=oeqPrUmVz-o" rel="nofollow">https:&#x2F;&#x2F;youtube.com&#x2F;watch?v=oeqPrUmVz-o</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Inference Cooperative</title>
-      <link>https://inference.coop/</link>
-      <guid isPermaLink="false">hn3-51096845</guid>
-      <pubDate>Tue, 29 Dec 2026 00:18:46 +0000</pubDate>
-      <description>125 points, 20 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://inference.coop/"><strong>→ Article</strong></a> <small>(inference.coop)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51096845">→ HN comments</a> &nbsp;·&nbsp; 125 points &nbsp;·&nbsp; 20 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>MayeulC</em>:</p>
-<blockquote>Related: <a href="https:&#x2F;&#x2F;cosyai.org&#x2F;cooperative-self-hosting&#x2F;" rel="nofollow">https:&#x2F;&#x2F;cosyai.org&#x2F;cooperative-self-hosting&#x2F;</a><p>163 points, 4 days ago <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51052870">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51052870</a><p>Cosy AI is looking for members, kind of a crowdfunding phase to buy HW, and it is based in Europe. I am not sure how that compares to inference.coop</blockquote>
-<p><strong>Top #2</strong> — <em>RunningDroid</em>:</p>
-<blockquote>Previously:<p>430 upvotes, 146 comments
-<a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51050669">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51050669</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>jruohonen</em>:</p>
-<blockquote>Ah, sorry; it was new to me. (As the previous was three days ago, I think mine should have been blocked as a duplicate, but that&#x27;s another story.)</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>gus_massa</em>:</p>
-<blockquote>You linked to the main page and the old one linked to the docs. I don&#x27;t see malice, but the HN server does not detect the duplication in those cases.</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>nunodonato</em>:</p>
-<blockquote>back in April I had a similar, albeight slightly different, idea <a href="https:&#x2F;&#x2F;nunodonato.com&#x2F;blog&#x2F;the-case-for-ai-cooperatives&#x2F;" rel="nofollow">https:&#x2F;&#x2F;nunodonato.com&#x2F;blog&#x2F;the-case-for-ai-cooperatives&#x2F;</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>New Polymarket accounts tripled to 32.5% of YES buyers before the Cuba strike</title>
-      <link>https://www.petervijeh.com/projects/cuba-strike</link>
-      <guid isPermaLink="false">hn3-51095595</guid>
-      <pubDate>Mon, 28 Dec 2026 22:35:04 +0000</pubDate>
-      <description>185 points, 83 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.petervijeh.com/projects/cuba-strike"><strong>→ Article</strong></a> <small>(petervijeh.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51095595">→ HN comments</a> &nbsp;·&nbsp; 185 points &nbsp;·&nbsp; 83 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>jandrewrogers</em>:</p>
-<blockquote>The Cuba strike was widely speculated because the movement of US military assets strongly hinted that such a strike was imminent. The OSINT community was all over this.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>gruez</em>:</p>
-<blockquote>To be fair that was the same with Venezuela[1], and in that case (a few months later) we found out there was at least one instance of (alleged) insider trading[2]?<p>[1] <a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Operation_Southern_Spear#Strikes_on_alleged_drug_traffickers" rel="nofollow">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Operation_Southern_Spear#Strik...</a><p>[2] <a href="https:&#x2F;&#x2F;www.justice.gov&#x2F;opa&#x2F;pr&#x2F;us-soldier-charged-using-classified-information-profit-prediction-market-bets" rel="nofollow">https:&#x2F;&#x2F;www.justice.gov&#x2F;opa&#x2F;pr&#x2F;us-soldier-charged-using-clas...</a></blockquote>
-<blockquote>
-<p>↳↳ reply — <em>sigmoid10</em>:</p>
-<blockquote>At this point I would be very surprised if there was no sign of insider trading.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>lostlogin</em>:</p>
-<blockquote>Under this administration, examples of outsider trading are more interesting.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>so-cal-schemer</em>:</p>
-<blockquote>It was reported here two days ago..<p><pre><code>  US warship spotted off Cuba as fears of military strike mount (reuters.com)
-  107 points by ghd_ 2 days ago | flag | hide | past | favorite | 161 comments
- </code></pre>
-<a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51061973">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51061973</a></blockquote>
-<p>↳ reply 3 — <em>tshaddox</em>:</p>
-<blockquote>If it was based on widely available public reporting, then who was buying NO?</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>dgrin91</em>:</p>
-<blockquote>Idea for poly market trading bot - track spikes of new users betting on a single outcome and bet with them. I wonder what back testing would show.</blockquote>
-<p><strong>Top #3</strong> — <em>netrikare</em>:</p>
-<blockquote>These markets are also perfect insurance policy to hedge potential damage costs.</blockquote>
-<blockquote>
-<p>↳ reply — <em>xyst</em>:</p>
-<blockquote>yea, I’m not gambling. I’m &quot;hedging potential damage costs&quot;.<p>Spoken like a true degenerate.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>The recovery of the Morris Worm's original source code, after 38 years</title>
-      <link>https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm</link>
-      <guid isPermaLink="false">hn3-51095312</guid>
-      <pubDate>Mon, 28 Dec 2026 22:13:22 +0000</pubDate>
-      <description>303 points, 59 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm"><strong>→ Article</strong></a> <small>(stratosphereips.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51095312">→ HN comments</a> &nbsp;·&nbsp; 303 points &nbsp;·&nbsp; 59 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>sourdecor</em>:</p>
-<blockquote>Robert T. Morris (whom the Morris worm is named after) was a cofounder of ViaWeb and Y Combinator with Paul Graham in case anyone did not know.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>aculver</em>:</p>
-<blockquote>I really love the telling of the Morris worm story captured in Cyberpunk: Outlaws and Hackers on the Computer Frontier, published in 1991. I first read it in high school and revisited it again recently and it really holds up. Paul Graham is quoted in it as well.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>guiambros</em>:</p>
-<blockquote>&gt; <i>I really love the telling of the Morris worm story captured in Cyberpunk: Outlaws and Hackers on the Computer Frontier</i><p>Ha, I need to re-read that one.<p>Morris Worm is also mentioned in the epilogue of the excellent &quot;The Cuckoo&#x27;s Egg&quot;, by Cliff Stoll. Cliff&#x27;s investigations connects to the 1988 Morris worm, and his interactions with Bob Morris Sr., chief scientist at the NSA at the time, and RTM&#x27;s father.<p>I remember reading about Morris Worm at school in early 90&#x27;s, and it made quite an impression on me. It was like a scene of WarGames happening in real life.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>0x445442</em>:</p>
-<blockquote>Not only that but if I&#x27;m not mistaken he wrote Hacker News too.</blockquote>
-<p>↳ reply 3 — <em>rootsudo</em>:</p>
-<blockquote>Today I learned and it makes perfect sense, thank you! (It better be true!)</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>firesteelrain</em>:</p>
-<blockquote>Article mentions 300 files. Makefile needs less. It is even stated in the article: “ The package had around 300 files: original binaries of the worm, the Berkeley decompilation, encrypted files, programs, articles and letters. And the best part: six versions of the worm, because Robert made tar backups of his work.” so the other “missing” files just weren’t published but the worm appears to be there.<p>The other thing that hints to this also being another decompilation is that this might lacks comments or ifdef.<p>Gene Spafford writes in 1994<p><a href="https:&#x2F;&#x2F;discmaster.textfiles.com&#x2F;file&#x2F;20903&#x2F;Halting%20the%20Hacker%20-%20A%20Practical%20Guide%20to%20Computer%20Security.iso&#x2F;maillist&#x2F;bugtraq&#x2F;1994&#x2F;1150.htm" rel="nofollow">https:&#x2F;&#x2F;discmaster.textfiles.com&#x2F;file&#x2F;20903&#x2F;Halting%20the%20...</a><p>It has comments in hit.c and there are ifdef plus the previously unknown wds.c.</blockquote>
-<blockquote>
-<p>↳ reply — <em>Thorrez</em>:</p>
-<blockquote>Are you saying that<p><a href="https:&#x2F;&#x2F;archive.org&#x2F;details&#x2F;morris_worm_source_code_release" rel="nofollow">https:&#x2F;&#x2F;archive.org&#x2F;details&#x2F;morris_worm_source_code_release</a><p>is just a decompilation, not the original source code?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>firesteelrain</em>:</p>
-<blockquote>It’s original. hit.c has the comments and #ifdef like Gene said it should back in 1994.</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>bentley</em>:</p>
-<blockquote>&gt; I started by imagining that someone, somewhere, still had it. The question was who. Who in the world could still have the source code of the worm?<p>&gt; Having read all the original reports and papers back from ‘88, I made a list of more than 30 people who were involved in any way with the analysis of the worm. I wrote to all of them…<p>One name is conspicuously missing: Robert Morris. Did the author reach out to him?<p>The (unfortunately AI‐bloated) article dedicates time to the subject of a potential second author, and mentions that previous decompilations have been concerned about copyright. Who better to resolve those questions than Morris himself?</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>rst</em>:</p>
-<blockquote>Addressed in Q&amp;A at the 40c3 talk -- RTM has pointedly refused to discuss the worm with anyone.  These guys were no exception.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>bentley</em>:</p>
-<blockquote>If I’d been convicted of violating the CFAA, I’d do the same! Just odd that it wasn’t mentioned in the post.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>Dylan16807</em>:</p>
-<blockquote>Once you&#x27;re already convicted, <i>and</i> you&#x27;re past the statute of limitations (two years), why clam up?</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>twoodfin</em>:</p>
-<blockquote>Notably for this audience, in addition to being a professor @ MIT, Morris was a founder of Y Combinator.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Show HN: Stem Fission, a new music source separation model</title>
-      <link>https://github.com/facebookresearch/stem-fission</link>
-      <guid isPermaLink="false">hn3-51094636</guid>
-      <pubDate>Mon, 28 Dec 2026 21:28:47 +0000</pubDate>
-      <description>135 points, 36 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://github.com/facebookresearch/stem-fission"><strong>→ Article</strong></a> <small>(github.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51094636">→ HN comments</a> &nbsp;·&nbsp; 135 points &nbsp;·&nbsp; 36 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>pitched</em>:</p>
-<blockquote>What are the odds this could run real-time enough for something like OnKey to use without getting into trouble?<p><a href="https:&#x2F;&#x2F;github.com&#x2F;dsmurrell&#x2F;onkey" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;dsmurrell&#x2F;onkey</a></blockquote>
-<p><strong>Top #2</strong> — <em>jamesk_au</em>:</p>
-<blockquote>Looks like excellent work and a noticeable improvement on popular roformer models.<p>It would be great to have a progress bar while running stem-fission, or failing that, some indication in the repository as to the time it might take the process to complete on a given machine. I have no idea whether my simple local experiment is just about to finish or has many hours to go.<p>By the way, do the four output stems recombine losslessly to the input audio? Just out of curiosity.</blockquote>
-<p><strong>Top #3</strong> — <em>kouteiheika</em>:</p>
-<blockquote>Thanks for publishing it under a sane license, instead of the usual useless non-commercial license that Meta likes to release everything under.<p>&gt; pip install git+<a href="https:&#x2F;&#x2F;github.com&#x2F;facebookresearch&#x2F;stem-fission" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;facebookresearch&#x2F;stem-fission</a><p>One point of feedback: could we please by default use modern tooling like `uv`?</blockquote>
-<blockquote>
-<p>↳ reply — <em>Reubend</em>:</p>
-<blockquote>Good call, I just changed it to uv!<p>And you’re welcome, I’m glad to see that the license is appreciated because it’s definitely something I fought for (not that anyone was against it, but it took extra work to get it approved)</blockquote>
-</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
