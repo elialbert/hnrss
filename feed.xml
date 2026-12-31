@@ -4,7 +4,68 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 09:07:29 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:07:28 +0000</lastBuildDate>
+    <item>
+      <title>Computer, Please</title>
+      <link>https://computerplease.dev/</link>
+      <guid isPermaLink="false">hn3-51127216</guid>
+      <pubDate>Thu, 31 Dec 2026 01:19:32 +0000</pubDate>
+      <description>211 points, 63 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://computerplease.dev/"><strong>→ Article</strong></a> <small>(computerplease.dev)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51127216">→ HN comments</a> &nbsp;·&nbsp; 211 points &nbsp;·&nbsp; 63 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>helsinkiandrew</em>:</p>
+<blockquote>It&#x27;s sad to say this, but if you had discovered an SSH client vulnerability, this would be a great way to find machines to infect.<p><a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;cve-2023-38408" rel="nofollow">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;cve-2023-38408</a></blockquote>
+<p><strong>Top #2</strong> — <em>daveloyall</em>:</p>
+<blockquote>To all those hung up on the phrase &quot;share the private key&quot;...<p>You are misunderstanding.  You only log in with your public key.  If you log in with a public key the service has never seen, then it creates a new empty &quot;server&quot; for you.  When you log in with that same (public) key again, then it loads up the same &quot;server&quot; you had before.<p>The only circumstance in which you&#x27;d share your private key is if you wanted to give your friend access to the same &quot;server&quot; you have access to.<p>(And you&#x27;ll have to share your private key manually, outside of this service.)<p>Happy New Year!</blockquote>
+<p><strong>Top #3</strong> — <em>kingforaday</em>:</p>
+<blockquote>Based on the latest news from USG [1] the author might have a great chance of recommending something other than Ed25519, since the recommendation is to move away from it.<p>If you have openssh 10.6, could try:<p><pre><code>   ssh-keygen -t mldsa44-ed25519 -a 100 -f ~&#x2F;.ssh&#x2F;id_mldsa44_ed25519
+</code></pre>
+10.7 adds -t mldsa87-p384<p>Or without hybrid keys:<p><pre><code>   ssh-keygen -t ecdsa -b 384 -a 100 -f ~&#x2F;.ssh&#x2F;id_ecdsa_p384
+
+</code></pre>
+1. <a href="https:&#x2F;&#x2F;www.nsa.gov&#x2F;Press-Room&#x2F;Press-Releases-Statements&#x2F;Press-Release-View&#x2F;Article&#x2F;4687735&#x2F;usg-follow-up-joint-statement-on-post-quantum-cryptography&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.nsa.gov&#x2F;Press-Room&#x2F;Press-Releases-Statements&#x2F;Pre...</a></blockquote>
+<blockquote>
+<p>↳ reply — <em>zzq1015</em>:</p>
+<blockquote>What&#x27;s more important, ssh.computerplease.dev only supports:<p><pre><code>  KEX algorithms: curve25519-sha256,curve25519-sha256@libssh.org --&gt; No PQ, vulnerable to HNDL
+  host key algorithms: ssh-ed25519 --&gt; weak
+  ciphers: aes256-gcm@openssh.com,aes128-gcm@openssh.com
+  MACs: hmac-sha2-256 --&gt; Does not matter; ciphers are all AEAD
+</code></pre>
+It supports my ecdsa-sha2-nistp521 key (but not ssh-mldsa44-ed25519). So no PQ support at all, thus susceptible to &quot;harvest now, decrypt later&quot;.<p>Maybe add<p><pre><code>  Match host ssh.computerplease.dev
+    RekeyLimit 64M 3m
+</code></pre>
+To your ~&#x2F;.ssh&#x2F;config file to renew your KEX more often and make HNDLers&#x27; lives harder.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>Anthropic replaced the spyware Umber Finch with another: Glistening Summit</title>
+      <link>https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/</link>
+      <guid isPermaLink="false">hn3-51127182</guid>
+      <pubDate>Thu, 31 Dec 2026 01:14:32 +0000</pubDate>
+      <description>523 points, 132 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/"><strong>→ Article</strong></a> <small>(reddit.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51127182">→ HN comments</a> &nbsp;·&nbsp; 523 points &nbsp;·&nbsp; 132 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>BatteryMountain</em>:</p>
+<blockquote>Does anyone know if this affects claude code and their api access?<p>We built a whole agent framework around their tooling for our backend system and it works great, but if they are messing around on our servers then I will have to look into swapping them out for another provider. Luckily I built our framework very (98%) provider-agnostic so shouldn&#x27;t take long to swap out.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>pllbnk</em>:</p>
+<blockquote>I have been moving from Claude Code to Pi, this time trying to make my environment model-agnostic. Initially, I didn&#x27;t bother to make it agnostic and thought that it would be easy to move but I didn&#x27;t even notice how many additional layers Claude Code brought over time, so it&#x27;s been taking a while (on the order of couple days in my case) to migrate over and to start feeling comfortable in the new environment.</blockquote>
+<p>↳ reply 2 — <em>59nadir</em>:</p>
+<blockquote>&gt; We built a whole agent framework around their tooling for our backend system [...]<p>Why would you do this? What was it you couldn&#x27;t just build your own harness for? Building harnesses is one of the easiest thing you can do.</blockquote>
+<p>↳ reply 3 — <em>riffraff</em>:</p>
+<blockquote>For the previous one it only affected Claude desktop; enterprise, code, and APIs were not impacted.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>gruez</em>:</p>
+<blockquote>So far as I can tell from the vibecoded report linked as the &quot;source&quot;, this was served in &quot;Dec 11&quot;, so contrary to the title it wasn&#x27;t &quot;replaced&quot;. They were both just already there. Also for context, this is just standard browser fingerprinting. If you saw a turnstile or recaptcha challenge, it was probably collecting the same information, and those aren&#x27;t even the only companies that do it.</blockquote>
+<p><strong>Top #3</strong> — <em>de6u99er</em>:</p>
+<blockquote>I am wondering how anyone would have come to the conclusion, that this was worth the risk!</blockquote>
+<blockquote>
+<p>↳ reply — <em>kevmo314</em>:</p>
+<blockquote>I&#x27;d bet Claude&#x27;s boss, Claude, signed off on it.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>Cryptographic Algorithm Transitions</title>
       <link>https://csrc.nist.gov/projects/crypto-transitions</link>
@@ -165,9 +226,9 @@
       <link>https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html</link>
       <guid isPermaLink="false">hn3-51125003</guid>
       <pubDate>Wed, 30 Dec 2026 21:55:29 +0000</pubDate>
-      <description>158 points, 99 comments. See description for top comments.</description>
+      <description>165 points, 106 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html"><strong>→ Article</strong></a> <small>(metzdowd.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51125003">→ HN comments</a> &nbsp;·&nbsp; 158 points &nbsp;·&nbsp; 99 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51125003">→ HN comments</a> &nbsp;·&nbsp; 165 points &nbsp;·&nbsp; 106 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <p><strong>★ Comments from: tptacek</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>swatcoder</em>:</p>
@@ -372,6 +433,39 @@ every random crypto idea anyone has ever had put into RFC form</i><p>This is jus
 </blockquote>]]></content:encoded>
     </item>
     <item>
+      <title>Card skimmer hiding inside an icon as an invisible 1px image</title>
+      <link>https://twitter.com/Scott_Helme/status/2138230239595503641</link>
+      <guid isPermaLink="false">hn3-51122603</guid>
+      <pubDate>Wed, 30 Dec 2026 18:58:40 +0000</pubDate>
+      <description>130 points, 45 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://twitter.com/Scott_Helme/status/2138230239595503641"><strong>→ Article</strong></a> <small>(twitter.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51122603">→ HN comments</a> &nbsp;·&nbsp; 130 points &nbsp;·&nbsp; 45 comments</p>
+<hr>
+<p><strong>Top #1</strong> — <em>jsmith99</em>:</p>
+<blockquote>It&#x27;s just a img with a malicious script in the onload attribute, post says nothing about how it was added to the site, it just focuses on the uninteresting part.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>waltbosz</em>:</p>
+<blockquote>Yeah, eval(atob( has been around forever.</blockquote>
+<p>↳ reply 2 — <em>dawnerd</em>:</p>
+<blockquote>That&#x27;s about what I&#x27;d expect from an AI written post. It&#x27;s insane how people can&#x27;t even write a couple sentences for their social posts anymore.</blockquote>
+<p>↳ reply 3 — <em>eur0pa</em>:</p>
+<blockquote>I was looking so hard for the interesting part, glad I&#x27;m not just groggy</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>strictnein</em>:</p>
+<blockquote>This isn&#x27;t anything new or unique for attackers in this space. Like, this is really, really basic stuff that&#x27;s been around for years.<p>There are skimmers that have been hidden in actual image files and font files, not just javascript in img tags.</blockquote>
+<blockquote>
+<p>↳ reply — <em>Hackbraten</em>:</p>
+<blockquote>Your comment made me realize that the inline “font” data from the second picture is really just JS.<p><pre><code>    base64 -d &lt;&lt;&lt; &#x27;CihmdW5jdGlvbigpewog&#x27; | xxd -g 1
+    00000000: 0a 28 66 75 6e 63 74 69 6f 6e 28 29 7b 0a 20     .(function(){.</code></pre></blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>notnullorvoid</em>:</p>
+<blockquote>My guess for how this onload attribute ended up on the site is the icon was probably from some sketchy icon site that offers html to copy paste, and the visible text may not have even shown the onload.</blockquote>
+<blockquote>
+<p>↳ reply — <em>bluepuma77</em>:</p>
+<blockquote>It seems to be Wordpress, so it could be a shady plugin, a regular plugin that got hacked or just one of the many recent WordPress bugs used to get control over the site.</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
       <title>Hollowing out the entirety of society and economy</title>
       <link>https://hidde.blog/links/hollowing-out-the-entirety-of-society-and-economy/</link>
       <guid isPermaLink="false">hn3-51121966</guid>
@@ -463,12 +557,24 @@ Feeling attacked and stolen from while selling public good - human knowledge - i
       <link>https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline</link>
       <guid isPermaLink="false">hn3-51121758</guid>
       <pubDate>Wed, 30 Dec 2026 17:52:33 +0000</pubDate>
-      <description>307 points, 249 comments. See description for top comments.</description>
+      <description>339 points, 283 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline"><strong>→ Article</strong></a> <small>(lawcommentary.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51121758">→ HN comments</a> &nbsp;·&nbsp; 307 points &nbsp;·&nbsp; 249 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51121758">→ HN comments</a> &nbsp;·&nbsp; 339 points &nbsp;·&nbsp; 283 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>2143</em>:</p>
 <blockquote>Why do Indians (or Brazilians or Mexicans or the Chinese (never the Western Europeans curiously)) get the blame [1] for something American companies&#x2F;government do?<p>I’m not trying to be snarky. Just trying to gain clarity on this.<p>Let’s look at this from a foreign person’s perspective:<p>- $americanCompany sets up a new office in their country and invites job applications. Yes people will apply for those jobs. Are they <i>not</i> supposed to apply?!<p>- $americanCompany deciding to hire a foreign person (via visa sponsorship) is definitely not the foreign person’s fault. The foreigner might evaluate their situation and conclude that it may or may not be a good opportunity for them.<p>Foreigners getting jobs might not be a desirable outcome for the average Americans, but don’t blame the foreigners for that. They’re not the ones who’re calling the shots.<p>[1] cmd+F “India” on this page; nobody says anything good</blockquote>
+<blockquote>
+<p>↳ reply — <em>luke727</em>:</p>
+<blockquote>I don&#x27;t see a single comment &quot;blaming&quot; India or Indians for taking advantage of these visas. The comments I see are on the quality of the applicants.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>hiddencost</em>:</p>
+<blockquote>Those comments are dishonest tho. They&#x27;re using anecdotes to misrepresent what&#x27;s happening to push a particular anti immigrant agenda.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>mrits</em>:</p>
+<blockquote>Your comment is dishonest to bring up the phrase anti immigrant agenda. Immigrants have the most to lose by allowing this abuse to continue</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
 <p><strong>Top #2</strong> — <em>shihab</em>:</p>
 <blockquote>As an immigrant, the hardest thing about  US immigration system is the abruptness of it all.<p>Thousands of students this year lost their internships due to a small change in interpretation of an old rule. Many had to cancel their plan about going home during holidays this year for a change in visa interview. These are not always big executive orders that makes the news, often they are small scale memo from some bureaucrats.<p>A good system needs predictability above all, specially when it directly has the power to upend people&#x27;s family and livelihood. I think the current system encourages good people with options to leave US and the people desperate enough and willing to do anything will be the ones mostly left.</blockquote>
 <blockquote>
@@ -484,14 +590,10 @@ Feeling attacked and stolen from while selling public good - human knowledge - i
 <p><strong>Top #3</strong> — <em>firefoxd</em>:</p>
 <blockquote>I had neighbors from the Philippines who worked at a large company in the US. We had dinner one evening with his wife and kids and bonded. They told us about their plans, how the wife will wait until the kid starts school to find her first job, etc.<p>The next day, I was back at their place helping them pack to leave the country. They were gone next day. I kept many of their property in my own apartment so some of their family members can pick it up a week later.<p>Their lives were completely uprooted in a single day by their employer.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>wyclif</em>:</p>
+<p>↳ reply 1 — <em>adonese</em>:</p>
+<blockquote>Yeah this is the reality of things when residency is tied to employment. I am on the same boat (not the US however). Two weeks ago I was planning for Q1 for the team, then next day I was informed I have been let go.</blockquote>
+<p>↳ reply 2 — <em>wyclif</em>:</p>
 <blockquote>It is extremely tough for Filipinos to get and maintain work visas in the US.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>spprashant</em>:</p>
-<blockquote>Curious, why is it specifically tough for Filipinos? I would think its just hard across the board.</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>upupupandaway</em>:</p>
-<blockquote>The very next day? What could have happened?<p>This sounds very hard to believe.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -499,9 +601,9 @@ Feeling attacked and stolen from while selling public good - human knowledge - i
       <link>https://support.withings.com/hc/en-us/community/posts/54581480694033</link>
       <guid isPermaLink="false">hn3-51121469</guid>
       <pubDate>Wed, 30 Dec 2026 17:30:17 +0000</pubDate>
-      <description>244 points, 65 comments. See description for top comments.</description>
+      <description>263 points, 70 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://support.withings.com/hc/en-us/community/posts/54581480694033"><strong>→ Article</strong></a> <small>(support.withings.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51121469">→ HN comments</a> &nbsp;·&nbsp; 244 points &nbsp;·&nbsp; 65 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51121469">→ HN comments</a> &nbsp;·&nbsp; 263 points &nbsp;·&nbsp; 70 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>dynm</em>:</p>
 <blockquote>Before cursing Withings for a thousand generations, I&#x27;d encourage everyone to consider the precedent: They listened to the feedback and promptly apologized and reversed their decision. If you&#x27;re in favor of openness, then it&#x27;s helpful for companies to know that doing this kind of thing will lead to pushback, but it&#x27;s also helpful for companies to know that listening to those concerns leads to positive outcomes.</blockquote>
@@ -529,27 +631,27 @@ Feeling attacked and stolen from while selling public good - human knowledge - i
       <link>https://chuck.is/usb-c/</link>
       <guid isPermaLink="false">hn3-51121362</guid>
       <pubDate>Wed, 30 Dec 2026 17:21:28 +0000</pubDate>
-      <description>379 points, 229 comments. See description for top comments.</description>
+      <description>435 points, 248 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://chuck.is/usb-c/"><strong>→ Article</strong></a> <small>(chuck.is)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51121362">→ HN comments</a> &nbsp;·&nbsp; 379 points &nbsp;·&nbsp; 229 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51121362">→ HN comments</a> &nbsp;·&nbsp; 435 points &nbsp;·&nbsp; 248 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>jwr</em>:</p>
 <blockquote>So many cheap Chinese devices have USB-C charging ports, but won&#x27;t charge from a PD compliant charger. This is actually somewhat amusing because it means nobody ever tested them with a compliant charger, only with other cheap (non-compliant) chargers… And it&#x27;s all about those two resistors.<p>This is quite annoying if you want to limit your cables, the least annoying workaround I found is to carry a short USB-A to USB-C cable and charge those USB-C devices from USB-A ports on chargers.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>gunsch</em>:</p>
 <blockquote>Remember when USB-C was quite new, and most cables and charging adapters were not spec-compliant? and like Gandalf on the fifth day, Benson Leung arrived to start methodically testing and reviewing every product on the market, shaming a breadth of products until the whole industry shifted for the better?<p>It feels like we could use another wave of that energy. The baseline is much better today, but so many USB-C devices are non-compliant in ways that are inscrutable to most of us.</blockquote>
-<p>↳ reply 2 — <em>Dave_Rosenthal</em>:</p>
-<blockquote>I was just wrestling with this and how to explain it to my family. And it goes deeper than a device just working or not working.<p>I have a few devices in my house that have USB-C charging ports that will charge with <i>some</i> C-to-C cables, but not others. Apparently it comes down to a lazy implementation of the 5.1kohm resistor--while the devices do have a resistor, they use a single resistor where they actually need two of them in parallel to work with a cable with an e-marker chip in it. So my &quot;good&quot; USB-C cables (with e-markers for &gt;60W charging) won&#x27;t charge these devices at all so I have to make sure we have some &quot;dumb&quot; cables around which will charge them.</blockquote>
-<p>↳ reply 3 — <em>gizmo686</em>:</p>
+<p>↳ reply 2 — <em>gizmo686</em>:</p>
 <blockquote>I&#x27;ve seen worse. I got a cheap Chinese device (over $100, but cheap for what it did) that was, as far as I could tell, a PD compliant 12V device. A bit annoying as 12V support in USBC transformers is hit or miss, but it came with its own power supply, so fine.<p>The problem was the power supply that came with it. It had a standard male USBC connector (hardwired into the brick); but didn&#x27;t actually support PD. It just output 12V on the power pins regardless of what it is (or isn&#x27;t) plugged into.</blockquote>
+<p>↳ reply 3 — <em>Dave_Rosenthal</em>:</p>
+<blockquote>I was just wrestling with this and how to explain it to my family. And it goes deeper than a device just working or not working.<p>I have a few devices in my house that have USB-C charging ports that will charge with <i>some</i> C-to-C cables, but not others. Apparently it comes down to a lazy implementation of the 5.1kohm resistor--while the devices do have a resistor, they use a single resistor where they actually need two of them in parallel to work with a cable with an e-marker chip in it. So my &quot;good&quot; USB-C cables (with e-markers for &gt;60W charging) won&#x27;t charge these devices at all so I have to make sure we have some &quot;dumb&quot; cables around which will charge them.</blockquote>
 </blockquote>
 <p><strong>Top #2</strong> — <em>at1as</em>:</p>
 <blockquote>I&#x27;ve grown to really dislike USB-C (despite having been quite excited about it initially).<p>The complexity of a box full of bespoke cables hasn&#x27;t really been eliminated in any meaningful way... it&#x27;s mostly just been pushed one level deeper. We traded obvious physical incompatibility (port shape&#x2F;size) for silent failures, often with no indication of whether the cable, port or device is at fault.<p>I wrote about this recently: <a href="https:&#x2F;&#x2F;www.jasonwillems.com&#x2F;technology&#x2F;2026&#x2F;12&#x2F;12&#x2F;USB-C-Is-A-Mess&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.jasonwillems.com&#x2F;technology&#x2F;2026&#x2F;12&#x2F;12&#x2F;USB-C-Is-...</a></blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>guyfromfargo</em>:</p>
+<p>↳ reply 1 — <em>neop1x</em>:</p>
+<blockquote>I still love usb-c despite all of this because I am old enough to remember how sh*y it used to be when each manufacturer had its own port and sometimes different ones across device models. You should just stop buying cheap out of spec accessories (or return them if you find out they are bad). And manufacturers and eshops should be doing at least some basic testing and marking the cables correctly.</blockquote>
+<p>↳ reply 2 — <em>guyfromfargo</em>:</p>
 <blockquote>Thank you for sharing this. I was excited when I got my first USB-C phone, however I had my first unpleasant experience only a few weeks after getting the phone. I have hated USB-C with a passion ever since.<p>My wife and I were on a road trip, and I left my phone charger in the hotel room. I thought no big deal, I’ll just buy one at the gas station. I pick up the charger and it charged my phone but wouldn’t connect to CarPlay. I ended up buying 2 more cables and none of them worked with CarPlay! It was here I realized there was no way for me to know if these gas station chargers could connect my phone. Instead of gambling and wasting more money I ended up driving to a Best Buy and purchased an official iPhone USB-C charger.<p>This seemed like a major setback from being able to enter any gas station, purchasing a lightening cable and be almost certain all features of the cable will work.</blockquote>
-<p>↳ reply 2 — <em>GuB-42</em>:</p>
-<blockquote>All my USB-C chargers and cables can do 5V and can charge any device except the high power ones (laptops). It may not charge fast but it can charge.<p>On the data side of things, with the exception of shitty &quot;power only&quot; cables that usually come bundled with cheap devices, they all support USB-2 (480 Mbps).<p>5V-2A with 480 MBps is sufficient for most applications. You can unplug your laptop and charge your phone with that cable, or even a flashlight. Things may be more complicated for more demanding applications: powerful laptops, displays, high speed devices, etc... but the best part is that all this fancy equipment works with less demanding devices just fine.<p>For example, I have carefully chosen the cable that I use to connect my external GPU to the thunderbolt port, of which I carefully read the specs, because it is a demanding application. But that fancy cable is also just a USB-C cable that can charge my phone and transfer files.</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>pixelmonkey</em>:</p>
 <blockquote>A couple of nice tools related to this--<p>whatcable, a macOS project for figuring out what the capabilities of a USB cable are after it&#x27;s plugged in; has a pro&#x2F;paid version, but the README on GitHub has a good explainer of how it works:<p><a href="https:&#x2F;&#x2F;github.com&#x2F;darrylmorley&#x2F;whatcable" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;darrylmorley&#x2F;whatcable</a><p>usbeehive, a Linux project for the same, implemented in Rust, which also has a corresponding GNOME extension called usbee:<p><a href="https:&#x2F;&#x2F;github.com&#x2F;abrauchli&#x2F;usbeehive" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;abrauchli&#x2F;usbeehive</a><p><a href="https:&#x2F;&#x2F;github.com&#x2F;abrauchli&#x2F;usbee" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;abrauchli&#x2F;usbee</a><p>If you&#x27;re looking for a piece of hardware that does this sort of thing, the Treedix tester is often mentioned:<p><a href="https:&#x2F;&#x2F;www.amazon.com&#x2F;dp&#x2F;B0DYJL5Z67" rel="nofollow">https:&#x2F;&#x2F;www.amazon.com&#x2F;dp&#x2F;B0DYJL5Z67</a><p>Because where this bites me most often is when connecting an external SSD to my Linux laptop via USB and being unsure what speed it got, I wrote a little bash script to quickly tell me which drives are connected and what USB speed it managed to negotiate through the USB cable, the drive controller, and my host controller.<p><a href="https:&#x2F;&#x2F;github.com&#x2F;amontalenti&#x2F;home&#x2F;blob&#x2F;master&#x2F;opt&#x2F;bin&#x2F;usb-speeds" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;amontalenti&#x2F;home&#x2F;blob&#x2F;master&#x2F;opt&#x2F;bin&#x2F;usb-...</a></blockquote>
@@ -3674,125 +3776,6 @@ this goal; there will be more to come.</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>srejk</em>:</p>
 <blockquote>Pretty absurd exploit chain - it&#x27;s interesting that SpaceX has put so much effort into security and still didn&#x27;t update their kernel.</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>FastAPI now supports MCP (powered by FastMCP)</title>
-      <link>https://fastapi.tiangolo.com/tutorial/mcp/</link>
-      <guid isPermaLink="false">hn3-51086720</guid>
-      <pubDate>Mon, 28 Dec 2026 12:43:26 +0000</pubDate>
-      <description>202 points, 45 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://fastapi.tiangolo.com/tutorial/mcp/"><strong>→ Article</strong></a> <small>(fastapi.tiangolo.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51086720">→ HN comments</a> &nbsp;·&nbsp; 202 points &nbsp;·&nbsp; 45 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>awildfivreld</em>:</p>
-<blockquote>&gt; FastAPI dependencies, including global dependencies, don&#x27;t apply to MCP tools. For example, requiring authentication for GET &#x2F;items&#x2F;{item}&#x2F;stock with a FastAPI dependency still leaves the get_stock tool open to MCP clients.<p>&gt; If you declare a parameter with only FastAPI&#x27;s Depends(), FastMCP could expose it as an argument that the MCP client can provide. For example, this could happen with a dependency that gets the current user.<p>Oh people are definitely going to shoot themselves in the foot with this...</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>bognition</em>:</p>
-<blockquote>This is one of the reasons we&#x27;ve actually decoupled our API servers from our MCP server.<p>At build each of our API servers gets a code generated client that bakes in our auth stack. API endpoints with an @agent_tool annotation get special treatment, and the code generated clients are setup so the functions that correspond to these endpoints can be registered for use by an agent or MCP server with a single line of code.<p>While this does introduce an extra hop between the MCP server and the API server, the timing issues are negligible as MCP is already slow. However, engineers (and agents) already understand how to properly build a protected endpoint, which means we dont have to introduce another security model for them to understand and worry about.</blockquote>
-<p>↳ reply 2 — <em>LeBit</em>:</p>
-<blockquote>You stopped reading after that part ?</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>bsenftner</em>:</p>
-<blockquote>I hope WebMCP takes off, where MCP is a server protocol, WebMCP is a web page, browser based variant, with security already, while MCP does not include security and that is major footguns for far too many.<p>The difference, according to google: MCP is a backend client-server protocol for headless data and APIs, whereas WebMCP is a client-side browser API for an active, user-monitored web tab.</blockquote>
-<blockquote>
-<p>↳ reply — <em>gcr</em>:</p>
-<blockquote>That also sounds like it’s filled with interesting footguns tbh</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>bsenftner</em>:</p>
-<blockquote>...at least it began with a security layer.</blockquote>
-</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>rohinbharg</em>:</p>
-<blockquote>I think this is a great idea, but the trust boundary should likely be different.<p>Agents should not retain long lived tokens and there should be a token exchange from a user&#x27;s auth to a short lived, tightly scoped credential, to reduce damage surface.<p>Directionally, love it though.<p>Full disclosure, we also have a ts and rust framework where we&#x27;ve built this in: <a href="https:&#x2F;&#x2F;github.com&#x2F;forklaunch&#x2F;forklaunch" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;forklaunch&#x2F;forklaunch</a></blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>SomebodyGPT – Humans Replace AI</title>
-      <link>https://somebodygpt.com/</link>
-      <guid isPermaLink="false">hn3-51086663</guid>
-      <pubDate>Mon, 28 Dec 2026 12:39:41 +0000</pubDate>
-      <description>385 points, 176 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://somebodygpt.com/"><strong>→ Article</strong></a> <small>(somebodygpt.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51086663">→ HN comments</a> &nbsp;·&nbsp; 385 points &nbsp;·&nbsp; 176 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>_matthew_</em>:</p>
-<blockquote>Flawless:
- <a href="https:&#x2F;&#x2F;images4.imgbox.com&#x2F;ab&#x2F;3d&#x2F;VfjQQP2p_o.jpg" rel="nofollow">https:&#x2F;&#x2F;images4.imgbox.com&#x2F;ab&#x2F;3d&#x2F;VfjQQP2p_o.jpg</a></blockquote>
-<blockquote>
-<p>↳ reply — <em>LeifCarrotson</em>:</p>
-<blockquote>202 seconds of a life well lived.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>Wowfunhappy</em>:</p>
-<blockquote>This is actually so much fun! But I don&#x27;t like how, in answer mode, you can only see the last two messages in the past conversation. I guess the idea was to make answering quick, but IMO it makes both sides of the conversation less enjoyable.</blockquote>
-<p><strong>Top #3</strong> — <em>pesterazor</em>:</p>
-<blockquote>What a great idea! It would be even more useful if everyone could indicate their areas of expertise and receive questions on those topics.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>Wowfunhappy</em>:</p>
-<blockquote>Isn&#x27;t this just Stack Exchange?</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>hirako2000</em>:</p>
-<blockquote>More like AOL chat forums, without common chans.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>tonmoy</em>:</p>
-<blockquote>Or yahoo answers. Anybody else remember?</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>camoby</em>:</p>
-<blockquote>Look up “Amazon Mechanical Turk”. People could make money doing tasks for people, but it closed down earlier this year.</blockquote>
-</blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Anthropic is stealing researchers' work and banning their accounts?</title>
-      <link>https://twitter.com/centendwiz/status/2137249654743941211</link>
-      <guid isPermaLink="false">hn3-51086611</guid>
-      <pubDate>Mon, 28 Dec 2026 12:36:17 +0000</pubDate>
-      <description>1926 points, 562 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://twitter.com/centendwiz/status/2137249654743941211"><strong>→ Article</strong></a> <small>(twitter.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51086611">→ HN comments</a> &nbsp;·&nbsp; 1926 points &nbsp;·&nbsp; 562 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
-<hr>
-<p><strong>Top #1</strong> — <em>endriju</em>:</p>
-<blockquote>Don&#x27;t cancel Claude&#x2F;ChatGPT subscriptions yet. Start using Mistral, OpenRouter, ollama cloud and other open model providers on the same codebases.<p>This helps the more open providers catchup, especially if you allow them access to your coding sessions. It&#x27;s a sort of cross-pollination from closed labs to open labs which will be very hard for Anthropic&#x2F;OpenAI to deal with, if many people start doing it.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>MonLiH</em>:</p>
-<blockquote>Also upload the traces you’re comfortable uploading to <a href="https:&#x2F;&#x2F;commontraces.org&#x2F;" rel="nofollow">https:&#x2F;&#x2F;commontraces.org&#x2F;</a><p>(I made this about a week ago and about 1.25B tokens of traces have been uploaded since!)</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>ghempton</em>:</p>
-<blockquote>Completely agree about saving all your agent transcripts. If you don&#x27;t want to upload transcripts to a 3rd party, store in your own blob storage (it&#x27;s super cheap). Our ADE we use does this automatically for us across all harnesses and accounts: <a href="https:&#x2F;&#x2F;github.com&#x2F;codealong&#x2F;codealong&#x2F;blob&#x2F;main&#x2F;docs&#x2F;guide.md#transcript-archiving" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;codealong&#x2F;codealong&#x2F;blob&#x2F;main&#x2F;docs&#x2F;guide....</a></blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>SOLAR_FIELDS</em>:</p>
-<blockquote>Most harnesses run locally write transcripts out to a file. The major providers all do. What I do is zip that sucker up, encrypt it with only a key I hold in whatever post quantum cryptography algorithm is the flavor of the week, and push that to BigCloudProvider&#x27;s storage with something like restic.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>progbits</em>:</p>
-<blockquote>I&#x27;ve built myself a claude &quot;distiller&quot; to make best use of my claude subscription before it expires - I won&#x27;t renew, but for the current period I want to use up all I can to help other models.<p>Not going to share it as would increase chance my account gets banned before then, but you can make your own with a few prompts. Basically I have a VM with claude and deepseek (via opencode + openrouter). DS picks a topic to work on, I have a list of OSS projects it polls for issues to get inspiration. Then it runs claude code to solve it, and then feeds the whole result into DS again.<p>It&#x27;s quite cheap on the DS side since it&#x27;s mostly input tokens, I don&#x27;t bother having DS produce large outputs. Hoping the problems + claude solutions as inputs are helpful for them. I&#x27;m going to add uploads to commontrace as sibling suggests to help even more.</blockquote>
-<p>↳ reply 3 — <em>dns_snek</em>:</p>
-<blockquote>&gt; Start using Mistral<p>I was going to but then I learned that they stopped allowing use of 3rd party harnesses with their subscription. What a stupid decision.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>softwaredoug</em>:</p>
-<blockquote>I don&#x27;t see how Anthropic employees can claim much high ground here.<p>The fact that all these restrictions came a month or so after the IPO says about as much as you need to know. We waited until we could cash out, then pulled up the ladder behind us.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>demosthanos</em>:</p>
-<blockquote>People keep tying this to the IPO, but that&#x27;s not how the incentive structure works.<p>You sell investors a thing at a price. Dramatic changes to company behavior attributable to an IPO happen <i>before</i> the IPO in order to make the thing more valuable. A month after the IPO a company is usually focused on delivering what was sold, not changing the deal to make it look even better. If Anthropic were approaching this as a purely cash out exercise, they started a month late.<p>I think that Anthropic actually believes what they say they believe. This would account for the behavior <i>better</i> than the purely financial explanations: it accounts for the timing (coming in the aftermath of exponentially increasing CVEs, the still-unexplained crypto breakthrough, and an enormous uptick in public and government scrutiny of AI), the specific choices they&#x27;ve made, and the long and continuous track record of saying the same things and behaving the same way over essentially the entire lifetime of the company.<p>Financial incentives as the primary cause at best explain the specific choices, but they&#x27;re a poor fit for the timing or for the consistency.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>Analemma_</em>:</p>
-<blockquote>&quot;Anthropic people Genuinely Believe what they say&quot; continues to be the most parsimonious explanation for everything Anthropic does; you can predict <i>all</i> their behavior-- the refusals, the anti-distillation monitoring, all of it-- as an immediate consequence of just... listening to them, and assuming they mean it. Especially if you&#x27;ve met any of them; they&#x27;re among the most guileless people alive, for better or worse.<p>But Hacker News just absolutely refuses to consider this possibility, even when Anthropic&#x27;s behavior is clearly counterproductive if their goal was to maximize wealth and power. It&#x27;s kind of annoying.</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>zmmmmm</em>:</p>
-<blockquote>I totally believe their sincerity - and that&#x27;s the problem. They genuinely believe they are the chosen ones, destined to safeguard the world by owning and locking up the technology in their own hands, and regulating everything else out of existence. They&#x27;ve drunk their own kool-aid about both the risks and their special relationship to them.<p>And yes, they are guileless, because they completely fail to see how those actions lead to a far more dangerous situation than actually democratising the technology. Hence it is urgent that they be externally prevented from succeeding.</blockquote>
-</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>scrollop</em>:</p>
-<blockquote>THey&#x27;re done many more dodgy things than this, of course, it&#x27;s difficult to remember and get your head round them and compare to other labs, though this may help:<p><a href="https:&#x2F;&#x2F;aitrust.averti.net&#x2F;" rel="nofollow">https:&#x2F;&#x2F;aitrust.averti.net&#x2F;</a></blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>caidehen</em>:</p>
-<blockquote>I have migrated away from claude and chatgpt long time ago.<p>First landed with ollama cloud, pro, 20 dollars one month, and I couldn&#x27;t use all 60 dollars credits coding a lot with deepseek v4.1 flash.<p>Now I am with vercel 5 dollar token pass plan, I still couldn&#x27;t use all the credits.<p>I didn&#x27;t notice anything worse than claude or chatgpt, better actually because deepseek model do follow my instructions and never preach to me. And both service declare zero data retention(Though this declaration is not audited by third-party yet).<p>---<p>Edit: The ollama cloud pro is more expensive than vercel token pass but it comes with its merit: its decoding phase speed is about twice as fast as vercel. Also I use pi, and pi&#x27;s official provider for vercel has issues, but with AI it cost me 5 minutes to write an extension to fix the issue, and with deepseek v4.1 flash of course, not claude.</blockquote>
-<blockquote>
-<p>↳ reply — <em>Saris</em>:</p>
-<blockquote>What kind of decode tok&#x2F;s do you get? Curious how they compare to opencode go, I get around 150&#x2F;s on deepseek flash usually.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>caidehen</em>:</p>
-<blockquote>Ollama can go fast as about 200&#x2F;s to 300&#x2F;s<p>Vercel is about 80&#x2F;s to 150&#x2F;s</blockquote>
-</blockquote>
-</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
