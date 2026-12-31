@@ -4,7 +4,7 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 14:07:48 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:07:10 +0000</lastBuildDate>
     <item>
       <title>WhatsApp's metadata collection undermines end-to-end encryption</title>
       <link>https://symbolic.software/blog/2026-12-30-whatsapp/</link>
@@ -199,16 +199,14 @@ To your ~&#x2F;.ssh&#x2F;config file to renew your KEX more often and make HNDLe
       <link>https://csrc.nist.gov/projects/crypto-transitions</link>
       <guid isPermaLink="false">hn3-51125724</guid>
       <pubDate>Wed, 30 Dec 2026 22:47:32 +0000</pubDate>
-      <description>612 points, 369 comments. See description for top comments.</description>
+      <description>645 points, 397 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://csrc.nist.gov/projects/crypto-transitions"><strong>→ Article</strong></a> <small>(csrc.nist.gov)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51125724">→ HN comments</a> &nbsp;·&nbsp; 612 points &nbsp;·&nbsp; 369 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51125724">→ HN comments</a> &nbsp;·&nbsp; 645 points &nbsp;·&nbsp; 397 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>nr378</em>:</p>
-<blockquote>The NSA&#x27;s contemporaneous announcement has more details: <a href="https:&#x2F;&#x2F;www.nsa.gov&#x2F;Press-Room&#x2F;Press-Releases-Statements&#x2F;Press-Release-View&#x2F;Article&#x2F;4687735&#x2F;usg-follow-up-joint-statement-on-post-quantum-cryptography&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.nsa.gov&#x2F;Press-Room&#x2F;Press-Releases-Statements&#x2F;Pre...</a><p>Tier 1 (&quot;the most vulnerable and should be mitigated immediately&quot;): DSA, Deprecated Diffie-Hellman groups (IKE 22–24), and Elliptic Curve Pairing-based cryptography.<p>Tier 2 (&quot;should be quickly transitioned&quot;): Prime-field curves under 384 bits (P-256, Ed25519, etc.).<p>Interim shelter explicitly endorsed: NIST&#x27;s remaining approved algorithms (RSA-2048+, safe-prime DH-2048+, P-384, P-521, Ed448) and CNSA 1.0.<p>Arguably there&#x27;s no new news here since the early December announcements (&quot;Our assessment has not changed&quot;), NIST&#x2F;NSA are just being more specific about the problem (&lt;=256-bit ECC has been materially weakened, stop using it).</blockquote>
-<blockquote>
-<p>↳ reply — <em>ysangkok</em>:</p>
-<blockquote>How hard would it be to add just one extra bit of security in Bitcoin script? That would solve the issue for bitcoin without backwards incompatible changes.</blockquote>
-</blockquote>
+<p><strong>Top #1</strong> — <em>strenholme</em>:</p>
+<blockquote>Some thoughts:<p>• Anyone remember DNScurve? This is the nail in the coffin for DNScurve (ED25519 was created for DNScurve, for anyone who remembers that)<p>• I am in the process of deleting my ED25519 keys and, for now, replacing them with RSA-4096.  RSA has been around since 1977 and is acceptable in the NIST timeline until 2029. ML-KEM&#x2F;ML-DSA have only been around since 2017 (ML-KEM arguably since 2005) so are quite new by comparison.<p>• I will move over to post-quantum cryptography once the dust has settled (e.g. readily and easily available in OpenSSH, widely accepted by all the online Git repos I use, and around long enough I can trust it’s secure)<p>• Here is the NIST timeline with technical details: <a href="https:&#x2F;&#x2F;csrc.nist.gov&#x2F;projects&#x2F;crypto-transitions&#x2F;timelines" rel="nofollow">https:&#x2F;&#x2F;csrc.nist.gov&#x2F;projects&#x2F;crypto-transitions&#x2F;timelines</a><p>• Keep in mind that OpenSSH only added support for ML-DSA along with an elliptic curve larger than 256 bits (i.e. big enough to not be deprecated <i>right now</i>) this week: <a href="https:&#x2F;&#x2F;www.openssh.org&#x2F;releasenotes.html" rel="nofollow">https:&#x2F;&#x2F;www.openssh.org&#x2F;releasenotes.html</a> RSA-4096, on the other hand, has been in OpenSSH for <i>decades</i><p>For the record, I am of the school of thought that “Quantum computers” are interesting physics experiments, nothing more. Last time I looked, the largest number a quantum computer could factor was 15 (i.e a “4-bit” RSA key, but I’m using 4096 bits right now).<p>SSH users:<p><pre><code>  ssh-keygen -t rsa -b 4096
+</code></pre>
+This works in pretty much any release of OpenSSH, works with remote Git servers (including Sourceforge, who hasn’t updated their server-side OpenSSH in a while), and will generate SSH keys NIST considers acceptable until 2029 (two years), and allows until 2032 (five years).</blockquote>
 <p><strong>Top #2</strong> — <em>eterm</em>:</p>
 <blockquote>My speculation: they are gearing up to announce something more concrete mid January, after everyone is back from the Christmas break.<p>But for now we&#x27;re left reading the tea-leaves, and this still doesn&#x27;t really tell us much that we didn&#x27;t learn last month.<p>The only notable change is new, fairly aggressive timelines to get entirely post-quantum, not just onto bigger curves.</blockquote>
 <blockquote>
@@ -217,13 +215,15 @@ To your ~&#x2F;.ssh&#x2F;config file to renew your KEX more often and make HNDLe
 <p>↳ reply 2 — <em>contact9879</em>:</p>
 <blockquote>2033 for disallowing doesn’t seem <i>that</i> aggressive, considering</blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>AnotherGoodName</em>:</p>
-<blockquote>&gt;After December 31, 2028: RSA and elliptic-curve cryptography on P-384 and larger curves, are deprecated.<p>That seems like a very very long timeline for something that’s either at risk or isn’t at all at risk in this current fast moving era.<p>Bluntly I don’t think you can set timelines 2 years out for these kinds of things anymore.</blockquote>
+<p><strong>Top #3</strong> — <em>nr378</em>:</p>
+<blockquote>The NSA&#x27;s contemporaneous announcement has more details: <a href="https:&#x2F;&#x2F;www.nsa.gov&#x2F;Press-Room&#x2F;Press-Releases-Statements&#x2F;Press-Release-View&#x2F;Article&#x2F;4687735&#x2F;usg-follow-up-joint-statement-on-post-quantum-cryptography&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.nsa.gov&#x2F;Press-Room&#x2F;Press-Releases-Statements&#x2F;Pre...</a><p>Tier 1 (&quot;the most vulnerable and should be mitigated immediately&quot;): DSA, Deprecated Diffie-Hellman groups (IKE 22–24), and Elliptic Curve Pairing-based cryptography.<p>Tier 2 (&quot;should be quickly transitioned&quot;): Prime-field curves under 384 bits (P-256, Ed25519, etc.).<p>Interim shelter explicitly endorsed: NIST&#x27;s remaining approved algorithms (RSA-2048+, safe-prime DH-2048+, P-384, P-521, Ed448) and CNSA 1.0.<p>Arguably there&#x27;s no new news here since the early December announcements (&quot;Our assessment has not changed&quot;), NIST&#x2F;NSA are just being more specific about the problem (&lt;=256-bit ECC has been materially weakened, stop using it).</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>stephen_g</em>:</p>
-<blockquote>Seems pretty in line with the speculation that they haven’t actually found a way to break it yet, but they have some research results that show it <i>may be possible</i> to bring the energy cost of some classical attack method to break a 256 bit key down to something like tens (or hundreds) of billions of dollars in the next few years.<p>I feel like if the attack was stronger (like costs in the hundreds of millions to single-digit billions) then the urgency would be higher.</blockquote>
-<p>↳ reply 2 — <em>layer8</em>:</p>
-<blockquote>It reads like these algorithms are only considered at risk from quantum computing, and not at risk from classical attacks (e.g. from AI-discovered advances).</blockquote>
+<p>↳ reply — <em>ysangkok</em>:</p>
+<blockquote>How hard would it be to add just one extra bit of security in Bitcoin script? That would solve the issue for bitcoin without backwards incompatible changes.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>adrian_b</em>:</p>
+<blockquote>As said by another poster, adding 1 extra bit or 1000 extra bits is about as difficult, because neither can be done while maintaining complete compatibility.<p>There is a high likelihood that the undisclosed attack is subexponential, so that the difference in strength between a 384-bit and a 256-bit elliptic curve might be of only approximately 24 bits (instead of 64 bits assumed in the past, or of 43 bits for an N&#x2F;3 exponential algorithm).<p>If this is true, then a 384-bit elliptic curve is the bare minimum for preventing attacks without a quantum computer. Nothing smaller would be acceptable and even 384-bit elliptic curves might be not substantially better than 2048-bit RSA (which is enough to prevent attacks if no other algorithmic advances happen, but it is really at the lowest limit).</blockquote>
+</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -231,9 +231,9 @@ To your ~&#x2F;.ssh&#x2F;config file to renew your KEX more often and make HNDLe
       <link>https://arxiv.org/abs/2612.40127</link>
       <guid isPermaLink="false">hn3-51125566</guid>
       <pubDate>Wed, 30 Dec 2026 22:34:47 +0000</pubDate>
-      <description>128 points, 42 comments. See description for top comments.</description>
+      <description>132 points, 46 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://arxiv.org/abs/2612.40127"><strong>→ Article</strong></a> <small>(arxiv.org)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51125566">→ HN comments</a> &nbsp;·&nbsp; 128 points &nbsp;·&nbsp; 42 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51125566">→ HN comments</a> &nbsp;·&nbsp; 132 points &nbsp;·&nbsp; 46 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>hyper_reality</em>:</p>
 <blockquote>There&#x27;s an interesting secondary result here. Human judges preferred the AI revised version so long as it was constrained to up to 16 small &quot;local edits&quot;. The main result  is about 16 complete rewrites (it&#x27;s not clear why the number 16 was chosen).</blockquote>
@@ -245,19 +245,19 @@ To your ~&#x2F;.ssh&#x2F;config file to renew your KEX more often and make HNDLe
 <blockquote>But 16 isn’t round… it’s square!<p>I’ll see myself out.</blockquote>
 </blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>plasticchris</em>:</p>
-<blockquote>I’ve noticed this as well, and wondered how long it would take for students to be incentivized to use ai due to this effect if they were graded using ai.</blockquote>
-<p><strong>Top #3</strong> — <em>lifeisstillgood</em>:</p>
-<blockquote>Is it me but I read (skimmed) that whole thing looking for examples of the bad and good essays and just feel it’s missing - without the actual essay it’s hard to tell if humans were all “LLMs just behave this way so I will say it” or if my judgement would concur</blockquote>]]></content:encoded>
+<p><strong>Top #2</strong> — <em>ArekDymalski</em>:</p>
+<blockquote>That uncovers the ugly truth. LLMs have been trained to make texts that sound impressively (się to volume, vocabulary, stylistic tricks etc). And the world has initially fallen for it.  At first people were excited that they could effortlessly generate poetry&#x2F;lyrics, than reports and emails etc.</blockquote>
+<p><strong>Top #3</strong> — <em>plasticchris</em>:</p>
+<blockquote>I’ve noticed this as well, and wondered how long it would take for students to be incentivized to use ai due to this effect if they were graded using ai.</blockquote>]]></content:encoded>
     </item>
     <item>
       <title>USG Follow-Up Joint Statement on Post Quantum Cryptography</title>
       <link>https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/</link>
       <guid isPermaLink="false">hn3-51125217</guid>
       <pubDate>Wed, 30 Dec 2026 22:10:02 +0000</pubDate>
-      <description>214 points, 79 comments. See description for top comments.</description>
+      <description>218 points, 80 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"><strong>→ Article</strong></a> <small>(nsa.gov)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51125217">→ HN comments</a> &nbsp;·&nbsp; 214 points &nbsp;·&nbsp; 79 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51125217">→ HN comments</a> &nbsp;·&nbsp; 218 points &nbsp;·&nbsp; 80 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <p><strong>★ Comments from: tptacek</strong></p>
 <hr>
 <p><strong>Top #1</strong> — <em>LawnGnome</em>:</p>
@@ -277,8 +277,8 @@ To your ~&#x2F;.ssh&#x2F;config file to renew your KEX more often and make HNDLe
 <blockquote>
 <p>↳ reply 1 — <strong>★ tptacek</strong>:</p>
 <blockquote>I think it&#x27;s a stretch to conclude that curve weaknesses are being exploited already, connecting the dots on timelines and the fact that 384 is still sanctioned.</blockquote>
-<p>↳ reply 2 — <em>lern_too_spel</em>:</p>
-<blockquote>The new information is which algorithms to avoid instead of just which algorithms to move to.</blockquote>
+<p>↳ reply 2 — <em>g-b-r</em>:</p>
+<blockquote>Besides the more specific indications here, the previous warning was probably already being forgotten, it seems sensible to urge people to go on with the migration.<p>It&#x27;s far from unlikely that other actors (such as China) by now discovered the weaknesses.</blockquote>
 </blockquote>
 <p><strong>Also</strong> — <em>er4hn</em>:</p>
 <blockquote>Ed25519 finally got a us gov mention!</blockquote>
@@ -292,31 +292,39 @@ To your ~&#x2F;.ssh&#x2F;config file to renew your KEX more often and make HNDLe
       <link>https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html</link>
       <guid isPermaLink="false">hn3-51125212</guid>
       <pubDate>Wed, 30 Dec 2026 22:09:49 +0000</pubDate>
-      <description>175 points, 53 comments. See description for top comments.</description>
+      <description>191 points, 58 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html"><strong>→ Article</strong></a> <small>(nickdrozd.github.io)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51125212">→ HN comments</a> &nbsp;·&nbsp; 175 points &nbsp;·&nbsp; 53 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51125212">→ HN comments</a> &nbsp;·&nbsp; 191 points &nbsp;·&nbsp; 58 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>bumbledraven</em>:</p>
 <blockquote>For those unaware: 10↑↑↑3 is an unthinkably large number. It represents a power tower of 10s whose height is itself a 10-high power tower of 10s.<p>Even that height is hard to grasp: it’s 10↑↑10 = 10^10^10^10^10^10^10^10^10^10 =
 10^(10^(10^(10^(10^(10^(10^(10^(10^10)))))))) = 10^(10^(10^(10^(10^(10^(10^(10^(10 billion))))))))
 &gt; 10^(10^(10^(10^(10^(10^(10^(googol))))))) = 10^(10^(10^(10^(10^(10^(googolplex)))))).</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>glouwbug</em>:</p>
-<blockquote>I present to you 10↑↑↑3 + 1, the biggest number since 10↑↑↑3 if we&#x27;re ignoring BBB(3,3)</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>mckn1ght</em>:</p>
-<blockquote>Hope it’s not out of line to suggest 2↑(10↑↑↑3 + 1)</blockquote>
-<blockquote>
-<p>↳↳↳ reply — <em>glouwbug</em>:</p>
-<blockquote>I&#x27;ll see you at the nobels</blockquote>
-</blockquote>
-</blockquote>
+<p>↳ reply 1 — <em>dmd</em>:</p>
+<blockquote>Or as they say in middle school, the mass of your mother.</blockquote>
 <p>↳ reply 2 — <em>clipsy</em>:</p>
 <blockquote>&gt; 10↑↑↑3 is an unthinkably large number.<p>Clearly someone thought of it!</blockquote>
 <p>↳ reply 3 — <em>jareklupinski</em>:</p>
 <blockquote>based on the other comments, leaving this here to overflow anything trying to parse it<p>10↑↑↑3!</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>VierScar</em>:</p>
+<p><strong>Top #2</strong> — <em>infogulch</em>:</p>
+<blockquote>So this defines a new kind of TM where the special case halting state is replaced by a regular rule with a specific &quot;spinout&quot; pattern. A spinout is a rule that reads an empty tape past the edge of all changes and repeats itself: this is the simplest possible infinite loop, and according to the article this is &quot;morally equivalent&quot; to a halting state (seems reasonable). Notably a spinout state is actually much more useful since it could be used during the normal execution of the TM where the halting state must always be a separate state that is never used for anything else. This makes spinout TMs strictly more powerful than regular TMs of the same size.<p>An intriguing simplification of TMs and feels very natural.<p>Something I don&#x27;t see the article mention: there are actually 4 different kinds of spinout states: moving to the left or the right, and writing either a 0 or a 1. I guess you could interpret these as different kinds of exit codes. But then regular TMs can have multiple halt states which you could interpret the same way, so I guess that&#x27;s not really unique.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>wiml</em>:</p>
+<blockquote>If I understand it, there are quasi-halts other than spinouts. For example imagine an end situation where the machine bounces infinitely between two points on the tape, without changing the contents of the tape (or undoing its changes each time). As long as there are some states that are only touched in the early part of the machine&#x27;s life but aren&#x27;t touched by the terminal cycle it&#x27;s a quasi-halt. The machine has entered a restricted subset from which it will never exit.</blockquote>
+<blockquote>
+<p>↳↳ reply — <em>infogulch</em>:</p>
+<blockquote>Ok, but then how do you distinguish between quasi-halting and simply non-halting TMs in general? Like all the skelet BB(5) machines that were just proved to be non-halting?</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>Sharlin</em>:</p>
+<blockquote>Any non-halting TM may be quasi-halting, but as the article states, proving whether a TM is quasi-halting is (unsurprisingly) undecidable in the general case even if you already know it’s non-halting.</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>rwmj</em>:</p>
+<blockquote>I don&#x27;t think the article explained well why spinout is different from halting.  Couldn&#x27;t you replace the spinout &quot;code&quot; (states) in the TM with a halt?  Or vice versa, and therefore spinout and halting TMs would be equivalent?</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>VierScar</em>:</p>
 <blockquote>I am a simple man, I see ↑, I feel a deep sense of foreboding</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>primitivesuave</em>:</p>
@@ -331,14 +339,6 @@ To your ~&#x2F;.ssh&#x2F;config file to renew your KEX more often and make HNDLe
 </blockquote>
 <p>↳ reply 2 — <em>vanderZwan</em>:</p>
 <blockquote>A ↓↓↓ sense of forboding?</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>infogulch</em>:</p>
-<blockquote>So this defines a new kind of TM where the special case halting state is replaced by a regular rule with a specific &quot;spinout&quot; pattern. A spinout is a rule that reads an empty tape past the edge of all changes and repeats itself: this is the simplest possible infinite loop, and according to the article this is &quot;morally equivalent&quot; to a halting state (seems reasonable). Notably a spinout state is actually much more useful since it could be used during the normal execution of the TM where the halting state must always be a separate state that is never used for anything else. This makes spinout TMs strictly more powerful than regular TMs of the same size.<p>An intriguing simplification of TMs and feels very natural.<p>Something I don&#x27;t see the article mention: there are actually 4 different kinds of spinout states: moving to the left or the right, and writing either a 0 or a 1. I guess you could interpret these as different kinds of exit codes. But then regular TMs can have multiple halt states which you could interpret the same way, so I guess that&#x27;s not really unique.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>rwmj</em>:</p>
-<blockquote>I don&#x27;t think the article explained well why spinout is different from halting.  Couldn&#x27;t you replace the spinout &quot;code&quot; (states) in the TM with a halt?  Or vice versa, and therefore spinout and halting TMs would be equivalent?</blockquote>
-<p>↳ reply 2 — <em>wiml</em>:</p>
-<blockquote>If I understand it, there are quasi-halts other than spinouts. For example imagine an end situation where the machine bounces infinitely between two points on the tape, without changing the contents of the tape (or undoing its changes each time). As long as there are some states that are only touched in the early part of the machine&#x27;s life but aren&#x27;t touched by the terminal cycle it&#x27;s a quasi-halt. The machine has entered a restricted subset from which it will never exit.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
