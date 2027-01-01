@@ -364,6 +364,11 @@ def build_html(story, tree, num_top, snapshot_hours=None):
     if notable:
         names = ", ".join(html.escape(n) for n in notable)
         parts.append(f"<p><strong>★ Comments from: {names}</strong></p>")
+    # Tell/Ask/Show HN posts often carry their own text. Firebase gives it as HTML
+    # in the same shape as a comment; build_tree already cached this item.
+    post = fetch_hn_item(sid)
+    if post and post.get("text"):
+        parts += ["<hr>", render_comment_html(post, "<strong>Post</strong>")]
     parts += [
         "<hr>",
         render_tree(tree, num_top),

@@ -33,6 +33,11 @@ Two APIs because they each do one thing better:
 - **Algolia** (`hn.algolia.com/api/v1/search`) — easy filters (created_at_i, author, story). Great for discovery. `points` is no longer filterable there, so the score threshold is applied client-side.
 - **HN Firebase** (`hacker-news.firebaseio.com/v0/item/{id}.json`) — `kids` is in **HN display order** (HN's ranking). Algolia's `children` array is creation-time order, which surfaces wrong "top" comments.
 
+## Post text
+
+Tell HN, Ask HN and some Show HN posts carry their own text. When a story has
+any, it's shown in full as **Post — author** above the comments.
+
 ## Comment tree
 
 `TREE_SHAPE` in `fetch.py` sets the shape. Each entry is one top-level comment:
