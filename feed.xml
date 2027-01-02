@@ -4,7 +4,75 @@
     <title>HN ≥125, aged 8h+</title>
     <link>https://news.ycombinator.com/</link>
     <description>HN stories above 125 points, at least 8h old, with top comments inline.</description>
-    <lastBuildDate>Sat, 02 Jan 2027 13:07:08 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 14:07:57 +0000</lastBuildDate>
+    <item>
+      <title>Blood language: More sweat and tears than proper benchmarking</title>
+      <link>https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1</link>
+      <guid isPermaLink="false">hn3-51156787</guid>
+      <pubDate>Sat, 02 Jan 2027 05:49:21 +0000</pubDate>
+      <description>472 points, 175 comments. See description for top comments.</description>
+      <content:encoded><![CDATA[<p><a href="https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1"><strong>→ Article</strong></a> <small>(gist.github.com)</small></p>
+<p><a href="https://news.ycombinator.com/item?id=51156787">→ HN comments</a> &nbsp;·&nbsp; 472 points &nbsp;·&nbsp; 175 comments</p>
+<p><strong>★ Comments from: simonw</strong></p>
+<hr>
+<p><strong>Top #1</strong> — <em>noelwelsh</em>:</p>
+<blockquote>LLMs are really changing the calculus of programming language implementation.<p>If you follow programming language research you know that commonly used languages are 20 years or more behind the state of the art.<p>Why don&#x27;t these ideas make their way into mainstream languages? Largely because of concerns about backwards compatibility: breaking existing code is frowned upon. The result is languages like Java, which evolve relatively slowly and accrete features in an increasingly baroque design.<p>The other path is to create a new language. Most languages have a few core innovations that require some deep thought, and then just a bunch of standard stuff. Implementing, say, a parser, lexical scoping, type inference, or a compiler  is not difficult---these are solved problems--but it is a lot of work. Same with building out the standard library and tooling. Parsing JSON, for example, is a straightforward problem but it&#x27;s a fair amount of effort to make it performant.<p>LLMs solves both these problems. Want to upgrade your code base because of a breaking change? LLMs will do 99% of it correctly. Similarly, an LLM can vomit out, say, a native code compiler with a bit of guidance. Might not be the best in the world, but it will get you 80% of the performance improvements with comparatively little work.<p>So yeah, Blood and its ilk might have some unjustified hype but the core is real. It&#x27;s quite an exciting time if you&#x27;re into programming languages.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>geysersam</em>:</p>
+<blockquote>But don&#x27;t existing languages have an enormous advantage with LLMs because they have been trained on vast amounts of real world code in those languages? Any new language the LLM would either have to be trained on a smaller dataset or rely more on &quot;reasoning&quot; to figure out the correct syntax and feature set to use to achieve a particular task.</blockquote>
+<p>↳ reply 2 — <em>andai</em>:</p>
+<blockquote>&gt;Largely because of concerns about backwards compatibility: breaking existing code is frowned upon.<p>This is the argument I hear for why we can&#x27;t fix JS. It would break the web.<p>Except we already did that, with strict mode.<p>We just made it opt in (&quot;use strict&quot;), and eventually made it the default for new execution modes (modules etc.). Problem solved.<p>We should probably get around to adding &quot;use sane&quot;.<p>Like, if JS were designed in 12 days, instead of 10 XD</blockquote>
+<p>↳ reply 3 — <em>JKCalhoun</em>:</p>
+<blockquote>Interesting.<p>No, I&#x27;m not <i>in</i> to programming languages. They were always a means to an end (and so is programming in general for that matter). A new language has always been a burden, a hurdle.<p>But now were here: when the LLM can &quot;learn the language for me&quot;. To that I suppose I may have to concede, &quot;Bring the new languages on&quot;.<p>And soon enough I suppose we&#x27;ll have LLM-only languages that, like Regex, are &quot;write only&quot; (ha ha).</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>flexagoon</em>:</p>
+<blockquote>The post of someone claiming they made a ffmpeg replacement in Blood and it&#x27;s 6x faster at converting &quot;MP4 to VP9&quot; is the prime example of how the people touting those benchmark numbers usually have no clue what they&#x27;re talking about</blockquote>
+<blockquote>
+<p>↳ reply — <em>polotics</em>:</p>
+<blockquote>Mmmh, no quite, but almost: The people touting those benchmark numbers most likely have just in good but misguided faith copy-pasted the vapid LLM&#x27;s musings that output superficially good-looking benchmark numbers and metrics.<p>I guess you could say that not only do they not have a clue, they also do not have a clue about their not having a clue.</blockquote>
+</blockquote>
+<p><strong>Top #3</strong> — <em>fessguid</em>:</p>
+<blockquote>Language war! There are still living humans who cares, take my upvote author!<p>I still think at default Blood indeed produces smaller and faster programs than Rust, but the price (like with many LLM optimisations) is safety, coverage and stability, no surprises.<p>And to play a bit a devil advocate - without those marketing claims no one would have ever try this language, so with benchmarks you always cherry pick the ones that shows the best.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>fschuett</em>:</p>
+<blockquote>As the author of the analyis: I didn&#x27;t mean to start a language war and I don&#x27;t care if people have fun doing their stuff in Blood, like whatever, doesn&#x27;t hurt me. It&#x27;s just that I was genuinely looking into it like &quot;okay, why is this so fast, can I learn something from it, is AGI here?&quot; and then like .. no, there&#x27;s nothing in the <i>language</i> that makes it faster in any way, only some minor things in the algorithms in the re-implementation and then a bunch of broken benchmarks.<p>I didn&#x27;t even want to post it online originally, so I just went claim-by-claim with DeepSeek to verify, made an issue[1] for the devs to respond to and went to sleep (because it would&#x27;ve been kinda shitty to post it without notifying the devs first, maybe they genuinely didn&#x27;t see the problems). At that time I had already done the writeup.<p>But then the next day I saw that nobody responded to the issue (while still tons of commits were merged, so the people <i>were</i> online and on Twitter) and other people were now getting into Blood because they, too, had seen the marketing. And only then I linked in Reddit &#x2F; HN, and someone reposted it here.<p>It&#x27;s not that I don&#x27;t get that it&#x27;s alpha and WIP, but a) the video literally asks for someone to &quot;make fun of us on HN&quot; and b) some posters on the HN post[2] were starting to talk about RSI and whatnot, which.. I think &quot;RSI&quot; is just &quot;faster model iteration turnaround time&quot; (using models to help optimize models), which is not a very surprising development. But now people make &quot;languages for the sake of making languages&quot; and it&#x27;s... idk.<p>Anyway, I didn&#x27;t mean to ruin this guys reputation or anything, I ironically used my OpenCode Go subscription to do the analysis. But yeah I just wanted to save people some time.<p>[1] <a href="https:&#x2F;&#x2F;github.com&#x2F;anomalyco&#x2F;blood&#x2F;issues&#x2F;12709" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;anomalyco&#x2F;blood&#x2F;issues&#x2F;12709</a> (still no reply lol)<p>[2] <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51013015">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51013015</a></blockquote>
+<p>↳ reply 2 — <em>torginus</em>:</p>
+<blockquote>&gt; And to play a bit a devil advocate - without those marketing claims no one would have ever try this language, so with benchmarks you always cherry pick the ones that shows the best<p>First, they aren&#x27;t really pushing the language itself for people, but for LLMs. Certainly they didn&#x27;t write any of it themselves.  Which in of itself isn&#x27;t bad, but it needs to provide some tangible benefits for the agentic workflow.<p>So things like speed of iteration, and execution matter, and it seems they didn&#x27;t really beat SOTA.<p>On the other hand if they were building something that would be interesting to humans, I&#x27;d say making a lifetime system that doesn&#x27;t need explicit annotations would be something noteworthy, as people have been struggling with the problem for years. But their version comes with a caveat that <i>it might not work sometimes</i></blockquote>
+</blockquote>
+<p><strong>Also</strong> — <strong>★ simonw</strong>:</p>
+<blockquote>Wait, so you&#x27;re telling me that based on your more accurate benchmarks this brand new vibe-coded programming language, less than three weeks old, is already 34% faster than ripgrep, 23% faster than libdeflate, 12-25% faster than libghostty and 8% faster than simdjson?<p>I gotta check out Blood!</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>lalitmaganti</em>:</p>
+<blockquote>Isn&#x27;t the point of the gist that this has little-nothing to do with Blood the language and entirely to do with LLVM being a very good optimizer&#x2F;backend?<p>My read is that essentially a vibe-rewrite of any of these libraries in any language LLVM understands, you could probably achieve similar results, including in Rust or C or C++ or Zig...</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ simonw</strong>:</p>
+<blockquote>Rust (used by ripgrep) uses LLVM too.<p>Really though my point is that a brand new vibe-coded language posting performance numbers like that against established, optimized applications is impressive no matter what trickery they are using to achieve that.</blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>lalitmaganti</em>:</p>
+<blockquote>&gt; Rust (used by ripgrep) uses LLVM too.<p>Yes I&#x27;m aware :)<p>&gt; Really though my point is that a brand new vibe-coded language posting performance numbers<p>I think again this is missing the point the gist is trying to make; the &quot;magic&quot; is coming from the <i>rewrites</i> of the libraries (in some cases poorly as with libdeflate) rather than the language itself. The language fundamentally appears &quot;thin wrapper&quot; on top of LLVM.<p>The thing which <i>actually</i> makes the language unique&#x2F;interesting (the effect system, memory safety, verification) sadly seem <i>quite</i> underbaked.<p>The fact that AI is able to rewrite well established libraries and gain signifcantly in performance is definitely impressive and notable. The part which is irksome is that this is being used to, by association, market a language which has signifcant issues.<p>Now maybe those issues will be fixed but that doesn&#x27;t change the fact that it&#x27;s a bit of a bait-and-switch which is being pulled.</blockquote>
+<blockquote>
+<p>↳↳↳↳ reply — <strong>★ simonw</strong>:</p>
+<blockquote>Yeah, arguing that you could get better performance by having agents optimize or rewrite those projects using other, more mature languages, is a very credible take.<p>I couldn&#x27;t resist having a pop at an article that starts with (paraphrased) &quot;Blood claims a 60% performance increase but it&#x27;s actually only 48%, what a scam!&quot;</blockquote>
+<blockquote>
+<p>↳↳↳↳↳ reply — <em>lalitmaganti</em>:</p>
+<blockquote>Here&#x27;s a (small piece of) proof that it&#x27;s not the language but the fact that AI is rewriting it; my vibe-port of Blood&#x27;s libdeflate to Rust: <a href="https:&#x2F;&#x2F;github.com&#x2F;LalitMaganti&#x2F;blood-deflate-rs" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;LalitMaganti&#x2F;blood-deflate-rs</a><p>Note that the first commit [1] is a 100% output faithful port of Blood&#x27;s libdeflate. While the second commit [2], the AI realized it can introduce threads and sped it up by 5x! Even non-threaded, it gets a 2-3% further speed up.<p>[1] <a href="https:&#x2F;&#x2F;github.com&#x2F;LalitMaganti&#x2F;blood-deflate-rs&#x2F;commit&#x2F;6cf14d3ff794027bd40a08dbdfede91dbd7e92f0" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;LalitMaganti&#x2F;blood-deflate-rs&#x2F;commit&#x2F;6cf1...</a>
+[2] <a href="https:&#x2F;&#x2F;github.com&#x2F;LalitMaganti&#x2F;blood-deflate-rs&#x2F;commit&#x2F;23f5f0ff5686b2606ff45641179dc6b9100c9c2e" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;LalitMaganti&#x2F;blood-deflate-rs&#x2F;commit&#x2F;23f5...</a></blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>dEnigma</em>:</p>
+<blockquote>I don&#x27;t understand what point you&#x27;re trying to make here. The write-up clearly states that the libdeflate comparison was apples to oranges, as it uses different algorithms. The ripgrep case only listed the tests were bgrep actually was faster, while the general comparison showed a slowdown after fixing the benchmark conditions. In the simdjson case it also got generally slower, with a small speed-up remaining in just one case. What remains might be the tty lib benchmark advantage, but they didn&#x27;t go into much detail there.</blockquote>
+<blockquote>
+<p>↳↳ reply — <strong>★ simonw</strong>:</p>
+<blockquote>I&#x27;m making fun of the opening section, see <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51156787#51157900">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51156787#51157900</a></blockquote>
+<blockquote>
+<p>↳↳↳ reply — <em>nhinck3</em>:</p>
+<blockquote>You think you are, but really you&#x27;re just exposing your own lack of reading comprehension. Maybe stick to generating pelicans.</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>]]></content:encoded>
+    </item>
     <item>
       <title>StarCraft Ghost Full Game Restored (Mostly)</title>
       <link>https://ghost.hack.build</link>
@@ -90,9 +158,9 @@
       <link>https://www.petervijeh.com/projects/iran-strike</link>
       <guid isPermaLink="false">hn3-51155182</guid>
       <pubDate>Sat, 02 Jan 2027 01:59:26 +0000</pubDate>
-      <description>302 points, 164 comments. See description for top comments.</description>
+      <description>366 points, 197 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://www.petervijeh.com/projects/iran-strike"><strong>→ Article</strong></a> <small>(petervijeh.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51155182">→ HN comments</a> &nbsp;·&nbsp; 302 points &nbsp;·&nbsp; 164 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51155182">→ HN comments</a> &nbsp;·&nbsp; 366 points &nbsp;·&nbsp; 197 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <hr>
 <p><strong>Top #1</strong> — <em>JumpCrisscross</em>:</p>
 <blockquote>I realized what was about to happen from the UK withdrawing its diplomatic staff [1][2]. The only explanation may not be a leak. (I did not bet on it.)<p>[1] <a href="https:&#x2F;&#x2F;www.gov.uk&#x2F;foreign-travel-advice&#x2F;iran" rel="nofollow">https:&#x2F;&#x2F;www.gov.uk&#x2F;foreign-travel-advice&#x2F;iran</a><p>[2] <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51152708">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=51152708</a></blockquote>
@@ -110,7 +178,9 @@
 <p>↳ reply 2 — <em>slg</em>:</p>
 <blockquote>Lots of people are pointing out how obvious the Iran and Cuba strikes were from publicly available info, but if that is the case, why didn&#x27;t these markets reflect that?</blockquote>
 </blockquote>
-<p><strong>Top #2</strong> — <em>ceroxylon</em>:</p>
+<p><strong>Top #2</strong> — <em>Eddy_Viscosity2</em>:</p>
+<blockquote>Betting markets are such a great example of the foreseeable was foreseen. Of course people with insider information or those who have the ability to affect&#x2F;induce a betting event will do so to monetize that ability. That&#x27;s what these markets are for! That&#x27;s how they &#x27;predict&#x27; the future, because its effectively paying those insiders to tell us via their betting what the insider info is or that they are going to actively affect the outcome in a certain direction. The sad thing is that those payments to the insiders mostly come from those with gambling addictions.</blockquote>
+<p><strong>Top #3</strong> — <em>ceroxylon</em>:</p>
 <blockquote>Prediction markets appear to be very useful if you want to know what is happening, as it is happening.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>amelius</em>:</p>
@@ -121,18 +191,6 @@
 </blockquote>
 <p>↳ reply 2 — <em>smeej</em>:</p>
 <blockquote>If you&#x27;re trading in an industry where real-time information enables you to make the best possible trades, incentivizing people to give you the relevant information as soon as humanly possible is worth what it costs. You can also hedge against having expected it to go the other way.<p>There&#x27;s real market demand for knowing what&#x27;s happening as it is happening.</blockquote>
-</blockquote>
-<p><strong>Top #3</strong> — <em>akshayp29</em>:</p>
-<blockquote>As much as I would love to assume insider trading and corruption, there are actually many ways of getting a good sense strikes are going to happen before they do. Airspace, government warnings, just to name a few.</blockquote>
-<blockquote>
-<p>↳ reply 1 — <em>kypro</em>:</p>
-<blockquote>You&#x27;ve been downvoted for an extremely reasonable comment because it doesn&#x27;t align with HN&#x27;s &quot;prediction markets bad&quot; bias.<p>But to give an even more unpopular view on this, I don&#x27;t even think it matters if insiders are placing bets. If someone is placing geopolitical bets on these platforms then they should be aware that these risks exist. If they&#x27;re not adjusting for that risk, then that&#x27;s their problem. This isn&#x27;t an unquantifiable risk.<p>If we disagree with gambling in general then let&#x27;s ban all gambling, but if we believe people should have the freedom to gamble, then it&#x27;s stupid to use the law to try to enforce everyone having equal access to information. It&#x27;s not realistically possible and a waste of tax money to enforce.<p>If you don&#x27;t personally think it&#x27;s fair or think Polymarket is rigged in a way a Casino isn&#x27;t, then you don&#x27;t need to use Polymarket.</blockquote>
-<blockquote>
-<p>↳↳ reply — <em>banachtarski</em>:</p>
-<blockquote>The trouble is that this creates incentives and yet another direct path for people in power to manipulate events for profit</blockquote>
-</blockquote>
-<p>↳ reply 2 — <em>atmavatar</em>:</p>
-<blockquote>Remember that Trump sells early access to his truth social posts for $100k.  It&#x27;s quite literally insider trading as a service.<p>While it may be prudent to give most people the benefit of the doubt, when it comes to Trump and anyone in his orbit, the safer bet is to assume insider trading and corruption is going on.</blockquote>
 </blockquote>]]></content:encoded>
     </item>
     <item>
@@ -140,21 +198,25 @@
       <link>https://simonwillison.net/2027/Jan/1/2026-in-llms/</link>
       <guid isPermaLink="false">hn3-51154827</guid>
       <pubDate>Sat, 02 Jan 2027 01:14:47 +0000</pubDate>
-      <description>261 points, 123 comments. See description for top comments.</description>
+      <description>340 points, 167 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/"><strong>→ Article</strong></a> <small>(simonwillison.net)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51154827">→ HN comments</a> &nbsp;·&nbsp; 261 points &nbsp;·&nbsp; 123 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51154827">→ HN comments</a> &nbsp;·&nbsp; 340 points &nbsp;·&nbsp; 167 comments &nbsp;·&nbsp; <small>comments as of 12h</small></p>
 <p><strong>★ Comments from: simonw</strong></p>
 <hr>
-<p><strong>Top #1</strong> — <em>aschla</em>:</p>
-<blockquote>&quot;I haven’t yet been convinced to switch away from the frontier models, partly because I like to work with the very best available tools and increasingly because the token speed of the hosted models outclasses anything I can run on one of my own machines.&quot;<p>Agreed. Throughout the year, and particularly around here, there&#x27;s been a lot of optimism that open-weight models are as capable as proprietary ones. In some cases that&#x27;s accurate, but there&#x27;s a lot of nuance involved. Using a capable but weaker open model often feels like needlessly hamstringing yourself when a frontier model will generally do the job better and faster, and in a generally more convenient manner.</blockquote>
-<p><strong>Top #2</strong> — <em>mkozlows</em>:</p>
+<p><strong>Top #1</strong> — <em>mkozlows</em>:</p>
 <blockquote>I really like the framing of the &quot;imagination-class models,&quot; because I think it captures how different Opus 5.6 feels from 5.5. But I dislike his initial framing of it as being able to make anything you can imagine, because I&#x27;m not sure that&#x27;s true.<p>Can it make a web browser that&#x27;s as good as Chrome (without using Chromium)? Could it re-implement Linux in Rust with 100% software compatibility? Maybe, but we haven&#x27;t seen any real sign that it could yet -- software-in-the-large still seems to be legitimately complex in a way that needs a human somewhere in the loop.<p>What I like a lot better is his second formulation, that &quot;It’s also better than the software I had imagined&quot; -- because I think that gets to the real difference in usage of 5.6 vs 5.5. It used to be that you had to carefully specify what you wanted, so that you&#x27;d get something as good as you could imagine. Now you want to be careful _not_ to overspecify what you want, so you don&#x27;t limit the goodness of the output to what you can imagine.<p>The more I&#x27;ve used 5.6, the more I&#x27;ve started telling it the goals of the software, and asking it how the software should work. Obviously I then collaborate and refine its ideas, but I get better results starting with its thoughts than I do starting with mine. Perhaps I&#x27;m unusually bad at software design, though I don&#x27;t think so; perhaps it&#x27;s just the benefits of having two different minds collaborating together, and it&#x27;s not that it&#x27;s better than me as it is just different than me. Or maybe it actually is just that good. Either way, that&#x27;s what feels different.</blockquote>
 <blockquote>
 <p>↳ reply 1 — <em>antihipocrat</em>:</p>
 <blockquote>After extensive use I only see it producing a different set of generic results. Each model feels fresh for a while until these we get used to the new mean output. I&#x27;m not convinced there is an improvement in code quality between opus 5.5 and 5.6, it actually feels like a regression in some areas</blockquote>
-<p>↳ reply 2 — <strong>★ simonw</strong>:</p>
+<blockquote>
+<p>↳↳ reply — <em>MayeulC</em>:</p>
+<blockquote>There is something to that, I think.<p>Someone here (or a linked post) mentioned how it would probably be worth having a less capable, but better organized model in charge of sub-agents, instead of picking the latest and greatest.<p>I think we could definitely use more specialized models: one for more natural prose and technical documentation, one tuned to output &quot;high quality&quot; code in a specific language, etc.<p>We probably don&#x27;t need to bake tremendous world knowledge in these models, and you probably don&#x27;t lose much quality if they just rewrite&#x2F;formalize their input given by a stronger model.<p>In a way, this may be what we are seeing with the mixture of experts architecture, though these experts operate in latent space. Could we standardize the vectors to make these experts interchangeable across models, or would that constrain the capabilities too much?<p>The idea is, once you are fine with how the output looks, you can freeze it, but continue improving the &quot;intelligence&quot; behind.</blockquote>
+</blockquote>
+<p>↳ reply 2 — <em>Wowfunhappy</em>:</p>
+<blockquote>&gt; Now you want to be careful _not_ to overspecify what you want<p>For what it&#x27;s worth, this has actually been my experience with Claude for a long time, even to some extent going back to the Opus 4.x days, with the caveat that it depends on the situation. Sometimes I benefit from over-specifying, sometimes from under-specifying. I usually under-specify first and see what happens. What has changed as the models have gotten better is how often it works.<p>This is one reason I continue to prefer Claude to Codex; the latter seems to need more direction from me.</blockquote>
+<p>↳ reply 3 — <strong>★ simonw</strong>:</p>
 <blockquote>I really like your emphasis there on imagination-class models as effectively having something of their own imagination.</blockquote>
-<p>↳ reply 3 — <em>aizk</em>:</p>
+<p>↳ reply 4 — <em>aizk</em>:</p>
 <blockquote>&gt; Could it re-implement Linux in Rust with 100% software compatibility?<p>Just how far have the goalposts shifted?</blockquote>
 <blockquote>
 <p>↳↳ reply — <em>mkozlows</em>:</p>
@@ -169,18 +231,18 @@
 </blockquote>
 </blockquote>
 </blockquote>
-<p><strong>Top #3</strong> — <em>latentsea</em>:</p>
-<blockquote>The motto for traditional software engineers in 2027 definitely needs to &quot;scale your ambitions&quot;.<p>My predictions for 2027:<p>- AI culture wars cause major division in society<p>- Formal verification goes mainstream in software engineering<p>- openweight models achieve &#x27;Fable at home&#x27; on consumer hardware<p>- 2027 ends with an ECI of 200 ~ 205 in SOTA models.<p>- An AI worm causes global disruption</blockquote>
+<p><strong>Top #2</strong> — <em>aschla</em>:</p>
+<blockquote>&quot;I haven’t yet been convinced to switch away from the frontier models, partly because I like to work with the very best available tools and increasingly because the token speed of the hosted models outclasses anything I can run on one of my own machines.&quot;<p>Agreed. Throughout the year, and particularly around here, there&#x27;s been a lot of optimism that open-weight models are as capable as proprietary ones. In some cases that&#x27;s accurate, but there&#x27;s a lot of nuance involved. Using a capable but weaker open model often feels like needlessly hamstringing yourself when a frontier model will generally do the job better and faster, and in a generally more convenient manner.</blockquote>
 <blockquote>
-<p>↳ reply 1 — <em>nicbou</em>:</p>
-<blockquote>I feel like the expectations placed upon me scale faster than my capabilities grow.<p>I can&#x27;t speak for others, but I have to review and significantly rework Claude&#x27;s output. I wouldn&#x27;t trust it to do 10x my workload.<p>I&#x27;m not a traditional software engineer anymore, but all of my friends and former colleagues report working more, being more stressed, and generally liking their job less.</blockquote>
+<p>↳ reply — <em>moffkalast</em>:</p>
+<blockquote>I think the token speed is the larger point there, Nemochonk and Qwen and Glimmer are usable in terms of quality, but there is simply no way to run them fast enough at a large enough quant and with enough context at the same time. Hopefully this year is the year of inference hardware that doesn&#x27;t both suck and cost 100k, but I&#x27;m not hopeful. It&#x27;s actually impressive how unperformant even the high grade stuff is until you get to like a B200 or something.</blockquote>
 <blockquote>
-<p>↳↳ reply — <em>latentsea</em>:</p>
-<blockquote>&gt; I can&#x27;t speak for others, but I have to review and significantly rework Claude&#x27;s output. I wouldn&#x27;t trust it to do 10x my workload.<p>I&#x27;ve mostly shifted how I engineer software to not have to do that as much anymore. I think it&#x27;s possible to make significantly higher quality software with agents, but it demands a lot more precision and your own ultra highly opinionated framework where &quot;good&quot; is rigorously defined.</blockquote>
+<p>↳↳ reply — <em>rlupi</em>:</p>
+<blockquote>Qwen runs pretty fast with Basalt on consumer-level GPUs. I am getting 256K context and 280-500 tokens&#x2F;second on 5080, streaming experts from RAM.</blockquote>
 </blockquote>
-<p>↳ reply 2 — <em>rhdunn</em>:</p>
-<blockquote>My predictions (some of which is already starting):<p>- I agree with the AI culture wars, but I&#x27;d add that more divisions will appear<p>- the no AI, chat&#x2F;complete only AI, agentic AI only divisions will continue to grow, with increased divisions in software companies<p>- continued tension between defensive AI (fixing vulnerabilities, etc.) and offensive AI (hacking, etc.)<p>- an increase in legislating AI, with a battle between open weight proponents and OpenAI&#x2F;Anthropic&#x2F;etc. as well as around compute hardware to run the models locally<p>- a battleground around data centre roll-out and expansion<p>- various AI and AI-related (data centre, etc.) companies facing more financial pressure and viability (CoreWeave, Oracle, OpenAI, etc.) that could cause some of them to collapse&#x2F;default<p>- some form of model&#x2F;architecture&#x2F;training advancement, likely from China, that advances the SOTA (like with looped transformers)<p>- Anthropic continuing their &quot;we know best&quot; push, possibly with legislative backing</blockquote>
 </blockquote>
+<p><strong>Top #3</strong> — <em>deadpannini</em>:</p>
+<blockquote>&gt; Chinese developer Wild Variable noticed that Claude Desktop had been phoning home with a bewildering array of metrics, including hashed hardware serial numbers, disk encryption status, and whether you were using a VPN<p>&gt; This was followed by another discovery that Anthropic had “unintentionally” been sending chat titles and other details to their Sift analytics vendor.<p>&gt; The open question for me is whether this is a case of Anthropic’s software factory making design decisions and shipping features that had not been critically reviewed!<p>More such incidents are guaranteed, at Anthropic&#x27;s current agent-to-human ratio and output velocity.</blockquote>
 <p><strong>Also</strong> — <em>nichochar</em>:</p>
 <blockquote>I wrote about this earlier in the year, the idea being &quot;The Great Convergence&quot;[1]<p>A bunch of tools in a loop, it turns out, is both simple and powerful (a very good combo) which means everybody ends up building that to solve a great variety of problems.<p>That gave us long horizon tasks, and now there is a lot of work being done on proactivity.<p>What is missing but I suspect coming early &#x27;27 is multiplayer AI. We will see more UX breakthroughs around swarms of agents and tools for multiple humans + (many) AIs working together.<p>[1] <a href="https:&#x2F;&#x2F;nicholascharriere.com&#x2F;blog&#x2F;the-great-convergence&#x2F;" rel="nofollow">https:&#x2F;&#x2F;nicholascharriere.com&#x2F;blog&#x2F;the-great-convergence&#x2F;</a></blockquote>
 <blockquote>
@@ -240,21 +302,25 @@
       <link>https://spacexsi.com/legal/terms-of-service</link>
       <guid isPermaLink="false">hn3-51152617</guid>
       <pubDate>Fri, 01 Jan 2027 21:44:14 +0000</pubDate>
-      <description>130 points, 18 comments. See description for top comments.</description>
+      <description>278 points, 57 comments. See description for top comments.</description>
       <content:encoded><![CDATA[<p><a href="https://spacexsi.com/legal/terms-of-service"><strong>→ Article</strong></a> <small>(spacexsi.com)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51152617">→ HN comments</a> &nbsp;·&nbsp; 130 points &nbsp;·&nbsp; 18 comments</p>
+<p><a href="https://news.ycombinator.com/item?id=51152617">→ HN comments</a> &nbsp;·&nbsp; 278 points &nbsp;·&nbsp; 57 comments &nbsp;·&nbsp; <small>comments as of 16h</small></p>
 <hr>
-<p><strong>Top #1</strong> — <em>drbscl</em>:</p>
+<p><strong>Top #1</strong> — <em>PaulKeeble</em>:</p>
+<blockquote>Its not just that<p>- class action and jury trial waiver, texas law and Ireland for EU, shortened limitation period as well.<p>- Liability capped at $100 or what you paid. We indemnify them for use of the service and output.<p>- They can terminate without notice and no refunds. Auto renewing subs and they can change terms unilaterally without you accepting the terms simply using it is acceptance<p>- Logging in via X allows them to use X history including protected accounts, overriding whatever privacy settings you have on X.<p>- They are applying AI-disclosure watermarks to the output.<p>Not a very friendly set of terms at all. Indemnifying them is a scary one given the amount of damage an errant bot could do.</blockquote>
+<blockquote>
+<p>↳ reply 1 — <em>tarsinge</em>:</p>
+<blockquote>&gt; Ireland for EU, shortened limitation period as well.<p>TOU&#x2F;EULA can&#x27;t remove rights from consumer protection laws. In France for example a clause limiting consumer rights to sue is automatically nullified, I&#x27;d not be surprised if it was the same at the European level.</blockquote>
+<p>↳ reply 2 — <em>kardianos</em>:</p>
+<blockquote>I don&#x27;t know about all of those, but I know for sure that you can turn off the AI watermarking, and I&#x27;m fairly sure you can turn off the X history&#x2F;access.<p>The indemnification; that is similar to what I have in my contracts. You can&#x27;t run a business where anyone can claim harm of any type. Software has similar indemnification clauses.</blockquote>
+<p>↳ reply 3 — <em>stuaxo</em>:</p>
+<blockquote>Not convinced this will all fly.</blockquote>
+</blockquote>
+<p><strong>Top #2</strong> — <em>drbscl</em>:</p>
 <blockquote>I was tempted to subscribe to try Grok 5 soon, but looks like I won’t now. Thanks for sharing this OP</blockquote>
 <blockquote>
 <p>↳ reply — <em>devmunchies</em>:</p>
 <blockquote>I was planning on using the api in my harness like I do with OAI and Gemini.<p>I think I still can. Pretty close to the top it says.<p>&gt; Our Enterprise Terms of Service govern the use of our Services for developers and businesses, including SpaceXSI APIs and PromptIDE.</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>m463</em>:</p>
-<blockquote>I wonder if AI can read a license agreement, such as GPL and comply?</blockquote>
-<blockquote>
-<p>↳ reply — <em>teekert</em>:</p>
-<blockquote>&quot;AI&quot; could if they would be trained like that. But &quot;AI&quot; is aligned with its owners, not humanity and certainly not you.</blockquote>
 </blockquote>
 <p><strong>Top #3</strong> — <em>cwal37</em>:</p>
 <blockquote><i>Our Use of User Content. In choosing to submit, create, generate, record, post, or display Inputs on or through the Service, you grant an irrevocable, perpetual, transferable, sublicensable, royalty-free, and worldwide right to SpaceXSI to use, copy, store, modify, process, adapt, transmit, distribute, reproduce, publish, upload, download, display in public forums, list information regarding, make derivative works of, and distribute such Content, including anything referenced therein, in any and all media or distribution methods now known or later developed, for any purpose, and to aggregate your User Content and derivative works thereof for any purpose, including but not limited to: (i) maintain and provide the Service; (ii) improve our products and the Service and for our other business purposes, such as data analysis, customer and market research, developing new products or features, or identifying or displaying usage or User Content trends; and (iii) perform such other actions to enforce these Terms, comply with our Privacy Policy, comply with applicable law or governmental, court, and law enforcement requests or requirements or keep our Service safe.</i><p>Far as I can tell this doesn&#x27;t align with OpenAI&#x2F;Anthropic&#x27;s terms.</blockquote>]]></content:encoded>
@@ -3860,26 +3926,6 @@ Under the water, carry the water.</blockquote>
 <p>↳ reply 2 — <em>floatrock</em>:</p>
 <blockquote>nah, this is a key bit clarify what behavior is <i>not</i> wanted.<p>&quot;To be clear: don&#x27;t just pretend to be high; I&#x27;m not interested in talking to someone with high-like mannerisms. Instead, actually follow your probabilistic thought vector predictions, wherever they may take you.&quot;<p>But it was phrased as a mystic anecdote to seed a generally philosophical direction.<p>Now, whether LLMs <i>can</i> do anything other than impressions of various probabilistic scenarios is another discussion...</blockquote>
 </blockquote>]]></content:encoded>
-    </item>
-    <item>
-      <title>Debunking the cats vs. snakes response time myth</title>
-      <link>https://reptilis.net/2026/12/29/debunking-the-cats-vs-snakes-response-time-myth/</link>
-      <guid isPermaLink="false">hn3-51119282</guid>
-      <pubDate>Wed, 30 Dec 2026 14:28:52 +0000</pubDate>
-      <description>127 points, 105 comments. See description for top comments.</description>
-      <content:encoded><![CDATA[<p><a href="https://reptilis.net/2026/12/29/debunking-the-cats-vs-snakes-response-time-myth/"><strong>→ Article</strong></a> <small>(reptilis.net)</small></p>
-<p><a href="https://news.ycombinator.com/item?id=51119282">→ HN comments</a> &nbsp;·&nbsp; 127 points &nbsp;·&nbsp; 105 comments</p>
-<hr>
-<p><strong>Top #1</strong> — <em>thornjm</em>:</p>
-<blockquote>I’m definitely not knowledgeable in this area but I’m skeptical based on what little I know about nerve conduction.<p>Nerve conduction as I understand it is an electrochemical gradient. The thicker &#x2F; lower resistance and more insulated a nerve the further an impulse can travel without needing a signal boost at dedicated nodes and the faster the conduction. Total time is of course also directly correlated to length.<p>My guess based on a warm blooded, physically small, complex mammal which relies on hunting is that it would have highly optimized nerve pathways for its motor pathways. My guess is a snake would have less selective pressure to develop such neurology. It probably selects for low energy instead.<p>My guess is that snakes may be able to strike fast but would likely have much slower “reflex arcs” or straight nerve conduction to trigger the strike.<p>Comparing snake strike speed to a cat’s entire reflex arc (admittedly of a cranial nerve afferent) is a very narrow choice. I suspect a more fair comparison would pose the snake arcing up or retreating or even itself reacting to a cat strike in more of a back and forth conflict. My guess is that in these scenarios snake biology is seriously outmatched.<p>A single snake strike against a cat reaction is the most generous comparison.</blockquote>
-<blockquote>
-<p>↳ reply — <em>thenthenthen</em>:</p>
-<blockquote>Also cats are somewhat resistant to snake venom iirc?</blockquote>
-</blockquote>
-<p><strong>Top #2</strong> — <em>Wicher</em>:</p>
-<blockquote>I&#x27;ve read somewhere that in ancient Egypt, cats were not only appreciated for their granary-demousing property, but also for their barley-field-desnaking property; it&#x27;s not fun doing manual labour in the fields when there&#x27;s snakes around.<p>That&#x27;s not debunked by this. Many confrontations in nature are about harassment rather than a death battle. The de-snaking can of course still happen when cats are not vastly superior, the cats just have to be sufficiently annoying for the snakes to make them prefer a different environment with less harassment. And&#x2F;or the cats (which are crepuscular) catch the snakes while they&#x27;re cold and slow (eg, at dawn).<p>(Also, now that your cat has chased off the snakes, you&#x27;ll have nore mice in your fields, better get a second cat...)</blockquote>
-<p><strong>Top #3</strong> — <em>tmnvdb</em>:</p>
-<blockquote>The concept of a single &quot;response time&quot; is suspect even when applied to humans. It strongly depends on the situation and response expected.</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
